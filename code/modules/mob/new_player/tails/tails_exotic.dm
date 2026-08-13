@@ -146,3 +146,10 @@
 	icon = 'icons/mob/human_races/sprite_accessories/tails/tails_exotic.dmi'
 	icon_state = "expie"
 	extra_overlay = "expie_markings"
+
+/datum/sprite_accessory/tail/leaf_tail
+	name = "leaf tail"
+	icon = 'icons/mob/human_races/sprite_accessories/tails/tails_exotic.dmi'
+	icon_state = "leaf_tail"
+	do_colouration = FALSE
+	tailsock_iconstate = "leaf_tail_sock"
