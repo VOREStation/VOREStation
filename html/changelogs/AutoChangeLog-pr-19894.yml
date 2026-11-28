@@ -1,0 +1,4 @@
+author: "Cerami"
+delete-after: True
+changes:
+  - bugfix: "NMe/NSay can redirect to the soulgem versions when you don't have a NIF."
