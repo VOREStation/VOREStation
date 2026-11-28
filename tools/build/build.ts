@@ -339,13 +339,11 @@ export const MapMergePythonTarget = new Juke.Target({
   inputs: ['tools/requirements.txt'],
   outputs: ['tools/.cache'],
   executes: async () => {
-    await Juke.exec('cmd.exe', [
-      '/c',
-      'call',
-      'tools/bootstrap/python.bat',
-      '-m',
-      'hooks.install',
-    ]);
+    if (process.platform === 'win32') {
+      await Juke.exec('cmd.exe', ['/c', 'call', 'tools/hooks/install.bat']);
+    } else {
+      await Juke.exec('sh', ['tools/hooks/install.sh']);
+    }
 
     fs.writeFileSync('tools/.cache', 'installed');
   },
