@@ -1,0 +1,5 @@
+author: "lbnesquik"
+delete-after: True
+changes:
+  - qol: "Made a bunch of things random at round start, including but not limited to : Shower temps, gas heating defaults, and a few things more. Don't scald yourself in that shower!"
+  - qol: "Minor description improvement."
