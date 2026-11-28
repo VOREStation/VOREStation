@@ -1,0 +1,4 @@
+author: "Cerami"
+delete-after: True
+changes:
+  - bugfix: "Simplemobs can do grabs now."
