@@ -96,7 +96,7 @@
 
 /obj/structure/reagent_dispensers/watertank/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_WATER,rand(980,1000))
+	reagents.add_reagent(REAGENT_ID_WATER,rand(980, 1000))
 	AddElement(/datum/element/climbable)
 
 /obj/structure/reagent_dispensers/watertank/high
@@ -125,7 +125,7 @@
 
 /obj/structure/reagent_dispensers/fueltank/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_FUEL,rand(980,1000))
+	reagents.add_reagent(REAGENT_ID_FUEL,rand(980, 1000))
 	AddElement(/datum/element/climbable)
 
 /obj/structure/reagent_dispensers/fueltank/high
@@ -135,7 +135,7 @@
 
 /obj/structure/reagent_dispensers/fueltank/high/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_FUEL,4000)
+	reagents.add_reagent(REAGENT_ID_FUEL, 4000)
 
 //Foam
 /obj/structure/reagent_dispensers/foam
@@ -146,7 +146,7 @@
 
 /obj/structure/reagent_dispensers/foam/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_FIREFOAM,rand(980,1000))
+	reagents.add_reagent(REAGENT_ID_FIREFOAM,rand(980, 1000))
 	AddElement(/datum/element/climbable)
 
 //Helium3
@@ -158,7 +158,7 @@
 
 /obj/structure/reagent_dispensers/he3/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_HELIUM3,1000)
+	reagents.add_reagent(REAGENT_ID_HELIUM3, 1000)
 	AddElement(/datum/element/climbable)
 
 /*
@@ -348,7 +348,7 @@
 /obj/structure/reagent_dispensers/water_cooler/Initialize(mapload)
 	. = ..()
 	if(bottle)
-		reagents.add_reagent(REAGENT_ID_WATER,rand(1900,2000))
+		reagents.add_reagent(REAGENT_ID_WATER,rand(1900, 2000))
 	update_icon()
 	AddElement(/datum/element/climbable)
 	AddElement(/datum/element/rotatable)
