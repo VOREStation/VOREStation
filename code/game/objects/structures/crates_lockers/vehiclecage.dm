@@ -62,7 +62,7 @@
 		return
 
 	var/obj/vehicle/V
-	if(isVehicle(C))
+	if(isvehicle(C))
 		V = C
 	if(!V)
 		return

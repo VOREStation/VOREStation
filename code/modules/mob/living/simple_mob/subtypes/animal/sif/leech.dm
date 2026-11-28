@@ -91,7 +91,7 @@
 	if(!istype(H))
 		return .
 
-	if(isVehicle(L.buckled) || L.hovering || L.flying) // Ignore people hovering or on boats.
+	if(isvehicle(L.buckled) || L.hovering || L.flying) // Ignore people hovering or on boats.
 		return TRUE
 
 	if(!.)

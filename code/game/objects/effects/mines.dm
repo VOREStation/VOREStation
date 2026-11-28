@@ -100,7 +100,7 @@
 	if(ismecha(M))
 		explode(M)
 
-	if(isVehicle(M))
+	if(isvehicle(M))
 		explode(M)
 
 	if(isliving(M))
