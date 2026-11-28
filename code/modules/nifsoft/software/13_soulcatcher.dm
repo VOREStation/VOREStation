@@ -538,11 +538,10 @@
 
 /mob/proc/nsay_act(message as text)
 	if(soulgem)
-		var/obj/soulgem/gem = soulgem
-		if(gem.brainmobs.len)
+		if(soulgem.brainmobs.len)
 			//They probably meant to do this then...
 			var/sane_message = sanitize(message)
-			gem.use_speech(sane_message, src)
+			soulgem.use_speech(sane_message, src)
 			return
 	to_chat(src, span_warning("You must be a humanoid with a NIF implanted to use that."))
 
@@ -552,11 +551,10 @@
 		return
 	if(!nif)
 		if(soulgem)
-			var/obj/soulgem/gem = soulgem
-			if(gem.brainmobs.len)
+			if(soulgem.brainmobs.len)
 				//They probably meant to do this then...
 				var/sane_message = sanitize(message)
-				gem.use_speech(sane_message, src)
+				soulgem.use_speech(sane_message, src)
 				return
 		to_chat(src,span_warning("You can't use NSay without a NIF."))
 		return
@@ -582,11 +580,10 @@
 
 /mob/proc/nme_act(message as message)
 	if(soulgem)
-		var/obj/soulgem/gem = soulgem
-		if(gem.brainmobs.len)
+		if(soulgem.brainmobs.len)
 			//They probably meant to do this then...
 			var/sane_message = sanitize(message)
-			gem.use_emote(sane_message, src)
+			soulgem.use_emote(sane_message, src)
 			return
 	to_chat(src, span_warning("You must be a humanoid with a NIF implanted to use that."))
 
@@ -596,11 +593,10 @@
 		return
 	if(!nif)
 		if(soulgem)
-			var/obj/soulgem/gem = soulgem
-			if(gem.brainmobs.len)
+			if(soulgem.brainmobs.len)
 				//They probably meant to do this then...
 				var/sane_message = sanitize(message)
-				gem.use_emote(sane_message, src)
+				soulgem.use_emote(sane_message, src)
 				return
 		to_chat(src,span_warning("You can't use NMe without a NIF."))
 		return
