@@ -1,0 +1,5 @@
+author: "Kashargul"
+delete-after: True
+changes:
+  - bugfix: "lingering refs on soulcatcher linked bellies on delete"
+  - bugfix: "air alarm empty entries"
