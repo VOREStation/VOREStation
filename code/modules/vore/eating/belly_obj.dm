@@ -1143,7 +1143,7 @@
 //Transfers contents from one belly to another
 /obj/belly/proc/transfer_contents(atom/movable/content, obj/belly/target, silent = FALSE)
 	if(!(content in src) || !istype(target))
-		return
+		return FALSE
 	content.belly_cycles = 0
 	var/old_entrance_logs = target.entrance_logs
 	if(silent)
@@ -1160,6 +1160,26 @@
 	items_preserved -= content
 	if(!silent)
 		handle_visual_update()
+	return TRUE
+
+//Transfers contents from one belly to the robot's sleeper
+/obj/belly/proc/transfer_to_sleeper(atom/movable/content, obj/item/dogborg/sleeper/target)
+	if(!(content in src) || !istype(target))
+		return FALSE
+	if(!ishuman(content) && (!isitem(content) || !target.compactor))
+		to_chat(owner, span_warning("Your [target.name] can't contain this."))
+		return FALSE
+	if(ishuman(content) && target.patient)
+		to_chat(owner, span_warning("Your [target.name] already contains a patient."))
+		return FALSE
+	if(length(target.contents) >= target.max_item_count)
+		to_chat(owner, span_warning("Your [target.name] is full. Eject or process contents to continue."))
+		return FALSE
+	content.belly_cycles = 0
+	content.forceMove(target)
+	items_preserved -= content
+	handle_visual_update()
+	return TRUE
 
 /obj/belly/proc/handle_visual_update()
 	owner.updateVRPanel()

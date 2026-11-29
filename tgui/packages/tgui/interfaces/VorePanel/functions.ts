@@ -89,6 +89,7 @@ export async function paste_from_clipboard(
 export function ourTypeToOptions(
   type: string,
   outside: boolean,
+  robot: boolean,
   belly?: string,
 ): ActionButtonData[] {
   const commonOption = {
@@ -116,15 +117,24 @@ export function ourTypeToOptions(
         needsConfirm: true,
         disabled: !belly,
         tooltip:
-          'Move your current target towards your selected destination belly.',
-      },
-      {
-        name: 'Transfer',
-        color: 'yellow',
-        needsConfirm: true,
-        tooltip: 'Transfer your current target to a nearby person.',
+          'Move your current target into your selected destination belly.',
       },
     ];
+    if (robot) {
+      baseOptions.push({
+        name: 'Move (Sleeper)',
+        color: 'yellow',
+        needsConfirm: true,
+        tooltip:
+          'Move your current target into your sleeper. (The sleeper has limited space)',
+      });
+    }
+    baseOptions.push({
+      name: 'Transfer',
+      color: 'yellow',
+      needsConfirm: true,
+      tooltip: 'Transfer your current target to a nearby person.',
+    });
     const interaction_options: ActionButtonData[] = [];
     if (type === 'Human' || type === 'HumanC') {
       interaction_options.push({
