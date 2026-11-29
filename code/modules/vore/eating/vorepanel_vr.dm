@@ -1206,16 +1206,16 @@
 				var/mob/observer/T = target
 				if(!ismob(T.body_backup) || GLOB.prevent_respawns.Find(T.mind.name) || ispAI(T.body_backup))
 					to_chat(user, span_warning("They don't seem to be reformable!"))
-					return TRUE
+					return FALSE
 
 				var/accepted = tgui_alert(T, "[host] is trying to reform your body! Would you like to get reformed inside [host]'s [lowertext(host.vore_selected.name)]?", "Reforming Attempt", list("Yes", "No"))
 				if(accepted != "Yes")
 					to_chat(user, span_warning("[T] refused to be reformed!"))
-					return TRUE
+					return FALSE
 				if(!isbelly(T.loc))
 					to_chat(user, span_warning("[T] is no longer inside to be reformed!"))
 					to_chat(T,span_warning("You can't be reformed outside of a belly!"))
-					return TRUE
+					return FALSE
 
 				if(isliving(T.body_backup))
 					var/mob/living/body_backup = T.body_backup
