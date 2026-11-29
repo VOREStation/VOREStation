@@ -119,16 +119,9 @@ export function ourTypeToOptions(
         tooltip:
           'Move your current target into your selected destination belly.',
       },
-      {
-        name: 'Transfer',
-        color: 'yellow',
-        needsConfirm: true,
-        tooltip: 'Transfer your current target to a nearby person.',
-      },
     ];
-    const interaction_options: ActionButtonData[] = [];
     if (robot) {
-      interaction_options.push({
+      baseOptions.push({
         name: 'Move (Sleeper)',
         color: 'yellow',
         needsConfirm: true,
@@ -136,6 +129,13 @@ export function ourTypeToOptions(
           'Move your current target into your sleeper. (The sleeper has limited space)',
       });
     }
+    baseOptions.push({
+      name: 'Transfer',
+      color: 'yellow',
+      needsConfirm: true,
+      tooltip: 'Transfer your current target to a nearby person.',
+    });
+    const interaction_options: ActionButtonData[] = [];
     if (type === 'Human' || type === 'HumanC') {
       interaction_options.push({
         name: 'Transform',
