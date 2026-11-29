@@ -133,7 +133,7 @@ export function ourTypeToOptions(
         color: 'yellow',
         needsConfirm: true,
         tooltip:
-          'Move your current target into your sleeper (The sleeper has limited space).',
+          'Move your current target into your sleeper. (The sleeper has limited space)',
       });
     }
     if (type === 'Human' || type === 'HumanC') {
