@@ -47,6 +47,7 @@ GLOBAL_VAR_INIT(refid_filter, TYPEID(filter(type="angular_blur")))
 
 //---------------
 //#define isarea(D)		istype(D, /area)	//Built in
+#define isvrworld(A)	istype(A, /area/vr)
 
 //---------------
 //#define ismob(D)		istype(D, /mob)		//Built in
