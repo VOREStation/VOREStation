@@ -1,7 +1,0 @@
-author: "Poojawa"
-delete-after: True
-changes:
-  - qol: "Gas meters have presets to enable better monitoring of Atmosia gas supplies and ease of mapping"
-  - maptweak: "Atmosia for Tether, Stellar, and Groundbase have gotten the presets installed"
-  - bugfix: "Tether station level airlocks were given generic ones, instead of main distro monitoring meters"
-  - bugfix: "gas meters will send an actual value for 0 kPa instead of ommitting it from the UI, as well as temperature readings now"

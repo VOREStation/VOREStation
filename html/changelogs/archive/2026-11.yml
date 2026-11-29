@@ -182,3 +182,49 @@
   ReoDaProtovali:
   - bugfix: slip timers nolonger try to delete un-deletable timers by making all slip-related
       timers deletable
+2026-11-29:
+  Asher-42:
+  - rscadd: wyvern borgs
+  Cerami:
+  - bugfix: Simplemobs can do grabs now.
+  - bugfix: NMe/NSay can redirect to the soulgem versions when you don't have a NIF.
+  Kashargul:
+  - bugfix: lingering refs on soulcatcher linked bellies on delete
+  - bugfix: air alarm empty entries
+  - bugfix: juke build mapmerge install on linux
+  Poojawa:
+  - rscadd: s'mores can be printed, since the imitation products aren't the real deal
+      when printed and can't otherwise be crafted.
+  - image: Vasilissan (spider) and Rapala (Harpy) missing species trimmed shoes, suits,
+      and uniforms has been fixed
+  - qol: Gas meters have presets to enable better monitoring of Atmosia gas supplies
+      and ease of mapping
+  - maptweak: Atmosia for Tether, Stellar, and Groundbase have gotten the presets
+      installed
+  - bugfix: Tether station level airlocks were given generic ones, instead of main
+      distro monitoring meters
+  - bugfix: gas meters will send an actual value for 0 kPa instead of ommitting it
+      from the UI, as well as temperature readings now
+  Will:
+  - bugfix: Alrunes no longer runtime every life tick in hot or cold air
+  lbnesquik:
+  - bugfix: Fix analyzers being missing in the autolathe
+  - qol: Make it clearer why things won't attach to mechs
+  - code_imp: Renamed equip_special to "special" from "core" regarding mecha defines.
+  - spellcheck: Minor improvements to mecha messages
+  - qol: ' Added more fluff to some mecha gear'
+  - code_imp: Add IsVehicle and IsMuleBot
+  - qol: 'Made a bunch of things random at round start, including but not limited
+      to : Shower temps, gas heating defaults, and a few things more. Don''t scald
+      yourself in that shower!'
+  - qol: Minor description improvement.
+  - qol: Add some small descriptions to the cyborg screen buttons.
+  - qol: Clarify that robot jaws can be used as crowbars.
+  - qol: Fluffed up and clarified some descriptions for cyborg items, particularly
+      on the engineering side.
+  - qol: Allow atmospheric pipes to be picked up by engineering and basic grippers.
+  - bugfix: Fixed a potential bug where you could attach a cyborg signaler to a bomb,
+      despite it being a 'mounted' item.
+  - sound: Added a sound for taking pictures as a silicon.
+  - code_imp: Rename the cyborg analyzer file to robot_analyzer.dm.
+  - code_imp: Some general cleaning of formatting I saw.

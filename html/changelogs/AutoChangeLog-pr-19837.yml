@@ -1,7 +1,0 @@
-author: "lbnesquik"
-delete-after: True
-changes:
-  - qol: "Make it clearer why things won't attach to mechs"
-  - code_imp: "Renamed equip_special to \"special\" from \"core\" regarding mecha defines."
-  - spellcheck: "Minor improvements to mecha messages"
-  - qol: " Added more fluff to some mecha gear"
