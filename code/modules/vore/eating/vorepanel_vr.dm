@@ -1085,7 +1085,7 @@
 	switch(intent)
 		if("Examine")
 			var/list/results = target.examine(host)
-			if(!results || !results.len)
+			if(length(results))
 				results = list("You were unable to examine that. Tell a developer!")
 			to_chat(user, jointext(results, "<br>"))
 			if(isliving(target))
