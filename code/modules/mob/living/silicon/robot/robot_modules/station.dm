@@ -38,7 +38,9 @@
 	var/idcard_type = /obj/item/card/id/synthetic
 
 /obj/item/robot_module/proc/hide_on_manifest()
-	. = hide_on_manifest
+	if(isvrworld(get_area(loc)))
+		return TRUE
+	return hide_on_manifest
 
 /obj/item/robot_module/Initialize(mapload)
 	. = ..()
