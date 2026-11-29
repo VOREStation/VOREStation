@@ -1,0 +1,7 @@
+author: "Kashargul"
+delete-after: True
+changes:
+  - bugfix: "negative temperatures for bellies not working"
+  - bugfix: "air control sensor console overflowing"
+  - qol: "adds filter to hide sensors with no data for air control sensor console"
+  - code_imp: "update tgui dependencies"
