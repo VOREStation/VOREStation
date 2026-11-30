@@ -21,6 +21,8 @@
 	if(is_paralyzed())
 		return
 
+	act = lowertext(act) // Prevent case sensitivity. All emotes are defined in lowercase
+
 	if(usr == src) //client-called emote
 		if (client && (client.prefs.muted & MUTE_IC))
 			to_chat(src, span_warning("You cannot send IC messages (muted)."))
