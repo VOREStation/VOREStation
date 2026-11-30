@@ -31,7 +31,7 @@
 	if(src.stat == DEAD || sensor_imp.status == ORGAN_DEAD) //cant use this while dead
 		return
 
-	if(sensor_imp.sensor_status >= SUIT_SENSORS_BROKEN) //locked is greater than broken, apparently.
+	if(sensor_imp.sensor_status != SUIT_SENSORS_PRESENT) //You cant change your sensors if they're not working or locked
 		to_chat(src, span_warning("Your implant doesnt respond!"))
 		return
 
