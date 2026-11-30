@@ -228,3 +228,11 @@
   - sound: Added a sound for taking pictures as a silicon.
   - code_imp: Rename the cyborg analyzer file to robot_analyzer.dm.
   - code_imp: Some general cleaning of formatting I saw.
+2026-11-30:
+  Kashargul:
+  - bugfix: negative temperatures for bellies not working
+  - bugfix: air control sensor console overflowing
+  - qol: adds filter to hide sensors with no data for air control sensor console
+  - code_imp: update tgui dependencies
+  - qol: robots can move belly contents back to the sleeper
+  - bugfix: hides robot modules when their robot area matches VR
