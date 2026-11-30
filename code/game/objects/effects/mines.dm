@@ -84,6 +84,7 @@
 	..()
 
 /obj/effect/mine/Crossed(atom/movable/AM as mob|obj)
+	. = ..()
 	if(AM.is_incorporeal())
 		return
 	Bumped(AM)
@@ -96,13 +97,13 @@
 	if(M.throwing) // Weee!
 		return
 
-	if(istype(M, /obj/mecha))
+	if(ismecha(M))
 		explode(M)
 
-	if(istype(M, /obj/vehicle))
+	if(isvehicle(M))
 		explode(M)
 
-	if(istype(M, /mob/living/))
+	if(isliving(M))
 		var/mob/living/mob = M
 		if(!(mob.hovering || mob.flying || mob.is_incorporeal() || mob.mob_size <= MOB_TINY))
 			explode(M)
@@ -260,7 +261,7 @@
 	s.start()
 	visible_message("\The [src.name] flashes violently before disintegrating!")
 	SSmotiontracker.ping(src,100)
-	empulse(loc, 2, 4, 7, 10, 1) // As strong as an EMP grenade
+	empulse(loc, 2, 2, 3, 4, 1) // As strong as a low-yield EMP grenade. Changed so stepping directly on the mine is still dangerous especially to FBPs, but just being in the general vicinity of one won't be as likely to obliterate you.
 	qdel(src)
 
 /obj/effect/mine/emp/camo
