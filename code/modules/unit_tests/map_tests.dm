@@ -244,15 +244,13 @@
 
 	var/list/used_tags = list()
 	for(var/obj/machinery/embedded_controller/radio/airlock/controller in world)
-		var/turf/T = get_turf(controller)
-		var/area/A = get_area(controller)
 		if(!controller.id_tag)
 			failed = TRUE
-			TEST_NOTICE(src, "Airlock controller was missing an id_tag. Located at [T.x].[T.y].[T.z] : [A]")
+			TEST_NOTICE(src, "Airlock controller was missing an id_tag. Located at [AREACOORD(controller.loc)])
 			continue
 		if(controller.id_tag in used_tags)
 			failed = TRUE
-			TEST_NOTICE(src, "Airlock controller id_tag \"[controller.id_tag]\" was already in use. Located at [T.x].[T.y].[T.z] : [A]")
+			TEST_NOTICE(src, "Airlock controller id_tag \"[controller.id_tag]\" was already in use. Located at [AREACOORD(controller.loc)]")
 			continue
 		used_tags += controller.id_tag
 
