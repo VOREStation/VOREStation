@@ -247,7 +247,7 @@
 
 	var/old_delay = mob.next_move
 
-	if(istype(my_mob.buckled, /obj/vehicle) || ismob(my_mob.buckled))
+	if(isvehicle(my_mob.buckled) || ismob(my_mob.buckled))
 		//manually set move_delay for vehicles so we don't inherit any mob movement penalties
 		//specific vehicle move delays are set in code\modules\vehicles\vehicle.dm
 		my_mob.next_move = world.time
@@ -501,6 +501,11 @@
 /// Called when this mob slips over, override as needed
 /mob/proc/slip(weaken_amount, obj/slipped_on, lube, slip_dist, stun, force_drop)
 	return
+
+/mob/proc/finish_slip()
+	SHOULD_CALL_PARENT(TRUE)
+	//Thank you, VARSET_IN, for being unstoppable.
+	slip_timer = null
 
 /mob/proc/Check_Dense_Object() //checks for anything to push off in the vicinity. also handles magboots on gravity-less floors tiles
 

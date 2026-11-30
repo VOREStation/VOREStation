@@ -16,7 +16,7 @@ import type { BooleanLike } from 'tgui-core/react';
 import { createSearch } from 'tgui-core/string';
 import { stats } from '../constants';
 import { ourTypeToOptions } from '../functions';
-import type { ContentData, DropdownEntry, IntentData } from '../types';
+import type { ContentData, DropdownEntry, HostMob, IntentData } from '../types';
 import { VoreContentIntent } from './ContentTab/VoreContentIntent';
 
 export const VoreContentsPanel = (props: {
@@ -28,6 +28,7 @@ export const VoreContentsPanel = (props: {
   bellyDropdownNames?: DropdownEntry[];
   belly?: string;
   outside?: BooleanLike;
+  hostMobtype?: HostMob;
   show_pictures: BooleanLike;
   icon_overflow: BooleanLike;
 }) => {
@@ -43,6 +44,7 @@ export const VoreContentsPanel = (props: {
     bellyDropdownNames,
     belly,
     outside = false,
+    hostMobtype,
     show_pictures,
     icon_overflow,
   } = props;
@@ -170,6 +172,7 @@ export const VoreContentsPanel = (props: {
               {ourTypeToOptions(
                 selectedAtom.our_type,
                 !!selectedAtom.outside,
+                !!hostMobtype?.is_cyborg,
                 bellyValueToName(targetBelly),
               ).map((option) => (
                 <Stack.Item key={option.name}>

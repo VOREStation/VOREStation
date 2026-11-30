@@ -37,12 +37,17 @@ GLOBAL_VAR_INIT(refid_filter, TYPEID(filter(type="angular_blur")))
 
 #define ismecha(A)      istype(A, /obj/mecha)
 
+#define isvehicle(A)      istype(A, /obj/vehicle)
+
+#define ismulebot(A)      istype(A, /mob/living/bot/mulebot)
+
 #define isstructure(A)	istype(A, /obj/structure)
 
 #define isdisposalpacket(A)	istype(A,/obj/structure/disposalholder)
 
 //---------------
 //#define isarea(D)		istype(D, /area)	//Built in
+#define isvrworld(A)	istype(A, /area/vr)
 
 //---------------
 //#define ismob(D)		istype(D, /mob)		//Built in
