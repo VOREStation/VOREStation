@@ -274,6 +274,7 @@
 	var/last_transfer_log = 0				// Prevent server message spam!
 	var/next_transfer_log = 0				// Prevent server message spam!
 	var/entrance_log_count = 0				// Entrance count before spawm
+	var/vore_pref_type_flags = VORE_TYPE_FLAG_ORAL		// Vore type and special attributes for user flagging used for pref checking
 	flags = NOREACT|REMOTEVIEW_ON_ENTER		// We dont want bellies to start bubling nonstop due to people mixing when transfering and making different reagents
 
 //For serialization, keep this updated, required for bellies to save correctly.
@@ -282,6 +283,7 @@
 	"name",
 	"desc",
 	"display_name",
+	"vore_pref_type_flags",
 	"absorbed_desc",
 	"message_mode",
 	"vore_sound",
@@ -511,8 +513,11 @@
 		STOP_PROCESSING(SSobj, src)
 	else
 		STOP_PROCESSING(SSbellies, src)
-	owner?.vore_organs?.Remove(src)
-	owner = null
+	if(owner)
+		if(owner.soulgem?.linked_belly == src)
+			owner.soulgem.update_linked_belly(null)
+		owner.vore_organs?.Remove(src)
+		owner = null
 	for(var/mob/observer/G in src)
 		G.forceMove(get_turf(src)) //ported from CHOMPStation PR#7132
 	return ..()
@@ -685,11 +690,12 @@
 		to_chat(M, span_notice("You slipped[ slipped_on ? " on the [slipped_on.name]" : ""]!"))
 		playsound(M.loc, 'sound/misc/slip.ogg', clamp(15 + (2.5 * weaken_amount), 25, 75), 1, -1) //Slip volume scales with slip strength
 
+	SEND_SIGNAL(M, COMSIG_ON_LIVING_SLIP, M, weaken_amount, slipped_on, lube, slip_dist)
+
 	//At this point, we're getting into doing the actual slip
 	if(force_drop)
 		M.drop_both_hands()
 
-	SEND_SIGNAL(M, COMSIG_ON_LIVING_SLIP, M, weaken_amount, slipped_on, lube, slip_dist)
 
 // Release all contents of this belly into the owning mob's location.
 // If that location is another mob, contents are transferred into whichever of its bellies the owning mob is in.
@@ -841,6 +847,9 @@
 	if(ismob(prey))
 		var/mob/mob_prey = prey
 		if(owner.stat == DEAD)
+			return
+		if(!((mob_prey.vore_pref_type_flags & vore_pref_type_flags) == vore_pref_type_flags))
+			to_chat(owner, span_vwarning("Vore type preferences do not align!"))
 			return
 		if(mob_prey.buckled)
 			mob_prey.buckled.unbuckle_mob()
@@ -1134,7 +1143,7 @@
 //Transfers contents from one belly to another
 /obj/belly/proc/transfer_contents(atom/movable/content, obj/belly/target, silent = FALSE)
 	if(!(content in src) || !istype(target))
-		return
+		return FALSE
 	content.belly_cycles = 0
 	var/old_entrance_logs = target.entrance_logs
 	if(silent)
@@ -1151,6 +1160,26 @@
 	items_preserved -= content
 	if(!silent)
 		handle_visual_update()
+	return TRUE
+
+//Transfers contents from one belly to the robot's sleeper
+/obj/belly/proc/transfer_to_sleeper(atom/movable/content, obj/item/dogborg/sleeper/target)
+	if(!(content in src) || !istype(target))
+		return FALSE
+	if(!ishuman(content) && (!isitem(content) || !target.compactor))
+		to_chat(owner, span_warning("Your [target.name] can't contain this."))
+		return FALSE
+	if(ishuman(content) && target.patient)
+		to_chat(owner, span_warning("Your [target.name] already contains a patient."))
+		return FALSE
+	if(length(target.contents) >= target.max_item_count)
+		to_chat(owner, span_warning("Your [target.name] is full. Eject or process contents to continue."))
+		return FALSE
+	content.belly_cycles = 0
+	content.forceMove(target)
+	items_preserved -= content
+	handle_visual_update()
+	return TRUE
 
 /obj/belly/proc/handle_visual_update()
 	owner.updateVRPanel()
@@ -1342,6 +1371,7 @@
 	dupe.name = name
 	dupe.desc = desc
 	dupe.display_name = display_name
+	dupe.vore_pref_type_flags = vore_pref_type_flags
 	dupe.message_mode = message_mode
 	dupe.absorbed_desc = absorbed_desc
 	dupe.vore_sound = vore_sound
