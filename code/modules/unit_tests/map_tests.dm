@@ -246,7 +246,7 @@
 	for(var/obj/machinery/embedded_controller/radio/airlock/controller in world)
 		if(!controller.id_tag)
 			failed = TRUE
-			TEST_NOTICE(src, "Airlock controller was missing an id_tag. Located at [AREACOORD(controller.loc)])
+			TEST_NOTICE(src, "Airlock controller was missing an id_tag. Located at [AREACOORD(controller.loc)]")
 			continue
 		if(controller.id_tag in used_tags)
 			failed = TRUE
