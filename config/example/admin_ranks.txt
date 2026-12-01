@@ -89,6 +89,11 @@ Include = DEBUG VAREDIT SERVER SPAWN REJUVINATE POSSESS BUILD
 Exclude =
 Edit =
 
+Name = BugHunter
+Include = DEBUG
+Exclude =
+Edit =
+
 Name = Mentor
 Include = MENTOR
 Exclude =
