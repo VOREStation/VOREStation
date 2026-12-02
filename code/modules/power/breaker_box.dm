@@ -7,7 +7,7 @@
 /obj/machinery/power/breakerbox
 	name = "Breaker Box"
 	desc = "Large machine with heavy duty switching circuits used for advanced grid control."
-	icon = 'icons/obj/power.dmi'
+	icon = 'icons/obj/machines/power/structures/power.dmi'
 	icon_state = "bbox_off"
 	//directwired = 0
 	var/icon_state_on = "bbox_on"

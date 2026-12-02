@@ -12,7 +12,7 @@
 /obj/machinery/gravity_generator
 	name = "gravitational generator"
 	desc = "A device which produces a graviton field when set up."
-	icon = 'icons/obj/singularity.dmi'
+	icon = 'icons/obj/machines/power/singularity.dmi'
 	icon_state = "TheSingGen"
 	anchored = TRUE
 	density = TRUE

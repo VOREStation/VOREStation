@@ -1,5 +1,5 @@
 /obj/machinery/power/am_engine
-	icon = 'icons/am_engine.dmi'
+	icon = 'icons/obj/machines/power/antimatter.dmi'
 	density = TRUE
 	anchored = TRUE
 	flags = ON_BORDER
