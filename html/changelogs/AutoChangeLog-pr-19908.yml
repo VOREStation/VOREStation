@@ -1,4 +1,0 @@
-author: "Will"
-delete-after: True
-changes:
-  - bugfix: "Personal crafting menu properly checks material stack type when it lacks enough material in the initial stack of material used."
