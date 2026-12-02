@@ -5,7 +5,7 @@
 /obj/item/cell
 	name = "power cell"
 	desc = "A rechargable electrochemical power cell."
-	icon = 'icons/obj/power_cells_old.dmi' //swap to 'icons/obj/power_cells_.dmi' for new sprites.
+	icon = 'icons/obj/machines/power/power_cells_old.dmi' //swap to 'icons/obj/machines/power/power_cells.dmi' for new sprites.
 	icon_state = "b_st"
 	item_state = "cell"
 	force = 5.0
