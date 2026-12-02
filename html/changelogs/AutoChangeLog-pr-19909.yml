@@ -1,0 +1,4 @@
+author: "BlackMajor"
+delete-after: True
+changes:
+  - code_imp: "Snipped hanging data from a list in noise/ore.dm, saving a bit of memory."
