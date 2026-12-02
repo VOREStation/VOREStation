@@ -210,7 +210,7 @@
 /obj/item/fbp_backup_cell
 	name = "backup battery"
 	desc = "A small one-time-use chemical battery for synthetic crew when they are low on power in emergency situations."
-	icon = 'icons/obj/power_cells_old.dmi'
+	icon = 'icons/obj/machines/power/power_cells_old.dmi'
 	icon_state = "backup"
 	w_class = ITEMSIZE_SMALL
 	var/amount = 150
@@ -278,7 +278,7 @@
 	qdel(src)
 
 /obj/item/cell/void/hybrid
-	icon = 'icons/obj/power_vr.dmi'
+	icon = 'icons/obj/machines/power/structures/power_vr.dmi'
 	icon_state = "cellb"
 	swaps_to = /obj/item/cell/device/weapon/recharge/alien/hybrid
 

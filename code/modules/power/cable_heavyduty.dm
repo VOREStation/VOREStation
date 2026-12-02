@@ -1,6 +1,6 @@
 /obj/item/stack/cable_coil/heavyduty
 	name = "heavy cable coil"
-	icon = 'icons/obj/power.dmi'
+	icon = 'icons/obj/machines/power/structures/power.dmi'
 	icon_state = "wire"
 
 /obj/structure/cable/heavyduty

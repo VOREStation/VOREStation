@@ -354,7 +354,7 @@
 /obj/machinery/power/rtg/reg
 	name = "d-type rotary electric generator"
 	desc = "It looks kind of like a large hamster wheel."
-	icon = 'icons/obj/machines/power/structure/power_vrx96.dmi'
+	icon = 'icons/obj/machines/power/structures/power_vrx96.dmi'
 	icon_state = "reg"
 	circuit = /obj/item/circuitboard/machine/reg_d
 	irradiate = FALSE
@@ -587,7 +587,7 @@
 /obj/machinery/power/rtg/antimatter_core
 	name = "\improper Antique Anti-Matter Reactor"
 	desc = "Reacts hydrogen and anti-hydrogen with a phoron moderator to produce near limitless power! The magnetic fields are prone to easily rupturing, so the reactor design never took off."
-	icon = 'icons/am_engine.dmi'
+	icon = 'icons/obj/machines/power/am_engine.dmi'
 	icon_state = "core_on"
 	power_gen = 1 MEGAWATTS
 	irradiate = FALSE // Green energy!
