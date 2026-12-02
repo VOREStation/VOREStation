@@ -1,0 +1,8 @@
+author: "ReoDaProtovali"
+delete-after: True
+changes:
+  - rscadd: "suit sensor implant for the crew montioring console"
+  - rscadd: "added a weight for randomized suit sensors on new suits, so they lean towards binary/vitals but not tracking"
+  - code_imp: "changed a few global procs into carbon-level procs, with human level overrides"
+  - code_imp: "Changed a bunch of integers for suit sensors to be defines instead"
+  - refactor: "Rewrote how the crew monitor console gets and compiles it's list, turning 2 iterative loops into just 1"
