@@ -1255,7 +1255,7 @@ GLOBAL_LIST_INIT(description_icons, list(
 	"wrench" = image(icon='icons/obj/tools.dmi',icon_state="wrench"),
 	"crowbar" = image(icon='icons/obj/tools.dmi',icon_state="crowbar"),
 	"multitool" = image(icon='icons/obj/device.dmi',icon_state="multitool"),
-	"cable coil" = image(icon='icons/obj/power.dmi',icon_state="coil"), // VOREStation Edit
+	"cable coil" = image(icon='icons/obj/machines/power/structures/power.dmi',icon_state="coil"),
 
 	"metal sheet" = image(icon='icons/obj/items.dmi',icon_state="sheet-metal"),
 	"plasteel sheet" = image(icon='icons/obj/items.dmi',icon_state="sheet-plasteel"),
@@ -1266,9 +1266,9 @@ GLOBAL_LIST_INIT(description_icons, list(
 	"stunbaton" = image(icon='icons/obj/weapons.dmi',icon_state="stunbaton_active"),
 	"slimebaton" = image(icon='icons/obj/weapons.dmi',icon_state="slimebaton_active"),
 
-	"power cell" = image(icon='icons/obj/power_cells_old.dmi',icon_state="b_st"),
-	"device cell" = image(icon='icons/obj/power_cells_old.dmi',icon_state="m_st"),
-	"weapon cell" = image(icon='icons/obj/power_cells_old.dmi',icon_state="m_sup"),
+	"power cell" = image(icon='icons/obj/machines/power/power_cells_old.dmi',icon_state="b_st"),
+	"device cell" = image(icon='icons/obj/machines/power/power_cells_old.dmi',icon_state="m_st"),
+	"weapon cell" = image(icon='icons/obj/machines/power/power_cells_old.dmi',icon_state="m_sup"),
 
 	"hatchet" = image(icon='icons/obj/weapons.dmi',icon_state="hatchet"),
 	))

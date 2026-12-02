@@ -176,12 +176,12 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 	alpha = invisibility ? 127 : 255
 	cut_overlays()
 	if(broken && !invisibility)
-		var/image/broke = image('icons/obj/power_cond_damaged.dmi', src, "[d1]-[d2]")
+		var/image/broke = image('icons/obj/machines/power/cables/power_cond_damaged.dmi', src, "[d1]-[d2]")
 		broke.appearance_flags = (RESET_COLOR|PIXEL_SCALE|KEEP_APART)
 		broke.plane = OBJ_PLANE
 		broke.layer = HIDING_LAYER // Above things for SAFETY
 		add_overlay(broke)
-		var/image/spark = image('icons/obj/power_cond_damaged.dmi', src, "spark")
+		var/image/spark = image('icons/obj/machines/power/cables/power_cond_damaged.dmi', src, "spark")
 		spark.appearance_flags = (RESET_COLOR|PIXEL_SCALE|RESET_ALPHA|KEEP_APART)
 		spark.plane = OBJ_PLANE
 		spark.layer = UNDER_JUNK_LAYER-0.001 // Spark above most things
@@ -586,7 +586,7 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 /obj/item/stack/cable_coil
 	name = "cable coil"
 	desc = "A coil of power cable."
-	icon = 'icons/obj/power.dmi'
+	icon = 'icons/obj/machines/power/structures/power.dmi'
 	icon_state = "coil"
 	amount = MAXCOIL
 	max_amount = MAXCOIL
