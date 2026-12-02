@@ -92,7 +92,7 @@ GLOBAL_LIST_EMPTY(apcs)
 /obj/machinery/power/apc
 	name = "area power controller"
 	desc = "A control terminal for the area electrical systems."
-	icon = 'icons/obj/power.dmi'
+	icon = 'icons/obj/machines/power/structures/apc.dmi'
 	icon_state = "apc0"
 	layer = ABOVE_WINDOW_LAYER
 	anchored = TRUE

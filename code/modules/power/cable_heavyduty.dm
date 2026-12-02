@@ -4,7 +4,7 @@
 	icon_state = "wire"
 
 /obj/structure/cable/heavyduty
-	icon = 'icons/obj/power_cond_heavy.dmi'
+	icon = 'icons/obj/machines/power/cables/power_cond_heavy.dmi'
 	name = "large power cable"
 	desc = "This cable is tough. It cannot be cut with simple hand tools."
 	plane = PLATING_PLANE
