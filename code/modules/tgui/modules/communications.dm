@@ -9,6 +9,8 @@
 #define COMM_MSGLEN_MINIMUM 6
 #define COMM_CCMSGLEN_MINIMUM 20
 
+GLOBAL_VAR_INIT(captain_spare_id_requested, FALSE)
+
 /datum/tgui_module/communications
 	name = "Command & Communications"
 	tgui_id = "CommunicationsConsole"
@@ -105,9 +107,8 @@
 	data["authenticated"] = is_authenticated(user, 0)
 	data["authmax"] = data["authenticated"] == COMM_AUTHENTICATION_MAX ? TRUE : FALSE
 	data["is_command_role"] = user.mind && SSjob.is_job_in_department(user.mind.assigned_role, DEPARTMENT_COMMAND)
-	var/obj/item/card/id/gold/captain/spare/spare_id = locate(/obj/item/card/id/gold/captain/spare) in world
-	data["captain_spare_id_available"] = !!spare_id
-	data["captain_spare_id_requested"] = !!spare_id && spare_id.spare_request_used
+	data["captain_spare_id_requested"] = GLOB.captain_spare_id_requested
+	data["captain_spare_id_available"] = GLOB.captain_spare_id_requested || !!(locate(/obj/item/card/id/gold/captain/spare) in world)
 	data["captain_job_occupied"] = is_captain_job_occupied()
 	data["atcsquelch"] = SSatc.is_squelched()
 	data["boss_short"] = using_map.boss_short
@@ -334,13 +335,6 @@
 			if(!delivery_target)
 				to_chat(ui.user, span_warning("The Captain's spare ID can only be requested from a computer running the command and communications program."))
 				return FALSE
-			var/obj/item/card/id/gold/captain/spare/spare_id = locate(/obj/item/card/id/gold/captain/spare) in world
-			if(!spare_id)
-				delivery_target.atom_say("The Captain's spare ID could not be located. Please contact Central Command for further assistance.")
-				return FALSE
-			if(spare_id.spare_request_used)
-				delivery_target.atom_say("The Captain's spare ID has already been requested for this shift.")
-				return FALSE
 			if(is_captain_job_occupied())
 				delivery_target.atom_say("The Captain's spare ID cannot be requested while the Site Manager is aboard.")
 				return FALSE
@@ -349,8 +343,15 @@
 			if(!request_turf || !request_area)
 				delivery_target.atom_say("The computer's location could not be determined, so the request could not be announced.")
 				return FALSE
+			if(GLOB.captain_spare_id_requested)
+				delivery_target.atom_say("The Captain's spare ID has already been requested for this shift.")
+				return FALSE
+			var/obj/item/card/id/gold/captain/spare/spare_id = locate(/obj/item/card/id/gold/captain/spare) in world
+			if(!spare_id)
+				delivery_target.atom_say("The Captain's spare ID could not be located. Please contact Central Command for further assistance.")
+				return FALSE
 
-			spare_id.spare_request_used = TRUE
+			GLOB.captain_spare_id_requested = TRUE
 			addtimer(CALLBACK(src, PROC_REF(deliver_captain_spare_id), spare_id, delivery_target), 60 SECONDS)
 			delivery_target.atom_say("The Captain's spare ID has been requested. It will arrive in 60 seconds.")
 			GLOB.command_announcement.Announce("[ui.user.real_name] requested the Captain's spare ID at the [request_area.name]. It will arrive in 60 seconds.", "Station Access Department")
@@ -437,7 +438,7 @@
 		return
 	if(is_captain_job_occupied())
 		delivery_target.atom_say("The Captain's spare ID delivery has been cancelled as the Site Manager has arrived.")
-		spare_id.spare_request_used = FALSE
+		GLOB.captain_spare_id_requested = FALSE
 		return
 
 	spare_id.forceMove(get_turf(delivery_target))
