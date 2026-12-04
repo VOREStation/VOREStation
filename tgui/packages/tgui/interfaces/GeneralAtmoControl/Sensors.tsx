@@ -30,8 +30,7 @@ export const AtmoControlSensors = (props: { sensors: sensor[] }) => {
       >
         {sensors.map(
           (sensor) =>
-            !sensor.sensor_data &&
-            showMissing && (
+            (sensor.sensor_data || showMissing) && (
               <Section title={sensor.long_name} key={sensor.long_name}>
                 <AtmoSensor sensor={sensor} />
               </Section>

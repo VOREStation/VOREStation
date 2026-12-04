@@ -259,6 +259,8 @@
 	for(var/obj/item/hat as anything in valid_types)
 		if(ispath(hat, /obj/item/clothing/head/helmet) || ispath(hat, /obj/item/clothing/head/hood) || ispath(hat, /obj/item/clothing/head/tesh_hood || ispath(hat, /obj/item/clothing/head/chameleon)))
 			valid_types -= hat
+		if(initial(hat.name) == DEVELOPER_WARNING_NAME)
+			valid_types -= hat
 
 #undef MYSTERY_BOX_COOLING_DOWN
 #undef MYSTERY_BOX_STANDBY
