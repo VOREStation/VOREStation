@@ -108,7 +108,7 @@ GLOBAL_VAR_INIT(captain_spare_id_requested, FALSE)
 	data["authmax"] = data["authenticated"] == COMM_AUTHENTICATION_MAX ? TRUE : FALSE
 	data["is_command_role"] = user.mind && SSjob.is_job_in_department(user.mind.assigned_role, DEPARTMENT_COMMAND)
 	data["captain_spare_id_requested"] = GLOB.captain_spare_id_requested
-	data["captain_spare_id_available"] = GLOB.captain_spare_id_requested || !!(locate(/obj/item/card/id/gold/captain/spare) in world)
+	data["captain_spare_id_available"] = GLOB.captain_spare_id_requested || !!GLOB.spare_id
 	data["captain_job_occupied"] = is_captain_job_occupied()
 	data["atcsquelch"] = SSatc.is_squelched()
 	data["boss_short"] = using_map.boss_short
@@ -346,7 +346,7 @@ GLOBAL_VAR_INIT(captain_spare_id_requested, FALSE)
 			if(GLOB.captain_spare_id_requested)
 				delivery_target.atom_say("The Captain's spare ID has already been requested for this shift.")
 				return FALSE
-			var/obj/item/card/id/gold/captain/spare/spare_id = locate(/obj/item/card/id/gold/captain/spare) in world
+			var/obj/item/card/id/gold/captain/spare/spare_id = GLOB.spare_id
 			if(!spare_id)
 				delivery_target.atom_say("The Captain's spare ID could not be located. Please contact Central Command for further assistance.")
 				return FALSE
