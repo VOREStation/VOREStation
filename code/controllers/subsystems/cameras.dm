@@ -337,7 +337,7 @@ SUBSYSTEM_DEF(cameras)
 
 	plane = PLANE_FULLSCREEN
 
-ADMIN_VERB(pause_camera_updates, R_ADMIN, "Toggle Camera Updates", "Stop security cameras from updating, meaning what they see now is what they will see forever.", ADMIN_CATEGORY_DEBUG)
+ADMIN_VERB(pause_camera_updates, R_ADMIN, "Toggle Camera Updates", "Stop security cameras from updating, meaning what they see now is what they will see forever.", ADMIN_CATEGORY_DEBUG_MISC)
 	SScameras.disable_camera_updates = !SScameras.disable_camera_updates
 	log_and_message_admins("[SScameras.disable_camera_updates ? "disabled" : "enabled"] camera updates.", user)
 	feedback_add_details("admin_verb","TCameraU") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
