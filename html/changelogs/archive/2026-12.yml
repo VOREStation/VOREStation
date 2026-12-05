@@ -19,3 +19,6 @@
   Will:
   - bugfix: Personal crafting menu properly checks material stack type when it lacks
       enough material in the initial stack of material used.
+2026-12-05:
+  Kashargul:
+  - code_imp: turns some mostly unused lists into lazylists
