@@ -39,7 +39,7 @@
 
 	if(isanimal(L))
 		var/mob/living/simple_mob/SM = L
-		SM.friends |= src.owner
+		LAZYOR(SM.friends, src.owner)
 
 	// Note, this should be refactored to drop priority overlays
 	L.add_overlay(control_overlay, TRUE)
@@ -58,7 +58,7 @@
 
 	if(isanimal(L))
 		var/mob/living/simple_mob/SM = L
-		SM.friends -= owner
+		LAZYREMOVE(SM.friends, owner)
 
 	L.cut_overlay(control_overlay, TRUE)
 	controlled_mobs.Remove(L)
