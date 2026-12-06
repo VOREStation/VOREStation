@@ -49,13 +49,13 @@ if (!(Test-Path $PythonExe -PathType Leaf)) {
 
 	[System.IO.Compression.ZipFile]::ExtractToDirectory($Archive, $PythonDir)
 
-    $PythonVersionArray = $PythonVersion.Split(".")
-    $PythonVersionString = "python$($PythonVersionArray[0])$($PythonVersionArray[1])"
-    Write-Output "Generating PATH descriptor."
+	$PythonVersionArray = $PythonVersion.Split(".")
+	$PythonVersionString = "python$($PythonVersionArray[0])$($PythonVersionArray[1])"
+	Write-Output "Generating PATH descriptor."
 
-    Set-Content "$Cache/$PythonVersionString._pth" "$PythonVersionString.zip`n.`nLib`nLib/site-packages`n..\..\..`nimport site`n" -Force
+	Set-Content "$Cache/$PythonVersionString._pth" "$PythonVersionString.zip`n.`nLib`nLib/site-packages`n..\..\..`nimport site`n" -Force
 	# Copy a ._pth file without "import site" commented, so pip will work
-    Copy-Item "$Cache/$PythonVersionString._pth" $PythonDir -Force -ErrorAction Stop
+	Copy-Item "$Cache/$PythonVersionString._pth" $PythonDir -Force -ErrorAction Stop
 
 	Remove-Item $Archive
 }
