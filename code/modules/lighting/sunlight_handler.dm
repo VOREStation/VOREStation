@@ -265,6 +265,7 @@
 			if(SUNLIGHT_CURRENT)
 				if(!sunlight && (corner in affected))
 					remove_from_affected(corner)
+					affected -= corner
 					removed_corners += corner
 					corner.sunlight = SUNLIGHT_POSSIBLE
 			if(SUNLIGHT_ONLY)
@@ -304,6 +305,7 @@
 		for(var/datum/lighting_corner/corner in affected)
 			if(!LAZYLEN(corner.affecting))
 				remove_from_affected(corner)
+				affected -= corner
 				removed_corners += corner
 				add_to_only_sun(corner)
 				corner.sunlight = sunonly_val
@@ -364,6 +366,7 @@
 	for(var/datum/lighting_corner/corner in new_corners)
 		corner.update_lumcount(red,green,blue,from_sholder=TRUE)
 		add_to_affected(corner)
+		affected += corner
 
 	for(var/datum/lighting_corner/corner in removed_corners)
 		corner.update_lumcount(-effect_str_r,-effect_str_g,-effect_str_b,from_sholder=TRUE)
