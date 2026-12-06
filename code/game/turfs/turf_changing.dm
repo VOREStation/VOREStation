@@ -79,13 +79,9 @@
 	qdel(src)
 
 	var/turf/W = new N( locate(src.x, src.y, src.z) )
-	old_lighting_corner_NE?.save_master(W, SOUTHWEST)
-	old_lighting_corner_SE?.save_master(W, NORTHWEST)
-	old_lighting_corner_SW?.save_master(W, NORTHEAST)
-	old_lighting_corner_NW?.save_master(W, SOUTHEAST)
-	W.lighting_corners_initialised = old_lighting_corners_initialized
 	if(ispath(N, /turf/simulated/floor))
 		W.RemoveLattice()
+	W.lighting_corners_initialised = old_lighting_corners_initialized
 	var/turf/simulated/W_sim = W
 	if(istype(W_sim) && old_shandler)
 		W_sim.shandler = old_shandler
@@ -113,6 +109,11 @@
 	. =  W
 
 	dangerous_objects = old_dangerous_objects
+
+	lighting_corner_NE = old_lighting_corner_NE
+	lighting_corner_SE = old_lighting_corner_SE
+	lighting_corner_SW = old_lighting_corner_SW
+	lighting_corner_NW = old_lighting_corner_NW
 
 	dynamic_lumcount = old_dynamic_lumcount
 
