@@ -21,7 +21,7 @@
 /turf/simulated/lighting_build_overlay()
 	..()
 
-	if(!shandler)
+	if(!shandler || !lighting_object)
 		return
 
 	shandler.only_sun_object = lighting_object
