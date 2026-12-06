@@ -71,5 +71,14 @@
 		"clientKind": "git",
 		"enabled": false,
 		"useIgnoreFile": false
-	}
+	},
+	"overrides": [
+		{
+			"includes": ["**/build_flags.jsonc"],
+			"json": {
+				"parser": { "allowTrailingCommas": true },
+				"formatter": { "trailingCommas": "all" }
+			}
+		}
+	]
 }
