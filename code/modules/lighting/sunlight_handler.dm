@@ -26,21 +26,28 @@
 
 	shandler.only_sun_object = lighting_object
 
-	var/list/corners = list(
-		lighting_corner_NE,
-		lighting_corner_NW,
-		lighting_corner_SE,
-		lighting_corner_SW
-	)
-
 	var/only_count = 0
 	var/shade_count = 0
 
-	for(var/datum/lighting_corner/C in corners)
-		if(C.sunlight == SUNLIGHT_ONLY)
-			only_count++
-		else if(C.sunlight == SUNLIGHT_ONLY_SHADE)
-			shade_count++
+	if(lighting_corner_NE.sunlight == SUNLIGHT_ONLY)
+		only_count++
+	else if(lighting_corner_NE.sunlight == SUNLIGHT_ONLY_SHADE)
+		shade_count++
+
+	if(lighting_corner_NW.sunlight == SUNLIGHT_ONLY)
+		only_count++
+	else if(lighting_corner_NW.sunlight == SUNLIGHT_ONLY_SHADE)
+		shade_count++
+
+	if(lighting_corner_SE.sunlight == SUNLIGHT_ONLY)
+		only_count++
+	else if(lighting_corner_SE.sunlight == SUNLIGHT_ONLY_SHADE)
+		shade_count++
+
+	if(lighting_corner_SW.sunlight == SUNLIGHT_ONLY)
+		only_count++
+	else if(lighting_corner_SW.sunlight == SUNLIGHT_ONLY_SHADE)
+		shade_count++
 
 	if(only_count == 4)
 		lighting_object.set_sunonly(SUNLIGHT_ONLY, shandler.pshandler)
