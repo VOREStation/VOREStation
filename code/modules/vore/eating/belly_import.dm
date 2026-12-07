@@ -505,7 +505,7 @@
 
 		if(isnum(belly_data["bellytemperature"]))
 			var/new_bellytemperature = belly_data["bellytemperature"]
-			new_belly.bellytemperature = CLAMP(new_bellytemperature, T0C, 473.15)
+			new_belly.bellytemperature = CLAMP(new_bellytemperature, T0C - 100, T0C + 200)
 
 		if(isnum(belly_data["shrink_grow_size"]))
 			var/new_shrink_grow_size = belly_data["shrink_grow_size"]

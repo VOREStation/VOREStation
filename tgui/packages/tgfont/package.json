@@ -8,6 +8,6 @@
 	},
 	"dependencies": {
 		"svgo": "^4.1.0",
-		"svgtofont": "^6.5.3"
+		"svgtofont": "^6.6.0"
 	}
 }
