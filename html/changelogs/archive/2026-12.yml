@@ -22,3 +22,6 @@
 2026-12-05:
   Kashargul:
   - code_imp: turns some mostly unused lists into lazylists
+2026-12-07:
+  Kashargul:
+  - code_imp: have bootsrap handle python minor version diffs
