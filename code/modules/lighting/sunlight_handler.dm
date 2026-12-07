@@ -95,6 +95,7 @@
 	sunlight_check()
 
 /datum/sunlight_handler/proc/holder_change()
+	sunlight_update()
 	for(var/dir in (GLOB.cardinal + GLOB.cornerdirs))
 		var/turf/simulated/T = get_step(holder, dir)
 		if(istype(T) && T.shandler)
