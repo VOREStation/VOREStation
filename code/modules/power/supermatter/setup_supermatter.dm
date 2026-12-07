@@ -123,7 +123,7 @@ GLOBAL_LIST_BOILERPLATE(all_engine_setup_markers, /obj/effect/engine_setup)
 	..()
 	var/obj/machinery/atmospherics/binary/pump/P = locate() in get_turf(src)
 	if(!P)
-		log_and_message_admins("## WARNING: Unable to locate pump at [x] [y] [z]!")
+		log_and_message_admins("## WARNING: Unable to locate pump at [AREACOORD(loc)]!")
 		return SETUP_WARNING
 	P.target_pressure = P.max_pressure_setting
 	P.update_use_power(USE_POWER_IDLE)
@@ -140,7 +140,7 @@ GLOBAL_LIST_BOILERPLATE(all_engine_setup_markers, /obj/effect/engine_setup)
 	..()
 	var/obj/machinery/atmospherics/portables_connector/P = locate() in get_turf(src)
 	if(!P)
-		log_and_message_admins("## WARNING: Unable to locate connector port at [x] [y] [z]!")
+		log_and_message_admins("## WARNING: Unable to locate connector port at [AREACOORD(loc)]!")
 		return SETUP_WARNING
 	new/obj/machinery/portable_atmospherics/canister(get_turf(src)) // Canisters automatically connect to connectors in New()
 	return SETUP_OK
@@ -158,10 +158,10 @@ GLOBAL_LIST_BOILERPLATE(all_engine_setup_markers, /obj/effect/engine_setup)
 	..()
 	var/obj/machinery/atmospherics/portables_connector/P = locate() in get_turf(src)
 	if(!P)
-		log_and_message_admins("## ERROR: Unable to locate coolant connector port at [x] [y] [z]!")
+		log_and_message_admins("## ERROR: Unable to locate coolant connector port at [AREACOORD(loc)]!")
 		return SETUP_ERROR
 	if(!canister_type)
-		log_and_message_admins("## ERROR: Canister type unset at [x] [y] [z]!")
+		log_and_message_admins("## ERROR: Canister type unset at [AREACOORD(loc)]!")
 		return SETUP_ERROR
 	new canister_type(get_turf(src))
 	return SETUP_OK
@@ -179,10 +179,10 @@ GLOBAL_LIST_BOILERPLATE(all_engine_setup_markers, /obj/effect/engine_setup)
 	..()
 	var/obj/machinery/power/supermatter/SM = locate() in get_turf(src)
 	if(!SM)
-		log_and_message_admins("## ERROR: Unable to locate supermatter core at [x] [y] [z]!")
+		log_and_message_admins("## ERROR: Unable to locate supermatter core at [AREACOORD(loc)]!")
 		return SETUP_ERROR
 	if(!energy_setting)
-		log_and_message_admins("## ERROR: Energy setting unset at [x] [y] [z]!")
+		log_and_message_admins("## ERROR: Energy setting unset at [AREACOORD(loc)]!")
 		return SETUP_ERROR
 	SM.power = energy_setting
 	return SETUP_OK
@@ -203,7 +203,7 @@ GLOBAL_LIST_BOILERPLATE(all_engine_setup_markers, /obj/effect/engine_setup)
 	..()
 	var/obj/machinery/power/smes/S = locate() in get_turf(src)
 	if(!S)
-		log_and_message_admins("## WARNING: Unable to locate SMES unit at [x] [y] [z]!")
+		log_and_message_admins("## WARNING: Unable to locate SMES unit at [AREACOORD(loc)]!")
 		return SETUP_WARNING
 	S.input_attempt = 1
 	S.output_attempt = 1
@@ -237,10 +237,10 @@ GLOBAL_LIST_BOILERPLATE(all_engine_setup_markers, /obj/effect/engine_setup)
 	..()
 	var/obj/machinery/atmospherics/omni/atmos_filter/F = locate() in get_turf(src)
 	if(!F)
-		log_and_message_admins("## WARNING: Unable to locate omni filter at [x] [y] [z]!")
+		log_and_message_admins("## WARNING: Unable to locate omni filter at [AREACOORD(loc)]!")
 		return SETUP_WARNING
 	if(!coolant)
-		log_and_message_admins("## WARNING: No coolant type set at [x] [y] [z]!")
+		log_and_message_admins("## WARNING: No coolant type set at [AREACOORD(loc)]!")
 		return SETUP_WARNING
 
 	// Non-nitrogen coolant, adjust the filter's config first.
@@ -255,7 +255,7 @@ GLOBAL_LIST_BOILERPLATE(all_engine_setup_markers, /obj/effect/engine_setup)
 				P.mode = ATM_CO2
 				break
 			else
-				log_and_message_admins("## WARNING: Inapropriate filter coolant type set at [x] [y] [z]!")
+				log_and_message_admins("## WARNING: Inapropriate filter coolant type set at [AREACOORD(loc)]!")
 				return SETUP_WARNING
 		F.rebuild_filtering_list()
 
@@ -270,7 +270,7 @@ GLOBAL_LIST_BOILERPLATE(all_engine_setup_markers, /obj/effect/engine_setup)
 
 /obj/effect/engine_setup/shutters/activate()
 	if(!target_button)
-		log_and_message_admins("## WARNING: No button type set at [x] [y] [z]!")
+		log_and_message_admins("## WARNING: No button type set at [AREACOORD(loc)]!")
 		return SETUP_WARNING
 
 	var/obj/machinery/button/remote/blast_door/found = null
@@ -281,7 +281,7 @@ GLOBAL_LIST_BOILERPLATE(all_engine_setup_markers, /obj/effect/engine_setup)
 			break
 
 	if(!found)
-		log_and_message_admins("## WARNING: Unable to locate button at [x] [y] [z]!")
+		log_and_message_admins("## WARNING: Unable to locate button at [AREACOORD(loc)]!")
 		return SETUP_WARNING
 
 	found.trigger()

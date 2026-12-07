@@ -1020,7 +1020,7 @@ ADMIN_VERB(spawn_plant, R_SPAWN, "Spawn Plant", "Spawn a spreading plant effect.
 		return
 	var/mob/user_mob = user.mob
 	new /obj/effect/plant(get_turf(user_mob), SSplants.seeds[seedtype])
-	log_admin("[key_name(user)] spawned [seedtype] vines at ([user_mob.x],[user_mob.y],[user_mob.z])")
+	log_and_message_admins("spawned [seedtype] vines at [AREACOORD(user.mob)]", user.mob)
 
 ADMIN_VERB(spawn_atom, R_SPAWN, "Spawn", "(atom path) Spawn an atom", ADMIN_CATEGORY_DEBUG_GAME, object as text|null)
 	var/static/list/atom_types
@@ -1057,7 +1057,7 @@ ADMIN_VERB(spawn_atom, R_SPAWN, "Spawn", "(atom path) Spawn an atom", ADMIN_CATE
 			var/atom/spawned = new chosen_path(target_turf)
 			spawned.flags |= ADMIN_SPAWNED
 
-	log_and_message_admins("spawned [amount] x [chosen_path] at [AREACOORD(user.mob)]", user)
+	log_and_message_admins("spawned [amount] x [chosen_path] at [ADMIN_COORDJMP(user.mob)]", user.mob)
 	feedback_add_details("admin_verb","SA") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 ADMIN_VERB_AND_CONTEXT_MENU(show_traitor_panel, R_ADMIN|R_FUN|R_EVENT, "Show Traitor Panel", "Edit mobs's memory and role", ADMIN_CATEGORY_EVENTS, mob/M in GLOB.mob_list)

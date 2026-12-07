@@ -32,7 +32,7 @@
 	icon_state = "blank"
 	var/turf/T = loc
 	if(!isturf(T) || T.density || T.opacity)
-		WARNING("[src] on invalid turf [T] at [x],[y],[z]")
+		WARNING("[src] on invalid turf [T] at [AREACOORD(loc)]")
 		return INITIALIZE_HINT_QDEL
 
 	if(!materialtype)

@@ -368,7 +368,7 @@
 		parent_morph.ckey = parent_morph.original_ckey
 		prey_body.ckey = prey_ckey
 		parent_morph.vore_selected.nom_atom(prey_body)
-		log_and_message_admins("and [key_name_admin(parent_morph)] have been returned to their original bodies. [get_area(src)] - [COORD(src)].", prey_body)
+		log_and_message_admins("and [key_name_admin(parent_morph)] have been returned to their original bodies. [AREACOORD(src)].", prey_body)
 	qdel(src)
 
 #undef MORPH_COOLDOWN

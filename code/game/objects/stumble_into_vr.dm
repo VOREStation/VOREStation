@@ -23,7 +23,7 @@
 /obj/machinery/disposal/stumble_into(mob/living/M)
 	playsound(src, 'sound/effects/clang.ogg', 25, 1, -1)
 	visible_message(span_warning("[M] [pick("tripped", "stumbled")] into \the [src]!"))
-	log_and_message_admins("stumbled into \the [src]", M)
+	log_and_message_admins("stumbled into \the [src] at [AREACOORD(src.loc)]", M)
 	M.apply_damage(5, BRUTE)
 	M.Weaken(2)
 	M.forceMove(src)

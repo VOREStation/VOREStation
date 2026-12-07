@@ -104,7 +104,7 @@
 
 /obj/item/ghost_trap/proc/announce_escape(mob/our_entity)
 	var/area/our_area = get_area(src)
-	log_and_message_admins("[our_entity] escaped \the [name] at \the [our_area]", our_entity)
+	log_and_message_admins("[our_entity] escaped \the [name] at [AREACOORD(our_entity.loc)]", our_entity)
 	ghost_reporter.autosay("Attention: Spectral event detected. Captured entity at [our_area] has breached containment.", "Spectral Trap", "Science", using_map.get_map_levels(z))
 
 /obj/item/ghost_trap/proc/can_use(mob/user)
@@ -138,7 +138,7 @@
 			user.drop_from_inventory(src)
 			update_icon()
 			anchored = TRUE
-			log_and_message_admins("has set up a [name] at \the [get_area(loc)]", user)
+			log_and_message_admins("has set up a [name] at [AREACOORD(user.loc)]", user)
 
 /obj/item/ghost_trap/container_resist(mob/living/escapee)
 	if(!ismob(escapee))
@@ -238,7 +238,7 @@
 		deployed = FALSE
 		anchored = FALSE
 		update_icon()
-		log_and_message_admins("has been captured at \the [get_area(loc)] by the [name], last touched by [forensic_data?.get_lastprint()]", passing_entity)
+		log_and_message_admins("has been captured at [ADMIN_COORDJMP(loc)] by the [name], last touched by [forensic_data?.get_lastprint()]", passing_entity)
 
 
 /obj/item/ghost_trap/verb/hidden_vore()

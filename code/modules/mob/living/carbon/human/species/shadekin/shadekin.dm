@@ -121,7 +121,7 @@
 		if((SK.in_dark_respite) || H.has_modifier_of_type(/datum/modifier/dark_respite) || current_area.flag_check(AREA_LIMIT_DARK_RESPITE))
 			return
 		if(!LAZYLEN(GLOB.latejoin_thedark))
-			log_and_message_admins("[H] died outside of the dark but there were no valid floors to warp to")
+			log_and_message_admins("[H] died outside of the dark but there were no valid floors to warp to at [AREACOORD(H.loc)]!", H)
 			return
 
 		H.visible_message("<b>\The [H.name]</b> phases to somewhere far away!")

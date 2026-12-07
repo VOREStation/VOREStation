@@ -186,7 +186,7 @@
 			if(L.flying)
 				continue
 			if(L.ckey)
-				log_and_message_admins("has been yote by a [name] at \the [get_area(loc)], last touched by [forensic_data?.get_lastprint()]", L)
+				log_and_message_admins("has been yote by a [name] at [AREACOORD(loc)], last touched by [forensic_data?.get_lastprint()]", L)
 
 		thing.throw_at(land_turf, distance, 1)
 
