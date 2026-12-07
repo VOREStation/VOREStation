@@ -200,7 +200,7 @@
 		else
 			attacher_name = "[attacher.name]([attacher.ckey])"
 
-		var/log_str = "Bomb valve opened at [ADMIN_VERBOSEJMP(bombturf)] "
+		var/log_str = "Bomb valve opened at [ADMIN_VERBOSEJMP(loc)] "
 		log_str += "with [attached_device ? attached_device : "no device"] attacher: [attacher_name]"
 
 		if(attacher)
