@@ -95,6 +95,7 @@
 	sunlight_check()
 
 /datum/sunlight_handler/proc/holder_change()
+	sunlight_update()
 	for(var/dir in (GLOB.cardinal + GLOB.cornerdirs))
 		var/turf/simulated/T = get_step(holder, dir)
 		if(istype(T) && T.shandler)
@@ -239,7 +240,7 @@
 		if(!sunlight)
 			SSlighting.sunlight_queue -= src
 		else
-			SSlighting.sunlight_queue |= src
+			SSlighting.sunlight_queue += src
 
 /datum/sunlight_handler/proc/sunlight_update()
 	var/list/corners = list(holder.lighting_corner_NE,holder.lighting_corner_NW,holder.lighting_corner_SE,holder.lighting_corner_SW)
