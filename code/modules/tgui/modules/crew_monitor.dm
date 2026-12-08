@@ -24,7 +24,7 @@
 			if(isAI(ui.user))
 				var/mob/living/silicon/ai/AI = ui.user
 				var/mob/living/carbon/human/H = locate(params["track"]) in GLOB.mob_list
-				if(hassensorlevel(H, SUIT_SENSOR_TRACKING))
+				if(H.has_sensor_level(SUIT_SENSOR_TRACKING))
 					AI.ai_actual_track(H)
 			return TRUE
 		if("setZLevel")
@@ -44,7 +44,6 @@
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, tgui_id, name)
-		ui.autoupdate = TRUE
 		ui.open()
 
 /datum/tgui_module/crew_monitor/tgui_data(mob/user)

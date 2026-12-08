@@ -29,7 +29,7 @@ export function calcLineHeight(lim: number, height: number): string {
 export function fixCorruptedData(
   toSanitize: string | string[] | null | Record<string, string | number>,
 ): { corrupted?: boolean; data: string | string[] } {
-  if (toSanitize == null) {
+  if (toSanitize === null) {
     return { data: '' };
   }
 
@@ -37,11 +37,11 @@ export function fixCorruptedData(
     return { data: toSanitize };
   }
 
-  const isNumeric = (v: string) => /^\d+$/.test(v);
+  const isNumeric = (value: string): boolean => /^\d+$/.test(value);
 
   const clearedData = Object.entries(toSanitize).map(([key, value]) => {
-    if (!isNumeric(value.toString())) {
-      return value.toString();
+    if (typeof value === 'string' && !isNumeric(value)) {
+      return value;
     }
     if (!isNumeric(key)) {
       return key;
@@ -89,6 +89,7 @@ export async function paste_from_clipboard(
 export function ourTypeToOptions(
   type: string,
   outside: boolean,
+  robot: boolean,
   belly?: string,
 ): ActionButtonData[] {
   const commonOption = {
@@ -116,17 +117,26 @@ export function ourTypeToOptions(
         needsConfirm: true,
         disabled: !belly,
         tooltip:
-          'Move your current target towards your selected destination belly.',
-      },
-      {
-        name: 'Transfer',
-        color: 'yellow',
-        needsConfirm: true,
-        tooltip: 'Transfer your current target to a nearby person.',
+          'Move your current target into your selected destination belly.',
       },
     ];
+    if (robot) {
+      baseOptions.push({
+        name: 'Move (Sleeper)',
+        color: 'yellow',
+        needsConfirm: true,
+        tooltip:
+          'Move your current target into your sleeper. (The sleeper has limited space)',
+      });
+    }
+    baseOptions.push({
+      name: 'Transfer',
+      color: 'yellow',
+      needsConfirm: true,
+      tooltip: 'Transfer your current target to a nearby person.',
+    });
     const interaction_options: ActionButtonData[] = [];
-    if (type === 'Human') {
+    if (type === 'Human' || type === 'HumanC') {
       interaction_options.push({
         name: 'Transform',
         color: 'purple',
@@ -138,6 +148,12 @@ export function ourTypeToOptions(
         tooltip: 'Check the health of your current target.',
       });
     }
+    if (type === 'Living' || type === 'LivingC') {
+      interaction_options.push({
+        name: 'Health',
+        tooltip: 'Display the health of the current target.',
+      });
+    }
     if (type === 'Observer') {
       interaction_options.push({
         name: 'Reform',
@@ -146,21 +162,12 @@ export function ourTypeToOptions(
         tooltip: 'Reform your current target.',
       });
     }
-    if (type === 'LivingC') {
+    if (type === 'LivingC' || type === 'HumanC') {
       interaction_options.push({
         name: 'Process',
         color: 'red',
         needsConfirm: true,
         tooltip: 'Process your current target instantly.',
-      });
-      interaction_options.push({
-        name: 'Health',
-        tooltip: 'Display the health of the current target.',
-      });
-    } else if (type === 'Living') {
-      interaction_options.push({
-        name: 'Health',
-        tooltip: 'Display the health of the current target.',
       });
     }
     return [commonOption, ...baseOptions, ...interaction_options];

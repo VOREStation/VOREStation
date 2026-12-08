@@ -254,7 +254,7 @@
 ///Proc that takes in special considerations, such as 'no abilities in VR' and the such
 ///Returns TRUE if we try to do something forbidden
 /datum/component/shadekin/proc/special_considerations(allow_vr)
-	if(!allow_vr && istype(get_area(owner), /area/vr))
+	if(!allow_vr && isvrworld(get_area(owner)))
 		to_chat(owner, span_danger("The VR systems cannot comprehend this power! This is useless to you!"))
 		return TRUE
 	return FALSE
