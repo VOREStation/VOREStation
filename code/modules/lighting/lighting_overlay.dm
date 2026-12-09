@@ -50,7 +50,8 @@
 
 /datum/lighting_object/proc/update()
 
-	if(sunlight_only) return
+	if(sunlight_only)
+		return
 	// To the future coder who sees this and thinks
 	// "Why didn't he just use a loop?"
 	// Well my man, it's because the loop performed like shit.

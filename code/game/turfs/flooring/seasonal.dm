@@ -37,7 +37,7 @@ GLOBAL_VAR(world_time_day)
 	var/snow_chance = 10
 
 /turf/simulated/floor/outdoors/grass/seasonal/Initialize(mapload)
-
+	var/has_snow = FALSE
 	switch(GLOB.world_time_season)
 		if("spring")
 			tree_types = list(
@@ -152,32 +152,36 @@ GLOBAL_VAR(world_time_day)
 				/mob/living/simple_mob/vore/otie/red/chubby = 1,
 				/mob/living/simple_mob/vore/squirrel = 20
 			)
+
 			if(prob(snow_chance))
-				chill()
-				return
+				has_snow = TRUE
+			else
+				grass_types = list(
+					/obj/structure/flora/grass/both,
+					/obj/structure/flora/grass/brown,
+					/obj/structure/flora/grass/green,
+					/obj/structure/flora/bush
+				)
 
-			grass_types = list(
-				/obj/structure/flora/grass/both,
-				/obj/structure/flora/grass/brown,
-				/obj/structure/flora/grass/green,
-				/obj/structure/flora/bush
-			)
+				grass_chance = 1
+				animal_chance = 0.1
 
-			grass_chance = 1
-			animal_chance = 0.1
+	. = ..()
 
+	if(has_snow)
+		return INITIALIZE_HINT_LATELOAD
 
 	if(tree_chance && prob(tree_chance) && !check_density())
 		var/tree_type = pickweight(tree_types)
 		new tree_type(src)
 
-
 	if(animal_chance && prob(animal_chance) && !check_density())
 		var/animal_type = pickweight(animal_types)
 		new animal_type(src)
 
-
+/turf/simulated/floor/outdoors/grass/seasonal/LateInitialize()
 	. = ..()
+	chill()
 
 /turf/simulated/floor/outdoors/grass/seasonal/proc/update_desc()
 
@@ -268,11 +272,19 @@ GLOBAL_VAR(world_time_day)
 	switch(GLOB.world_time_season)
 		if("winter")
 			if(prob(99))
-				ChangeTurf(/turf/simulated/floor/outdoors/ice)
+				return INITIALIZE_HINT_LATELOAD
+
+/turf/simulated/floor/water/seasonal/LateInitialize()
+	. = ..()
+	ChangeTurf(/turf/simulated/floor/outdoors/ice)
 
 /turf/simulated/floor/water/deep/seasonal/Initialize(mapload)
 	. = ..()
 	switch(GLOB.world_time_season)
 		if("winter")
 			if(prob(75))
-				ChangeTurf(/turf/simulated/floor/outdoors/ice)
+				return INITIALIZE_HINT_LATELOAD
+
+/turf/simulated/floor/water/deep/seasonal/LateInitialize()
+	. = ..()
+	ChangeTurf(/turf/simulated/floor/outdoors/ice)

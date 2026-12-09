@@ -1540,12 +1540,17 @@
 	name = "random Sif turf"
 	desc = "This is a random Sif turf."
 
-	spawn_nothing_percentage = 20
+	spawn_nothing_percentage = 100 // Do not call parent spawn
 
 	var/override_outdoors = FALSE	// Do we override our chosen turf's outdoors?
 	var/turf_outdoors = OUTDOORS_AREA	// Will our turf be outdoors?
 
-/obj/random/turf/spawn_item()
+/obj/random/turf/Initialize(mapload)
+	. = ..()
+	if(prob(80))
+		return INITIALIZE_HINT_LATELOAD
+
+/obj/random/turf/LateInitialize()
 	var/build_path = item_to_spawn()
 
 	var/turf/T1 = get_turf(src)
@@ -1553,6 +1558,7 @@
 
 	if(override_outdoors)
 		T1.outdoors = turf_outdoors
+	qdel(src)
 
 /obj/random/turf/item_to_spawn()
 	return pick(prob(25);/turf/simulated/floor/outdoors/grass/sif,
