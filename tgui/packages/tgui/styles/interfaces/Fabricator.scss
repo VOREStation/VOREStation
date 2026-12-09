@@ -104,8 +104,22 @@
     flex-grow: 1;
   }
 
+  &__Icon {
+    width: 32px;
+    height: 32px;
+    margin-right: var(--space-xl);
+  }
+
   &__Button {
     justify-self: flex-end;
+
+    &--icon {
+      padding: 0 var(--space-xl);
+    }
+
+    &--disabled {
+      text-decoration: line-through;
+    }
   }
 
   &__Title,
@@ -131,22 +145,6 @@
 
     &--disabled {
       opacity: 0.5;
-    }
-  }
-
-  &__Icon {
-    width: 32px;
-    height: 32px;
-    margin-right: var(--space-xl);
-  }
-
-  &__Button {
-    &--icon {
-      padding: 0 var(--space-xl);
-    }
-
-    &--disabled {
-      text-decoration: line-through;
     }
   }
 }

@@ -1,14 +1,22 @@
-import { useState } from 'react';
+import {
+  IMPL_HUB_STORAGE,
+  IMPL_IFRAME_INDEXED_DB,
+  type StorageImplementation,
+  storage,
+} from 'common/storage';
+import { useEffect, useState } from 'react';
 import {
   Box,
   Button,
   Collapsible,
   ColorBox,
+  Icon,
   Input,
   LabeledList,
   Section,
   Slider,
   Stack,
+  Tooltip,
 } from 'tgui-core/components';
 import { capitalize } from 'tgui-core/string';
 import { chatRenderer } from '../../chat/renderer';
@@ -156,6 +164,9 @@ export function SettingsGeneral(props) {
             }
           />
         </LabeledList.Item>{' '}
+        <LabeledList.Item label="Storage">
+          <StorageIndicator />
+        </LabeledList.Item>
         <LabeledList.Item label="Enable disconnection/afk warning">
           <Button.Checkbox
             checked={settings.showReconnectWarning}
@@ -222,4 +233,39 @@ export function SettingsGeneral(props) {
       </LabeledList>
     </Section>
   );
+}
+
+function StorageIndicator() {
+  const [impl, setImpl] = useState<StorageImplementation | null>(null);
+
+  useEffect(() => {
+    storage.getImpl().then(setImpl);
+  }, []);
+
+  switch (impl) {
+    case IMPL_IFRAME_INDEXED_DB:
+      return (
+        <Tooltip content={`Saved to the storage CDN (${Byond.storageCdn}).`}>
+          <Box inline color="good">
+            <Icon mr={0.5} name="cloud" />
+            Storage CDN
+          </Box>
+        </Tooltip>
+      );
+    case IMPL_HUB_STORAGE:
+      return (
+        <Tooltip content="The storage CDN did not load, so settings are saved in BYOND's built-in storage instead.">
+          <Box inline color="average">
+            <Icon mr={0.5} name="hard-drive" />
+            byondstorage (fallback)
+          </Box>
+        </Tooltip>
+      );
+    default:
+      return (
+        <Box inline color="label">
+          Checking...
+        </Box>
+      );
+  }
 }
