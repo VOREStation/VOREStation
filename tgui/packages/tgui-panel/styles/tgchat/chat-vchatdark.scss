@@ -37,8 +37,7 @@ a {
   }
 }
 
-a.visited,
-a:visited {
+:where(a.visited, a:visited) {
   color: var(--color-hyperlink-visited);
 
   &:hover {
@@ -95,6 +94,13 @@ a:visited {
   color: hsl(0, 0%, 20%);
 }
 
+.highlightPopup input[type='text'] {
+  display: block;
+  width: 215px;
+  text-align: left;
+  margin-top: 5px;
+}
+
 .popup input[type='text']:hover,
 .popup input[type='text']:active,
 .popup input[type='text']:focus {
@@ -128,20 +134,13 @@ a:visited {
   color: hsl(0, 0%, 20%);
 }
 
-.changeFont a:hover {
+.changeFont a:where(:hover) {
   background: hsl(0, 0%, 80%);
 }
 
 .highlightPopup {
   padding: 10px;
   text-align: center;
-}
-
-.highlightPopup input[type='text'] {
-  display: block;
-  width: 215px;
-  text-align: left;
-  margin-top: 5px;
 }
 
 .highlightPopup input.highlightColor {
@@ -168,7 +167,7 @@ a:visited {
   color: hsl(0, 0%, 20%);
 }
 
-.contextMenu a:hover {
+.contextMenu a:where(:hover) {
   background-color: hsl(0, 0%, 80%);
 }
 
@@ -261,10 +260,7 @@ h2.alert {
 }
 
 .motd a,
-.motd a:link,
-.motd a:visited,
-.motd a:active,
-.motd a:hover {
+.motd a:where(:link,:visited,:active,:hover) {
   color: hsl(75, 100%, 26%);
 }
 
