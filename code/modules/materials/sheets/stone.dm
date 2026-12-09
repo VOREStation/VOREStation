@@ -6,6 +6,12 @@
 	drop_sound = 'sound/items/drop/boots.ogg'
 	pickup_sound = 'sound/items/pickup/boots.ogg'
 
+/obj/item/stack/material/sandstone/ten
+	amount = 10
+
+/obj/item/stack/material/sandstone/twenty
+	amount = 20
+
 /obj/item/stack/material/marble
 	name = MAT_MARBLE + " brick"
 	icon_state = "sheet-marble"
@@ -13,6 +19,12 @@
 	no_variants = FALSE
 	drop_sound = 'sound/items/drop/boots.ogg'
 	pickup_sound = 'sound/items/pickup/boots.ogg'
+
+/obj/item/stack/material/marble/ten
+	amount = 10
+
+/obj/item/stack/material/marble/twenty
+	amount = 20
 
 /obj/item/stack/material/flint
 	name = MAT_FLINT + " piece"

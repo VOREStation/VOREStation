@@ -16,6 +16,12 @@
 
 	color = "#666666"
 
+/obj/item/stack/rods/five
+	amount = 5
+
+/obj/item/stack/rods/ten
+	amount = 10
+
 /obj/item/stack/rods/cyborg
 	name = "metal rod synthesizer"
 	desc = "A device that makes metal rods."

@@ -1676,4 +1676,7 @@ window "statwindow"
 
 window "character_preview_map"
 	elem "character_preview_map"
-	type = BROWSER
+	    type = MAIN
+        size = 256x256
+        is-visible = false
+        saved-params = ""

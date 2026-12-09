@@ -25,6 +25,9 @@
 			/obj/item/reagent_containers/chem_disp_cartridge/calcium
 		)
 
+/obj/machinery/chemical_dispenser/unanchored
+	anchored = FALSE
+
 /obj/machinery/chemical_dispenser/ert
 	name = "medicine dispenser"
 	spawn_cartridges = list(
@@ -90,6 +93,9 @@
 			/obj/item/reagent_containers/chem_disp_cartridge/pineapple
 		)
 
+/obj/machinery/chemical_dispenser/bar_soft/unanchored
+	anchored = FALSE
+
 /obj/machinery/chemical_dispenser/bar_alc
 	name = "booze dispenser"
 	desc = "A beer machine. Like a soda machine, but more fun!"
@@ -122,6 +128,9 @@
 			/obj/item/reagent_containers/chem_disp_cartridge/mead,
 			/obj/item/reagent_containers/chem_disp_cartridge/bitters
 		)
+
+/obj/machinery/chemical_dispenser/bar_alc/unanchored
+	anchored = FALSE
 
 /obj/machinery/chemical_dispenser/bar_coffee
 	name = "coffee dispenser"
@@ -156,6 +165,9 @@
 			/obj/item/reagent_containers/chem_disp_cartridge/decafchai
 		)
 
+/obj/machinery/chemical_dispenser/bar_coffee/unanchored
+	anchored = FALSE
+
 /obj/machinery/chemical_dispenser/bar_syrup
 	name = "syrup dispenser"
 	desc = "Allow your customers to test your patience to the extremes."
@@ -186,3 +198,6 @@
 			/obj/item/reagent_containers/chem_disp_cartridge/syrup_peppermint,
 			/obj/item/reagent_containers/chem_disp_cartridge/syrup_birthday
 		)
+
+/obj/machinery/chemical_dispenser/bar_syrup/unanchored
+	anchored = FALSE
