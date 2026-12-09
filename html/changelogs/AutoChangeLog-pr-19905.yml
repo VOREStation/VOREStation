@@ -1,0 +1,4 @@
+author: "ReoDaProtovali"
+delete-after: True
+changes:
+  - qol: "removes case insensitivity on emote input"
