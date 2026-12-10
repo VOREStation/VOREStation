@@ -531,7 +531,6 @@
 					S.dragon_overlays[S.dragon_overlays[6]] = new_color
 			S.blob_appearance = "dragon"
 		if("Dullahan") //START OF DULLAHAN PORT.
-			//runechat_extra_y_offset = 49
 			var/list/options = list("Metalshell","Head","Eyes","Lights","Clothes","Import","Export")
 			for(var/option in options)
 				LAZYSET(options, option, image('icons/mob/robot/dullahan/v1/dullahansigns.dmi', option))
