@@ -10,9 +10,13 @@
 
 /obj/item/stack/material/wood/ten
 	amount = 10
+	stacktype = /obj/item/stack/material/wood
+	build_type = /obj/item/stack/material/wood
 
 /obj/item/stack/material/wood/twenty
 	amount = 20
+	stacktype = /obj/item/stack/material/wood
+	build_type = /obj/item/stack/material/wood
 
 /obj/item/stack/material/wood/sif
 	name = MAT_SIFWOOD + " plank"
@@ -21,9 +25,13 @@
 
 /obj/item/stack/material/wood/sif/ten
 	amount = 10
+	stacktype = /obj/item/stack/material/wood/sif
+	build_type = /obj/item/stack/material/wood/sif
 
 /obj/item/stack/material/wood/sif/twenty
 	amount = 20
+	stacktype = /obj/item/stack/material/wood/sif
+	build_type = /obj/item/stack/material/wood/sif
 
 /obj/item/stack/material/wood/hard
 	name = MAT_HARDWOOD + " plank"
@@ -33,6 +41,8 @@
 
 /obj/item/stack/material/wood/hard/twenty
 	amount = 20
+	stacktype = /obj/item/stack/material/wood/hard
+	build_type = /obj/item/stack/material/wood/hard
 
 /obj/item/stack/material/wood/birch
 	name = MAT_BIRCHWOOD + " plank"
@@ -42,6 +52,8 @@
 
 /obj/item/stack/material/wood/birch/twenty
 	amount = 20
+	stacktype = /obj/item/stack/material/wood/birch
+	build_type = /obj/item/stack/material/wood/birch
 
 /obj/item/stack/material/wood/pine
 	name = MAT_PINEWOOD + " plank"
@@ -51,6 +63,8 @@
 
 /obj/item/stack/material/wood/pine/twenty
 	amount = 20
+	stacktype = /obj/item/stack/material/wood/pine
+	build_type = /obj/item/stack/material/wood/pine
 
 /obj/item/stack/material/wood/oak
 	name = MAT_OAKWOOD + " plank"
@@ -60,6 +74,8 @@
 
 /obj/item/stack/material/wood/oak/twenty
 	amount = 20
+	stacktype = /obj/item/stack/material/wood/oak
+	build_type = /obj/item/stack/material/wood/oak
 
 /obj/item/stack/material/wood/acacia
 	name = MAT_ACACIAWOOD + " plank"
@@ -69,6 +85,8 @@
 
 /obj/item/stack/material/wood/acacia/twenty
 	amount = 20
+	stacktype = /obj/item/stack/material/wood/acacia
+	build_type = /obj/item/stack/material/wood/acacia
 
 /obj/item/stack/material/wood/redwood
 	name = MAT_REDWOOD + " plank"
@@ -78,6 +96,8 @@
 
 /obj/item/stack/material/wood/redwood/twenty
 	amount = 20
+	stacktype = /obj/item/stack/material/wood/redwood
+	build_type = /obj/item/stack/material/wood/redwood
 
 /obj/item/stack/material/log
 	name = MAT_LOG

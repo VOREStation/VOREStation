@@ -8,9 +8,13 @@
 
 /obj/item/stack/material/sandstone/ten
 	amount = 10
+	stacktype = /obj/item/stack/material/sandstone
+	build_type = /obj/item/stack/material/sandstone
 
 /obj/item/stack/material/sandstone/twenty
 	amount = 20
+	stacktype = /obj/item/stack/material/sandstone
+	build_type = /obj/item/stack/material/sandstone
 
 /obj/item/stack/material/marble
 	name = MAT_MARBLE + " brick"
@@ -22,9 +26,13 @@
 
 /obj/item/stack/material/marble/ten
 	amount = 10
+	stacktype = /obj/item/stack/material/marble
+	build_type = /obj/item/stack/material/marble
 
 /obj/item/stack/material/marble/twenty
 	amount = 20
+	stacktype = /obj/item/stack/material/marble
+	build_type = /obj/item/stack/material/marble
 
 /obj/item/stack/material/flint
 	name = MAT_FLINT + " piece"

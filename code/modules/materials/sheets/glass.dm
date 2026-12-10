@@ -9,12 +9,18 @@
 
 /obj/item/stack/material/glass/five
 	amount = 5
+	stacktype = /obj/item/stack/material/glass
+	build_type = /obj/item/stack/material/glass
 
 /obj/item/stack/material/glass/ten
 	amount = 10
+	stacktype = /obj/item/stack/material/glass
+	build_type = /obj/item/stack/material/glass
 
 /obj/item/stack/material/glass/twenty
 	amount = 20
+	stacktype = /obj/item/stack/material/glass
+	build_type = /obj/item/stack/material/glass
 
 /obj/item/stack/material/glass/reinforced
 	name = "reinforced glass"
@@ -25,9 +31,13 @@
 
 /obj/item/stack/material/glass/reinforced/five
 	amount = 5
+	stacktype = /obj/item/stack/material/glass/reinforced
+	build_type = /obj/item/stack/material/glass/reinforced
 
 /obj/item/stack/material/glass/reinforced/ten
 	amount = 10
+	stacktype = /obj/item/stack/material/glass/reinforced
+	build_type = /obj/item/stack/material/glass/reinforced
 
 /obj/item/stack/material/glass/phoronglass
 	name = MAT_PGLASS
@@ -40,9 +50,13 @@
 
 /obj/item/stack/material/glass/phoronglass/five
 	amount = 5
+	stacktype = /obj/item/stack/material/glass/phoronglass
+	build_type = /obj/item/stack/material/glass/phoronglass
 
 /obj/item/stack/material/glass/phoronglass/twenty
 	amount = 20
+	stacktype = /obj/item/stack/material/glass/phoronglass
+	build_type = /obj/item/stack/material/glass/phoronglass
 
 /obj/item/stack/material/glass/phoronrglass
 	name = MAT_RPGLASS
@@ -55,3 +69,5 @@
 
 /obj/item/stack/material/glass/phoronrglass/five
 	amount = 5
+	stacktype = /obj/item/stack/material/glass/phoronrglass
+	build_type = /obj/item/stack/material/glass/phoronrglass

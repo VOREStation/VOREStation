@@ -10,9 +10,13 @@
 
 /obj/item/stack/material/phoron/five
 	amount = 5
+	stacktype = /obj/item/stack/material/phoron
+	build_type = /obj/item/stack/material/phoron
 
 /obj/item/stack/material/phoron/ten
 	amount = 10
+	stacktype = /obj/item/stack/material/phoron
+	build_type = /obj/item/stack/material/phoron
 
 /obj/item/stack/material/diamond
 	name = MAT_DIAMOND
@@ -24,6 +28,8 @@
 
 /obj/item/stack/material/diamond/three
 	amount = 3
+	stacktype = /obj/item/stack/material/diamond
+	build_type = /obj/item/stack/material/diamond
 
 /obj/item/stack/material/painite
 	name = MAT_PAINITE
@@ -69,6 +75,8 @@
 
 /obj/item/stack/material/verdantium/two
 	amount = 2
+	stacktype = /obj/item/stack/material/verdantium
+	build_type = /obj/item/stack/material/verdantium
 
 /obj/item/stack/material/morphium
 	name = MAT_MORPHIUM

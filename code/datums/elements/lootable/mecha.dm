@@ -20,7 +20,7 @@
 		/obj/effect/decal/remains/lizard,
 		/obj/effect/decal/remains/mouse,
 		/obj/effect/decal/remains/robot,
-		/obj/item/stack/material/steel/fourty
+		/obj/item/stack/material/steel/forty
 		)
 
 	uncommon_loot = list(
@@ -80,7 +80,7 @@
 		/obj/item/stack/cable_coil/random,
 		/obj/random/tank,
 		/obj/random/tech_supply/component,
-		/obj/item/stack/material/steel/fourty,
+		/obj/item/stack/material/steel/forty,
 		/obj/item/stack/material/glass/twenty,
 		/obj/item/stack/material/plasteel/ten,
 		/obj/item/mecha_parts/chassis/ripley,

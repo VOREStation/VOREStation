@@ -6,9 +6,13 @@
 
 /obj/item/stack/material/plastic/ten
 	amount = 10
+	stacktype = /obj/item/stack/material/plastic
+	build_type = /obj/item/stack/material/plastic
 
 /obj/item/stack/material/plastic/twenty
 	amount = 20
+	stacktype = /obj/item/stack/material/plastic
+	build_type = /obj/item/stack/material/plastic
 
 /obj/item/stack/material/cardboard
 	name = MAT_CARDBOARD
@@ -23,6 +27,10 @@
 
 /obj/item/stack/material/cardboard/five
 	amount = 5
+	stacktype = /obj/item/stack/material/cardboard
+	build_type = /obj/item/stack/material/cardboard
 
 /obj/item/stack/material/cardboard/ten
 	amount = 10
+	stacktype = /obj/item/stack/material/cardboard
+	build_type = /obj/item/stack/material/cardboard
