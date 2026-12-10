@@ -4,8 +4,9 @@
 #define PHASE_LIVING_SELECTION 3
 #define PHASE_HUMAN_SELECTION 4
 #define PHASE_ROBOT_SELECTION 5
-#define PHASE_PRE_PROCESSING 6
-#define PHASE_PROCESSING 7
+#define PHASE_SOUND_UPDATE 6
+#define PHASE_PRE_PROCESSING 7
+#define PHASE_PROCESSING 8
 
 SUBSYSTEM_DEF(weather)
 	name = "Weather"
@@ -26,6 +27,8 @@ SUBSYSTEM_DEF(weather)
 	var/list/loading_human_mobs
 	var/list/loading_living_mobs
 	var/list/loading_silicon_mobs
+
+	var/list/mobs_processing_sounds
 
 /datum/controller/subsystem/weather/stat_entry(msg)
 	msg = "P: [length(planets_to_process)] | M: [length(currentrun)]"
@@ -120,7 +123,21 @@ SUBSYSTEM_DEF(weather)
 						currentrun += current_robot
 						if(MC_TICK_CHECK)
 							return
+				phase = PHASE_SOUND_UPDATE
+
+			if(PHASE_SOUND_UPDATE)
+				if(current_weather.outdoor_sounds || current_weather.indoor_sounds) // No point bothering if we have no sounds.
+					if(isnull(mobs_processing_sounds))
+						mobs_processing_sounds = GLOB.player_list.Copy()
+					while(length(mobs_processing_sounds))
+						current_weather.mob_update_sounds(mobs_processing_sounds[mobs_processing_sounds.len])
+						mobs_processing_sounds.len--
+						if(MC_TICK_CHECK)
+							return
+
 				phase = PHASE_PRE_PROCESSING
+				if(MC_TICK_CHECK)
+					return
 
 			if(PHASE_PRE_PROCESSING)
 				// Finalize for the actual weather loops
@@ -152,6 +169,7 @@ SUBSYSTEM_DEF(weather)
 				loading_human_mobs = null
 				loading_living_mobs = null
 				loading_silicon_mobs = null
+				mobs_processing_sounds = null
 				phase = PHASE_PLANET_SELECTION
 
 /// For the love of god do not use on live
@@ -170,5 +188,6 @@ SUBSYSTEM_DEF(weather)
 #undef PHASE_LIVING_SELECTION
 #undef PHASE_HUMAN_SELECTION
 #undef PHASE_ROBOT_SELECTION
+#undef PHASE_SOUND_UPDATE
 #undef PHASE_PRE_PROCESSING
 #undef PHASE_PROCESSING
