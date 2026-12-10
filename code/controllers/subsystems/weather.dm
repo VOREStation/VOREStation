@@ -40,10 +40,6 @@ SUBSYSTEM_DEF(weather)
 			return
 		switch(phase)
 			if(PHASE_PLANET_SELECTION)
-				loading_all_mobs = null
-				loading_human_mobs = null
-				loading_living_mobs = null
-				loading_silicon_mobs = null
 				var/datum/planet/planet = planets_to_process[length(planets_to_process)]
 				current_weather = planet.weather_holder?.current_weather
 				if(!current_weather)
@@ -138,9 +134,6 @@ SUBSYSTEM_DEF(weather)
 				while(length(currentrun))
 					if(QDELETED(current_weather))
 						currentrun.Cut()
-						planets_to_process.len--
-						current_weather = null
-						phase = PHASE_PLANET_SELECTION
 						break
 					var/mob/current_mob = currentrun[length(currentrun)]
 					currentrun.len--
@@ -150,6 +143,11 @@ SUBSYSTEM_DEF(weather)
 					if (MC_TICK_CHECK)
 						return
 				planets_to_process.len--
+				current_weather = null
+				loading_all_mobs = null
+				loading_human_mobs = null
+				loading_living_mobs = null
+				loading_silicon_mobs = null
 				phase = PHASE_PLANET_SELECTION
 
 /// For the love of god do not use on live
