@@ -19,9 +19,7 @@ SUBSYSTEM_DEF(weather)
 	if(!resumed)
 		phase = PHASE_PREPARING
 		currentrun.Cut()
-		planetsetup.Cut()
-		for(var/datum/planet/planet in SSplanets.planets.Copy())
-			planetsetup += planet
+		planetsetup = SSplanets.planets.Copy()
 
 	if(phase == PHASE_PREPARING)
 		while(length(planetsetup))
