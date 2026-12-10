@@ -130,7 +130,7 @@ SUBSYSTEM_DEF(weather)
 					if(isnull(mobs_processing_sounds))
 						mobs_processing_sounds = GLOB.player_list.Copy()
 					while(length(mobs_processing_sounds))
-						current_weather.mob_update_sounds(mobs_processing_sounds[mobs_processing_sounds.len])
+						current_weather.mob_update_sounds(mobs_processing_sounds[length(mobs_processing_sounds)])
 						mobs_processing_sounds.len--
 						if(MC_TICK_CHECK)
 							return
