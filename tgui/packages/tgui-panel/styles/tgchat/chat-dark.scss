@@ -31,20 +31,20 @@ a {
   color: var(--color-hyperlink);
   transition: color var(--transition-time-medium);
   text-decoration: none;
-
-  &:hover {
-    color: hsl(from var(--color-hyperlink) h s calc(l + var(--adjust-hover)));
-  }
 }
 
-:where(a.visited, a:visited) {
+a:where(.visited, :visited) {
   color: var(--color-hyperlink-visited);
+}
 
-  &:hover {
-    color: hsl(
-      from var(--color-hyperlink-visited) h s calc(l + var(--adjust-hover))
-    );
-  }
+a:hover {
+  color: hsl(from var(--color-hyperlink) h s calc(l + var(--adjust-hover)));
+}
+
+a:where(.visited, :visited):hover {
+  color: hsl(
+    from var(--color-hyperlink-visited) h s calc(l + var(--adjust-hover))
+  );
 }
 
 /* POPUPS */

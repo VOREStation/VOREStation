@@ -46,18 +46,18 @@ img.icon {
 
 a {
   color: hsl(from var(--color-hyperlink) h s calc(l - 40));
-
-  &:hover {
-    color: hsl(from var(--color-hyperlink) h s calc(l - 20));
-  }
 }
 
-:where(a.visited, a:visited) {
+a:where(.visited, :visited) {
   color: hsl(from var(--color-hyperlink-visited) h s calc(l - 40));
+}
 
-  &:hover {
-    color: hsl(from var(--color-hyperlink-visited) h s calc(l - 20));
-  }
+a:hover {
+  color: hsl(from var(--color-hyperlink) h s calc(l - 20));
+}
+
+a:where(.visited, :visited):hover {
+  color: hsl(from var(--color-hyperlink-visited) h s calc(l - 20));
 }
 
 /* POPUPS */
