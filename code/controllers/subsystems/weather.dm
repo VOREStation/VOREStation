@@ -31,7 +31,7 @@ SUBSYSTEM_DEF(weather)
 	var/list/mobs_processing_sounds
 
 /datum/controller/subsystem/weather/stat_entry(msg)
-	msg = "P: [length(planets_to_process)] | M: [length(currentrun)]"
+	msg = "Phase: [phase] | Cr: [length(currentrun)] | M: [length(loading_all_mobs)] | H: [length(loading_human_mobs)] | L: [length(loading_living_mobs)] | R: [length(loading_silicon_mobs)] | S: [length(mobs_processing_sounds)]"
 	return ..()
 
 /datum/controller/subsystem/weather/fire(resumed)
