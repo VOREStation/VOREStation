@@ -30,7 +30,7 @@ SUBSYSTEM_DEF(weather)
 	msg = "P: [length(planets_to_process)] | M: [length(currentrun)]"
 	return ..()
 
-/datum/controller/subsystem/weather/fire(resumed = 0)
+/datum/controller/subsystem/weather/fire(resumed)
 	if(!resumed)
 		phase = PHASE_PLANET_SELECTION
 		planets_to_process = SSplanets.planets.Copy()
