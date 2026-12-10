@@ -36,8 +36,6 @@ SUBSYSTEM_DEF(weather)
 		planets_to_process = SSplanets.planets.Copy()
 
 	while(length(planets_to_process))
-		if (MC_TICK_CHECK)
-			return
 		switch(phase)
 			if(PHASE_PLANET_SELECTION)
 				var/datum/planet/planet = planets_to_process[length(planets_to_process)]
@@ -149,6 +147,8 @@ SUBSYSTEM_DEF(weather)
 				loading_living_mobs = null
 				loading_silicon_mobs = null
 				phase = PHASE_PLANET_SELECTION
+		if (MC_TICK_CHECK)
+			return
 
 /// For the love of god do not use on live
 /datum/controller/subsystem/weather/proc/weatherDisco()
