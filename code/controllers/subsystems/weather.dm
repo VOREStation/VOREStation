@@ -37,7 +37,7 @@ SUBSYSTEM_DEF(weather)
 		planets_to_process = SSplanets.planets.Copy()
 
 	while(length(planets_to_process))
-		if (MC_TICK_CHECK)
+		if(MC_TICK_CHECK)
 			return
 		switch(phase)
 			if(PHASE_PLANET_SELECTION)
@@ -70,7 +70,7 @@ SUBSYSTEM_DEF(weather)
 							if(current_mob.is_incorporeal() && !(current_weather.effect_flags & EFFECT_ALWAYS_HITS))
 								continue
 							currentrun += current_mob
-							if (MC_TICK_CHECK)
+							if(MC_TICK_CHECK)
 								return
 					phase = PHASE_LIVING_SELECTION
 
@@ -86,7 +86,7 @@ SUBSYSTEM_DEF(weather)
 						if(current_living.is_incorporeal() && !(current_weather.effect_flags & EFFECT_ALWAYS_HITS))
 							continue
 						currentrun += current_living
-						if (MC_TICK_CHECK)
+						if(MC_TICK_CHECK)
 							return
 				phase = PHASE_HUMAN_SELECTION
 
@@ -102,7 +102,7 @@ SUBSYSTEM_DEF(weather)
 						if(current_human.is_incorporeal() && !(current_weather.effect_flags & EFFECT_ALWAYS_HITS))
 							continue
 						currentrun += current_human
-						if (MC_TICK_CHECK)
+						if(MC_TICK_CHECK)
 							return
 				phase = PHASE_ROBOT_SELECTION
 
@@ -118,7 +118,7 @@ SUBSYSTEM_DEF(weather)
 						if(current_robot.is_incorporeal() && !(current_weather.effect_flags & EFFECT_ALWAYS_HITS))
 							continue
 						currentrun += current_robot
-						if (MC_TICK_CHECK)
+						if(MC_TICK_CHECK)
 							return
 				phase = PHASE_PRE_PROCESSING
 
@@ -131,7 +131,7 @@ SUBSYSTEM_DEF(weather)
 						current_weather.show_message = TRUE			// Tell the rest of the process that we need to make a message
 				current_weather.handle_lightning()
 				phase = PHASE_PROCESSING
-				if (MC_TICK_CHECK)
+				if(MC_TICK_CHECK)
 					return
 
 			if(PHASE_PROCESSING)
@@ -144,7 +144,7 @@ SUBSYSTEM_DEF(weather)
 					if(QDELETED(current_mob))
 						continue
 					current_weather.planet_effect(current_mob)
-					if (MC_TICK_CHECK)
+					if(MC_TICK_CHECK)
 						return
 				planets_to_process.len--
 				current_weather = null
