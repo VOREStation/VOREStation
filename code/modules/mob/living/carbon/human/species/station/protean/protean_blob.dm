@@ -46,7 +46,6 @@
 	var/human_burn = 0
 
 	var/runechat_extra_y_offset = 20
-
 	player_msg = "In this form, your health will regenerate as long as you have metal in you."
 
 	can_buckle = TRUE
