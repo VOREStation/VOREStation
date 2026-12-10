@@ -43,6 +43,8 @@ SUBSYSTEM_DEF(weather)
 				// Yes, doing these are seperate loops is actually faster, because the typecheck is done internally in byond instead of DM parsing.
 				if(weather.effect_flags & EFFECT_ALL_MOBS)
 					for(var/mob/M as anything in GLOB.mob_list)
+						if(isobserver(M)) // AI eye is in mob_list
+							continue
 						if(M.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
 							continue
 						mob_list += WEAKREF(M)
