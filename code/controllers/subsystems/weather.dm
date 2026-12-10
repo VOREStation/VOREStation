@@ -33,10 +33,6 @@ SUBSYSTEM_DEF(weather)
 /datum/controller/subsystem/weather/fire(resumed = 0)
 	if(!resumed)
 		phase = PHASE_PLANET_SELECTION
-		loading_all_mobs = null
-		loading_human_mobs = null
-		loading_living_mobs = null
-		loading_silicon_mobs = null
 		planets_to_process = SSplanets.planets.Copy()
 
 	while(length(planets_to_process))
@@ -44,6 +40,10 @@ SUBSYSTEM_DEF(weather)
 			return
 		switch(phase)
 			if(PHASE_PLANET_SELECTION)
+				loading_all_mobs = null
+				loading_human_mobs = null
+				loading_living_mobs = null
+				loading_silicon_mobs = null
 				var/datum/planet/planet = planets_to_process[length(planets_to_process)]
 				current_weather = planet.weather_holder?.current_weather
 				if(!current_weather)
