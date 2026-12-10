@@ -46,7 +46,7 @@ SUBSYSTEM_DEF(weather)
 			if(PHASE_PLANET_SELECTION)
 				var/datum/planet/planet = planets_to_process[length(planets_to_process)]
 				current_weather = planet.weather_holder?.current_weather
-				if(!weather)
+				if(!current_weather)
 					planets_to_process.len--
 					continue
 				phase = PHASE_MOB_SELECTION
@@ -54,8 +54,8 @@ SUBSYSTEM_DEF(weather)
 					return
 
 			if(PHASE_MOB_SELECTION)
-				if(weather.effect_flags & HAS_PLANET_EFFECT)
-					if(weather.effect_flags & EFFECT_ALL_MOBS)
+				if(current_weather.effect_flags & HAS_PLANET_EFFECT)
+					if(current_weather.effect_flags & EFFECT_ALL_MOBS)
 						if(isnull(loading_all_mobs))
 							loading_all_mobs = GLOB.mob_list.Copy()
 						while(length(loading_all_mobs))
@@ -65,7 +65,7 @@ SUBSYSTEM_DEF(weather)
 								continue
 							if(isobserver(current_mob)) // AI eye is in mob_list
 								continue
-							if(current_mob.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
+							if(current_mob.is_incorporeal() && !(current_weather.effect_flags & EFFECT_ALWAYS_HITS))
 								continue
 							currentrun += current_mob
 							if (MC_TICK_CHECK)
@@ -75,7 +75,7 @@ SUBSYSTEM_DEF(weather)
 					phase = PHASE_PRE_PROCESSING
 
 			if(PHASE_LIVING_SELECTION)
-				if(weather.effect_flags & EFFECT_ONLY_LIVING)
+				if(current_weather.effect_flags & EFFECT_ONLY_LIVING)
 					if(isnull(loading_living_mobs))
 						loading_living_mobs = GLOB.living_mob_list.Copy()
 					while(length(loading_living_mobs))
@@ -83,7 +83,7 @@ SUBSYSTEM_DEF(weather)
 						loading_living_mobs.len--
 						if(!istype(current_living))
 							continue
-						if(current_living.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
+						if(current_living.is_incorporeal() && !(current_weather.effect_flags & EFFECT_ALWAYS_HITS))
 							continue
 						currentrun += current_living
 						if (MC_TICK_CHECK)
@@ -91,7 +91,7 @@ SUBSYSTEM_DEF(weather)
 				phase = PHASE_HUMAN_SELECTION
 
 			if(PHASE_HUMAN_SELECTION)
-				if(weather.effect_flags & EFFECT_ONLY_HUMANS)
+				if(current_weather.effect_flags & EFFECT_ONLY_HUMANS)
 					if(isnull(loading_human_mobs))
 						loading_human_mobs = GLOB.human_mob_list.Copy()
 					while(length(loading_human_mobs))
@@ -99,7 +99,7 @@ SUBSYSTEM_DEF(weather)
 						loading_human_mobs.len--
 						if(!istype(current_human))
 							continue
-						if(current_human.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
+						if(current_human.is_incorporeal() && !(current_weather.effect_flags & EFFECT_ALWAYS_HITS))
 							continue
 						currentrun += current_human
 						if (MC_TICK_CHECK)
@@ -107,7 +107,7 @@ SUBSYSTEM_DEF(weather)
 				phase = PHASE_ROBOT_SELECTION
 
 			if(PHASE_ROBOT_SELECTION)
-				if(weather.effect_flags & EFFECT_ONLY_ROBOTS)
+				if(current_weather.effect_flags & EFFECT_ONLY_ROBOTS)
 					if(isnull(loading_silicon_mobs))
 						loading_silicon_mobs = GLOB.silicon_mob_list.Copy()
 					while(length(loading_silicon_mobs))
@@ -115,7 +115,7 @@ SUBSYSTEM_DEF(weather)
 						loading_silicon_mobs.len--
 						if(!istype(current_robot))
 							continue
-						if(current_robot.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
+						if(current_robot.is_incorporeal() && !(current_weather.effect_flags & EFFECT_ALWAYS_HITS))
 							continue
 						currentrun += current_robot
 						if (MC_TICK_CHECK)
@@ -124,29 +124,29 @@ SUBSYSTEM_DEF(weather)
 
 			if(PHASE_PRE_PROCESSING)
 				// Finalize for the actual weather loops
-				weather.show_message = FALSE
-				if(weather.effect_message)	// Only bother with the code below if we actually need to display something
-					if(world.time >= weather.last_message + weather.message_delay)
-						weather.last_message = world.time	// Reset the timer
-						weather.show_message = TRUE			// Tell the rest of the process that we need to make a message
-				weather.handle_lightning()
+				current_weather.show_message = FALSE
+				if(current_weather.effect_message)	// Only bother with the code below if we actually need to display something
+					if(world.time >= current_weather.last_message + current_weather.message_delay)
+						current_weather.last_message = world.time	// Reset the timer
+						current_weather.show_message = TRUE			// Tell the rest of the process that we need to make a message
+				current_weather.handle_lightning()
 				phase = PHASE_PROCESSING
 				if (MC_TICK_CHECK)
 					return
 
 			if(PHASE_PROCESSING)
 				while(length(currentrun))
-					if(QDELETED(weather))
+					if(QDELETED(current_weather))
 						current_run.Cut()
 						planets_to_process.len--
-						weather = null
+						current_weather = null
 						phase = PHASE_PLANET_SELECTION
 						break
 					var/mob/current_mob = currentrun[length(currentrun)]
-					current_run.len--
+					currentrun.len--
 					if(QDELETED(current_mob))
 						continue
-					weather.planet_effect(current_mob)
+					current_weather.planet_effect(current_mob)
 					if (MC_TICK_CHECK)
 						return
 				planets_to_process.len--
