@@ -537,6 +537,7 @@
 /obj/item/borg/upgrade/modkit/minebot_passthrough
 	name = "minebot passthrough"
 	desc = "Causes kinetic accelerator shots to pass through minebots."
+	denied_type = /obj/item/borg/upgrade/modkit/minebot_passthrough
 	cost = 0
 
 //Tendril-unique modules
