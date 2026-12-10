@@ -161,10 +161,6 @@
 /mob/living/simple_mob/protean_blob/MouseDrop_T()
 	return
 
-//mob/living/simple_mob/protean_blob/runechat_y_offset(width, height)
-//	if()
-//	return (..()) - (runechat_extra_y_offset * size_multiplier)
-
 /mob/living/simple_mob/protean_blob/runechat_y_offset(width, height)
 	var/offset = ..() - (runechat_extra_y_offset * size_multiplier)
 	if(ishuman(humanform))
