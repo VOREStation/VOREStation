@@ -49,9 +49,8 @@ SUBSYSTEM_DEF(weather)
 
 			if(weather.effect_flags & HAS_PLANET_EFFECT)
 				var/datum/weakref/weather_ref = WEAKREF(weather)
-
 				if(weather.effect_flags & EFFECT_ALL_MOBS)
-					if(!loading_all_mobs)
+					if(isnull(loading_all_mobs))
 						loading_all_mobs = GLOB.mob_list.Copy()
 					while(length(loading_all_mobs))
 						if (MC_TICK_CHECK)
@@ -64,7 +63,7 @@ SUBSYSTEM_DEF(weather)
 							continue
 						mob_setup_list += WEAKREF(M)
 				if(weather.effect_flags & EFFECT_ONLY_LIVING)
-					if(!loading_living_mobs)
+					if(isnull(loading_living_mobs))
 						loading_living_mobs = GLOB.living_mob_list.Copy()
 					while(length(loading_living_mobs))
 						if (MC_TICK_CHECK)
@@ -75,7 +74,7 @@ SUBSYSTEM_DEF(weather)
 							continue
 						mob_setup_list += WEAKREF(L)
 				if(weather.effect_flags & EFFECT_ONLY_HUMANS)
-					if(!loading_human_mobs)
+					if(isnull(loading_human_mobs))
 						loading_human_mobs = GLOB.human_mob_list.Copy()
 					while(length(loading_human_mobs))
 						if (MC_TICK_CHECK)
@@ -86,7 +85,7 @@ SUBSYSTEM_DEF(weather)
 							continue
 						mob_setup_list += WEAKREF(H)
 				if(weather.effect_flags & EFFECT_ONLY_ROBOTS)
-					if(!loading_silicon_mobs)
+					if(isnull(loading_silicon_mobs))
 						loading_silicon_mobs = GLOB.silicon_mob_list.Copy()
 					while(length(loading_silicon_mobs))
 						if (MC_TICK_CHECK)
@@ -96,7 +95,6 @@ SUBSYSTEM_DEF(weather)
 						if(R.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
 							continue
 						mob_setup_list += WEAKREF(R)
-
 				currentrun += list(list(weather_ref, mob_setup_list.Copy()))
 
 			// Finalize for the actual weather loops
