@@ -15,21 +15,91 @@ SUBSYSTEM_DEF(weather)
 	var/static/list/planetsetup = list()
 	var/static/list/currentrun = list()
 
+	var/list/loading_all_mobs
+	var/list/loading_human_mobs
+	var/list/loading_living_mobs
+	var/list/loading_silicon_mobs
+	var/list/mob_setup_list
+
+/datum/controller/subsystem/weather/stat_entry(msg)
+	var/total_mobs = 0
+	for(var/list/mob_list in currentrun)
+		total_mobs += length(mob_list)
+	msg = "W: [length(currentrun)] | P: [total_mobs]"
+	return ..()
+
 /datum/controller/subsystem/weather/fire(resumed = 0)
 	if(!resumed)
 		phase = PHASE_PREPARING
 		currentrun.Cut()
+		loading_all_mobs = null
+		loading_human_mobs = null
+		loading_living_mobs = null
+		loading_silicon_mobs = null
+		mob_setup_list = list()
 		planetsetup = SSplanets.planets.Copy()
 
 	if(phase == PHASE_PREPARING)
 		while(length(planetsetup))
 			var/datum/planet/planet = planetsetup[length(planetsetup)]
-			planetsetup.len--
-
 			var/datum/weather/weather = planet.weather_holder?.current_weather
 			if(!weather)
+				planetsetup.len--
 				continue
 
+			if(weather.effect_flags & HAS_PLANET_EFFECT)
+				var/datum/weakref/weather_ref = WEAKREF(weather)
+
+				if(weather.effect_flags & EFFECT_ALL_MOBS)
+					if(!loading_all_mobs)
+						loading_all_mobs = GLOB.mob_list.Copy()
+					while(length(loading_all_mobs))
+						if (MC_TICK_CHECK)
+							return
+						var/mob/M = loading_all_mobs[loading_all_mobs.len]
+						loading_all_mobs.len--
+						if(isobserver(M)) // AI eye is in mob_list
+							continue
+						if(M.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
+							continue
+						mob_setup_list += WEAKREF(M)
+				if(weather.effect_flags & EFFECT_ONLY_LIVING)
+					if(!loading_living_mobs)
+						loading_living_mobs = GLOB.living_mob_list.Copy()
+					while(length(loading_living_mobs))
+						if (MC_TICK_CHECK)
+							return
+						var/mob/living/L = loading_living_mobs[loading_living_mobs.len]
+						loading_living_mobs.len--
+						if(L.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
+							continue
+						mob_setup_list += WEAKREF(L)
+				if(weather.effect_flags & EFFECT_ONLY_HUMANS)
+					if(!loading_human_mobs)
+						loading_human_mobs = GLOB.human_mob_list.Copy()
+					while(length(loading_human_mobs))
+						if (MC_TICK_CHECK)
+							return
+						var/mob/living/carbon/H = loading_human_mobs[loading_human_mobs.len]
+						loading_human_mobs.len--
+						if(H.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
+							continue
+						mob_setup_list += WEAKREF(H)
+				if(weather.effect_flags & EFFECT_ONLY_ROBOTS)
+					if(!loading_silicon_mobs)
+						loading_silicon_mobs = GLOB.silicon_mob_list.Copy()
+					while(length(loading_silicon_mobs))
+						if (MC_TICK_CHECK)
+							return
+						var/mob/living/silicon/R = loading_silicon_mobs[loading_silicon_mobs.len]
+						loading_silicon_mobs.len--
+						if(R.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
+							continue
+						mob_setup_list += WEAKREF(R)
+
+				currentrun += list(list(weather_ref, mob_setup_list.Copy()))
+
+			// Finalize for the actual weather loops
 			weather.show_message = FALSE
 			if(weather.effect_message)	// Only bother with the code below if we actually need to display something
 				if(world.time >= weather.last_message + weather.message_delay)
@@ -37,33 +107,13 @@ SUBSYSTEM_DEF(weather)
 					weather.show_message = TRUE			// Tell the rest of the process that we need to make a message
 			weather.handle_lightning()
 
-			if(weather.effect_flags & HAS_PLANET_EFFECT)
-				var/datum/weakref/weather_ref = WEAKREF(weather)
-				var/list/mob_list = list()
-				// Yes, doing these are seperate loops is actually faster, because the typecheck is done internally in byond instead of DM parsing.
-				if(weather.effect_flags & EFFECT_ALL_MOBS)
-					for(var/mob/M as anything in GLOB.mob_list)
-						if(isobserver(M)) // AI eye is in mob_list
-							continue
-						if(M.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
-							continue
-						mob_list += WEAKREF(M)
-				if(weather.effect_flags & EFFECT_ONLY_LIVING)
-					for(var/mob/living/L in GLOB.living_mob_list)
-						if(L.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
-							continue
-						mob_list += WEAKREF(L)
-				if(weather.effect_flags & EFFECT_ONLY_HUMANS)
-					for(var/mob/living/carbon/H as anything in GLOB.human_mob_list)
-						if(H.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
-							continue
-						mob_list += WEAKREF(H)
-				if(weather.effect_flags & EFFECT_ONLY_ROBOTS)
-					for(var/mob/living/silicon/R as anything in GLOB.silicon_mob_list)
-						if(R.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
-							continue
-						mob_list += WEAKREF(R)
-				currentrun += list(list(weather_ref, mob_list))
+			// Next planet!
+			loading_all_mobs = null
+			loading_human_mobs = null
+			loading_living_mobs = null
+			loading_silicon_mobs = null
+			mob_setup_list = list()
+			planetsetup.len--
 
 			if (MC_TICK_CHECK)
 				return
