@@ -24,46 +24,58 @@ SUBSYSTEM_DEF(weather)
 			weather.handle_lightning()
 			if(weather.effect_flags & HAS_PLANET_EFFECT)
 				var/datum/weakref/weather_ref = WEAKREF(weather)
+				var/list/mob_list = list()
 				if(weather.effect_flags & EFFECT_ALL_MOBS)
 					for(var/mob/M as anything in GLOB.mob_list)
 						if(M.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
 							continue
-						currentrun += list(list(weather_ref, WEAKREF(M)))
+						mob_list += WEAKREF(M)
 				if(weather.effect_flags & EFFECT_ONLY_LIVING)
 					for(var/mob/living/L in GLOB.living_mob_list)
 						if(L.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
 							continue
-						currentrun += list(list(weather_ref, WEAKREF(L)))
+						mob_list += WEAKREF(L)
 				if(weather.effect_flags & EFFECT_ONLY_HUMANS)
 					for(var/mob/living/carbon/H as anything in GLOB.human_mob_list)
 						if(H.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
 							continue
-						currentrun += list(list(weather_ref, WEAKREF(H)))
+						mob_list += WEAKREF(H)
 				if(weather.effect_flags & EFFECT_ONLY_ROBOTS)
 					for(var/mob/living/silicon/R as anything in GLOB.silicon_mob_list)
 						if(R.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
 							continue
-						currentrun += list(list(weather_ref, WEAKREF(R)))
+						mob_list += WEAKREF(R)
+
+				currentrun += list(list(weather_ref, mob_list))
 
 	while(length(currentrun))
 		var/list/entry = currentrun[length(currentrun)]
-		currentrun.len--
-
 		var/datum/weakref/weather_ref = entry[1]
 		var/datum/weather/weather = weather_ref?.resolve()
 		if(QDELETED(weather))
+			currentrun.len--
 			continue
 
-		var/datum/weakref/mob_ref = entry[2]
-		var/mob/get_mob = mob_ref?.resolve()
-		if(QDELETED(get_mob))
-			continue
+		var/list/mob_list = entry[2]
+		while(length(mob_list))
+			var/datum/weakref/mob_ref = mob_list[length(mob_list)]
+			mob_list.len--
 
-		weather.planet_effect(get_mob)
+			var/mob/get_mob = mob_ref?.resolve()
+			if(QDELETED(get_mob))
+				continue
+			weather.planet_effect(get_mob)
+
+			if (MC_TICK_CHECK)
+				return
+
+		currentrun.len--
 		if (MC_TICK_CHECK)
 			return
+
 	currentrun.Cut()
 
+/// For the love of god do not use on live
 /datum/controller/subsystem/weather/proc/weatherDisco()
 	var/count = 100000
 	while(count > 0)
