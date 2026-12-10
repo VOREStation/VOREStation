@@ -40,6 +40,8 @@ SUBSYSTEM_DEF(weather)
 		planets_to_process = SSplanets.planets.Copy()
 
 	while(length(planets_to_process))
+		if (MC_TICK_CHECK)
+			return
 		switch(phase)
 			if(PHASE_PLANET_SELECTION)
 				var/datum/planet/planet = planets_to_process[length(planets_to_process)]
@@ -54,7 +56,6 @@ SUBSYSTEM_DEF(weather)
 			if(PHASE_MOB_SELECTION)
 				if(weather.effect_flags & HAS_PLANET_EFFECT)
 					if(weather.effect_flags & EFFECT_ALL_MOBS)
-
 						if(isnull(loading_all_mobs))
 							loading_all_mobs = GLOB.mob_list.Copy()
 						while(length(loading_all_mobs))
