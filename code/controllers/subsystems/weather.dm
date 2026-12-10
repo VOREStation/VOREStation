@@ -25,6 +25,7 @@ SUBSYSTEM_DEF(weather)
 			if(weather.effect_flags & HAS_PLANET_EFFECT)
 				var/datum/weakref/weather_ref = WEAKREF(weather)
 				var/list/mob_list = list()
+				// Yes, doing these are seperate loops is actually faster, because the typecheck is done internally in byond instead of DM parsing.
 				if(weather.effect_flags & EFFECT_ALL_MOBS)
 					for(var/mob/M as anything in GLOB.mob_list)
 						if(M.is_incorporeal() && !(weather.effect_flags & EFFECT_ALWAYS_HITS))
