@@ -46,7 +46,7 @@
 	var/human_burn = 0
 
 	var/runechat_extra_y_offset = 20
-	var/testvarherekk = -10
+
 	player_msg = "In this form, your health will regenerate as long as you have metal in you."
 
 	can_buckle = TRUE
@@ -172,7 +172,7 @@
 		var/mob/living/carbon/human/H = humanform
 		var/datum/species/protean/S = H.species
 		if(istype(S) && S.blob_appearance == "dragon")
-			offset += -30 * (size_multiplier - 1)
+			offset += -30 * (size_multiplier - 1) // scales with size change tested from 50 - 200
 	return offset
 
 /mob/living/simple_mob/protean_blob/Destroy()
