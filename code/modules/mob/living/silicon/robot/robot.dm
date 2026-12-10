@@ -393,7 +393,6 @@
 		robot_gripper.drop_item_nm(target)
 	if(W in contents)
 		return FALSE //Dropping things from robots break everything.
-
 	return ..()
 
 // CONTINUE CODING HERE
