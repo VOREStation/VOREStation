@@ -970,8 +970,9 @@
 	desc = "An ancient plushie that has grown enlightened to the true nature of reality."
 	icon_state = "plushie_awake"
 	item_state = "plushie_awake"
+	pokephrase = "Ough..."
 
-/obj/item/toy/plush/awakenedplushie/Initialize(mapload)
+/obj/item/toy/plush/awakened/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/edit_complainer)
 
