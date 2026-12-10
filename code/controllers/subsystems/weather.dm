@@ -137,7 +137,7 @@ SUBSYSTEM_DEF(weather)
 			if(PHASE_PROCESSING)
 				while(length(currentrun))
 					if(QDELETED(current_weather))
-						current_run.Cut()
+						currentrun.Cut()
 						planets_to_process.len--
 						current_weather = null
 						phase = PHASE_PLANET_SELECTION
