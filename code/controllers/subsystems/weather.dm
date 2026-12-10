@@ -1,10 +1,11 @@
 #define PHASE_PLANET_SELECTION 0
-#define PHASE_MOB_SELECTION 1
-#define PHASE_LIVING_SELECTION 2
-#define PHASE_HUMAN_SELECTION 3
-#define PHASE_ROBOT_SELECTION 4
-#define PHASE_PRE_PROCESSING 5
-#define PHASE_PROCESSING 6
+#define PHASE_PLANET_EFFECT 1
+#define PHASE_MOB_SELECTION 2
+#define PHASE_LIVING_SELECTION 3
+#define PHASE_HUMAN_SELECTION 4
+#define PHASE_ROBOT_SELECTION 5
+#define PHASE_PRE_PROCESSING 6
+#define PHASE_PROCESSING 7
 
 SUBSYSTEM_DEF(weather)
 	name = "Weather"
@@ -36,6 +37,8 @@ SUBSYSTEM_DEF(weather)
 		planets_to_process = SSplanets.planets.Copy()
 
 	while(length(planets_to_process))
+		if (MC_TICK_CHECK)
+			return
 		switch(phase)
 			if(PHASE_PLANET_SELECTION)
 				var/datum/planet/planet = planets_to_process[length(planets_to_process)]
@@ -43,12 +46,17 @@ SUBSYSTEM_DEF(weather)
 				if(!current_weather)
 					planets_to_process.len--
 					continue
-				phase = PHASE_MOB_SELECTION
+				phase = PHASE_PLANET_EFFECT
 				if(MC_TICK_CHECK)
 					return
 
-			if(PHASE_MOB_SELECTION)
+			if(PHASE_PLANET_EFFECT)
 				if(current_weather.effect_flags & HAS_PLANET_EFFECT)
+					phase = PHASE_MOB_SELECTION
+					continue
+				phase = PHASE_PRE_PROCESSING
+
+			if(PHASE_MOB_SELECTION)
 					if(current_weather.effect_flags & EFFECT_ALL_MOBS)
 						if(isnull(loading_all_mobs))
 							loading_all_mobs = GLOB.mob_list.Copy()
@@ -65,8 +73,6 @@ SUBSYSTEM_DEF(weather)
 							if (MC_TICK_CHECK)
 								return
 					phase = PHASE_LIVING_SELECTION
-				else
-					phase = PHASE_PRE_PROCESSING
 
 			if(PHASE_LIVING_SELECTION)
 				if(current_weather.effect_flags & EFFECT_ONLY_LIVING)
@@ -147,8 +153,6 @@ SUBSYSTEM_DEF(weather)
 				loading_living_mobs = null
 				loading_silicon_mobs = null
 				phase = PHASE_PLANET_SELECTION
-		if (MC_TICK_CHECK)
-			return
 
 /// For the love of god do not use on live
 /datum/controller/subsystem/weather/proc/weatherDisco()
