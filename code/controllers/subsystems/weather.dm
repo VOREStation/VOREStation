@@ -57,22 +57,22 @@ SUBSYSTEM_DEF(weather)
 				phase = PHASE_PRE_PROCESSING
 
 			if(PHASE_MOB_SELECTION)
-					if(current_weather.effect_flags & EFFECT_ALL_MOBS)
-						if(isnull(loading_all_mobs))
-							loading_all_mobs = GLOB.mob_list.Copy()
-						while(length(loading_all_mobs))
-							var/mob/current_mob = loading_all_mobs[length(loading_all_mobs)]
-							loading_all_mobs.len--
-							if(!istype(current_mob))
-								continue
-							if(isobserver(current_mob)) // AI eye is in mob_list
-								continue
-							if(current_mob.is_incorporeal() && !(current_weather.effect_flags & EFFECT_ALWAYS_HITS))
-								continue
-							currentrun += current_mob
-							if(MC_TICK_CHECK)
-								return
-					phase = PHASE_LIVING_SELECTION
+				if(current_weather.effect_flags & EFFECT_ALL_MOBS)
+					if(isnull(loading_all_mobs))
+						loading_all_mobs = GLOB.mob_list.Copy()
+					while(length(loading_all_mobs))
+						var/mob/current_mob = loading_all_mobs[length(loading_all_mobs)]
+						loading_all_mobs.len--
+						if(!istype(current_mob))
+							continue
+						if(isobserver(current_mob)) // AI eye is in mob_list
+							continue
+						if(current_mob.is_incorporeal() && !(current_weather.effect_flags & EFFECT_ALWAYS_HITS))
+							continue
+						currentrun += current_mob
+						if(MC_TICK_CHECK)
+							return
+				phase = PHASE_LIVING_SELECTION
 
 			if(PHASE_LIVING_SELECTION)
 				if(current_weather.effect_flags & EFFECT_ONLY_LIVING)
