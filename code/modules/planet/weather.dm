@@ -74,7 +74,6 @@
 		else
 			advance_forecast()
 	else
-		current_weather.process_effects()
 		current_weather.process_sounds()
 
 
@@ -214,35 +213,10 @@
 	if(indoor_sounds_type)
 		indoor_sounds = new indoor_sounds_type(list(), FALSE, TRUE)
 
-/datum/weather/proc/process_effects()
-	show_message = FALSE	// Need to reset the show_message var, just in case
-	if(effect_message)	// Only bother with the code below if we actually need to display something
-		if(world.time >= last_message + message_delay)
-			last_message = world.time	// Reset the timer
-			show_message = TRUE			// Tell the rest of the process that we need to make a message
-	if(effect_flags & HAS_PLANET_EFFECT)
-		if(effect_flags & EFFECT_ALL_MOBS)
-			for(var/mob/M as anything in GLOB.mob_list)
-				if(M.is_incorporeal() && !(effect_flags & EFFECT_ALWAYS_HITS))
-					continue
-				planet_effect(M)
-		if(effect_flags & EFFECT_ONLY_LIVING)
-			for(var/mob/living/L in GLOB.living_mob_list)
-				if(L.is_incorporeal() && !(effect_flags & EFFECT_ALWAYS_HITS))
-					continue
-				planet_effect(L)
-		if(effect_flags & EFFECT_ONLY_HUMANS)
-			for(var/mob/living/carbon/H as anything in GLOB.human_mob_list)
-				if(H.is_incorporeal() && !(effect_flags & EFFECT_ALWAYS_HITS))
-					continue
-				planet_effect(H)
-		if(effect_flags & EFFECT_ONLY_ROBOTS)
-			for(var/mob/living/silicon/R as anything in GLOB.silicon_mob_list)
-				if(R.is_incorporeal() && !(effect_flags & EFFECT_ALWAYS_HITS))
-					continue
-				planet_effect(R)
-
 /datum/weather/proc/planet_effect(mob/living/L)
+	return
+
+/datum/weather/proc/handle_lightning()
 	return
 
 /datum/weather/proc/process_sounds()
