@@ -7,6 +7,7 @@
 
 /obj/item/storage
 	name = "storage"
+	description_info = "You can use alt-click to open it."
 	icon = 'icons/obj/storage.dmi'
 	item_icons = list(
 		slot_l_hand_str = 'icons/mob/items/lefthand_storage.dmi',
@@ -15,7 +16,7 @@
 	w_class = ITEMSIZE_NORMAL
 	show_messages = 1
 
-	/// List of objects which this item can store (if set, it can't store anything else)
+	/// List of objects which this item can store (if set, it can't store anything else). Becomes linked to a global list after init. See: update_storage_filters()
 	var/list/can_hold
 	/// List of objects which this item can't store (in effect only if can_hold isn't set)
 	var/list/cant_hold
@@ -108,6 +109,8 @@
 		update_icon()
 
 	calibrate_size()
+
+	can_hold = update_storage_filters(src, can_hold)
 
 /obj/item/storage/Destroy()
 	close_all()

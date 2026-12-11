@@ -78,6 +78,7 @@
 	var/list/modkits = list()
 
 	var/recharge_timerid
+	borg_flags = COUNTS_AS_ROBOT_PKA
 
 /obj/item/gun/energy/kinetic_accelerator/consume_next_projectile()
 	if(overheat)
@@ -536,6 +537,7 @@
 /obj/item/borg/upgrade/modkit/minebot_passthrough
 	name = "minebot passthrough"
 	desc = "Causes kinetic accelerator shots to pass through minebots."
+	denied_type = /obj/item/borg/upgrade/modkit/minebot_passthrough
 	cost = 0
 
 //Tendril-unique modules

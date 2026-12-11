@@ -9,7 +9,7 @@
 	w_class = ITEMSIZE_SMALL
 	throw_speed = 2
 	throw_range = 5
-	matter = list(MAT_STEEL = 500)
+	matter = list(MAT_STEEL = MATERIAL_COST(0.25))
 	drop_sound = 'sound/items/drop/accessory.ogg'
 	pickup_sound = 'sound/items/pickup/accessory.ogg'
 	var/elastic
@@ -185,6 +185,8 @@
 	color = "#FFFFFF"
 
 /obj/item/handcuffs/cyborg
+	name = "handcuff replicator"
+	desc = "A set of small robotic arms that handily restrain suspect. Now, integrating a mini fabricator to never run out!"
 	dispenser = 1
 
 /obj/item/handcuffs/cable/tape

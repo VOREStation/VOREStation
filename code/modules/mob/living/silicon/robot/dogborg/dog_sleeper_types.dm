@@ -1,4 +1,5 @@
-/obj/item/dogborg/sleeper/K9 //The K9 portabrig
+//The K9 portabrig
+/obj/item/dogborg/sleeper/K9
 	name = "Brig-Belly"
 	desc = "A mounted portable-brig that holds criminals for processing or 'processing'."
 	icon_state = "sleeperb"
@@ -6,7 +7,8 @@
 	stabilizer = TRUE
 	medsensor = FALSE
 
-/obj/item/dogborg/sleeper/compactor //Janihound gut.
+//Janihound gut
+/obj/item/dogborg/sleeper/compactor
 	name = "Garbage Processor"
 	desc = "A mounted garbage compactor unit with fuel processor, capable of processing any kind of contaminant."
 	icon_state = "compactor"
@@ -17,7 +19,8 @@
 	stabilizer = FALSE
 	medsensor = FALSE
 
-/obj/item/dogborg/sleeper/compactor/analyzer //sci-borg gut.
+//sci-borg gut.
+/obj/item/dogborg/sleeper/compactor/analyzer
 	name = "Digestive Analyzer"
 	desc = "A mounted destructive analyzer unit with fuel processor, for 'deep scientific analysis'."
 	icon_state = "analyzer"
@@ -26,6 +29,7 @@
 	analyzer = TRUE
 	recycles = FALSE
 
+// Engineering Version
 /obj/item/dogborg/sleeper/compactor/decompiler
 	name = "Matter Decompiler"
 	desc = "A mounted matter decompiling unit with fuel processor, for recycling anything and everyone."
@@ -33,6 +37,7 @@
 	max_item_count = 10
 	decompiler = TRUE
 	recycles = TRUE
+
 /*
 /obj/item/dogborg/sleeper/compactor/delivery //Unfinished and unimplemented, still testing.
 	name = "Cargo Belly"
@@ -43,7 +48,8 @@
 	recycles = FALSE
 */
 
-/obj/item/dogborg/sleeper/compactor/supply //Miner borg belly
+//Miner borg belly
+/obj/item/dogborg/sleeper/compactor/supply
 	name = "Supply Storage"
 	desc = "A mounted survival unit with fuel processor, helpful with both deliveries and assisting injured miners."
 	icon_state = "sleeperc"
@@ -58,14 +64,14 @@
 
 	if(isturf(target))
 		if(ore_bag.gather_all(target, user, TRUE))
-			user.visible_message(span_warning("[hound.name]'s [src.name] groans lightly as ore slips inside."), span_notice("Your [src.name] groans lightly as ore slips inside."))
+			user.visible_message(span_warning("[user.name]'s [src.name] groans lightly as ore slips inside."), span_notice("Your [src.name] groans lightly as ore slips inside."))
 			playsound(src, gulpsound, vol = 60, vary = 1, falloff = 0.1, preference = /datum/preference/toggle/eating_noises)
 			return
 	if(istype(target, /obj/item/ore) && !istype(target, /obj/item/ore/slag) && !istype(target, /obj/item/ore/archeology_debris))
 		var/turf_check = isturf(target.loc) //get_turf intentionally not used here due to clicking ore in a backpack or other weirdness.
 		if(turf_check)
 			if(ore_bag.gather_all(target.loc, user, TRUE))
-				user.visible_message(span_warning("[hound.name]'s [src.name] groans lightly as ore slips inside."), span_notice("Your [src.name] groans lightly as ore slips inside."))
+				user.visible_message(span_warning("[user.name]'s [src.name] groans lightly as ore slips inside."), span_notice("Your [src.name] groans lightly as ore slips inside."))
 				playsound(src, gulpsound, vol = 60, vary = 1, falloff = 0.1, preference = /datum/preference/toggle/eating_noises)
 				return
 	. = ..()
@@ -83,24 +89,24 @@
 
 /obj/item/dogborg/sleeper/compactor/generic
 	name = "Internal Cache"
-	desc = "An internal storage of no particularly specific purpose.."
+	desc = "An internal storage of no particularly specific purpose..."
 	icon_state = "sleeperd"
 	max_item_count = 10
 	recycles = FALSE
 
-/obj/item/dogborg/sleeper/compactor/brewer/inject_chem(mob/user, chem)
+/obj/item/dogborg/sleeper/compactor/brewer/inject_chem(mob/living/silicon/robot/user, chem)
 	if(patient && patient.reagents)
 		if((chem in injection_chems) + REAGENT_ID_INAPROVALINE)
-			if(hound.cell.charge < 200) //This is so borgs don't kill themselves with it.
-				to_chat(hound, span_notice("You don't have enough power to synthesize fluids."))
+			if(user.cell.charge < 200) //This is so borgs don't kill themselves with it.
+				to_chat(user, span_notice("You don't have enough power to synthesize fluids."))
 				return
 			else if(patient.reagents.get_reagent_amount(chem) + 10 >= 50) //Preventing people from accidentally killing themselves by trying to inject too many chemicals!
-				to_chat(hound, span_notice("Your stomach is currently too full of fluids to secrete more fluids of this kind."))
+				to_chat(user, span_notice("Your stomach is currently too full of fluids to secrete more fluids of this kind."))
 			else if(patient.reagents.get_reagent_amount(chem) + 10 <= 50) //No overdoses for you
 				patient.reagents.add_reagent(chem, inject_amount)
-				drain(100) //-100 charge per injection
+				drain(user, 100) //-100 charge per injection
 			var/units = round(patient.reagents.get_reagent_amount(chem))
-			to_chat(hound, span_notice("Injecting [units] unit\s into occupant.")) //If they were immersed, the reagents wouldn't leave with them.
+			to_chat(user, span_notice("Injecting [units] unit\s into occupant.")) //If they were immersed, the reagents wouldn't leave with them.
 
 /obj/item/dogborg/sleeper/K9/ert
 	name = "Emergency Storage"
@@ -108,7 +114,8 @@
 	icon_state = "sleeperert"
 	injection_chems = list(REAGENT_ID_INAPROVALINE, REAGENT_ID_TRAMADOL) // short list
 
-/obj/item/dogborg/sleeper/trauma //Trauma borg belly
+//Trauma borg belly
+/obj/item/dogborg/sleeper/trauma
 	name = "Recovery Belly"
 	desc = "A downgraded model of the sleeper belly, intended primarily for post-surgery recovery."
 	icon_state = "sleeper"
@@ -146,7 +153,7 @@
 
 /obj/item/dogborg/sleeper/command //Command borg belly
 	name = "Bluespace Filing Belly"
-	desc = "A mounted bluespace storage unit for carrying paperwork"
+	desc = "A mounted bluespace storage unit for carrying paperwork."
 	icon_state = "sleeperd"
 	injection_chems = null
 	compactor = TRUE

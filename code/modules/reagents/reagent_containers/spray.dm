@@ -7,7 +7,7 @@
 	center_of_mass_x = 16
 	center_of_mass_y = 10
 	flags = OPENCONTAINER|NOBLUDGEON
-	matter = list(MAT_GLASS = 300, MAT_STEEL = 300)
+	matter = list(MAT_GLASS = MATERIAL_COST(0.15), MAT_STEEL = MATERIAL_COST(0.15))
 	slot_flags = SLOT_BELT
 	throwforce = 3
 	w_class = ITEMSIZE_SMALL
@@ -135,7 +135,7 @@
 /obj/item/reagent_containers/spray/pepper/examine(mob/user)
 	. = ..()
 	if(Adjacent(user))
-		. += "The safety is [safety ? "on" : "off"]."
+		. += span_notice("The safety is [safety ? "on" : "off"].")
 
 /obj/item/reagent_containers/spray/pepper/attack_self(mob/user)
 	. = ..(user)

@@ -150,6 +150,10 @@
 	var/mode = 1
 	special_handling = TRUE
 
+// Command borg fountain pen! They must write good :)
+/obj/item/pen/robopen/fountain
+	icon_state = "black_fountain"
+	desc = "A well made and expensive black ink printing attachment with a paper naming mode."
 
 /obj/item/pen/robopen/attack_self(mob/user)
 	. = ..(user)
@@ -568,8 +572,8 @@
 
 /obj/item/inflatable_dispenser/examine(mob/user)
 	. = ..()
-	. += "It has [stored_walls] wall segment\s and [stored_doors] door segment\s stored."
-	. += "It is set to deploy [mode ? "doors" : "walls"]"
+	. += span_notice("It has [stored_walls] wall segment\s and [stored_doors] door segment\s stored.")
+	. += span_notice("It is set to deploy [mode ? "doors" : "walls"].")
 
 /obj/item/inflatable_dispenser/attack_self(mob/user)
 	. = ..(user)

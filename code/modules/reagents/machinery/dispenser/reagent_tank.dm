@@ -90,13 +90,13 @@
 //Water
 /obj/structure/reagent_dispensers/watertank
 	name = "water tank"
-	desc = "A water tank."
+	desc = "A water tank. Life-saving water, now on wheels!"
 	icon_state = "water"
 	amount_per_transfer_from_this = 10
 
 /obj/structure/reagent_dispensers/watertank/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_WATER, 1000)
+	reagents.add_reagent(REAGENT_ID_WATER,rand(980, 1000))
 	AddElement(/datum/element/climbable)
 
 /obj/structure/reagent_dispensers/watertank/high
@@ -116,7 +116,8 @@
 //Fuel
 /obj/structure/reagent_dispensers/fueltank
 	name = "fuel tank"
-	desc = "A fuel tank."
+	desc = "A fuel tank. Filled with flammable fuel suitable for welding tools, or some small engines. Unless someone siphoned it again!"
+	description_antag = "Explosive if filled with fuel. Can be wrenched open to spill fuel over the floor."
 	icon_state = REAGENT_ID_FUEL
 	amount_per_transfer_from_this = 10
 	var/modded = 0
@@ -124,7 +125,7 @@
 
 /obj/structure/reagent_dispensers/fueltank/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_FUEL,1000)
+	reagents.add_reagent(REAGENT_ID_FUEL,rand(980, 1000))
 	AddElement(/datum/element/climbable)
 
 /obj/structure/reagent_dispensers/fueltank/high
@@ -134,18 +135,18 @@
 
 /obj/structure/reagent_dispensers/fueltank/high/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_FUEL,4000)
+	reagents.add_reagent(REAGENT_ID_FUEL, 4000)
 
 //Foam
 /obj/structure/reagent_dispensers/foam
 	name = "foam tank"
-	desc = "A foam tank."
+	desc = "A foam tank. Used for firefighting, not bathing."
 	icon_state = "foam"
 	amount_per_transfer_from_this = 10
 
 /obj/structure/reagent_dispensers/foam/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_FIREFOAM,1000)
+	reagents.add_reagent(REAGENT_ID_FIREFOAM,rand(980, 1000))
 	AddElement(/datum/element/climbable)
 
 //Helium3
@@ -157,7 +158,7 @@
 
 /obj/structure/reagent_dispensers/he3/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_HELIUM3,1000)
+	reagents.add_reagent(REAGENT_ID_HELIUM3, 1000)
 	AddElement(/datum/element/climbable)
 
 /*
@@ -328,10 +329,10 @@
 
 /obj/structure/reagent_dispensers/water_cooler
 	name = "Water-Cooler"
-	desc = "A machine that dispenses water to drink."
-	amount_per_transfer_from_this = 5
+	desc = "A machine that dispenses water to drink. Imagine how many conversations it has heard."
 	icon = 'icons/obj/vending.dmi'
 	icon_state = "water_cooler"
+	amount_per_transfer_from_this = 5
 	possible_transfer_amounts = null
 	anchored = TRUE
 	has_sockets = FALSE
@@ -342,15 +343,16 @@
 /obj/structure/reagent_dispensers/water_cooler/full
 	bottle = 1
 	cupholder = 1
-	cups = 10
+	cups = 90
 
 /obj/structure/reagent_dispensers/water_cooler/Initialize(mapload)
 	. = ..()
 	if(bottle)
-		reagents.add_reagent(REAGENT_ID_WATER,2000)
+		reagents.add_reagent(REAGENT_ID_WATER,rand(1900, 2000))
 	update_icon()
 	AddElement(/datum/element/climbable)
 	AddElement(/datum/element/rotatable)
+	cups = rand(40, 70)
 
 /obj/structure/reagent_dispensers/water_cooler/examine(mob/user)
 	. = ..()
@@ -486,6 +488,26 @@
 	desc = "A beer keg in the form of a nuclear bomb! An absolute blast at parties!"
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "nuclearbomb0"
+
+/obj/structure/reagent_dispensers/beerkeg/irish
+	name = "special irish drink keg"
+	desc = "A keg full of a cocktail drink made from imported irish whiskey."
+
+/obj/structure/reagent_dispensers/beerkeg/irish/Initialize(mapload)
+	. = ..()
+	reagents.remove_any(1000)
+	var/reagent_id = pick(REAGENT_ID_IRISHCOFFEE, REAGENT_ID_IRISHCREAM, REAGENT_ID_IRISHCARBOMB, REAGENT_ID_B52)
+	reagents.add_reagent(reagent_id, 1000)
+
+/obj/structure/reagent_dispensers/beerkeg/pirate
+	name = "vintage rum keg"
+	desc = "A keg of Captain Pete's Spiced Rum from over half a century ago. Old recipe, strong and authentic flavor, y'aaarrrr..."
+	icon_state = "beertankfantasy"
+
+/obj/structure/reagent_dispensers/beerkeg/pirate/Initialize(mapload)
+	. = ..()
+	reagents.remove_any(1000)
+	reagents.add_reagent(REAGENT_ID_RUM, 1000)
 
 //Cooking oil refill tank
 /obj/structure/reagent_dispensers/cookingoil

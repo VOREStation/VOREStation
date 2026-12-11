@@ -59,9 +59,9 @@
 	var/response_help   = "tries to help"	// If clicked on help intent
 	var/response_disarm = "tries to disarm" // If clicked on disarm intent
 	var/response_harm   = "tries to hurt"	// If clicked on harm intent
-	var/list/friends = list()		// Mobs on this list wont get attacked regardless of faction status.
+	var/list/friends				// Mobs on this list wont get attacked regardless of faction status.
 	var/harm_intent_damage = 3		// How much an unarmed harm click does to this mob.
-	var/list/loot_list = list()		// The list of lootable objects to drop, with "/path = prob%" structure
+	var/list/loot_list				// The list of lootable objects to drop, with "/path = prob%" structure
 	var/obj/item/card/id/myid// An ID card if they have one to give them access to stuff.
 	var/organ_names = /datum/decl/mob_organ_names //'False' bodyparts that can be shown as hit by projectiles in place of the default humanoid bodyplan.
 
@@ -164,14 +164,15 @@
 	var/limb_icon_key
 	var/understands_common = TRUE 		//VOREStation Edit - Makes it so that simplemobs can understand galcomm without being able to speak it.
 	var/heal_countdown = 5				//VOREStation Edit - A cooldown ticker for passive healing
-	var/list/myid_access = list() //VOREStation Edit
-	var/ID_provided = FALSE //VOREStation Edit
-	// VOREStation Add: Move/Shoot/Attack delays based on damage
+	var/list/myid_access
 	var/damage_fatigue_mult = 1			// Our multiplier for how heavily mobs are affected by injury. [UPDATE THIS IF THE FORMULA CHANGES]: Formula = injury_level = round(rand(1,3) * damage_fatigue_mult * clamp(((rand(2,5) * (h / getMaxHealth())) - rand(0,2)), 1, 5))
 	var/injury_level = 0 				// What our injury level is. Rather than being the flat damage, this is the amount added to various delays to simulate injuries in a manner as lightweight as possible.
 	var/threshold = 0.6					// When we start slowing down. Configure this setting per-mob. Default is 60%
 	var/injury_enrages = FALSE			// Do injuries enrage (aka strengthen) our mob? If yes, we'll interpret how hurt we are differently.
-	// VOREStation Add End
+
+	// Stasis cage cargo export values
+	var/export_research_value				// Amount of research points gained when this mob is sold from cargo in a stasis cage
+	var/export_research_diminished_max   	// Amount of mobs that can be sold before the value reaches its lowest point
 
 	var/has_recoloured = FALSE
 	var/hunting_cooldown = 0
@@ -191,7 +192,7 @@
 	remove_verb(src, /mob/verb/observe)
 	health = maxHealth
 
-	if(ID_provided) //VOREStation Edit
+	if(LAZYLEN(myid_access))
 		myid = new /obj/item/card/id(src)
 		myid.access = myid_access.Copy()
 
@@ -224,7 +225,7 @@
 		qdel(myid)
 		myid = null
 
-	friends.Cut()
+	LAZYCLEARLIST(friends)
 	languages.Cut()
 	movement_target = null
 
@@ -474,7 +475,3 @@
 		to_chat(src,span_warning("Vore sprite enabled."))
 
 	update_icon()
-
-/// Simple mob slip logic, should be overriden if you want the simple mob to slip under certain conditions
-/mob/living/simple_mob/proc/animal_slip(wet_level, dirtslip)
-	return FALSE

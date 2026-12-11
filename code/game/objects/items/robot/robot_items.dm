@@ -21,6 +21,7 @@
 
 /obj/item/borg/sight/xray
 	name = "\proper x-ray vision"
+	desc = "An X-ray module that allows you to see through walls. Expensive, even in this era."
 	sight_mode = BORGXRAY
 	icon_state = "night"
 	icon = 'icons/inventory/eyes/item.dmi'
@@ -28,6 +29,7 @@
 
 /obj/item/borg/sight/thermal
 	name = "\proper thermal vision"
+	desc = "Thermal sensors, used to sense creatures at range, and behind cover."
 	sight_mode = BORGTHERM
 	icon_state = "thermal"
 	icon = 'icons/inventory/eyes/item.dmi'
@@ -35,18 +37,21 @@
 
 /obj/item/borg/sight/meson
 	name = "\proper meson vision"
+	desc = "Used for seeing walls, floors, and stuff through anything."
 	sight_mode = BORGMESON
 	icon_state = "meson"
 	icon = 'icons/inventory/eyes/item.dmi'
 
 /obj/item/borg/sight/material
 	name = "\proper material scanner vision"
+	desc = "Very confusing glasses."
 	sight_mode = BORGMATERIAL
 	icon_state = "material"
 	icon = 'icons/inventory/eyes/item.dmi'
 
 /obj/item/borg/sight/janitor
 	name = "\proper contaminant detector vision"
+	desc = "A vision augmenting device, this nifty little device helps you find gross things in need to cleaning."
 	sight_mode = BORGJAN
 	icon_state = "janhud"
 	icon = 'icons/inventory/eyes/item.dmi'
@@ -64,6 +69,7 @@
 
 /obj/item/borg/sight/hud/med
 	name = "medical hud"
+	desc = "A heads-up display that scans the people in view and provides accurate data about their health status."
 	icon_state = "healthhud"
 	icon = 'icons/inventory/eyes/item.dmi'
 

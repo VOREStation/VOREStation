@@ -300,6 +300,7 @@ GLOBAL_LIST_INIT(edible_trash, list(/obj/item/broken_device,
 				/obj/item/flashlight,
 				/obj/item/mmi/digital/posibrain,
 				/obj/item/paicard,
+				/obj/item/paiparts,
 				/obj/item/pda,
 				/obj/item/radio/headset,
 				/obj/item/inflatable/torn,
@@ -1185,7 +1186,8 @@ GLOBAL_LIST_INIT(area_or_turf_fail_types, typecacheof(list(
 	/obj/item/stack/hose, \
 	/obj/item/stack/animalhide, \
 	/obj/item/stack/hairlesshide, \
-	/obj/item/stack/wetleather
+	/obj/item/stack/wetleather, \
+	/obj/item/pipe
 
 #define OMNI_GRIPPER \
 	/obj/item

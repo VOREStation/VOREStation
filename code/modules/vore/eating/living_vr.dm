@@ -63,7 +63,6 @@
 		LAZYINITLIST(vore_organs)
 		var/obj/belly/B = new /obj/belly(src)
 		vore_selected = B
-		B.immutable = TRUE
 		B.name = "Stomach"
 		B.desc = "It appears to be rather warm and wet. Makes sense, considering it's inside \the [name]."
 		B.can_taste = TRUE
@@ -287,10 +286,9 @@
 		QDEL_LIST(vore_organs)
 		for(var/entry in P.belly_prefs)
 			list_to_object(entry,src)
-		if(!vore_organs.len)
+		if(!length(vore_organs))
 			var/obj/belly/B = new /obj/belly(src)
 			vore_selected = B
-			B.immutable = TRUE
 			B.name = "Stomach"
 			B.desc = "It appears to be rather warm and wet. Makes sense, considering it's inside \the [name]."
 			B.can_taste = TRUE
@@ -556,6 +554,8 @@
 		//Actual escaping
 		absorbed = FALSE	//Make sure we're not absorbed
 		muffled = FALSE		//Removes Muffling
+		slip_protect = world.time + 25 //Prevent slipping back in immediately.
+		B.owner.slip_protect = world.time + 25 //And the pred, too
 		forceMove(get_turf(src)) //Just move me up to the turf, let's not cascade through bellies, there's been a problem, let's just leave.
 		SetSleeping(0) //Wake up instantly if asleep
 		for(var/mob/living/simple_mob/SA in range(10))
@@ -580,8 +580,7 @@
 	else if(iscapturecrystal(loc))
 		var/obj/item/capture_crystal/crystal = loc
 		crystal.unleash()
-		crystal.bound_mob = null
-		crystal.bound_mob = capture_crystal = 0
+		crystal.mob_was_deleted()
 		clear_fullscreen(ATOM_BELLY_FULLSCREEN)
 		log_and_message_admins("used the OOC escape button to get out of [crystal] owned by [crystal.owner]. [ADMIN_FLW(src)]", src)
 
@@ -837,53 +836,6 @@
 /mob/living/proc/get_digestion_efficiency_modifier()
 	return 1
 
-/mob/living/proc/eat_trash()
-	set name = "Eat Trash"
-	set category = "Abilities.Vore"
-	set desc = "Consume held garbage."
-
-	if(stat || is_paralyzed() || weakened || stunned || world.time < last_special)
-		to_chat(src, span_warning("You can't do that in your current state."))
-		return FALSE
-
-	if(!vore_selected)
-		to_chat(src,span_warning("You either don't have a belly selected, or don't have a belly!"))
-		return FALSE
-
-	var/obj/item/I = get_active_hand()
-	if(!I)
-		to_chat(src, span_warning("You are not holding anything."))
-		return FALSE
-
-	if(!I.check_item_devourability(src))
-		to_chat(src, span_warning("You can not eat this item."))
-		return FALSE
-
-	if(!I.on_trash_eaten(src)) // shows object's rejection message itself
-		return FALSE
-
-	drop_item()
-	vore_selected.nom_atom(I)
-	updateVRPanel()
-	log_admin("VORE: [src] used Eat Trash to swallow [I].")
-	I.after_trash_eaten(src)
-	visible_message(span_vwarning(src.vore_selected.belly_format_string(src.vore_selected.trash_eater_in, I, item=I)))
-	return FALSE
-
-/mob/living/proc/toggle_trash_catching() //Ported from chompstation
-	set name = "Toggle Trash Catching"
-	set category = "Abilities.Vore"
-	set desc = "Toggle Trash Eater throw vore abilities."
-	trash_catching = !trash_catching
-	to_chat(src, span_vwarning("Trash catching [trash_catching ? "enabled" : "disabled"]."))
-
-/mob/living/proc/eat_minerals() //Actual eating abstracted so the user isn't given a prompt due to an argument in this verb.
-	set name = "Eat Minerals"
-	set category = "Abilities.Vore"
-	set desc = "Consume held raw ore, gems and refined minerals. Snack time!"
-
-	handle_eat_minerals()
-
 /mob/living/proc/handle_eat_minerals(obj/item/snack, mob/living/user)
 	var/mob/living/feeder = user ? user : src //Whoever's doing the feeding - us or someone else.
 	var/mob/living/carbon/human/H = src
@@ -1083,6 +1035,15 @@
 		dat += span_red(span_bold("LOOC DISABLED")) + "<br>"
 	dat += span_bold("Devourable:") + " [devourable ? span_green("Enabled") : span_red("Disabled")]<br>"
 	if(devourable)
+		dat += span_bold("Vore Types:") + " "
+		var/index = 0
+		for(var/Vore_pref, flag in GLOB.vore_pref_types)
+			if(vore_pref_type_flags & flag)
+				if(index > 0)
+					dat += ", "
+				dat += span_green(Vore_pref)
+				index++
+		dat += "<br>"
 		dat += span_bold("Healbelly permission:") + " [permit_healbelly ? span_green("Allowed") : span_red("Disallowed")]<br>"
 		dat += span_bold("Digestable:") + " [digestable ? span_green("Enabled") : span_red("Disabled")]<br>"
 		dat += span_bold("Absorption Permission:") + " [absorbable ? span_green("Allowed") : span_red("Disallowed")]<br>"
@@ -1125,6 +1086,7 @@
 	dat += span_bold("Global Vore Privacy is:") + " [eating_privacy_global ? span_green("Subtle") : span_red("Loud")]<br>"
 	dat += span_bold("Current active belly:") + " [vore_selected ? vore_selected.get_belly_name(TRUE) : "None"]<br>"
 	dat += span_bold("Belly rub target:") + " [belly_rub_target ? belly_rub_target : (vore_selected ? vore_selected.get_belly_name(TRUE) : "None")]<br>"
+
 	var/datum/browser/popup = new(user, "[name]mvp", "Vore Prefs: [src]", 300, 700, src)
 	popup.set_content(dat)
 	popup.open()
@@ -1344,6 +1306,7 @@
  */
 /atom/movable/screen/vore_panel
 	name = "vore panel"
+	desc = "Open your vore panel."
 	icon = 'icons/mob/screen/midnight.dmi'
 	icon_state = "vore"
 	screen_loc = ui_smallquad
