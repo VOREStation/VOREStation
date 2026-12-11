@@ -25,3 +25,12 @@
 2026-12-07:
   Kashargul:
   - code_imp: have bootsrap handle python minor version diffs
+2026-12-10:
+  Asher-42:
+  - bugfix: protean radio bug
+  Ignus 'Vam:
+  - qol: makes armor protection much easier to understand.
+  Kashargul:
+  - bugfix: some sunlight issues on TurfChange
+  ReoDaProtovali:
+  - qol: removes case insensitivity on emote input
