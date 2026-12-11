@@ -367,10 +367,6 @@ GLOBAL_DATUM(planet_sif, /datum/planet/sif)
 		if(show_message)
 			to_chat(L, effect_message)
 
-/datum/weather/sif/storm/process_effects()
-	..()
-	handle_lightning()
-
 // This gets called to do lightning periodically.
 // There is a seperate function to do the actual lightning strike, so that badmins can play with it.
 /datum/weather/sif/storm/proc/handle_lightning()
