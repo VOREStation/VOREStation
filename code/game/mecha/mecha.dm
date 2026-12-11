@@ -945,6 +945,8 @@
 	return
 
 /obj/mecha/proc/trample(mob/living/M)
+	if(!CONFIG_GET(flag/allow_mech_trample))
+		return
 	if(!isliving(M))
 		return
 	if(occupant.a_intent != I_HURT)
