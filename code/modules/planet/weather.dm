@@ -213,7 +213,8 @@
 /datum/weather/proc/planet_effect(mob/living/L)
 	return
 
-/datum/weather/proc/handle_lightning()
+/// For unique weather behaviors, such as affecting turfs or lightning strikes. This should ONLY be very short events. Avoid looping through any large lists or expensive operations. This is called directly in the weather subsystem's Fire(), and can greatly impact performance due to a lack of a tick check.
+/datum/weather/proc/handle_weather_events()
 	return
 
 /datum/weather/proc/instant_sound_update()
@@ -224,6 +225,8 @@
 
 /datum/weather/proc/mob_update_sounds(mob/target)
 	// Check if the mob left the z-levels we control. If so, make the sounds stop for them.
+	if(QDELETED(target))
+		return
 	var/turf/T = get_turf(target)
 	if(!istype(T))
 		hear_indoor_sounds(target, FALSE)

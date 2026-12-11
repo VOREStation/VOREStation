@@ -1,7 +1,7 @@
 SUBSYSTEM_DEF(planets)
 	name = "Planets"
 	priority = FIRE_PRIORITY_PLANETS
-	wait = 10 SECONDS
+	wait = 5 SECONDS
 	flags = SS_BACKGROUND
 	runlevels = RUNLEVEL_GAME | RUNLEVEL_POSTGAME
 	dependencies = list(

@@ -57,7 +57,7 @@ SUBSYSTEM_DEF(weather)
 				if(current_weather.effect_flags & HAS_PLANET_EFFECT)
 					phase = PHASE_MOB_SELECTION
 					continue
-				phase = PHASE_PRE_PROCESSING
+				phase = PHASE_SOUND_UPDATE
 
 			if(PHASE_MOB_SELECTION)
 				if(current_weather.effect_flags & EFFECT_ALL_MOBS)
@@ -146,7 +146,7 @@ SUBSYSTEM_DEF(weather)
 					if(world.time >= current_weather.last_message + current_weather.message_delay)
 						current_weather.last_message = world.time	// Reset the timer
 						current_weather.show_message = TRUE			// Tell the rest of the process that we need to make a message
-				current_weather.handle_lightning()
+				current_weather.handle_weather_events()
 				phase = PHASE_PROCESSING
 				if(MC_TICK_CHECK)
 					return
