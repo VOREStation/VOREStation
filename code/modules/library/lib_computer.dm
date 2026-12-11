@@ -231,7 +231,7 @@
 			playsound(src, "sound/machines/printer.ogg", 50, 1)
 			var/newpath = params["hardprint"]
 
-			if(!ispath(newpath) || !is_path_in_list(newpath, typesof(/obj/item/book)))
+			if(!is_path_in_list(text2path(newpath), typesof(/obj/item/book)))
 				return FALSE
 			var/obj/item/book/NewBook = new newpath(get_turf(src))
 			NewBook.name = "Book: [NewBook.name]"
