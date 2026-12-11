@@ -1,9 +1,11 @@
-import { Box, LabeledList, Section, Stack } from 'tgui-core/components';
-
+import { useState } from 'react';
+import { Box, Button, LabeledList, Section, Stack } from 'tgui-core/components';
 import type { sensor } from './types';
 
 export const AtmoControlSensors = (props: { sensors: sensor[] }) => {
   const { sensors } = props;
+
+  const [showMissing, setShowMissing] = useState(true);
 
   if (!sensors) {
     return (
@@ -13,12 +15,27 @@ export const AtmoControlSensors = (props: { sensors: sensor[] }) => {
     );
   } else {
     return (
-      <Section title="Sensors">
-        {sensors.map((sensor) => (
-          <Section title={sensor.long_name} key={sensor.long_name}>
-            <AtmoSensor sensor={sensor} />
-          </Section>
-        ))}
+      <Section
+        title="Sensors"
+        fill
+        scrollable
+        buttons={
+          <Button.Checkbox
+            checked={showMissing}
+            onClick={() => setShowMissing(!showMissing)}
+          >
+            Show Missing
+          </Button.Checkbox>
+        }
+      >
+        {sensors.map(
+          (sensor) =>
+            (sensor.sensor_data || showMissing) && (
+              <Section title={sensor.long_name} key={sensor.long_name}>
+                <AtmoSensor sensor={sensor} />
+              </Section>
+            ),
+        )}
       </Section>
     );
   }
@@ -41,14 +58,18 @@ const AtmoSensor = (props: { sensor: sensor }) => {
     methane,
   } = sensor.sensor_data;
 
+  //We need to not say false and not print a value on our sensors
+  const hasValue = (value?: number | null): value is number =>
+    typeof value === 'number';
+
   const labeledListContents: React.JSX.Element[] = [];
-  if (pressure) {
+  if (hasValue(pressure)) {
     labeledListContents.push(
       <LabeledList.Item label="Pressure">{pressure} kPa</LabeledList.Item>,
     );
   }
 
-  if (temperature) {
+  if (hasValue(temperature)) {
     labeledListContents.push(
       <LabeledList.Item label="Temperature">{temperature} K</LabeledList.Item>,
     );

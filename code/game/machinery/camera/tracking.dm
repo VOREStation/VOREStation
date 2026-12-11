@@ -12,12 +12,10 @@
 	if(src.stat == 2)
 		return
 
-	GLOB.cameranet.process_sort()
-
 	var/list/T = list()
-	for (var/obj/machinery/camera/C in GLOB.cameranet.cameras)
-		var/list/tempnetwork = C.network&src.network
-		if (tempnetwork.len)
+	for (var/obj/machinery/camera/C in SScameras.cameras)
+		var/list/tempnetwork = C.network & src.network
+		if(length(tempnetwork))
 			T[text("[][]", C.c_tag, (C.can_use() ? null : " (Deactivated)"))] = C
 
 	track = new()
@@ -218,7 +216,7 @@
 /mob/living/proc/near_camera()
 	if (!isturf(loc))
 		return 0
-	else if(!GLOB.cameranet.checkVis(src))
+	else if(!SScameras.is_visible_by_cameras(src))
 		return 0
 	return 1
 
@@ -262,7 +260,7 @@
 
 	if(. == TRACKING_NO_COVERAGE)
 		var/turf/T = get_turf(src)
-		if(T && (T.z in using_map.station_levels) && hassensorlevel(src, SUIT_SENSOR_TRACKING))
+		if(T && (T.z in using_map.station_levels) && has_sensor_level(src, SUIT_SENSOR_TRACKING))
 			return TRACKING_POSSIBLE
 
 /mob/living/proc/tracking_initiated()

@@ -305,7 +305,7 @@
 				importPanel = new(ui.user)
 
 			if(!importPanel)
-				to_chat(ui.user,span_notice("Import panel undefined: [importPanel]"))
+				to_chat(ui.user, span_notice("Import panel undefined: [importPanel]"))
 				return FALSE
 
 			importPanel.open_import_panel(ui.user)
@@ -360,7 +360,7 @@
 			if(!host.apply_vore_prefs())
 				tgui_alert_async(ui.user, "ERROR: " + STATION_PREF_NAME + "-specific preferences failed to apply!","Error")
 			else
-				to_chat(ui.user,span_notice(STATION_PREF_NAME + "-specific preferences applied from active slot!"))
+				to_chat(ui.user, span_notice(STATION_PREF_NAME + "-specific preferences applied from active slot!"))
 				unsaved_changes = FALSE
 			return TRUE
 		if("loadprefsfromslot")
@@ -370,7 +370,7 @@
 			if(!host.load_vore_prefs_from_slot())
 				tgui_alert_async(ui.user, "ERROR: Vore-specific preferences failed to apply!","Error")
 			else
-				to_chat(ui.user,span_notice("Vore-specific preferences applied from active slot!"))
+				to_chat(ui.user, span_notice("Vore-specific preferences applied from active slot!"))
 				unsaved_changes = TRUE
 			return TRUE
 		//"Belly HTML Export Earlyport"
@@ -383,7 +383,7 @@
 				exportPanel = new(ui.user)
 
 			if(!exportPanel)
-				to_chat(ui.user,span_notice("Export panel undefined: [exportPanel]"))
+				to_chat(ui.user, span_notice("Export panel undefined: [exportPanel]"))
 				return FALSE
 
 			exportPanel.open_export_panel(ui.user)
@@ -748,6 +748,15 @@
 				host.client.prefs_vr.no_latejoin_prey_warning_persists = host.no_latejoin_prey_warning_persists
 			unsaved_changes = TRUE
 			return TRUE
+		if("toggle_vore_pref_types")
+			var/toggle_pref_flag = params["val"]
+			if(!(toggle_pref_flag in GLOB.vore_pref_types))
+				return FALSE
+			host.vore_pref_type_flags ^= GLOB.vore_pref_types[toggle_pref_flag]
+			if(host.client.prefs_vr)
+				host.client.prefs_vr.vore_pref_type_flags = host.vore_pref_type_flags
+			unsaved_changes = TRUE
+			return TRUE
 		//Soulcatcher prefs
 		if("toggle_soulcatcher_allow_capture")
 			host.soulcatcher_pref_flags ^= SOULCATCHER_ALLOW_CAPTURE
@@ -979,40 +988,40 @@
 				to_chat(user, span_warning("You can't do that in your state!"))
 				return TRUE
 
-			to_chat(user,span_vnotice("[span_green("You begin to push [M] to freedom!")]"))
+			to_chat(user, span_vnotice("[span_green("You begin to push [M] to freedom!")]"))
 			to_chat(M,span_vnotice("[host] begins to push you to freedom!"))
-			to_chat(OB.owner,span_vwarning("Someone is trying to escape from inside you!"))
+			to_chat(OB.owner, span_vwarning("Someone is trying to escape from inside you!"))
 			sleep(50)
 			if(prob(33))
 				OB.release_specific_contents(M)
-				to_chat(user,span_vnotice("[span_green("You manage to help [M] to safety!")]"))
+				to_chat(user, span_vnotice("[span_green("You manage to help [M] to safety!")]"))
 				to_chat(M, span_vnotice("[span_green("[host] pushes you free!")]"))
-				to_chat(OB.owner,span_valert("[M] forces free of the confines of your body!"))
+				to_chat(OB.owner, span_valert("[M] forces free of the confines of your body!"))
 			else
-				to_chat(user,span_valert("[M] slips back down inside despite your efforts."))
+				to_chat(user, span_valert("[M] slips back down inside despite your efforts."))
 				to_chat(M,span_valert("Even with [host]'s help, you slip back inside again."))
-				to_chat(OB.owner,span_vnotice("[span_green("Your body efficiently shoves [M] back where they belong.")]"))
+				to_chat(OB.owner, span_vnotice("[span_green("Your body efficiently shoves [M] back where they belong.")]"))
 			return TRUE
 
 		if("Devour") //Eat the inside mob
 			if(host.absorbed || host.stat)
-				to_chat(user,span_warning("You can't do that in your state!"))
+				to_chat(user, span_warning("You can't do that in your state!"))
 				return TRUE
 
 			if(!host.vore_selected)
-				to_chat(user,span_warning("Pick a belly on yourself first!"))
+				to_chat(user, span_warning("Pick a belly on yourself first!"))
 				return TRUE
 
 			var/obj/belly/TB = host.vore_selected
-			to_chat(user,span_vwarning("You begin to [lowertext(TB.vore_verb)] [M] into your [lowertext(TB.name)]!"))
+			to_chat(user, span_vwarning("You begin to [lowertext(TB.vore_verb)] [M] into your [lowertext(TB.name)]!"))
 			to_chat(M,span_vwarning("[host] begins to [lowertext(TB.vore_verb)] you into their [lowertext(TB.name)]!"))
-			to_chat(OB.owner,span_vwarning("Someone inside you is eating someone else!"))
+			to_chat(OB.owner, span_vwarning("Someone inside you is eating someone else!"))
 
 			sleep(TB.nonhuman_prey_swallow_time) //Can't do after, in a stomach, weird things abound.
 			if((host in OB) && (M in OB)) //Make sure they're still here.
-				to_chat(user,span_vwarning("You manage to [lowertext(TB.vore_verb)] [M] into your [lowertext(TB.name)]!"))
+				to_chat(user, span_vwarning("You manage to [lowertext(TB.vore_verb)] [M] into your [lowertext(TB.name)]!"))
 				to_chat(M,span_vwarning("[host] manages to [lowertext(TB.vore_verb)] you into their [lowertext(TB.name)]!"))
-				to_chat(OB.owner,span_vwarning("Someone inside you has eaten someone else!"))
+				to_chat(OB.owner, span_vwarning("Someone inside you has eaten someone else!"))
 				if(M.absorbed)
 					M.absorbed = FALSE
 					OB.handle_absorb_langs(M, OB.owner)
@@ -1027,7 +1036,7 @@
 		switch(intent)
 			if("eject_all")
 				if(host.stat)
-					to_chat(user,span_warning("You can't do that in your state!"))
+					to_chat(user, span_warning("You can't do that in your state!"))
 					return TRUE
 
 				host.vore_selected.release_all_contents()
@@ -1035,7 +1044,7 @@
 
 			if("move_all")
 				if(host.stat)
-					to_chat(user,span_warning("You can't do that in your state!"))
+					to_chat(user, span_warning("You can't do that in your state!"))
 					return TRUE
 
 				var/obj/belly/choice = locate(params["val"])
@@ -1058,6 +1067,8 @@
 	if(ishuman(target))
 		available_options += "Transform"
 		available_options += "Health Check"
+	if(isrobot(host))
+		available_options += "Move (Sleeper)"
 	// Add Reforming
 	if(isobserver(target) || istype(target,/obj/item/mmi))
 		available_options += "Reform"
@@ -1074,7 +1085,7 @@
 	switch(intent)
 		if("Examine")
 			var/list/results = target.examine(host)
-			if(!results || !results.len)
+			if(!length(results))
 				results = list("You were unable to examine that. Tell a developer!")
 			to_chat(user, jointext(results, "<br>"))
 			if(isliving(target))
@@ -1084,8 +1095,8 @@
 
 		if("Eject")
 			if(host.stat)
-				to_chat(user,span_warning("You can't do that in your state!"))
-				return TRUE
+				to_chat(user, span_warning("You can't do that in your state!"))
+				return FALSE
 
 			host.vore_selected.release_specific_contents(target)
 			return TRUE
@@ -1093,7 +1104,7 @@
 		if("Launch")
 			if(host.stat)
 				to_chat(user, span_warning("You can't do that in your state!"))
-				return TRUE
+				return FALSE
 
 			host.vore_selected.release_specific_contents(target)
 			target.throw_at(get_edge_target_turf(host, host.dir), 3, 1, host)
@@ -1102,22 +1113,36 @@
 
 		if("Move")
 			if(host.stat)
-				to_chat(user,span_warning("You can't do that in your state!"))
-				return TRUE
+				to_chat(user, span_warning("You can't do that in your state!"))
+				return FALSE
 			var/obj/belly/choice = locate(params["targetBelly"])
 			if(!(choice in host.vore_organs))
 				choice = tgui_input_list(user, "Move [target] where?","Select Belly", host.vore_organs)
 			if(!choice || !(target in host.vore_selected))
-				return TRUE
+				return FALSE
 			to_chat(target,span_vwarning("You're squished from [host]'s [lowertext(host.vore_selected.name)] to their [lowertext(choice.name)]!"))
 			// Send the transfer message to indirect targets as well. Slightly different message because why not.
 			to_chat(host.vore_selected.get_belly_surrounding(target.contents),span_warning("You're squished along with [target] from [host]'s [lowertext(host.vore_selected)] to their [lowertext(choice.name)]!"))
-			host.vore_selected.transfer_contents(target, choice)
+			return host.vore_selected.transfer_contents(target, choice)
+
+		if("Move (Sleeper)")
+			if(!isrobot(host))
+				to_chat(user, span_warning("Only robots can use this!"))
+				return FALSE
+			if(host.stat)
+				to_chat(user, span_warning("You can't do that in your state!"))
+				return FALSE
+			var/mob/living/silicon/robot/host_robot = host
+			var/obj/item/dogborg/sleeper/robot_sleeper = locate() in host_robot.module?.modules
+			if(!robot_sleeper)
+				to_chat(user, span_warning("Your sleeper has been removed!"))
+				return FALSE
+			return host.vore_selected.transfer_to_sleeper(target, robot_sleeper)
 
 		if("Transfer")
 			if(host.stat)
-				to_chat(user,span_warning("You can't do that in your state!"))
-				return TRUE
+				to_chat(user, span_warning("You can't do that in your state!"))
+				return FALSE
 
 			var/mob/living/belly_owner = host
 
@@ -1128,26 +1153,26 @@
 						viable_candidates += candidate
 			if(!viable_candidates.len)
 				to_chat(user, span_notice("There are no viable candidates around you!"))
-				return TRUE
+				return FALSE
 			belly_owner = tgui_input_list(user, "Who do you want to receive the target?", "Select Predator", viable_candidates)
 
 			if(!belly_owner || !(belly_owner in range(1, host)))
-				return TRUE
+				return FALSE
 
 			var/obj/belly/choice = tgui_input_list(user, "Move [target] where?","Select Belly", belly_owner.vore_organs)
 			if(!choice || !(target in host.vore_selected) || !belly_owner || !(belly_owner in range(1, host)))
-				return TRUE
+				return FALSE
 
 			if(belly_owner != host)
 				to_chat(user, span_vnotice("Transfer offer sent. Await their response."))
 				var/accepted = tgui_alert(belly_owner, "[host] is trying to transfer [target] from their [lowertext(host.vore_selected.name)] into your [lowertext(choice.name)]. Do you accept?", "Feeding Offer", list("Yes", "No"))
 				if(accepted != "Yes")
 					to_chat(user, span_vwarning("[belly_owner] refused the transfer!!"))
-					return TRUE
+					return FALSE
 				if(!belly_owner || !(belly_owner in range(1, host)))
-					return TRUE
+					return FALSE
 				to_chat(target,span_vwarning("You're squished from [host]'s [lowertext(host.vore_selected.name)] to [belly_owner]'s [lowertext(choice.name)]!"))
-				to_chat(belly_owner,span_vwarning("[target] is squished from [host]'s [lowertext(host.vore_selected.name)] to your [lowertext(choice.name)]!"))
+				to_chat(belly_owner, span_vwarning("[target] is squished from [host]'s [lowertext(host.vore_selected.name)] to your [lowertext(choice.name)]!"))
 				host.vore_selected.transfer_contents(target, choice)
 			else
 				to_chat(target,span_vwarning("You're squished from [host]'s [lowertext(host.vore_selected.name)] to their [lowertext(choice.name)]!"))
@@ -1156,15 +1181,15 @@
 
 		if("Transform")
 			if(host.stat)
-				to_chat(user,span_warning("You can't do that in your state!"))
-				return TRUE
+				to_chat(user, span_warning("You can't do that in your state!"))
+				return FALSE
 
 			var/mob/living/carbon/human/H = target
 			if(!istype(H))
 				return FALSE
 
 			if(!H.allow_spontaneous_tf)
-				to_chat(user,span_warning("Your target can't be transformed!"))
+				to_chat(user, span_warning("Your target can't be transformed!"))
 				return FALSE
 
 			var/datum/tgui_module/appearance_changer/vore/V = new(host, H)
@@ -1174,23 +1199,23 @@
 		// Add Reforming
 		if("Reform")
 			if(host.stat)
-				to_chat(user,span_warning("You can't do that in your state!"))
-				return TRUE
+				to_chat(user, span_warning("You can't do that in your state!"))
+				return FALSE
 
 			if(isobserver(target))
 				var/mob/observer/T = target
 				if(!ismob(T.body_backup) || GLOB.prevent_respawns.Find(T.mind.name) || ispAI(T.body_backup))
-					to_chat(user,span_warning("They don't seem to be reformable!"))
-					return TRUE
+					to_chat(user, span_warning("They don't seem to be reformable!"))
+					return FALSE
 
 				var/accepted = tgui_alert(T, "[host] is trying to reform your body! Would you like to get reformed inside [host]'s [lowertext(host.vore_selected.name)]?", "Reforming Attempt", list("Yes", "No"))
 				if(accepted != "Yes")
-					to_chat(user,span_warning("[T] refused to be reformed!"))
-					return TRUE
+					to_chat(user, span_warning("[T] refused to be reformed!"))
+					return FALSE
 				if(!isbelly(T.loc))
-					to_chat(user,span_warning("[T] is no longer inside to be reformed!"))
+					to_chat(user, span_warning("[T] is no longer inside to be reformed!"))
 					to_chat(T,span_warning("You can't be reformed outside of a belly!"))
-					return TRUE
+					return FALSE
 
 				if(isliving(T.body_backup))
 					var/mob/living/body_backup = T.body_backup
@@ -1269,12 +1294,12 @@
 			else if(istype(target,/obj/item/mmi)) // A good bit of repeated code, sure, but... cleanest way to do this.
 				var/obj/item/mmi/MMI = target
 				if(!ismob(MMI.body_backup) || !MMI.brainmob.mind || GLOB.prevent_respawns.Find(MMI.brainmob.mind.name))
-					to_chat(user,span_warning("They don't seem to be reformable!"))
-					return TRUE
+					to_chat(user, span_warning("They don't seem to be reformable!"))
+					return FALSE
 				var/accepted = tgui_alert(MMI.brainmob, "[host] is trying to reform your body! Would you like to get reformed inside [host]'s [lowertext(host.vore_selected.name)]?", "Reforming Attempt", list("Yes", "No"))
 				if(accepted != "Yes")
-					to_chat(user,span_warning("[MMI] refused to be reformed!"))
-					return TRUE
+					to_chat(user, span_warning("[MMI] refused to be reformed!"))
+					return FALSE
 
 				if(isliving(MMI.body_backup))
 					var/mob/living/body_backup = MMI.body_backup

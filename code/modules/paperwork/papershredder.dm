@@ -30,10 +30,11 @@
 	default_apply_parts()
 	update_icon()
 	AddElement(/datum/element/climbable)
+	paperamount = rand(0, 10)
 
 /obj/machinery/papershredder/examine(mob/user as mob)
 	. = ..()
-	. += "A little amber screen shows there's [paperamount] sheets worth of paper in the bin."
+	. += span_notice("A little amber screen shows there's [paperamount] sheets worth of paper in the bin.")
 
 /obj/machinery/papershredder/attackby(obj/item/W, mob/user)
 

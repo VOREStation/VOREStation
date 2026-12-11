@@ -16,7 +16,7 @@ SUBSYSTEM_DEF(lighting)
 	var/list/z_to_pshandler = list()
 
 /datum/controller/subsystem/lighting/stat_entry(msg)
-	msg = "L:[length(sources_queue)]|C:[length(corners_queue)]|O:[length(objects_queue)]"
+	msg = "L: [length(sources_queue)] | C: [length(corners_queue)] | O: [length(objects_queue)] | S: [length(sunlight_queue_active)]"
 	return ..()
 
 

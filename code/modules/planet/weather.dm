@@ -51,10 +51,10 @@
 	next_weather_shift = world.time + rand(current_weather.timer_low_bound, current_weather.timer_high_bound) MINUTES
 	if(new_weather != old_weather)
 		if(istype(old_weather)) // At roundstart this is null.
-			old_weather.process_sounds() // Ensure that people who should hear the ending sound will hear it.
+			old_weather.instant_sound_update() // Ensure that people who should hear the ending sound will hear it.
 			old_weather.stop_sounds()
 
-		current_weather.process_sounds() // Same story, make sure the starting sound is heard.
+		current_weather.instant_sound_update() // Same story, make sure the starting sound is heard.
 		current_weather.start_sounds()
 		show_transition_message()
 
@@ -73,10 +73,6 @@
 			initialize_weather()
 		else
 			advance_forecast()
-	else
-		current_weather.process_effects()
-		current_weather.process_sounds()
-
 
 // Should only have to be called once.
 /datum/weather_holder/proc/initialize_weather()
@@ -214,64 +210,37 @@
 	if(indoor_sounds_type)
 		indoor_sounds = new indoor_sounds_type(list(), FALSE, TRUE)
 
-/datum/weather/proc/process_effects()
-	show_message = FALSE	// Need to reset the show_message var, just in case
-	if(effect_message)	// Only bother with the code below if we actually need to display something
-		if(world.time >= last_message + message_delay)
-			last_message = world.time	// Reset the timer
-			show_message = TRUE			// Tell the rest of the process that we need to make a message
-	if(effect_flags & HAS_PLANET_EFFECT)
-		if(effect_flags & EFFECT_ALL_MOBS)
-			for(var/mob/M as anything in GLOB.mob_list)
-				if(M.is_incorporeal() && !(effect_flags & EFFECT_ALWAYS_HITS))
-					continue
-				planet_effect(M)
-		if(effect_flags & EFFECT_ONLY_LIVING)
-			for(var/mob/living/L as anything in GLOB.living_mob_list)
-				if(L.is_incorporeal() && !(effect_flags & EFFECT_ALWAYS_HITS))
-					continue
-				planet_effect(L)
-		if(effect_flags & EFFECT_ONLY_HUMANS)
-			for(var/mob/living/carbon/H as anything in GLOB.human_mob_list)
-				if(H.is_incorporeal() && !(effect_flags & EFFECT_ALWAYS_HITS))
-					continue
-				planet_effect(H)
-		if(effect_flags & EFFECT_ONLY_ROBOTS)
-			for(var/mob/living/silicon/R as anything in GLOB.silicon_mob_list)
-				if(R.is_incorporeal() && !(effect_flags & EFFECT_ALWAYS_HITS))
-					continue
-				planet_effect(R)
-
 /datum/weather/proc/planet_effect(mob/living/L)
 	return
 
-/datum/weather/proc/process_sounds()
+/datum/weather/proc/handle_lightning()
+	return
+
+/datum/weather/proc/instant_sound_update()
 	if(!outdoor_sounds && !indoor_sounds) // No point bothering if we have no sounds.
 		return
+	for(var/mob/M as anything in GLOB.player_list.Copy())
+		mob_update_sounds(M)
 
-	for(var/z_level in 1 to world.maxz)
-		for(var/mob/M as anything in GLOB.players_by_zlevel[z_level])
-
-			// Check if the mob left the z-levels we control. If so, make the sounds stop for them.
-			if(!(z_level in holder.our_planet.expected_z_levels))
-				hear_indoor_sounds(M, FALSE)
-				hear_outdoor_sounds(M, FALSE)
-				continue
-
-			// Otherwise they should hear some sounds, depending on if they're inside or not.
-			var/turf/T = get_turf(M)
-			if(istype(T))
-				if(T.is_outdoors()) // Mob is currently outdoors.
-					hear_outdoor_sounds(M, TRUE)
-					hear_indoor_sounds(M, FALSE)
-
-				else // Mob is currently indoors.
-					hear_outdoor_sounds(M, FALSE)
-					hear_indoor_sounds(M, TRUE)
-
-			else
-				hear_indoor_sounds(M, FALSE)
-				hear_outdoor_sounds(M, FALSE)
+/datum/weather/proc/mob_update_sounds(mob/target)
+	// Check if the mob left the z-levels we control. If so, make the sounds stop for them.
+	var/turf/T = get_turf(target)
+	if(!istype(T))
+		hear_indoor_sounds(target, FALSE)
+		hear_outdoor_sounds(target, FALSE)
+		return
+	if(!(T.z in holder.our_planet.expected_z_levels))
+		hear_indoor_sounds(target, FALSE)
+		hear_outdoor_sounds(target, FALSE)
+		return
+	// Otherwise they should hear some sounds, depending on if they're inside or not.
+	if(T.is_outdoors()) // Mob is currently outdoors.
+		hear_outdoor_sounds(target, TRUE)
+		hear_indoor_sounds(target, FALSE)
+		return
+	// Mob is currently indoors.
+	hear_outdoor_sounds(target, FALSE)
+	hear_indoor_sounds(target, TRUE)
 
 /datum/weather/proc/start_sounds()
 	if(outdoor_sounds)

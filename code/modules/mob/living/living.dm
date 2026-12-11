@@ -751,11 +751,11 @@
 
 	// shut down ongoing problems
 	radiation = 0
-	nutrition = 400
+	if(nutrition < 400)
+		nutrition = 400
 	bodytemperature = T20C
 	sdisabilities = 0
 	disabilities = 0
-	resting = FALSE
 
 	if(viruses)
 		viruses.Cut()
@@ -777,6 +777,8 @@
 		GLOB.living_mob_list += src
 		tod = null
 		timeofdeath = 0
+		// Arise!
+		GLOB.cultnet.updateVisibility(src, 0)
 
 	// restore us to conciousness
 	set_stat(CONSCIOUS)
@@ -856,7 +858,7 @@
 
 /mob/living/proc/resist_buckle()
 	if(buckled)
-		if(istype(buckled, /obj/vehicle))
+		if(isvehicle(buckled))
 			var/obj/vehicle/vehicle = buckled
 			vehicle.unload()
 		else
@@ -1087,7 +1089,7 @@
 		lying = FALSE
 		canmove = TRUE
 	else
-		if(istype(buckled, /obj/vehicle))
+		if(isvehicle(buckled))
 			var/obj/vehicle/V = buckled
 			if(is_physically_disabled())
 				lying = FALSE
