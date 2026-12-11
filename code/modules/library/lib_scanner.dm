@@ -19,6 +19,8 @@
 		O.forceMove(src)
 		cache = O
 		visible_message(span_notice("\The [O] was inserted into \the [src]."))
+		return
+	. = ..()
 
 /obj/machinery/libraryscanner/attack_hand(mob/user)
 	if(cache) // Prevent stacking books in here

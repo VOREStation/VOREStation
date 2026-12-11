@@ -64,18 +64,18 @@
 /obj/machinery/librarypubliccomp/tgui_act(action, list/params, datum/tgui/ui)
 	if(..())
 		return TRUE
+
 	switch(action)
 		if("switchscreen")
 			playsound(src, "keyboard", 40)
 			screenstate = params["switchscreen"]
 			if(screenstate == SCREEN_PUBLICARCHIVE || screenstate == SCREEN_PUBLICONLINE)
 				update_tgui_static_data(ui.user)
-			. = TRUE
+			return TRUE
 
 		if("inv_page")
 			playsound(src, "keyboard", 40)
-	if(.)
-		SStgui.update_uis(src)
+			return TRUE
 
 /obj/machinery/librarypubliccomp/attack_hand(mob/user as mob)
 	add_fingerprint(user)

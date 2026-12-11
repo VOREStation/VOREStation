@@ -110,6 +110,7 @@
 /obj/machinery/librarycomp/tgui_act(action, list/params, datum/tgui/ui)
 	if(..())
 		return TRUE
+
 	switch(action)
 		if("switchscreen")
 			playsound(src, "keyboard", 40)
@@ -131,29 +132,29 @@
 				if(!emagged)
 					screenstate = SCREEN_INVENTORY
 					update_tgui_static_data(ui.user)
-			. = TRUE
+			return TRUE
 
 		if("increasetime")
 			playsound(src, "keyboard", 40)
 			checkoutperiod += 1
-			. = TRUE
+			return TRUE
 
 		if("decreasetime")
 			playsound(src, "keyboard", 40)
 			checkoutperiod -= 1
 			if(checkoutperiod < 5)
 				checkoutperiod = 5
-			. = TRUE
+			return TRUE
 
 		if("editbook")
 			playsound(src, "keyboard", 40)
 			buffer_book = tgui_input_text(ui.user, "Enter the book's title:")
-			. = TRUE
+			return TRUE
 
 		if("editmob")
 			playsound(src, "keyboard", 40)
 			buffer_mob = tgui_input_text(ui.user, "Enter the recipient's name:", null, null, MAX_NAME_LEN)
-			. = TRUE
+			return TRUE
 
 		if("checkout")
 			playsound(src, "keyboard", 40)
@@ -164,43 +165,44 @@
 			b.duedate = world.time + (checkoutperiod * 600)
 			checkouts.Add(b)
 			screenstate = SCREEN_CHECKOUT
-			. = TRUE
+			return TRUE
 
 		if("checkin")
 			playsound(src, "keyboard", 40)
 			var/datum/borrowbook/b = locate(params["checkin"]) in checkouts
 			checkouts.Remove(b)
-			. = TRUE
+			return TRUE
 
 		if("delbook")
 			playsound(src, "keyboard", 40)
 			var/obj/item/book/b = locate(params["delbook"]) in inventory
 			inventory.Remove(b)
-			. = TRUE
+			return TRUE
 
 		if("quickcheck")
 			playsound(src, "keyboard", 40)
 			var/obj/item/book/b = locate(params["delbook"]) in inventory
 			buffer_book = sanitize(b.title)
 			screenstate = SCREEN_CHECKING
-			. = TRUE
+			return TRUE
 
 		if("inv_page")
 			playsound(src, "keyboard", 40)
+			return TRUE
 
 		if("setauthor")
 			playsound(src, "keyboard", 40)
 			var/newauthor = tgui_input_text(ui.user, "Enter the author's name: ")
 			if(newauthor)
 				scanner.cache.author = newauthor
-			. = TRUE
+			return TRUE
 
 		if("setcategory")
 			playsound(src, "keyboard", 40)
 			var/newcategory = tgui_input_list(ui.user, "Choose a category: ", "Category", list("Fiction", "Non-Fiction", "Adult", "Reference", "Religion"))
 			if(newcategory)
 				scanner.cache.libcategory = newcategory
-			. = TRUE
+			return TRUE
 
 		if("upload")
 			if(scanner)
@@ -223,15 +225,18 @@
 									tgui_alert_async(ui.user, "Upload failed to parse \"[scanner.cache.name]\" by \"[scanner.cache.author]\".")
 								if(LIBRARY_UPLOAD_STATUS_TIMEOUT)
 									tgui_alert_async(ui.user, "Please wait, still processing.")
-			. = TRUE
+			return TRUE
 
 		if("hardprint")
 			playsound(src, "sound/machines/printer.ogg", 50, 1)
 			var/newpath = params["hardprint"]
+
+			if(!ispath(newpath) || !is_path_in_list(newpath, typesof(/obj/item/book)))
+				return FALSE
 			var/obj/item/book/NewBook = new newpath(get_turf(src))
 			NewBook.name = "Book: [NewBook.name]"
 			NewBook.unique = TRUE
-			. = TRUE
+			return TRUE
 
 		if("import_external")
 			playsound(src, "sound/machines/printer.ogg", 50, 1)
@@ -242,7 +247,7 @@
 				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
 				if(isnull(SSBooks.get_stored_book(get_id,get_turf(src))))
 					tgui_alert_async(ui.user, "This book's data is invalid, please try another from the catalogue.")
-			. = TRUE
+			return TRUE
 
 		if("delete_external")
 			playsound(src, "keyboard", 40)
@@ -252,7 +257,7 @@
 				var/get_id = params["delete_external"]
 				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
 				SSBooks.delete_stored_book(get_id)
-			. = TRUE
+			return TRUE
 
 		if("restore_external")
 			playsound(src, "keyboard", 40)
@@ -262,7 +267,7 @@
 				var/get_id = params["restore_external"]
 				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
 				SSBooks.restore_stored_book(get_id)
-			. = TRUE
+			return TRUE
 
 		if("protect_external")
 			if(check_rights_for(ui.user.client, (R_ADMIN|R_MOD)))
@@ -273,7 +278,7 @@
 					var/get_id = params["protect_external"]
 					var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
 					SSBooks.protect_stored_book(get_id)
-			. = TRUE
+			return TRUE
 
 		if("arcane_checkout")
 			playsound(src, "keyboard", 40)
@@ -282,9 +287,7 @@
 			ui.user.visible_message(span_infoplain(span_bold("\The [ui.user]") + " stares at the blank screen for a few moments, [ui.user.p_their()] expression frozen in fear. When [ui.user.p_they()] finally awaken from it, [ui.user.p_they()] look a lot older."), 2)
 			screenstate = SCREEN_HOME
 			emagged = FALSE // used up
-			. = TRUE
-	if(.)
-		SStgui.update_uis(src)
+			return TRUE
 
 /obj/machinery/librarycomp/attack_hand(mob/user)
 	add_fingerprint(user)
