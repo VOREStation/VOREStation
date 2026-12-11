@@ -213,7 +213,7 @@
 /datum/weather/proc/planet_effect(mob/living/L)
 	return
 
-/// For unique weather behaviors, such as affecting turfs or lightning strikes. This should ONLY be very short events. Avoid looping through any large lists or expensive operations. Unless you tick-check it yourself somehow. This is called directly in the weather subsystem's Fire().
+/// For unique weather behaviors, such as affecting turfs or lightning strikes. This should ONLY be very short events. Avoid looping through any large lists or expensive operations. This is called directly in the weather subsystem's Fire(), and can greatly impact performance due to a lack of a tick check.
 /datum/weather/proc/handle_weather_events()
 	return
 
