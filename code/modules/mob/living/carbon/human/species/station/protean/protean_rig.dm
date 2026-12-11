@@ -478,10 +478,9 @@
 	. = ..()
 	if(myprotean && isprotblob(myprotean))
 		var/mob/living/simple_mob/protean_blob/P = myprotean
-		spawn(0)
-			// Only when the rig is now sitting on a turf with the protean still inside so we dont have cam bug, perspective reset didnt work for this.
-			if(P && P.client && P.loc == src && isturf(loc))
-				P.AddComponent(/datum/component/remote_view) // puts cam back on protean so it doesnt follow host
+		// Only when the rig is now sitting on a turf with the protean still inside so we dont have cam bug, perspective reset didnt work for this.
+		if(P && P.client && P.loc == src && isturf(loc))
+			P.reset_perspective()
 
 /obj/item/rig/protean/pickup(mob/user)
 	. = ..()

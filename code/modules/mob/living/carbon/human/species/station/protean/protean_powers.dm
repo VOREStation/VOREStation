@@ -348,7 +348,7 @@
 							to_chat(P, span_vwarning("You can't assimilate your current host."))
 					P.forceMove(get_turf(S.OurRig))
 					if(P.client) //fixes first camera bug
-						P.AddComponent(/datum/component/remote_view)
+						P.reset_perspective()
 					S.OurRig.forceMove(src)
 					S.OurRig.myprotean = src
 					src.equip_to_slot_if_possible(S.OurRig, slot_back)
