@@ -1,5 +1,0 @@
-author: "Will, Kash"
-delete-after: True
-changes:
-  - code_imp: "Greatly optimizes weather effects by handling them in a subsystem"
-  - bugfix: "spawn object menu options like spawn count and direction work properly"

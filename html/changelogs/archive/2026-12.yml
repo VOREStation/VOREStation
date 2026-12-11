@@ -34,3 +34,13 @@
   - bugfix: some sunlight issues on TurfChange
   ReoDaProtovali:
   - qol: removes case insensitivity on emote input
+2026-12-11:
+  Kashargul:
+  - bugfix: some robot modules no longer moving items into their contents
+  Will:
+  - bugfix: Fixes small weather sound issue in new subsystem
+  Will, Kash:
+  - code_imp: Greatly optimizes weather effects by handling them in a subsystem
+  - bugfix: spawn object menu options like spawn count and direction work properly
+  funnyfreeperson:
+  - rscadd: Added a few food items to the item tf list for sentient prizes
