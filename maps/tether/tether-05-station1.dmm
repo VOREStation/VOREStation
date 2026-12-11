@@ -3106,12 +3106,24 @@
 /turf/simulated/floor/tiled,
 /area/engineering/hallway)
 "afv" = (
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 10
+	},
+/turf/simulated/floor/tiled/techmaint,
+/area/engineering/rteg_room)
+"afw" = (
 /obj/machinery/light/small{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/engineering/rteg_room)
-"afw" = (
+"afx" = (
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -3120,17 +3132,6 @@
 	},
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/tiled/techmaint,
-/area/engineering/rteg_room)
-"afx" = (
-/obj/structure/cable{
-	icon_state = "0-4"
-	},
-/obj/machinery/power/apc{
-	dir = 8;
-	name = "west bump";
-	pixel_x = -28
-	},
-/turf/simulated/floor,
 /area/engineering/rteg_room)
 "afy" = (
 /turf/simulated/floor/holofloor/tiled/dark,
@@ -3222,6 +3223,17 @@
 /turf/simulated/floor/tiled,
 /area/engineering/hallway)
 "afH" = (
+/obj/structure/cable{
+	icon_state = "0-4"
+	},
+/obj/machinery/power/apc{
+	dir = 8;
+	name = "west bump";
+	pixel_x = -28
+	},
+/turf/simulated/floor,
+/area/engineering/rteg_room)
+"afI" = (
 /obj/machinery/power/port_gen/rteg/tether,
 /obj/structure/cable{
 	icon_state = "2-8"
@@ -3230,18 +3242,6 @@
 	icon_state = "0-2"
 	},
 /turf/simulated/floor,
-/area/engineering/rteg_room)
-"afI" = (
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 10
-	},
-/turf/simulated/floor/tiled/techmaint,
 /area/engineering/rteg_room)
 "afJ" = (
 /obj/machinery/light{
@@ -41188,8 +41188,8 @@ aqV
 bkU
 brX
 ank
-afx
-afv
+afH
+afw
 afl
 afg
 acL
@@ -41330,9 +41330,9 @@ aYA
 bqT
 akA
 ank
-afH
-afw
 afI
+afx
+afv
 afh
 afc
 aaL
