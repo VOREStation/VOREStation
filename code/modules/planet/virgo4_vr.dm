@@ -338,7 +338,7 @@ GLOBAL_DATUM(planet_virgo4, /datum/planet/virgo4)
 
 // This gets called to do lightning periodically.
 // There is a seperate function to do the actual lightning strike, so that badmins can play with it.
-/datum/weather/virgo4/storm/handle_lightning()
+/datum/weather/virgo4/storm/handle_weather_events()
 	if(world.time < next_lightning_strike)
 		return // It's too soon to strike again.
 	next_lightning_strike = world.time + rand(min_lightning_cooldown, max_lightning_cooldown)

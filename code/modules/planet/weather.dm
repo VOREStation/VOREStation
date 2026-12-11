@@ -213,7 +213,8 @@
 /datum/weather/proc/planet_effect(mob/living/L)
 	return
 
-/datum/weather/proc/handle_lightning()
+/// For unique weather behaviors, such as affecting turfs or lightning strikes
+/datum/weather/proc/handle_weather_events()
 	return
 
 /datum/weather/proc/instant_sound_update()
