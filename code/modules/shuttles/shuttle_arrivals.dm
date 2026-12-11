@@ -7,6 +7,7 @@
 	warmup_time = 25 // Warmup takes 5 seconds, so 30 total.
 	always_process = TRUE
 	var/launch_delay = 3
+	ceiling_type = /turf/simulated/shuttle/floor/white
 
 	// Maps must implement their own subtype for their arrivals shuttle, and define at least:
 	// shuttle_area
