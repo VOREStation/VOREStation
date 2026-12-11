@@ -465,10 +465,30 @@
 
 /obj/item/rig/protean/equipped(mob/living/carbon/human/M)
 	..()
+	if(myprotean && isprotblob(myprotean)) //fixes second cam bug
+		var/mob/living/simple_mob/protean_blob/P = myprotean
+		if(P.client && P.loc == src)
+			P.reset_perspective()
 	if(dead)
 		unremovable = FALSE
 	else
 		unremovable = TRUE //It's like glue! If you put them on your back, YOU can't take them off!
+
+/obj/item/rig/protean/dropped(mob/user, equipping, slot)
+	. = ..()
+	if(myprotean && isprotblob(myprotean))
+		var/mob/living/simple_mob/protean_blob/P = myprotean
+		spawn(0)
+			// Only when the rig is now sitting on a turf with the protean still inside so we dont have cam bug, perspective reset didnt work for this.
+			if(P && P.client && P.loc == src && isturf(loc))
+				P.AddComponent(/datum/component/remote_view) // puts cam back on protean so it doesnt follow host
+
+/obj/item/rig/protean/pickup(mob/user)
+	. = ..()
+	if(myprotean && isprotblob(myprotean)) //fixes second cam bug
+		var/mob/living/simple_mob/protean_blob/P = myprotean
+		if(P.client && P.loc == src)
+			P.reset_perspective()
 
 /obj/item/rig/protean/ai_can_move_suit(mob/user, check_user_module = 0, check_for_ai = 0)
 	if(check_for_ai)
