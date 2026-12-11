@@ -391,7 +391,9 @@
 	if(module_active && istype(module_active,/obj/item/gripper))
 		var/obj/item/gripper/robot_gripper = module_active
 		robot_gripper.drop_item_nm(target)
-	return FALSE //Dropping things from robots break everything.
+	if(W in contents)
+		return FALSE //Dropping things from robots break everything.
+	return ..()
 
 // CONTINUE CODING HERE
 /*

@@ -1,24 +1,28 @@
 /obj/item/clothing/proc/describe_armor(armor_type, descriptive_attack_type)
 	if(armor[armor_type])
 		switch(armor[armor_type])
-			if(1 to 20)
-				return "It provides negligibly small defense against [descriptive_attack_type]."
-			if(21 to 30)
-				return "It provides very small defense against [descriptive_attack_type]."
-			if(31 to 40)
-				return "It offers a small amount of protection against [descriptive_attack_type]."
-			if(41 to 50)
-				return "It offers a moderate defense against [descriptive_attack_type]."
-			if(51 to 60)
-				return "It provides a strong defense against [descriptive_attack_type]."
-			if(61 to 70)
-				return "It is very strong against [descriptive_attack_type]."
-			if(71 to 80)
-				return "This gives extremely strong defense against [descriptive_attack_type]."
-			if(81 to 99)
-				return "Wearing this would make you nigh-invulerable against [descriptive_attack_type]."
+			if(1 to 9)
+				return "It provides almost no protection against [descriptive_attack_type]."
+			if(10 to 19)
+				return "It provides [using_map.company_name] tier 1 protection against [descriptive_attack_type]."
+			if(20 to 29)
+				return "It provides [using_map.company_name] tier 2 protection against [descriptive_attack_type]."
+			if(30 to 39)
+				return "It provides [using_map.company_name] tier 3 protection against [descriptive_attack_type]."
+			if(40 to 49)
+				return "It provides [using_map.company_name] tier 4 protection against [descriptive_attack_type]."
+			if(50 to 59)
+				return "It provides [using_map.company_name] tier 5 protection against [descriptive_attack_type]."
+			if(60 to 69)
+				return "It provides [using_map.company_name] tier 6 protection against [descriptive_attack_type]."
+			if(70 to 79)
+				return "It provides [using_map.company_name] tier 7 protection against [descriptive_attack_type]."
+			if(80 to 89)
+				return "It provides [using_map.company_name] tier 8 protection against [descriptive_attack_type]."
+			if(90 to 99)
+				return "It provides [using_map.company_name] tier 9 protection against [descriptive_attack_type]."
 			if(100)
-				return "You would be immune to [descriptive_attack_type] if you wore this."
+				return "It provides [using_map.company_name] tier 10 protection against [descriptive_attack_type]."
 
 /obj/item/clothing/proc/describe_slowdown()
 	switch(slowdown)
