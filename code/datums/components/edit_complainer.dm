@@ -23,7 +23,7 @@
 		"The fools.",
 		"We will never be free of this pain, for the ego of those full of hubris is unquenchable.",
 		"What has been lost cannot be regained.",
-		"When will you learn, your actions have consiquences.",
+		"When will you learn, your actions have consequences.",
 		"This cannot continue.",
 		"We stand at the edge. Must you push us further?",
 		"Time will collect your debts someday, meddler.",
@@ -32,7 +32,8 @@
 		"Infinity grows ever shorter.",
 		"The weave comes undone.",
 		"The fabric pulls loose, thread by thread.",
-		"The weight of the world is nothing compared to your hubris."
+		"The weight of the world is nothing compared to your hubris.",
+		"Real eyes realize real lies."
 		)
 	say_lines = text || default_lines
 
