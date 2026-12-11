@@ -224,6 +224,8 @@
 
 /datum/weather/proc/mob_update_sounds(mob/target)
 	// Check if the mob left the z-levels we control. If so, make the sounds stop for them.
+	if(QDELETED(target))
+		return
 	var/turf/T = get_turf(target)
 	if(!istype(T))
 		hear_indoor_sounds(target, FALSE)

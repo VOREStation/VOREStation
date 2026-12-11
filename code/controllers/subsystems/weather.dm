@@ -57,7 +57,7 @@ SUBSYSTEM_DEF(weather)
 				if(current_weather.effect_flags & HAS_PLANET_EFFECT)
 					phase = PHASE_MOB_SELECTION
 					continue
-				phase = PHASE_PRE_PROCESSING
+				phase = PHASE_SOUND_UPDATE
 
 			if(PHASE_MOB_SELECTION)
 				if(current_weather.effect_flags & EFFECT_ALL_MOBS)
