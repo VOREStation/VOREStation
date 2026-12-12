@@ -215,3 +215,12 @@
 	name = "red utility pants"
 	desc = "A pair of pleather reinforced red work pants."
 	icon_state = "workpants_red"
+
+/*
+ * Accessories
+ */
+/obj/item/clothing/under/pants/accessory/holster/hip
+	starting_accessories = list(/obj/item/clothing/accessory/holster/hip)
+
+/obj/item/clothing/under/pants/accessory/sweater/blackneck
+	starting_accessories = list(/obj/item/clothing/accessory/sweater/blackneck)

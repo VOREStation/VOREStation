@@ -1,7 +1,7 @@
 /datum/supply_pack/chemistry_dispenser
 	name = "Reagent dispenser"
 	contains = list(
-			/obj/machinery/chemical_dispenser{anchored = FALSE}
+			/obj/machinery/chemical_dispenser/unanchored
 		)
 	cost = 25
 	containertype = /obj/structure/largecrate
@@ -11,7 +11,7 @@
 /datum/supply_pack/beer_dispenser
 	name = "Booze dispenser"
 	contains = list(
-			/obj/machinery/chemical_dispenser/bar_alc{anchored = FALSE}
+			/obj/machinery/chemical_dispenser/bar_alc/unanchored
 		)
 	cost = 25
 	containertype = /obj/structure/largecrate
@@ -21,7 +21,7 @@
 /datum/supply_pack/soda_dispenser
 	name = "Soda dispenser"
 	contains = list(
-			/obj/machinery/chemical_dispenser/bar_soft{anchored = FALSE}
+			/obj/machinery/chemical_dispenser/bar_soft/unanchored
 		)
 	cost = 25
 	containertype = /obj/structure/largecrate
@@ -31,7 +31,7 @@
 /datum/supply_pack/coffee_dispenser
 	name = "Coffee dispenser"
 	contains = list(
-			/obj/machinery/chemical_dispenser/bar_coffee{anchored = FALSE}
+			/obj/machinery/chemical_dispenser/bar_coffee/unanchored
 		)
 	cost = 25
 	containertype = /obj/structure/largecrate
@@ -41,7 +41,7 @@
 /datum/supply_pack/syrup_dispenser
 	name = "Syrup dispenser"
 	contains = list(
-			/obj/machinery/chemical_dispenser/bar_syrup{anchored = FALSE}
+			/obj/machinery/chemical_dispenser/bar_syrup/unanchored
 		)
 	cost = 25
 	containertype = /obj/structure/largecrate

@@ -8,6 +8,16 @@
 	coin_type = /obj/item/coin/phoron
 	resistance_flags = FLAMMABLE
 
+/obj/item/stack/material/phoron/five
+	amount = 5
+	stacktype = /obj/item/stack/material/phoron
+	build_type = /obj/item/stack/material/phoron
+
+/obj/item/stack/material/phoron/ten
+	amount = 10
+	stacktype = /obj/item/stack/material/phoron
+	build_type = /obj/item/stack/material/phoron
+
 /obj/item/stack/material/diamond
 	name = MAT_DIAMOND
 	icon_state = "sheet-diamond"
@@ -15,6 +25,11 @@
 	drop_sound = 'sound/items/drop/glass.ogg'
 	pickup_sound = 'sound/items/pickup/glass.ogg'
 	coin_type = /obj/item/coin/diamond
+
+/obj/item/stack/material/diamond/three
+	amount = 3
+	stacktype = /obj/item/stack/material/diamond
+	build_type = /obj/item/stack/material/diamond
 
 /obj/item/stack/material/painite
 	name = MAT_PAINITE
@@ -57,6 +72,11 @@
 	no_variants = FALSE
 	apply_colour = TRUE
 	coin_type = /obj/item/coin/verdantium
+
+/obj/item/stack/material/verdantium/two
+	amount = 2
+	stacktype = /obj/item/stack/material/verdantium
+	build_type = /obj/item/stack/material/verdantium
 
 /obj/item/stack/material/morphium
 	name = MAT_MORPHIUM
