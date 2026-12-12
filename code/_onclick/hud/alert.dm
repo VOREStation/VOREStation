@@ -456,7 +456,7 @@ so as to remain in compliance with the most up-to-date laws."
 		return
 
 	if(!usr.client.current_ticket)
-		user.client?.mob?.clear_alert("open ticket")
+		usr.client.mob?.clear_alert("open ticket")
 		return
 	// Open a new chat with the user
 	var/datum/ticket_chat/TC = new()
