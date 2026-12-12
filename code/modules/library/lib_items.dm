@@ -33,17 +33,20 @@
 		user.drop_item()
 		O.loc = src
 		update_icon()
-	else if(istype(O, /obj/item/pen))
+		return
+	if(istype(O, /obj/item/pen))
 		var/newname = sanitizeSafe(tgui_input_text(user, "What would you like to title this bookshelf?", null, null, MAX_NAME_LEN, encode = FALSE), MAX_NAME_LEN)
 		if(!newname)
 			return
 		else
 			name = ("bookcase ([newname])")
-	else if(O.has_tool_quality(TOOL_WRENCH))
+		return
+	if(O.has_tool_quality(TOOL_WRENCH))
 		playsound(src, O.usesound, 100, 1)
 		to_chat(user, (anchored ? span_notice("You unfasten \the [src] from the floor.") : span_notice("You secure \the [src] to the floor.")))
 		anchored = !anchored
-	else if(O.has_tool_quality(TOOL_SCREWDRIVER))
+		return
+	if(O.has_tool_quality(TOOL_SCREWDRIVER))
 		playsound(src, O.usesound, 75, 1)
 		to_chat(user, span_notice("You begin dismantling \the [src]."))
 		if(do_after(user, 25 * O.toolspeed, target = src))
@@ -52,9 +55,8 @@
 			for(var/obj/item/book/b in contents)
 				b.loc = (get_turf(src))
 			qdel(src)
-
-	else
-		..()
+		return
+	. = ..()
 
 /obj/structure/bookcase/attack_hand(mob/user)
 	if(contents.len)
