@@ -47,7 +47,7 @@
 #define R_DEFAULT R_NONE
 
 #define R_EVERYTHING (1<<18)-1 //the sum of all other rank permissions, used for +EVERYTHING
-#define R_HOLDER ((R_EVERYTHING) & (~(R_MENTOR | R_STEALTH)))
+#define R_HOLDER ((R_EVERYTHING) & (~(R_MENTOR | R_STEALTH | R_DEBUG)))
 
 #define SMITE_BREAKLEGS				"Break Legs"
 #define SMITE_BLUESPACEARTILLERY	"Bluespace Artillery"
