@@ -1,0 +1,5 @@
+author: "Kashargul"
+delete-after: True
+changes:
+  - bugfix: "mantraps hard refs"
+  - qol: "adjust messages triggers to trigger once per mob, not per effect"
