@@ -165,7 +165,7 @@
 	//Delete ourselves if we find extra mapped in arfgs
 	for(var/obj/machinery/atmospheric_field_generator/F in loc)
 		if(F != src)
-			log_mapping("Duplicate ARFGS at [x],[y],[z]")
+			log_mapping("Duplicate ARFGS at [AREACOORD(loc)]")
 			return INITIALIZE_HINT_QDEL
 
 	var/area/A = get_area(src)

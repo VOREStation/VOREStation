@@ -322,7 +322,7 @@
 	required = /obj/item/slime_extract/orange
 
 /datum/decl/chemical_reaction/instant/slime/orange_fire/on_reaction(datum/reagents/holder)
-	log_and_message_admins("Orange extract reaction (fire) has been activated in [get_area(holder.my_atom)].  Last fingerprints: [holder.my_atom.fingerprintslast]")
+	log_and_message_admins("Orange extract reaction (fire) has been activated in [AREACOORD(holder.my_atom)].  Last fingerprints: [holder.my_atom.fingerprintslast]")
 	holder.my_atom.visible_message(span_danger("\The [src] begins to vibrate violently!"))
 	playsound(holder.my_atom, 'sound/effects/phasein.ogg', 75, 1)
 	spawn(5 SECONDS)
@@ -359,7 +359,7 @@
 	required = /obj/item/slime_extract/yellow
 
 /datum/decl/chemical_reaction/instant/slime/yellow_emp/on_reaction(datum/reagents/holder)
-	log_and_message_admins("Yellow extract reaction (emp) has been activated in [get_area(holder.my_atom)].  Last fingerprints: [holder.my_atom.fingerprintslast]")
+	log_and_message_admins("Yellow extract reaction (emp) has been activated in [AREACOORD(holder.my_atom)].  Last fingerprints: [holder.my_atom.fingerprintslast]")
 	holder.my_atom.visible_message(span_danger("\The [src] begins to vibrate violently!"))
 	playsound(holder.my_atom, 'sound/effects/phasein.ogg', 75, 1)
 	spawn(5 SECONDS)
@@ -483,7 +483,7 @@
 	if(!Z) // Paranoid.
 		return
 
-	log_and_message_admins("Dark Blue extract reaction (cold snap) has been activated in [get_area(holder.my_atom)].  Last fingerprints: [holder.my_atom.fingerprintslast]")
+	log_and_message_admins("Dark Blue extract reaction (cold snap) has been activated in [AREACOORD(holder.my_atom)].  Last fingerprints: [holder.my_atom.fingerprintslast]")
 
 	var/list/nearby_things = view(T)
 
@@ -574,7 +574,7 @@
 			H.add_modifier(/datum/modifier/berserk, 30 SECONDS)
 			to_chat(H, span_warning("An intense wave of rage is felt from inside, but you remain in control of yourself."))
 
-	log_and_message_admins("Red extract reaction (enrage) has been activated in [get_area(holder.my_atom)].  Last fingerprints: [holder.my_atom.fingerprintslast]")
+	log_and_message_admins("Red extract reaction (enrage) has been activated in [AREACOORD(holder.my_atom)].  Last fingerprints: [holder.my_atom.fingerprintslast]")
 
 	playsound(holder.my_atom, 'sound/effects/phasein.ogg', 75, 1)
 	..()
@@ -702,7 +702,7 @@
 
 	playsound(holder.my_atom, 'sound/effects/phasein.ogg', 75, 1)
 	holder.my_atom.visible_message(span_danger("\The [holder.my_atom] begins to vibrate violently!"))
-	log_and_message_admins("Oil extract reaction (explosion) has been activated in [get_area(holder.my_atom)].  Last fingerprints: [holder.my_atom.fingerprintslast]")
+	log_and_message_admins("Oil extract reaction (explosion) has been activated in [AREACOORD(holder.my_atom)].  Last fingerprints: [holder.my_atom.fingerprintslast]")
 
 	spawn(5 SECONDS)
 		if(holder && holder.my_atom)

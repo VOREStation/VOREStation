@@ -517,7 +517,7 @@
 	. = ..()
 
 	if(!LAZYLEN(mobs_to_pick_from))
-		log_mapping("Mob spawner at [x],[y],[z] ([get_area(src)]) had no mobs_to_pick_from set on it!")
+		log_mapping("Mob spawner at [AREACOORD(loc)] had no mobs_to_pick_from set on it!")
 		flags |= ATOM_INITIALIZED
 		return INITIALIZE_HINT_QDEL
 	START_PROCESSING(SSobj, src)

@@ -1062,7 +1062,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 				user.drop_l_hand() // To ensure the lighter is dropped <3
 				for(var/obj/item/e in user)
 					user.drop_from_inventory(e)
-				log_and_message_admins("[user] dusted themselves and caused massive radiation with [src]!",user)
+				log_and_message_admins("[user] dusted themselves and caused massive radiation with [src] at [ADMIN_COORDJMP(user.loc)]!",user)
 				user.dust()
 				radiation_pulse(
 					src,

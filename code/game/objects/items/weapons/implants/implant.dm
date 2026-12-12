@@ -253,8 +253,8 @@ Implant Specifics:<BR>"}
 
 	if(istype(imp_in, /mob/))
 		var/mob/T = imp_in
-		message_admins("Explosive implant triggered in [T] ([T.key]). (<A href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[T.x];Y=[T.y];Z=[T.z]'>JMP</a>) ")
-		log_game("Explosive implant triggered in [T] ([T.key]).")
+		message_admins("Explosive implant triggered in [T] ([T.key]) at [ADMIN_VERBOSEJMP(T)] ")
+		log_game("Explosive implant triggered in [T] ([T.key]) at [AREACOORD(T)].")
 
 		if(ishuman(imp_in))
 			if (elevel == "Localized Limb")

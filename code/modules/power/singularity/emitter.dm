@@ -41,9 +41,9 @@
 	AddElement(/datum/element/empprotection, EMP_PROTECT_SELF)
 
 /obj/machinery/power/emitter/Destroy()
-	message_admins("Emitter deleted at ([x],[y],[z] - <A href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[x];Y=[y];Z=[z]'>JMP</a>)")
-	log_game("EMITTER([x],[y],[z]) Destroyed/deleted.")
-	investigate_log(span_red("deleted") + " at ([x],[y],[z])","singulo")
+	message_admins("Emitter destroyed or deleted at [ADMIN_VERBOSEJMP(loc)]")
+	log_game("EMITTER at [AREACOORD(loc)] has been destroyed or deleted.")
+	investigate_log(span_red("deleted") + " at ([AREACOORD(loc)])","singulo")
 	. = ..()
 
 /obj/machinery/power/emitter/update_icon()
@@ -65,16 +65,16 @@
 			if(src.active==1)
 				src.active = 0
 				balloon_alert_visible("turned off")
-				message_admins("Emitter turned off by [key_name(user, user.client)](<A href='byond://?_src_=holder;[HrefToken()];adminmoreinfo=\ref[user]'>?</A>) in ([x],[y],[z] - <A href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[x];Y=[y];Z=[z]'>JMP</a>)",0,1)
-				log_game("EMITTER([x],[y],[z]) OFF by [key_name(user)]")
+				message_admins("Emitter turned off by [key_name(user, user.client)] [ADMIN_QUE(user)] at [ADMIN_VERBOSEJMP(loc)]",0,1)
+				log_game("EMITTER [AREACOORD(loc)] OFF by [key_name(user)]")
 				investigate_log("turned " + span_red("off") + " by [user.key]","singulo")
 			else
 				src.active = 1
 				balloon_alert_visible("turned on")
 				src.shot_number = 0
 				src.fire_delay = get_initial_fire_delay()
-				message_admins("Emitter turned on by [key_name(user, user.client)](<A href='byond://?_src_=holder;[HrefToken()];adminmoreinfo=\ref[user]'>?</A>) in ([x],[y],[z] - <A href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[x];Y=[y];Z=[z]'>JMP</a>)")
-				log_game("EMITTER([x],[y],[z]) ON by [key_name(user)]")
+				message_admins("Emitter turned on by [key_name(user, user.client)] [ADMIN_QUE(user)] at [ADMIN_VERBOSEJMP(loc)]",0,1)
+				log_game("EMITTER [AREACOORD(loc)] ON by [key_name(user)]")
 				investigate_log("turned " + span_green("on") + " by [user.key]","singulo")
 			update_icon()
 		else
@@ -97,13 +97,13 @@
 			if(!powered)
 				powered = 1
 				update_icon()
-				log_game("EMITTER([x],[y],[z]) Regained power and is ON.")
+				log_game("EMITTER [AREACOORD(loc)] Regained power and is ON.")
 				investigate_log("regained power and turned " + span_green("on"),"singulo")
 		else
 			if(powered)
 				powered = 0
 				update_icon()
-				log_game("EMITTER([x],[y],[z]) Lost power and was ON.")
+				log_game("EMITTER [AREACOORD(loc)] Lost power and was ON.")
 				investigate_log("lost power and turned" + span_red("off"),"singulo")
 			return
 
