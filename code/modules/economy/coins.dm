@@ -18,6 +18,18 @@
 /obj/item/coin/Initialize(mapload)
 	. = ..()
 	randpixel_xy()
+	AddElement(/datum/element/sellable/coins)
+
+/obj/item/coin/get_material()
+	// return matter[0]
+	// return matter[mat]
+	// var/coin_matter
+	// // return matter[0]
+	// for(var/mat in matter)
+	// 	coin_matter = matter[mat]
+	// return coin_matter
+	// return matter[material]
+	return get_material(get_material_composition(src))
 
 /obj/item/coin/gold
 	name = MAT_GOLD + " coin"

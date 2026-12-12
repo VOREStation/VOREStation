@@ -19,7 +19,7 @@ Contains :
 - Mechs
 - GUNZ (The Z is important)
 - Xenomobs.
--Fuel Tanks
+ -Fuel Tanks
 - Coins
 
 */
@@ -566,12 +566,15 @@ Contains :
 	return "Reagent"
 
 
-
 // Coins
 // Slightly better than sheets because it is a refined product. Pain in the ass to deal with, though.
+/datum/element/sellable/coins/
+	needs_crate = FALSE
+
 /datum/element/sellable/coins/calculate_sell_value(obj/source)
 	var/obj/item/coin/coin = source
 	var/datum/material/mat = coin.get_material()
 	if(!mat || !mat.supply_conversion_value)
 		return 0
-	return mat.supply_conversion_value / 5
+	// return mat.supply_conversion_value / 5
+	return mat.supply_conversion_value
