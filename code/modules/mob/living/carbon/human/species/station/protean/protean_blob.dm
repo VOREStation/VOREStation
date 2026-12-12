@@ -479,7 +479,7 @@
 			R = r_ear
 		if(R)
 			blob.mob_radio = R
-			R.forceMove(blob)
+			drop_from_inventory(R, blob)
 		if(wear_id)
 			blob.myid = wear_id.GetID()
 

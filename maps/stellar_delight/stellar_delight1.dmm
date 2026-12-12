@@ -7936,7 +7936,7 @@
 "pL" = (
 /obj/machinery/door/window/brigdoor/southright{
 	req_access = list(77);
-	req_one_access = newlist()
+	req_one_access = list()
 	},
 /obj/structure/cable/green{
 	color = "#42038a";

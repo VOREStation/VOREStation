@@ -438,7 +438,7 @@
 	return
 
 /obj/item/stack/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/gripper))
+	if(isgripper(W))
 		var/obj/item/gripper/G = W
 		G.consolidate_stacks(src, user)
 		if(QDELETED(src))

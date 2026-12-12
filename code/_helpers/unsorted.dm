@@ -1413,20 +1413,6 @@ GLOBAL_DATUM(dview_mob, /mob/dview)
 /proc/pass(...)
 	return
 
-// \ref behaviour got changed in 512 so this is necesary to replicate old behaviour.
-// If it ever becomes necesary to get a more performant REF(), this lies here in wait
-// #define REF(thing) (thing && istype(thing, /datum) && (thing:datum_flags & DF_USE_TAG) && thing:tag ? "[thing:tag]" : "\ref[thing]")
-/proc/REF(input)
-	if(istype(input, /datum))
-		var/datum/thing = input
-		if(thing.datum_flags & DF_USE_TAG)
-			if(!thing.tag)
-				thing.datum_flags &= ~DF_USE_TAG
-				stack_trace("A ref was requested of an object with DF_USE_TAG set but no tag: [thing]")
-			else
-				return "\[[url_encode(thing.tag)]\]"
-	return "\ref[input]"
-
 // Painlessly creates an <a href=...> element.
 // First argument is where to send the Topic call to when clicked. Should be a reference to an object. This is generally src, but not always.
 // Second one is for all the params that will be sent. Uses an assoc list (e.g. "value" = "5").
@@ -1652,3 +1638,72 @@ GLOBAL_DATUM(dview_mob, /mob/dview)
 /// Orders cameras by their `c_tag` ascending
 /proc/cmp_camera_ctag_asc(obj/machinery/camera/a, obj/machinery/camera/b)
 	return sorttext(b.c_tag, a.c_tag)
+
+/*
+	get_holder_at_turf_level(): Similar to get_turf(), will return the "highest up" holder of this atom, excluding the turf.
+	Example: A fork inside a box inside a locker will return the locker. Essentially, get_just_before_turf().
+*/ //Credit to /vg/
+/proc/get_holder_at_turf_level(const/atom/movable/O)
+	if(!istype(O)) //atom/movable does not include areas
+		return
+	var/atom/A
+	for(A=O, A && !isturf(A.loc), A=A.loc);  // semicolon is for the empty statement
+	return A
+
+/proc/get_safe_ventcrawl_target(obj/machinery/atmospherics/unary/vent_pump/start_vent)
+	if(!start_vent.network || !start_vent.network.normal_members.len)
+		return
+	var/list/vent_list = list()
+	for(var/obj/machinery/atmospherics/unary/vent_pump/vent in start_vent.network.normal_members)
+		if(vent == start_vent)
+			continue
+		if(vent.welded)
+			continue
+		var/area/A = get_area(vent)
+		if(A.flag_check(AREA_FORBID_EVENTS))
+			continue
+		vent_list += vent
+	if(!vent_list.len)
+		return
+	return pick(vent_list)
+
+/proc/split_into_3(total)
+	if(!total || !isnum(total))
+		return
+
+	var/part1 = rand(0,total)
+	var/part2 = rand(0,total)
+	var/part3 = total-(part1+part2)
+
+	if(part3<0)
+		part1 = total-part1
+		part2 = total-part2
+		part3 = -part3
+
+	return list(part1, part2, part3)
+
+//Sender is optional
+/proc/admin_chat_message(message = "Debug Message", color = "#FFFFFF", sender)
+	if (!CONFIG_GET(string/chat_webhook_url) || !message)
+		return
+	spawn(0)
+		var/query_string = "type=adminalert"
+		query_string += "&key=[url_encode(CONFIG_GET(string/chat_webhook_key))]"
+		query_string += "&msg=[url_encode(message)]"
+		query_string += "&color=[url_encode(color)]"
+		if(sender)
+			query_string += "&from=[url_encode(sender)]"
+		world.Export("[CONFIG_GET(string/chat_webhook_url)]?[query_string]")
+
+/proc/admin_action_message(admin = "INVALID", user = "INVALID", action = "INVALID", reason = "INVALID", time = "INVALID")
+	if (!CONFIG_GET(string/chat_webhook_url) || !action)
+		return
+	spawn(0)
+		var/query_string = "type=adminaction"
+		query_string += "&key=[url_encode(CONFIG_GET(string/chat_webhook_key))]"
+		query_string += "&admin=[url_encode(admin)]"
+		query_string += "&user=[url_encode(user)]"
+		query_string += "&action=[url_encode(action)]"
+		query_string += "&reason=[url_encode(reason)]"
+		query_string += "&time=[url_encode(time)]"
+		world.Export("[CONFIG_GET(string/chat_webhook_url)]?[query_string]")

@@ -57,6 +57,9 @@
 	icon_state = "white"
 	rolled_sleeves = 0
 
+/obj/item/clothing/under/color/white/accessory/scarf/white
+	starting_accessories = list(/obj/item/clothing/accessory/scarf/white)
+
 /obj/item/clothing/under/color/yellow
 	name = "yellow jumpsuit"
 	icon_state = "yellow"

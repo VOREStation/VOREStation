@@ -466,7 +466,7 @@
 	SIGNAL_HANDLER
 	if(istype(I, /obj/item/storage/bag/sheetsnatcher))
 		return OnSheetSnatcher(source, user, I)
-	if(istype(I, /obj/item/gripper))
+	if(isgripper(I))
 		return OnGripper(source, user, I)
 	return attempt_insert(user, I)
 
