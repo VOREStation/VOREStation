@@ -318,36 +318,41 @@
 			return TOPIC_REFRESH
 
 		if("edit_ooc_notes")
-			var/new_metadata = strip_html_simple(tgui_input_text(user, "Enter any information you'd like others to see, such as Roleplay-preferences. This will not be saved permanently unless you click save in the Character Setup panel!", "Game Preference" , html_decode(pref.read_preference(/datum/preference/text/living/ooc_notes)), multiline = TRUE,  prevent_enter = TRUE))
+			var/new_metadata = strip_html_simple(tgui_input_text(user, "Enter any information you'd like others to see, such as Roleplay-preferences. This will not be saved permanently unless you click save in the Character Setup panel!", "Game Preference" , html_decode(pref.read_preference(/datum/preference/text/living/ooc_notes)), multiline = TRUE,  prevent_enter = TRUE, encode = FALSE))
 			if(new_metadata)
+				new_metadata = html_encode(new_metadata)
 				pref.update_preference_by_type(/datum/preference/text/living/ooc_notes, new_metadata)
 
 		if("edit_ooc_note_favs")
-			var/new_metadata = strip_html_simple(tgui_input_text(user, "Enter any information you'd like others to see relating to your FAVOURITE roleplay preferences. This will not be saved permanently unless you click save in the Character Setup panel! Type \"!clear\" to empty.", "Game Preference" , html_decode(pref.read_preference(/datum/preference/text/living/ooc_notes_favs)), multiline = TRUE,  prevent_enter = TRUE))
+			var/new_metadata = strip_html_simple(tgui_input_text(user, "Enter any information you'd like others to see relating to your FAVOURITE roleplay preferences. This will not be saved permanently unless you click save in the Character Setup panel! Type \"!clear\" to empty.", "Game Preference" , html_decode(pref.read_preference(/datum/preference/text/living/ooc_notes_favs)), multiline = TRUE,  prevent_enter = TRUE, encode = FALSE))
 			if(new_metadata)
 				if(new_metadata == "!clear")
 					new_metadata = ""
+				new_metadata = html_encode(new_metadata)
 				pref.update_preference_by_type(/datum/preference/text/living/ooc_notes_favs, new_metadata)
 
 		if("edit_ooc_note_likes")
-			var/new_metadata = strip_html_simple(tgui_input_text(user, "Enter any information you'd like others to see relating to your LIKED roleplay preferences. This will not be saved permanently unless you click save in the Character Setup panel! Type \"!clear\" to empty.", "Game Preference" , html_decode(pref.read_preference(/datum/preference/text/living/ooc_notes_likes)), multiline = TRUE,  prevent_enter = TRUE))
+			var/new_metadata = strip_html_simple(tgui_input_text(user, "Enter any information you'd like others to see relating to your LIKED roleplay preferences. This will not be saved permanently unless you click save in the Character Setup panel! Type \"!clear\" to empty.", "Game Preference" , html_decode(pref.read_preference(/datum/preference/text/living/ooc_notes_likes)), multiline = TRUE,  prevent_enter = TRUE, encode = FALSE))
 			if(new_metadata)
 				if(new_metadata == "!clear")
 					new_metadata = ""
+				new_metadata = html_encode(new_metadata)
 				pref.update_preference_by_type(/datum/preference/text/living/ooc_notes_likes, new_metadata)
 
 		if("edit_ooc_note_maybes")
-			var/new_metadata = strip_html_simple(tgui_input_text(user, "Enter any information you'd like others to see relating to your MAYBE roleplay preferences. This will not be saved permanently unless you click save in the Character Setup panel! Type \"!clear\" to empty.", "Game Preference" , html_decode(pref.read_preference(/datum/preference/text/living/ooc_notes_maybes)), multiline = TRUE,  prevent_enter = TRUE))
+			var/new_metadata = strip_html_simple(tgui_input_text(user, "Enter any information you'd like others to see relating to your MAYBE roleplay preferences. This will not be saved permanently unless you click save in the Character Setup panel! Type \"!clear\" to empty.", "Game Preference" , html_decode(pref.read_preference(/datum/preference/text/living/ooc_notes_maybes)), multiline = TRUE,  prevent_enter = TRUE, encode = FALSE))
 			if(new_metadata && CanUseTopic(user))
 				if(new_metadata == "!clear")
 					new_metadata = ""
+				new_metadata = html_encode(new_metadata)
 				pref.update_preference_by_type(/datum/preference/text/living/ooc_notes_maybes, new_metadata)
 
 		if("edit_ooc_note_dislikes")
-			var/new_metadata = strip_html_simple(tgui_input_text(user, "Enter any information you'd like others to see relating to your DISLIKED roleplay preferences. This will not be saved permanently unless you click save in the Character Setup panel! Type \"!clear\" to empty.", "Game Preference" , html_decode(pref.read_preference(/datum/preference/text/living/ooc_notes_dislikes)), multiline = TRUE,  prevent_enter = TRUE))
+			var/new_metadata = strip_html_simple(tgui_input_text(user, "Enter any information you'd like others to see relating to your DISLIKED roleplay preferences. This will not be saved permanently unless you click save in the Character Setup panel! Type \"!clear\" to empty.", "Game Preference" , html_decode(pref.read_preference(/datum/preference/text/living/ooc_notes_dislikes)), multiline = TRUE,  prevent_enter = TRUE, encode = FALSE))
 			if(new_metadata)
 				if(new_metadata == "!clear")
 					new_metadata = ""
+				new_metadata = html_encode(new_metadata)
 				pref.update_preference_by_type(/datum/preference/text/living/ooc_notes_dislikes, new_metadata)
 
 		if("edit_ooc_note_style")
