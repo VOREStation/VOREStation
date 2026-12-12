@@ -60,7 +60,7 @@
 		return FALSE
 
 	// Borgos!
-	if(istype(O,/obj/item/gripper))
+	if(isgripper(O))
 		var/obj/item/gripper/B = O	//B, for Borg.
 		var/obj/item/wrapped = B.get_wrapped_item()
 		if(!wrapped)

@@ -122,7 +122,7 @@
 	if(computer_deconstruction_screwdriver(user, W))
 		return
 	else
-		if(istype(W,/obj/item/gripper)) //Behold, Grippers and their horribleness. If ..() is called by any computers' attackby() now or in the future, this should let grippers work with them appropriately.
+		if(isgripper(W)) //Behold, Grippers and their horribleness. If ..() is called by any computers' attackby() now or in the future, this should let grippers work with them appropriately.
 			var/obj/item/gripper/B = W	//B, for Borg.
 			var/obj/item/wrapped = B.get_wrapped_item()
 			if(!wrapped)
