@@ -2,9 +2,12 @@
 	var/message	//the message to give to the mob
 	var/once = 1
 
-/obj/effect/step_trigger/message/Trigger(mob/M as mob)
-	if(M.client)
-		to_chat(M, span_info("[message]"))
+/obj/effect/step_trigger/message/Trigger(atom/movable/A)
+	if(!ismob(A))
+		return
+	var/mob/trigger_mob = A
+	if(trigger_mob.client)
+		to_chat(trigger_mob, span_info("[message]"))
 		if(once)
 			qdel(src)
 

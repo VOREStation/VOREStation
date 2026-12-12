@@ -131,6 +131,8 @@
 		if(istype(W, /obj/item/gripper))
 			var/obj/item/gripper/robot_gripper = W
 			var/obj/item/item_to_drop = robot_gripper.get_wrapped_item()
+			if(!item_to_drop)
+				return FALSE
 			robot_gripper.drop_item_nm(loc)
 			item_to_drop.do_drop_animation(user)
 			auto_align(item_to_drop, click_parameters)

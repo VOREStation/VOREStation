@@ -47,6 +47,10 @@ ADMIN_VERB_AND_CONTEXT_MENU(modify_robot, R_ADMIN|R_FUN|R_VAREDIT|R_EVENT, "Modi
 		our_assets += GLOB.robot_sprite_sheets[entry]
 	return our_assets
 
+/datum/eventkit/modify_robot/tgui_static_data(mob/user)
+	. = ..()
+	.["law_sets"] = package_multiple_laws(law_list)
+
 /datum/eventkit/modify_robot/tgui_data(mob/user)
 	. = list()
 	// Target section for general data
@@ -112,7 +116,7 @@ ADMIN_VERB_AND_CONTEXT_MENU(modify_robot, R_ADMIN|R_FUN|R_VAREDIT|R_EVENT, "Modi
 				active_access += list(list("id" = access, "name" = SSaccess.get_access_desc(access)))
 			.["target"]["active_access"] = active_access
 			var/list/access_options = list()
-			for(var/datum/access/acc)
+			for(var/datum/access/acc as anything in SSaccess.get_all_access_datums())
 				if(acc.id in target.idcard?.GetAccess())
 					continue
 				access_options += list(list("id" = acc.id, "name" = acc.desc))
@@ -155,7 +159,6 @@ ADMIN_VERB_AND_CONTEXT_MENU(modify_robot, R_ADMIN|R_FUN|R_VAREDIT|R_EVENT, "Modi
 		channels[++channels.len] = list("channel" = ch_name)
 	.["channel"] = target.lawchannel
 	.["channels"] = channels
-	.["law_sets"] = package_multiple_laws(law_list)
 
 
 /datum/eventkit/modify_robot/tgui_state(mob/user)
