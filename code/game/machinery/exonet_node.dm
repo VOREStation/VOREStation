@@ -163,7 +163,7 @@
 			toggle = !toggle
 			update_power()
 			if(!toggle)
-				var/msg = "[ui.user.client.key] ([ui.user]) has turned [src] off, at [x],[y],[z]."
+				var/msg = "[ui.user.client.key] ([ui.user]) has turned [src] off, at [AREACOORD(loc)]."
 				message_admins(msg)
 				log_game(msg)
 
@@ -175,7 +175,7 @@
 			. = TRUE
 			allow_external_communicators = !allow_external_communicators
 			if(!allow_external_communicators)
-				var/msg = "[ui.user.client.key] ([ui.user]) has turned [src]'s communicator port off, at [x],[y],[z]."
+				var/msg = "[ui.user.client.key] ([ui.user]) has turned [src]'s communicator port off, at [AREACOORD(loc)]."
 				message_admins(msg)
 				log_game(msg)
 
@@ -183,7 +183,7 @@
 			. = TRUE
 			allow_external_newscasters = !allow_external_newscasters
 			if(!allow_external_newscasters)
-				var/msg = "[ui.user.client.key] ([ui.user]) has turned [src]'s newscaster port off, at [x],[y],[z]."
+				var/msg = "[ui.user.client.key] ([ui.user]) has turned [src]'s newscaster port off, at [AREACOORD(loc)]."
 				message_admins(msg)
 				log_game(msg)
 

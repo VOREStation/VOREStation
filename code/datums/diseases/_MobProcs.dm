@@ -235,9 +235,6 @@ ADMIN_VERB(ReleaseVirus, R_SPAWN|R_EVENT, "Release Virus", "Release a pre-set vi
 
 	if(!H.HasDisease(D))
 		H.ForceContractDisease(D)
-
-		message_admins("[key_name_admin(user)] has triggered a virus outbreak of [D.name]! Affected mob: [key_name_admin(H)]")
-		log_admin("[key_name_admin(user)] infected [key_name_admin(H)] with [D.name]")
-
+		log_and_message_admins("has triggered a virus outbreak of [D.name]! Affected mob: [key_name_admin(H)]", user)
 		if(!GLOB.archive_diseases[D.GetDiseaseID()])
 			GLOB.archive_diseases[D.GetDiseaseID()] = D
