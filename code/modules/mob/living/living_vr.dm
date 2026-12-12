@@ -90,7 +90,7 @@
 /mob/living/proc/print_ooc_notes_chat(mob/user)
 	if(!ooc_notes)
 		return
-	var/msg = ooc_notes
+	var/msg = html_decode(ooc_notes)
 	if(ooc_notes_style && (ooc_notes_favs || ooc_notes_likes || ooc_notes_maybes || ooc_notes_dislikes) && !user.client?.prefs?.read_preference(/datum/preference/toggle/vchat_enable)) // Oldchat hates proper formatting
 		msg += "<br><br>"
 		msg += "<table><tr>"
@@ -106,33 +106,33 @@
 		if(ooc_notes_favs)
 			msg += "<td>"
 			for(var/line in splittext(ooc_notes_favs, "\n"))
-				msg += "\t[line]\n"
+				msg += "\t[html_decode(line)]\n"
 			msg += "</td>"
 		if(ooc_notes_likes)
 			msg += "<td>"
 			for(var/line in splittext(ooc_notes_likes, "\n"))
-				msg += "\t[line]\n"
+				msg += "\t[html_decode(line)]\n"
 			msg += "</td>"
 		if(ooc_notes_maybes)
 			msg += "<td>"
 			for(var/line in splittext(ooc_notes_maybes, "\n"))
-				msg += "\t[line]\n"
+				msg += "\t[html_decode(line)]\n"
 			msg += "</td>"
 		if(ooc_notes_dislikes)
 			msg += "<td>"
 			for(var/line in splittext(ooc_notes_dislikes, "\n"))
-				msg += "\t[line]\n"
+				msg += "\t[html_decode(line)]\n"
 			msg += "</td>"
 		msg += "</tr></table>"
 	else
 		if(ooc_notes_favs)
-			msg += "<br><br><b>[span_blue("FAVOURITES")]</b><br>[ooc_notes_favs]"
+			msg += "<br><br><b>[span_blue("FAVOURITES")]</b><br>[html_decode(ooc_notes_favs)]"
 		if(ooc_notes_likes)
-			msg += "<br><br><b>[span_green("LIKES")]</b><br>[ooc_notes_likes]"
+			msg += "<br><br><b>[span_green("LIKES")]</b><br>[html_decode(ooc_notes_likes)]"
 		if(ooc_notes_maybes)
-			msg += "<br><br><b>[span_yellow("MAYBES")]</b><br>[ooc_notes_maybes]"
+			msg += "<br><br><b>[span_yellow("MAYBES")]</b><br>[html_decode(ooc_notes_maybes)]"
 		if(ooc_notes_dislikes)
-			msg += "<br><br><b>[span_red("DISLIKES")]</b><br>[ooc_notes_dislikes]"
+			msg += "<br><br><b>[span_red("DISLIKES")]</b><br>[html_decode(ooc_notes_dislikes)]"
 	to_chat(user, span_chatexport("<b>[src]'s Metainfo:</b><br>[msg]"))
 
 /mob/living/verb/set_custom_link()
