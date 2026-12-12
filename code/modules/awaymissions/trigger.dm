@@ -1,7 +1,6 @@
 /obj/effect/step_trigger/message
 	var/message
-	var/once = FALSE
-	var/once_per_mob = TRUE
+	var/once = TRUE
 	var/list/triggered_mobs
 
 /obj/effect/step_trigger/message/Trigger(atom/movable/A)
@@ -13,7 +12,7 @@
 	if(!trigger_mob.client)
 		return
 
-	if(once_per_mob)
+	if(once)
 		LAZYINITLIST(triggered_mobs)
 		var/mob_ref = "\ref[trigger_mob]"
 		if(triggered_mobs[mob_ref])
@@ -21,8 +20,6 @@
 		triggered_mobs[mob_ref] = TRUE
 
 	to_chat(trigger_mob, span_info("[message]"))
-	if(once)
-		qdel(src)
 
 /obj/effect/step_trigger/teleport_fancy
 	var/locationx
