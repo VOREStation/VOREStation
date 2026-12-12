@@ -19,6 +19,8 @@ Contains :
 - Mechs
 - GUNZ (The Z is important)
 - Xenomobs.
+-Fuel Tanks
+- Coins
 
 */
 /datum/element/sellable
