@@ -47,6 +47,11 @@ ADMIN_VERB_AND_CONTEXT_MENU(modify_robot, R_ADMIN|R_FUN|R_VAREDIT|R_EVENT, "Modi
 		our_assets += GLOB.robot_sprite_sheets[entry]
 	return our_assets
 
+/datum/eventkit/modify_robot/tgui_static_data(mob/user)
+	. = ..()
+	.["law_sets"] = package_multiple_laws(law_list)
+
+
 /datum/eventkit/modify_robot/tgui_data(mob/user)
 	. = list()
 	// Target section for general data
@@ -155,7 +160,6 @@ ADMIN_VERB_AND_CONTEXT_MENU(modify_robot, R_ADMIN|R_FUN|R_VAREDIT|R_EVENT, "Modi
 		channels[++channels.len] = list("channel" = ch_name)
 	.["channel"] = target.lawchannel
 	.["channels"] = channels
-	.["law_sets"] = package_multiple_laws(law_list)
 
 
 /datum/eventkit/modify_robot/tgui_state(mob/user)
