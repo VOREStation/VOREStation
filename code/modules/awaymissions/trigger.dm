@@ -1,15 +1,25 @@
 /obj/effect/step_trigger/message
-	var/message	//the message to give to the mob
-	var/once = 1
+	var/message
+	var/once = TRUE
+	var/list/triggered_mobs
 
 /obj/effect/step_trigger/message/Trigger(atom/movable/A)
 	if(!ismob(A))
 		return
+
 	var/mob/trigger_mob = A
-	if(trigger_mob.client)
-		to_chat(trigger_mob, span_info("[message]"))
-		if(once)
-			qdel(src)
+
+	if(!trigger_mob.client)
+		return
+
+	if(once)
+		LAZYINITLIST(triggered_mobs)
+		var/mob_ref = "\ref[trigger_mob]"
+		if(triggered_mobs[mob_ref])
+			return
+		triggered_mobs[mob_ref] = TRUE
+
+	to_chat(trigger_mob, span_info("[message]"))
 
 /obj/effect/step_trigger/teleport_fancy
 	var/locationx
