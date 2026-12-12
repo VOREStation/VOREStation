@@ -9,6 +9,9 @@
 		"enabled": true
 	},
 	"css": {
+		"linter": {
+			"enabled": true
+		},
 		"formatter": {
 			"quoteStyle": "double"
 		}
@@ -57,7 +60,8 @@
 			},
 			"style": {
 				"noNonNullAssertion": "off",
-				"useSelfClosingElements": "error"
+				"useSelfClosingElements": "error",
+				"noDescendingSpecificity": "error"
 			},
 			"suspicious": {
 				"noArrayIndexKey": "off",
@@ -71,5 +75,20 @@
 		"clientKind": "git",
 		"enabled": false,
 		"useIgnoreFile": false
-	}
+	},
+	"overrides": [
+		{
+			"includes": [
+				"**/build_flags.jsonc"
+			],
+			"json": {
+				"parser": {
+					"allowTrailingCommas": true
+				},
+				"formatter": {
+					"trailingCommas": "all"
+				}
+			}
+		}
+	]
 }

@@ -558,17 +558,17 @@
 	icon_state = "material"
 
 /obj/random/material/item_to_spawn()
-	return pick(/obj/item/stack/material/steel{amount = 10},
-				/obj/item/stack/material/glass{amount = 10},
-				/obj/item/stack/material/glass/reinforced{amount = 10},
-				/obj/item/stack/material/plastic{amount = 10},
-				/obj/item/stack/material/wood{amount = 10},
-				/obj/item/stack/material/wood/sif{amount = 10},
-				/obj/item/stack/material/cardboard{amount = 10},
-				/obj/item/stack/rods{amount = 10},
-				/obj/item/stack/material/sandstone{amount = 10},
-				/obj/item/stack/material/marble{amount = 10},
-				/obj/item/stack/material/plasteel{amount = 10})
+	return pick(/obj/item/stack/material/steel/ten,
+				/obj/item/stack/material/glass/ten,
+				/obj/item/stack/material/glass/reinforced/ten,
+				/obj/item/stack/material/plastic/ten,
+				/obj/item/stack/material/wood/ten,
+				/obj/item/stack/material/wood/sif/ten,
+				/obj/item/stack/material/cardboard/ten,
+				/obj/item/stack/rods/ten,
+				/obj/item/stack/material/sandstone/ten,
+				/obj/item/stack/material/marble/ten,
+				/obj/item/stack/material/plasteel/ten)
 
 /obj/random/material/refined //Random materials for building stuff
 	name = "random refined material"
@@ -576,29 +576,29 @@
 	icon_state = "material_2"
 
 /obj/random/material/refined/item_to_spawn()
-	return pick(/obj/item/stack/material/steel{amount = 10},
-				/obj/item/stack/material/glass{amount = 10},
-				/obj/item/stack/material/glass/reinforced{amount = 5},
-				/obj/item/stack/material/glass/phoronglass{amount = 5},
-				/obj/item/stack/material/glass/phoronrglass{amount = 5},
-				/obj/item/stack/material/plasteel{amount = 5},
-				/obj/item/stack/material/durasteel{amount = 5},
-				/obj/item/stack/material/gold{amount = 5},
-				/obj/item/stack/material/iron{amount = 10},
-				/obj/item/stack/material/copper{amount = 10},
-				/obj/item/stack/material/aluminium{amount = 10},
-				/obj/item/stack/material/lead{amount = 10},
-				/obj/item/stack/material/diamond{amount = 3},
-				/obj/item/stack/material/deuterium{amount = 5},
-				/obj/item/stack/material/uranium{amount = 5},
-				/obj/item/stack/material/phoron{amount = 5},
-				/obj/item/stack/material/silver{amount = 5},
-				/obj/item/stack/material/platinum{amount = 5},
-				/obj/item/stack/material/mhydrogen{amount = 3},
-				/obj/item/stack/material/osmium{amount = 3},
-				/obj/item/stack/material/titanium{amount = 5},
-				/obj/item/stack/material/tritium{amount = 3},
-				/obj/item/stack/material/verdantium{amount = 2})
+	return pick(/obj/item/stack/material/steel/ten,
+				/obj/item/stack/material/glass/ten,
+				/obj/item/stack/material/glass/reinforced/five,
+				/obj/item/stack/material/glass/phoronglass/five,
+				/obj/item/stack/material/glass/phoronrglass/five,
+				/obj/item/stack/material/plasteel/five,
+				/obj/item/stack/material/durasteel/five,
+				/obj/item/stack/material/gold/five,
+				/obj/item/stack/material/iron/ten,
+				/obj/item/stack/material/copper/ten,
+				/obj/item/stack/material/aluminium/ten,
+				/obj/item/stack/material/lead/ten,
+				/obj/item/stack/material/diamond/three,
+				/obj/item/stack/material/deuterium/five,
+				/obj/item/stack/material/uranium/five,
+				/obj/item/stack/material/phoron/five,
+				/obj/item/stack/material/silver/five,
+				/obj/item/stack/material/platinum/five,
+				/obj/item/stack/material/mhydrogen/three,
+				/obj/item/stack/material/osmium/three,
+				/obj/item/stack/material/titanium/five,
+				/obj/item/stack/material/tritium/three,
+				/obj/item/stack/material/verdantium/two)
 
 /obj/random/material/precious //Precious metals, go figure
 	name = "random precious metal"
@@ -606,11 +606,11 @@
 	icon_state = "material_3"
 
 /obj/random/material/precious/item_to_spawn()
-	return pick(/obj/item/stack/material/gold{amount = 5},
-				/obj/item/stack/material/copper{amount = 5},
-				/obj/item/stack/material/silver{amount = 5},
-				/obj/item/stack/material/platinum{amount = 5},
-				/obj/item/stack/material/osmium{amount = 5})
+	return pick(/obj/item/stack/material/gold/five,
+				/obj/item/stack/material/copper/five,
+				/obj/item/stack/material/silver/five,
+				/obj/item/stack/material/platinum/five,
+				/obj/item/stack/material/osmium/five)
 
 /obj/random/tank
 	name = "random tank"

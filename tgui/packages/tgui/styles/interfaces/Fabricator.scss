@@ -100,6 +100,28 @@
     transition: width var(--transition-time-slowest) linear;
   }
 
+  &__Title {
+    flex-grow: 1;
+  }
+
+  &__Icon {
+    width: 32px;
+    height: 32px;
+    margin-right: var(--space-xl);
+  }
+
+  &__Button {
+    justify-self: flex-end;
+
+    &--icon {
+      padding: 0 var(--space-xl);
+    }
+
+    &--disabled {
+      text-decoration: line-through;
+    }
+  }
+
   &__Title,
   &__Button {
     position: relative;
@@ -123,28 +145,6 @@
 
     &--disabled {
       opacity: 0.5;
-    }
-  }
-
-  &__Title {
-    flex-grow: 1;
-  }
-
-  &__Icon {
-    width: 32px;
-    height: 32px;
-    margin-right: var(--space-xl);
-  }
-
-  &__Button {
-    justify-self: flex-end;
-
-    &--icon {
-      padding: 0 var(--space-xl);
-    }
-
-    &--disabled {
-      text-decoration: line-through;
     }
   }
 }
