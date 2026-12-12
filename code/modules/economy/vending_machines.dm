@@ -509,7 +509,7 @@
 				/obj/item/reagent_containers/hypospray/autoinjector = 4,
 				/obj/item/healthanalyzer = 1,
 				/obj/item/bodybag/cryobag = 1,
-				/obj/item/reagent_containers/syringe/dyloinjector = 2,
+				/obj/item/reagent_containers/hypospray/autoinjector/detox = 2)
 	contraband = list(/obj/item/reagent_containers/syringe/antitoxin = 4,
 				/obj/item/reagent_containers/syringe/antiviral = 4,
 				/obj/item/reagent_containers/pill/tox = 1)
