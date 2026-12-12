@@ -116,7 +116,7 @@ ADMIN_VERB_AND_CONTEXT_MENU(modify_robot, R_ADMIN|R_FUN|R_VAREDIT|R_EVENT, "Modi
 				active_access += list(list("id" = access, "name" = SSaccess.get_access_desc(access)))
 			.["target"]["active_access"] = active_access
 			var/list/access_options = list()
-			for(var/datum/access/acc)
+			for(var/datum/access/acc as anything in SSaccess.get_all_access_datums())
 				if(acc.id in target.idcard?.GetAccess())
 					continue
 				access_options += list(list("id" = acc.id, "name" = acc.desc))
