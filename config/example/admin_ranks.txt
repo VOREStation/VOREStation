@@ -90,7 +90,7 @@ Exclude =
 Edit =
 
 Name = BugHunter
-Include = DEBUG
+Include = BUGHUNT
 Exclude =
 Edit =
 
