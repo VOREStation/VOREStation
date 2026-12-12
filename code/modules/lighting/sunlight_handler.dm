@@ -29,25 +29,25 @@
 	var/only_count = 0
 	var/shade_count = 0
 
-	switch(lighting_corner_NE.sunlight)
+	switch(lighting_corner_NE?.sunlight)
 		if(SUNLIGHT_ONLY)
 			only_count++
 		if(SUNLIGHT_ONLY_SHADE)
 			shade_count++
 
-	switch(lighting_corner_NW.sunlight)
+	switch(lighting_corner_NW?.sunlight)
 		if(SUNLIGHT_ONLY)
 			only_count++
 		if(SUNLIGHT_ONLY_SHADE)
 			shade_count++
 
-	switch(lighting_corner_SE.sunlight)
+	switch(lighting_corner_SE?.sunlight)
 		if(SUNLIGHT_ONLY)
 			only_count++
 		if(SUNLIGHT_ONLY_SHADE)
 			shade_count++
 
-	switch(lighting_corner_SW.sunlight)
+	switch(lighting_corner_SW?.sunlight)
 		if(SUNLIGHT_ONLY)
 			only_count++
 		if(SUNLIGHT_ONLY_SHADE)
