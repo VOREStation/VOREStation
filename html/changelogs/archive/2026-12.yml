@@ -44,3 +44,10 @@
   - bugfix: spawn object menu options like spawn count and direction work properly
   funnyfreeperson:
   - rscadd: Added a few food items to the item tf list for sentient prizes
+2026-12-12:
+  Kashargul:
+  - bugfix: weather subsystem processing mobs twice after tick check
+  - bugfix: server maint subsystem never removing entries from the query, relying
+      on never hitting tick check
+  - bugfix: mantraps hard refs
+  - qol: adjust messages triggers to trigger once per mob, not per effect
