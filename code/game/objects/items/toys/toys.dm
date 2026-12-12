@@ -965,6 +965,17 @@
 	pokephrase = "Hiss!"
 	bubble_icon = "heart"
 
+/obj/item/toy/plushie/awakened
+	name = "awakened plushie"
+	desc = "An ancient plushie that has grown enlightened to the true nature of reality."
+	icon_state = "plushie_awake"
+	item_state = "plushie_awake"
+	pokephrase = "Ough..."
+
+/obj/item/toy/plush/awakened/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/edit_complainer)
+
 /obj/item/toy/plushie/spider
 	name = "spider plush"
 	desc = "A plushie of a fuzzy spider! It has eight legs - all the better to hug you with."

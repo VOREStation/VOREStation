@@ -32,6 +32,7 @@
 						/obj/item/toy/plushie/mouse,
 						/obj/item/toy/plushie/kitten,
 						/obj/item/toy/plushie/lizard,
+						/obj/item/toy/plushie/awakened,
 						/obj/item/toy/plushie/spider,
 						/obj/item/toy/plushie/farwa,
 						/obj/item/toy/plushie/corgi,
