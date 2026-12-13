@@ -16,7 +16,7 @@
 	var/datum/gas_mixture/environment = current_turf.return_air()
 	var/efficiency = max(0,(1 - owner.get_pressure_weakness(environment.return_pressure())) * (1 - damage / max_damage))
 	var/temp_adj = 0
-	var/env_temp = get_environment_temperature()
+	var/env_temp = get_environment_temperature(current_turf)
 	var/thermal_protection = owner.get_heat_protection(env_temp)
 
 	if(!efficiency)
@@ -39,15 +39,13 @@
 		owner.adjustToxLoss(damage / max_damage)
 		take_damage(max(0.25,round(damage / max_damage, 0.1)))
 
-/obj/item/organ/internal/robotic/heatsink/proc/get_environment_temperature()
+/obj/item/organ/internal/robotic/heatsink/proc/get_environment_temperature(turf/current_turf)
 	if(istype(owner.loc, /obj/mecha))
 		var/obj/mecha/M = owner.loc
 		return M.return_temperature()
 	else if(istype(owner.loc, /obj/machinery/atmospherics/unary/cryo_cell))
 		var/obj/machinery/atmospherics/unary/cryo_cell/cc = owner.loc
 		return cc.air_contents.temperature
-
-	var/turf/current_turf = get_turf(src)
 
 	var/datum/gas_mixture/environment = current_turf.return_air()
 
