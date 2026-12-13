@@ -21,7 +21,7 @@
 		var/turf/T = loc
 		hide(!T.is_plating())
 
-/obj/machinery/power/deck_relay/terminal/hide(i)
+/obj/machinery/power/deck_relay/hide(i)
 	if(isturf(loc))
 		invisibility = i ? INVISIBILITY_ABSTRACT : INVISIBILITY_NONE
 	update_icon()
@@ -128,7 +128,7 @@
 	. += span_notice("[connectiondown ? "Detected" : "Undetected"] hub DOWN.")
 	. += span_notice("Alt Click to initiate a power cycle and reconnect grids between decks.")
 
-/obj/machinery/power/deck_relay/AltClick(mob/living/user)	//Ctrl click is pull and it was annoying me
+/obj/machinery/power/deck_relay/click_alt(mob/living/user)	//Ctrl click is pull and it was annoying me
 	to_chat(user, span_warning("You push the reset button."))
 	addtimer(CALLBACK(src, PROC_REF(find_and_connect)), 30, TIMER_UNIQUE)
 	addtimer(CALLBACK(src, PROC_REF(refresh)), 50, TIMER_UNIQUE)
@@ -139,7 +139,6 @@
 
 /obj/machinery/power/deck_relay/attackby(obj/item/O, mob/user)
 	if(default_unfasten_wrench(user, O, 40))
-		update_cable_icons_on_turf(get_turf(src))
 		if(anchored)
 			find_and_connect()
 		process()	//calling this updates the sprite as well as makes the powernet go brr. too many conditionals to update_icon()
@@ -176,9 +175,4 @@
 			else
 				to_chat(user, span_warning("You need at least five lengths of cable to repair this relay."))
 				return
-
-	if(O.has_tool_quality(TOOL_MULTITOOL))
-		visible_message(span_notice("[user] adjusts the plugged in cable layer."))
-		adapt_to_cable_layer()
-		return
 	. = ..()

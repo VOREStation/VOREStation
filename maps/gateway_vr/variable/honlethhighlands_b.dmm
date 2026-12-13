@@ -2156,6 +2156,9 @@
 /obj/machinery/power/power_transmitter/preset/poi{
 	id = "togateway"
 	},
+/obj/structure/cable/heavyduty{
+	icon_state = "0-2"
+	},
 /turf/simulated/floor/plating{
 	edge_blending_priority = 1;
 	outdoors = 1;
@@ -2266,6 +2269,9 @@
 "MR" = (
 /obj/machinery/power/power_transmitter/preset/poi{
 	id = "togateway"
+	},
+/obj/structure/cable/heavyduty{
+	icon_state = "0-8"
 	},
 /turf/simulated/floor/plating{
 	edge_blending_priority = 1;
