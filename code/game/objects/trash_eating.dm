@@ -72,7 +72,7 @@
 	return FALSE
 
 /mob/living/proc/eat_trash_verb()
-	set name = "All-Eater"
+	set name = "Swallow Object"
 	set category = "Abilities.Vore"
 	set desc = "Consume whatever object you are holding whole."
 
