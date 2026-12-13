@@ -5590,10 +5590,7 @@
 /turf/simulated/wall,
 /area/groundbase/science/outpost/atmos)
 "Tj" = (
-/obj/structure/cable/ender{
-	icon_state = "4-8";
-	id = "westwilds"
-	},
+/obj/machinery/power/power_transmitter/preset/solar,
 /obj/structure/railing{
 	dir = 1
 	},

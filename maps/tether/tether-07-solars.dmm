@@ -1298,10 +1298,7 @@
 /turf/simulated/floor/tiled,
 /area/rnd/outpost/airlock)
 "dd" = (
-/obj/structure/cable/ender{
-	icon_state = "4-8";
-	id = "surface-solars"
-	},
+/obj/machinery/power/power_transmitter/preset/solar,
 /turf/simulated/floor/virgo3b,
 /area/mine/explored)
 "de" = (

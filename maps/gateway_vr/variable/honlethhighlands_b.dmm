@@ -2153,8 +2153,7 @@
 /turf/simulated/floor/tiled,
 /area/gateway/honlethhighlands/town/supply)
 "Kk" = (
-/obj/structure/cable/ender{
-	icon_state = "0-2";
+/obj/machinery/power/power_transmitter/preset/poi{
 	id = "togateway"
 	},
 /turf/simulated/floor/plating{
@@ -2265,8 +2264,7 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/gateway/honlethhighlands/gate)
 "MR" = (
-/obj/structure/cable/ender{
-	icon_state = "0-8";
+/obj/machinery/power/power_transmitter/preset/poi{
 	id = "togateway"
 	},
 /turf/simulated/floor/plating{

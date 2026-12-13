@@ -10046,10 +10046,7 @@
 /turf/simulated/floor/outdoors/newdirt,
 /area/groundbase/level1/southeastspur)
 "wp" = (
-/obj/structure/cable/ender{
-	icon_state = "2-8";
-	id = "westwilds"
-	},
+/obj/machinery/power/power_transmitter/preset/solar,
 /obj/structure/railing{
 	dir = 4
 	},
