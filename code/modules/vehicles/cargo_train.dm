@@ -315,8 +315,6 @@
 /obj/vehicle/train/trolley/proc/load_object(atom/movable/C)
 	if(!isturf(C.loc)) //To prevent loading things from someone's inventory, which wouldn't get handled properly.
 		return 0
-	if(ismecha(C))
-		C.anchored = FALSE
 	if(load || C.anchored)
 		return 0
 
