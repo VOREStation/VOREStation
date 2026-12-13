@@ -318,8 +318,13 @@
 	//Define allowed items for loading in specific vehicle definitions.
 	if(!isturf(C.loc)) //To prevent loading things from someone's inventory, which wouldn't get handled properly.
 		return 0
-	if(load || C.anchored)
+	if(load || ((C.anchored && !ismecha(C))))
 		return 0
+
+	if(ismecha(C))
+		var/obj/mecha/damech = C
+		if(damech.state != 4) //Not in maintenance mode. Also, reasonable nab prevention.
+			return 0
 
 	// if a create/closet, close before loading
 	var/obj/structure/closet/crate = C
@@ -378,7 +383,11 @@
 
 	load.forceMove(dest)
 	load.set_dir(get_dir(loc, dest))
-	load.anchored = FALSE		//we can only load non-anchored items, so it makes sense to set this to false
+	if(ismecha(load))
+		load.anchored = TRUE
+	else
+		//we can only load non-anchored items, so it makes sense to set this to false
+		load.anchored = FALSE
 	if(ismob(load))
 		var/mob/L = load
 		L.pixel_x = L.default_pixel_x
