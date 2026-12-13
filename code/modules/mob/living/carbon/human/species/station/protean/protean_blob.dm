@@ -697,7 +697,7 @@
 			icon = 'icons/mob/vore128x64.dmi'
 			mount_offset_y = 32
 			mount_offset_x = -16
-			var/image/I = image(icon, "[S.dragon_overlays[1]][resting ? "-rest" : (vore_fullness? "-[vore_fullness]" : null)]", pixel_x = -48)
+			var/image/I = image(icon, "[S.dragon_overlays[1]][resting ? "-rest" : (vore_fullness ? "-[vore_fullness]" : null)]", pixel_x = -48)
 			I.color = S.dragon_overlays[S.dragon_overlays[1]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -748,7 +748,7 @@
 			runechat_extra_y_offset = resting ? -5 : -16
 			icon = 'icons/mob/robot/dullahan/v1/Dullahanprotean64x64.dmi'
 			vis_height = 64
-			var/image/I = image(icon, "[S.dullahan_overlays[1]][resting ? "-rest" : (vore_fullness? "-[vore_fullness]" : null)]", pixel_x = -16)
+			var/image/I = image(icon, "[S.dullahan_overlays[1]][resting ? "-rest" : (vore_fullness ? "-[vore_fullness]" : null)]", pixel_x = -16)
 			I.color = S.dullahan_overlays[S.dullahan_overlays[1]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -756,7 +756,7 @@
 			add_overlay(I)
 			qdel(I)
 
-			I = image(icon, "[S.dullahan_overlays[2]][resting ? "-rest" : (vore_fullness? "-[vore_fullness]" : null)]", pixel_x = -16)
+			I = image(icon, "[S.dullahan_overlays[2]][resting ? "-rest" : (vore_fullness ? "-[vore_fullness]" : null)]", pixel_x = -16)
 			I.color = S.dullahan_overlays[S.dullahan_overlays[2]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -764,7 +764,7 @@
 			add_overlay(I)
 			qdel(I)
 
-			I = image(icon, "[S.dullahan_overlays[3]][resting ? "-rest" : (vore_fullness? "-[vore_fullness]" : null)]", pixel_x = -16)
+			I = image(icon, "[S.dullahan_overlays[3]][resting ? "-rest" : (vore_fullness ? "-[vore_fullness]" : null)]", pixel_x = -16)
 			I.color = S.dullahan_overlays[S.dullahan_overlays[3]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -772,7 +772,7 @@
 			add_overlay(I)
 			qdel(I)
 
-			I = image(icon, "[S.dullahan_overlays[4]][resting ? "-rest" : (vore_fullness? "-[vore_fullness]" : null)]", pixel_x = -16)
+			I = image(icon, "[S.dullahan_overlays[4]][resting ? "-rest" : (vore_fullness ? "-[vore_fullness]" : null)]", pixel_x = -16)
 			I.color = S.dullahan_overlays[S.dullahan_overlays[4]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -780,7 +780,7 @@
 			add_overlay(I)
 			qdel(I)
 
-			I = image(icon, "[S.dullahan_overlays[5]][resting ? "-rest" : (vore_fullness? "-[vore_fullness]" : null)]", pixel_x = -16)
+			I = image(icon, "[S.dullahan_overlays[5]][resting ? "-rest" : (vore_fullness ? "-[vore_fullness]" : null)]", pixel_x = -16)
 			I.color = S.dullahan_overlays[S.dullahan_overlays[5]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -788,7 +788,7 @@
 			add_overlay(I)
 			qdel(I)
 
-			I = image(icon, "[S.dullahan_overlays[6]][resting ? "-rest" : (vore_fullness? "-[vore_fullness]" : null)]", pixel_x = -16)
+			I = image(icon, "[S.dullahan_overlays[6]][resting ? "-rest" : (vore_fullness ? "-[vore_fullness]" : null)]", pixel_x = -16)
 			I.color = S.dullahan_overlays[S.dullahan_overlays[6]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -796,7 +796,7 @@
 			add_overlay(I)
 			qdel(I)
 
-			I = image(icon, "[S.dullahan_overlays[7]][resting ? "-rest" : (vore_fullness? "-[vore_fullness]" : null)]", pixel_x = -16)
+			I = image(icon, "[S.dullahan_overlays[7]][resting ? "-rest" : (vore_fullness ? "-[vore_fullness]" : null)]", pixel_x = -16)
 			I.color = S.dullahan_overlays[S.dullahan_overlays[7]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -821,7 +821,7 @@
 			default_pixel_x = -48
 			pixel_x = -48
 			vis_height = 64
-		var/image/I = image(icon, S.blob_appearance+"[resting ? "_rest":null][vore_fullness? "-[vore_fullness]" : null]")
+		var/image/I = image(icon, S.blob_appearance+"[resting ? "_rest":null][vore_fullness ? "-[vore_fullness]" : null]")
 		I.color = S.blob_color_1
 		I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 		I.plane = MOB_PLANE
