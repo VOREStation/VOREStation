@@ -1,5 +1,0 @@
-author: "Poojawa"
-delete-after: True
-changes:
-  - refactor: "more usage of various area related macros, mainly for admin logging to better identify a specific area something happened in"
-  - admin: "sneaky spawn menu usage has been narc'd, both the menu and the old spawn verb now show area and coordinates alongside what item(s) were spawned. repent, cheaters. Repent I say!"
