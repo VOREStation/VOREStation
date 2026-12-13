@@ -323,7 +323,7 @@
 
 	if(ismecha(C))
 		var/obj/mecha/damech = C
-		if(damech.state != 4) //Not in maintenance mode. Also, reasonable nab prevention.
+		if(damech.state != MECHA_CELL_OUT) //Not in maintenance mode. Also, reasonable nab prevention.
 			return 0
 
 	// if a create/closet, close before loading
