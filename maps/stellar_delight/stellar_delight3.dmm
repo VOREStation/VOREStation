@@ -518,10 +518,11 @@
 /area/maintenance/stellardelight/deck3/portfore)
 "bl" = (
 /obj/structure/lattice,
-/obj/structure/cable/green{
-	icon_state = "32-2"
-	},
 /obj/machinery/door/firedoor/glass,
+/obj/machinery/power/deck_relay,
+/obj/structure/cable/green{
+	icon_state = "0-2"
+	},
 /turf/simulated/open,
 /area/maintenance/stellardelight/deck3/portcent)
 "bm" = (
@@ -562,11 +563,12 @@
 /area/maintenance/stellardelight/deck3/aftstarroom)
 "br" = (
 /obj/structure/lattice,
-/obj/structure/cable{
-	icon_state = "32-2"
-	},
 /obj/structure/disposalpipe/down,
 /obj/machinery/door/firedoor/glass,
+/obj/machinery/power/deck_relay,
+/obj/structure/cable{
+	icon_state = "0-2"
+	},
 /turf/simulated/open,
 /area/maintenance/stellardelight/deck3/starboardcent)
 "bs" = (
@@ -4574,9 +4576,6 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/structure/cable{
-	icon_state = "1-8"
-	},
 /obj/structure/disposalpipe/segment{
 	dir = 8;
 	icon_state = "pipe-c"
@@ -4972,15 +4971,16 @@
 /area/ai)
 "rH" = (
 /obj/structure/lattice,
-/obj/structure/cable/blue{
-	icon_state = "32-8"
-	},
 /obj/structure/disposalpipe/down{
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/zpipe/down/supply,
 /obj/machinery/atmospherics/pipe/zpipe/down/scrubbers,
 /obj/machinery/door/firedoor/glass,
+/obj/machinery/power/deck_relay,
+/obj/structure/cable/blue{
+	icon_state = "0-8"
+	},
 /turf/simulated/open,
 /area/maintenance/stellardelight/deck3/starboardcent)
 "rL" = (

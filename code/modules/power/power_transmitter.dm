@@ -188,8 +188,7 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 /obj/machinery/power/power_transmitter/attackby(obj/item/W, mob/user)
 	. = ..()
 	if(default_unfasten_wrench(user, W, 40))
-		update_cable_icons_on_turf(get_turf(src))
-		return FALSE
+		return
 
 	if(default_deconstruction_screwdriver(user, W))
 		if(panel_open)
@@ -217,10 +216,32 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 		return
 
 
-	if(istype(W, /obj/item/card/id) || istype(W, /obj/item/device/pda))
+	if(istype(W, /obj/item/card/id) || istype(W, /obj/item/pda))
 		if(allowed(user))
 			locked = !locked
 			to_chat(user, span_notice("The controls are now [locked ? "locked." : "unlocked."]"))
 		else
 			to_chat(user, span_warning("Access denied."))
 		return
+
+/obj/item/circuitboard/power_transmitter
+	name = T_BOARD("remote energy transmission")
+	build_path = /obj/machinery/power/power_transmitter
+	board_type = new /datum/frame/frame_types/machine
+	req_components = list(
+		/obj/item/stock_parts/subspace/ansible = 1,
+		/obj/item/smes_coil = 1,
+		/obj/item/stock_parts/capacitor = 5,
+		/obj/item/stock_parts/console_screen = 1,
+		/obj/item/stack/cable_coil = 10
+		)
+
+/datum/design_techweb/board/power_transmitter
+	name = "Power Transmitter"
+	desc = "Allows for the construction of circuit boards used to build an 'Ender' power transmission tap."
+	id = "power_transmitter"
+	build_path = /obj/item/circuitboard/power_transmitter
+	category = list(
+		RND_CATEGORY_MACHINE + RND_SUBCATEGORY_MACHINE_ENGINEERING
+	)
+	departmental_flags = DEPARTMENT_BITFLAG_ENGINEERING | DEPARTMENT_BITFLAG_SCIENCE
