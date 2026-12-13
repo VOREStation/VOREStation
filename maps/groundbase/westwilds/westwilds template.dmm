@@ -874,10 +874,7 @@
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_hallway)
 "hV" = (
-/obj/structure/cable/ender{
-	icon_state = "4-8";
-	id = "westwilds"
-	},
+/obj/machinery/power/power_transmitter/preset/solar,
 /obj/structure/railing{
 	dir = 1
 	},

@@ -694,8 +694,7 @@
 /turf/simulated/floor/tiled/white,
 /area/groundbase/science/outpost/toxins_mixing)
 "fB" = (
-/obj/structure/cable/ender{
-	icon_state = "4-8";
+/obj/machinery/power/power_transmitter/preset/poi{
 	id = "westwilds"
 	},
 /obj/structure/railing{
