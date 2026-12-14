@@ -162,6 +162,8 @@ SUBSYSTEM_DEF(emergency_shuttle)
 		return FALSE
 	if(deny_shuttle)
 		return FALSE
+	if(!shuttle)
+		return FALSE
 	if(shuttle.moving_status != SHUTTLE_IDLE || !shuttle.location)	//must be idle at centcom
 		return FALSE
 	if(wait_for_launch)	//already launching
@@ -172,6 +174,8 @@ SUBSYSTEM_DEF(emergency_shuttle)
 //e.g. the shuttle is already at the station or wasn't called to begin with
 //other reasons for the shuttle not being recallable should be handled elsewhere
 /datum/controller/subsystem/emergency_shuttle/proc/can_recall()
+	if(!shuttle)
+		return FALSE
 	if(shuttle.moving_status == SHUTTLE_INTRANSIT)	//if the shuttle is already in transit then it's too late
 		return FALSE
 	if(!shuttle.location)	//already at the station.
@@ -194,6 +198,8 @@ SUBSYSTEM_DEF(emergency_shuttle)
 
 //returns 1 if the shuttle is docked at the station and waiting to leave
 /datum/controller/subsystem/emergency_shuttle/proc/waiting_to_leave()
+	if(!shuttle)
+		return FALSE
 	if(shuttle.location)
 		return FALSE	//not at station
 	return (wait_for_launch || shuttle.moving_status != SHUTTLE_INTRANSIT)
@@ -206,6 +212,8 @@ SUBSYSTEM_DEF(emergency_shuttle)
 
 //returns the time left until the shuttle arrives at it's destination, in seconds
 /datum/controller/subsystem/emergency_shuttle/proc/estimate_arrival_time()
+	if(!shuttle)
+		return FALSE
 	var/eta
 	if(shuttle.has_arrive_time())
 		//we are in transition and can get an accurate ETA
@@ -220,11 +228,15 @@ SUBSYSTEM_DEF(emergency_shuttle)
 	return (launch_time - world.time) / 10
 
 /datum/controller/subsystem/emergency_shuttle/proc/has_eta()
+	if(!shuttle)
+		return FALSE
 	return (wait_for_launch || shuttle.moving_status != SHUTTLE_IDLE)
 
 //returns 1 if the shuttle has gone to the station and come back at least once,
 //used for game completion checking purposes
 /datum/controller/subsystem/emergency_shuttle/proc/returned()
+	if(!shuttle)
+		return FALSE
 	return (departed && shuttle.moving_status == SHUTTLE_IDLE && shuttle.location)	//we've gone to the station at least once, no longer in transit and are idle back at centcom
 
 //returns 1 if the shuttle is not idle at centcom
