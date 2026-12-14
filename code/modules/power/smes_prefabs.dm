@@ -58,8 +58,9 @@
 	name = "Alien Royal Capacitor"
 	icon_state = "unit"
 	icon = 'icons/obj/machines/power/structures/alien_smes.dmi'
-	input_level = 950000
-	output_level = 950000
+	input_level = 950 KILOWATTS
+	output_level = 950 KILOWATTS
+	snowflaked = TRUE
 
 
 ////////////////////////////////////////////////////////////////////////////////////
@@ -87,7 +88,8 @@
 	input_level = input_level_max
 
 /obj/machinery/power/smes/buildable/hybrid/high_recharge_rate/apply_mapped_settings()
-	recharge_rate = 10000
+	// oh wow 5 more kW that's high recharge right there. was just 10. like the base hybrid model.
+	recharge_rate = 15 KILOWATTS
 
 
 ////////////////////////////////////////////////////////////////////////////////////
