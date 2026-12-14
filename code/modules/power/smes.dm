@@ -17,8 +17,8 @@ GLOBAL_LIST_EMPTY(smeses)
 	circuit = /obj/item/circuitboard/smes
 	clicksound = "switch"
 
-	var/capacity = 5e6 // maximum charge
-	var/charge = 1e6 // actual charge
+	var/capacity = 5 MEGAWATTS // maximum charge
+	var/charge = 1 MEGAWATTS // actual charge
 
 	var/input_attempt = 0 					// 1 = attempting to charge, 0 = not attempting to charge
 	var/inputting = 0 						// 1 = actually inputting, 0 = not inputting
@@ -174,7 +174,7 @@ GLOBAL_LIST_EMPTY(smeses)
 	return
 
 /obj/machinery/power/smes/proc/chargedisplay()
-	return round(5.5*charge/(capacity ? capacity : 5e6))
+	return round(5.5*charge/(capacity ? capacity : 5 MEGAWATTS))
 
 /obj/machinery/power/smes/proc/input_power(percentage, obj/machinery/power/terminal/term)
 	var/to_input = target_load * (percentage/100)
@@ -188,6 +188,7 @@ GLOBAL_LIST_EMPTY(smeses)
 	var/inputted = term.powernet.draw_power(min(to_input, input_level - input_available))
 	add_charge(inputted)
 	input_available += inputted
+	return inputted
 
 // Mostly in place due to child types that may store power in other way (PSUs)
 /obj/machinery/power/smes/proc/add_charge(amount)
@@ -532,7 +533,7 @@ GLOBAL_LIST_EMPTY(smeses)
 	outputting(rand(0,1))
 	output_level = rand(0, output_level_max)
 	input_level = rand(0, input_level_max)
-	charge -= 1e6/severity
+	charge -= 1 MEGAWATTS/severity
 	if (charge < 0)
 		charge = 0
 	update_icon()
