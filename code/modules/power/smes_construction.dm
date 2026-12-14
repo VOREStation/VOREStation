@@ -5,6 +5,13 @@
 // This is subtype of SMES that should be normally used. It can be constructed, deconstructed and hacked.
 // It also supports RCON System which allows you to operate it remotely, if properly set.
 
+/// Fraction of a SMES's capacity that one metal rod bleeds off through a tesla bolt while the containment field is failing
+#define SMES_ROD_BLEED 0.1
+/// Power of the bolt a rod discharge throws, see tesla_zap()
+#define SMES_ROD_ZAP_POWER 25 KILOWATTS
+/// Below this percentage of charge a failing SMES's containment field stabilises
+#define SMES_CONTAINMENT_SAFE 25
+
 //MAGNETIC COILS - These things actually store and transmit power within the SMES. Different types have different
 /obj/item/smes_coil
 	name = "superconductive magnetic coil"
@@ -289,14 +296,34 @@
 						ping("Magnetic containment stabilised.")
 						return
 					ping("DANGER! Magnetic containment field failure in 3 ... 2 ... 1 ...")
-					explosion(get_turf(src),1,2,4,8)
+					// Whatever charge is left decides how bad the bang is
+					var/blast = Percentage() / 100
+					explosion(get_turf(src), round(blast), round(2 * blast), round(4 * blast), round(8 * blast))
 					// Not sure if this is necessary, but just in case the SMES *somehow* survived..
 					qdel(src)
 
 	s.start()
-	charge = 0
+	if(!failing) // A failing SMES keeps its charge, that is what makes the bang
+		charge = 0
 
+/// EnJoY tHe cOnSquenCes - no actually fuck you. you can fix this by throwing metal sticks.
+/obj/machinery/power/smes/buildable/proc/rod_discharge(obj/item/stack/rods/rod)
+	if(!failing || !rod.use(1))
+		return FALSE
+	charge = max(charge - capacity * SMES_ROD_BLEED, 0)
+	visible_message(span_danger("A metal rod vaporises as a bolt of lightning arcs out of \the [src]!"))
+	//UNGA BUNGA OH SHIT
+	tesla_zap(src, 4, SMES_ROD_ZAP_POWER, FALSE, TRUE, MAXIMUM_TESLA_JUMPS - 1)
+	if(Percentage() < SMES_CONTAINMENT_SAFE)
+		failing = FALSE
+		update_icon()
+		ping("Magnetic containment stabilised.")
+	return TRUE
 
+/obj/machinery/power/smes/buildable/hitby(atom/movable/source, datum/thrownthing/throwingdatum)
+	. = ..()
+	if(failing && istype(source, /obj/item/stack/rods))
+		rod_discharge(source)
 
 // Proc: apcs_overload()
 // Parameters: 2 (failure_chance - chance to actually break the APC, overload_chance - Chance of breaking lights)
@@ -327,9 +354,11 @@
 // Parameters: 2 (W - object that was used on this machine, user - person which used the object)
 // Description: Handles tool interaction. Allows deconstruction/upgrading/fixing.
 /obj/machinery/power/smes/buildable/attackby(obj/item/W, mob/user)
-	// No more disassembling of overloaded SMESs. You broke it, now enjoy the consequences.
+	// No more disassembling of overloaded SMESs. You broke it, now enjoy the consequences. //bad game design is unrecoverable situations. let players play a game my guy
 	if (failing)
-		to_chat(user, span_warning("The [src]'s indicator lights are flashing wildly. It seems to be overloaded! Touching it now is probably not a good idea."))
+		if(istype(W, /obj/item/stack/rods) && rod_discharge(W))
+			return
+		to_chat(user, span_danger("The [src]'s indicator lights are flashing wildly. It seems to be overloaded! Touching it now is probably not a good idea, but something conductive might bleed the charge off..."))
 		return
 	// If parent returned 1:
 	// - Hatch is open, so we can modify the SMES
