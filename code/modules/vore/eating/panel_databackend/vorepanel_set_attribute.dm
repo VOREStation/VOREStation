@@ -832,10 +832,10 @@
 			. = TRUE
 		if("b_preview_belly")
 			host.vore_selected.vore_preview(host) //Gives them the stomach overlay. It fades away after ~2 seconds as human/life.dm removes the overlay if not in a gut.
-			. = TRUE
+			. = FALSE
 		if("b_clear_preview")
 			host.vore_selected.clear_preview(host) //Clears the stomach overlay. This is a failsafe but shouldn't occur.
-			. = TRUE
+			. = FALSE
 		if("b_fullscreen_color")
 			var/newcolor = sanitize_hexcolor(lowertext(params["val"]))
 			if(newcolor)

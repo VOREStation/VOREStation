@@ -170,7 +170,7 @@
 			if(P.contents.len > 0)
 				to_chat(user, span_notice("Some items are refused."))
 
-	else if(istype(O, /obj/item/gripper)) // Grippers. ~Mechoid.
+	else if(isgripper(O)) // Grippers. ~Mechoid.
 		var/obj/item/gripper/B = O	//B, for Borg.
 		var/obj/item/wrapped = B.get_wrapped_item()
 		if(!wrapped)

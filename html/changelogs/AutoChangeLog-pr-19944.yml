@@ -1,0 +1,5 @@
+author: "Kashargul"
+delete-after: True
+changes:
+  - code_imp: "implements buid flags"
+  - bugfix: "non admins seeing the SDQL2 tab"

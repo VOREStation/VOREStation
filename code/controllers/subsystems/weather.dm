@@ -37,8 +37,10 @@ SUBSYSTEM_DEF(weather)
 /datum/controller/subsystem/weather/fire(resumed)
 	if(!resumed)
 		phase = PHASE_PLANET_SELECTION
-		planets_to_process = SSplanets.planets.Copy()
+		src.planets_to_process = SSplanets.planets.Copy()
 
+	var/list/planets_to_process = src.planets_to_process
+	var/list/currentrun = src.currentrun
 	while(length(planets_to_process))
 		if(MC_TICK_CHECK)
 			return
@@ -61,8 +63,9 @@ SUBSYSTEM_DEF(weather)
 
 			if(PHASE_MOB_SELECTION)
 				if(current_weather.effect_flags & EFFECT_ALL_MOBS)
-					if(isnull(loading_all_mobs))
-						loading_all_mobs = GLOB.mob_list.Copy()
+					if(isnull(src.loading_all_mobs))
+						src.loading_all_mobs = GLOB.mob_list.Copy()
+					var/list/loading_all_mobs = src.loading_all_mobs
 					while(length(loading_all_mobs))
 						var/mob/current_mob = loading_all_mobs[length(loading_all_mobs)]
 						loading_all_mobs.len--
@@ -79,8 +82,9 @@ SUBSYSTEM_DEF(weather)
 
 			if(PHASE_LIVING_SELECTION)
 				if(current_weather.effect_flags & EFFECT_ONLY_LIVING)
-					if(isnull(loading_living_mobs))
-						loading_living_mobs = GLOB.living_mob_list.Copy()
+					if(isnull(src.loading_living_mobs))
+						src.loading_living_mobs = GLOB.living_mob_list.Copy()
+					var/list/loading_living_mobs = src.loading_living_mobs
 					while(length(loading_living_mobs))
 						var/mob/living/current_living = loading_living_mobs[length(loading_living_mobs)]
 						loading_living_mobs.len--
@@ -95,8 +99,9 @@ SUBSYSTEM_DEF(weather)
 
 			if(PHASE_HUMAN_SELECTION)
 				if(current_weather.effect_flags & EFFECT_ONLY_HUMANS)
-					if(isnull(loading_human_mobs))
-						loading_human_mobs = GLOB.human_mob_list.Copy()
+					if(isnull(src.loading_human_mobs))
+						src.loading_human_mobs = GLOB.human_mob_list.Copy()
+					var/list/loading_human_mobs = src.loading_human_mobs
 					while(length(loading_human_mobs))
 						var/mob/living/carbon/current_human = loading_human_mobs[length(loading_human_mobs)]
 						loading_human_mobs.len--
@@ -111,8 +116,9 @@ SUBSYSTEM_DEF(weather)
 
 			if(PHASE_ROBOT_SELECTION)
 				if(current_weather.effect_flags & EFFECT_ONLY_ROBOTS)
-					if(isnull(loading_silicon_mobs))
-						loading_silicon_mobs = GLOB.silicon_mob_list.Copy()
+					if(isnull(src.loading_silicon_mobs))
+						src.loading_silicon_mobs = GLOB.silicon_mob_list.Copy()
+					var/list/loading_silicon_mobs = src.loading_silicon_mobs
 					while(length(loading_silicon_mobs))
 						var/mob/living/silicon/current_robot = loading_silicon_mobs[length(loading_silicon_mobs)]
 						loading_silicon_mobs.len--
@@ -127,8 +133,9 @@ SUBSYSTEM_DEF(weather)
 
 			if(PHASE_SOUND_UPDATE)
 				if(current_weather.outdoor_sounds || current_weather.indoor_sounds) // No point bothering if we have no sounds.
-					if(isnull(mobs_processing_sounds))
-						mobs_processing_sounds = GLOB.player_list.Copy()
+					if(isnull(src.mobs_processing_sounds))
+						src.mobs_processing_sounds = GLOB.player_list.Copy()
+					var/list/mobs_processing_sounds = src.mobs_processing_sounds
 					while(length(mobs_processing_sounds))
 						current_weather.mob_update_sounds(mobs_processing_sounds[length(mobs_processing_sounds)])
 						mobs_processing_sounds.len--
@@ -157,10 +164,11 @@ SUBSYSTEM_DEF(weather)
 						currentrun.Cut()
 						break
 					var/mob/current_mob = currentrun[length(currentrun)]
-					currentrun.len--
 					if(QDELETED(current_mob))
+						currentrun.len--
 						continue
 					current_weather.planet_effect(current_mob)
+					currentrun.len--
 					if(MC_TICK_CHECK)
 						return
 				planets_to_process.len--

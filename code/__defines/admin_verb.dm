@@ -1,7 +1,6 @@
 /client/CanProcCall(procname)
 	if(findtext(procname, "__avd_") == 1)
-		message_admins("[key_name_admin(usr)] attempted to directly call admin verb '[procname]'.")
-		log_admin("[key_name(usr)] attempted to directly call admin verb '[procname]'.")
+		log_and_message_admins("attempted to directly call admin verb '[procname]'.", usr)
 		return FALSE
 	return ..()
 
