@@ -82,10 +82,10 @@ SUBSYSTEM_DEF(statpanels)
 			if(target.stat_tab == "Tickets" && num_fires % default_wait == 0)
 				set_tickets_tab(target)
 
-			if(!length(GLOB.sdql2_queries) && ("SDQL2" in target.panel_tabs))
+			if((!length(GLOB.sdql2_queries) || !check_rights_for(target, R_ADMIN|R_SERVER|R_DEBUG)) && ("SDQL2" in target.panel_tabs))
 				target.stat_panel.send_message("remove_sdql2")
 
-			else if(length(GLOB.sdql2_queries) && (target.stat_tab == "SDQL2" || !("SDQL2" in target.panel_tabs)) && num_fires % default_wait == 0)
+			else if(length(GLOB.sdql2_queries) && check_rights_for(target, R_ADMIN|R_SERVER|R_DEBUG) && (target.stat_tab == "SDQL2" || !("SDQL2" in target.panel_tabs)) && num_fires % default_wait == 0)
 				set_SDQL2_tab(target)
 
 		if(target.mob)
