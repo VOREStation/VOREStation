@@ -78,3 +78,19 @@
   Will:
   - rscadd: Upports holdout armory door from yawnwider
   - code_imp: Arrivals shuttle roof turf assigned by default
+2026-12-14:
+  ItsSelis:
+  - rscadd: Added new helpers for mapping (mainly under /obj/effect/mapping_helpers/)
+  - rscadd: Added python script in tools to help resolve access numbers
+  - image: added new map helper icons
+  - image: updated map merge conflict icon
+  - code_imp: updated StrongDMM to the latest version
+  Kashargul:
+  - bugfix: preview and clear preview triggering unsaved changes
+  - code_imp: implements buid flags
+  - bugfix: non admins seeing the SDQL2 tab
+  lbnesquik:
+  - rscadd: Add a little thank you for playing at the end of the round!
+  - rscadd: Added a backup RTEG for deadshifts power
+  - qol: Made it so pacmans have balloon alerts
+  - maptweak: Added the RTEG to the tether
