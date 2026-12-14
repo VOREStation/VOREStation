@@ -15,8 +15,7 @@
 
 /obj/machinery/power/deck_relay/Initialize(mapload)
 	. = ..()
-	addtimer(CALLBACK(src, PROC_REF(find_and_connect)), 3 SECONDS)
-	addtimer(CALLBACK(src, PROC_REF(refresh)), 5 SECONDS) //Wait a bit so we can find the one below, then get powering
+	addtimer(CALLBACK(src, PROC_REF(find_and_connect)), 3 SECONDS)	//Wait a bit so we can find the one below, then get powering
 	if(level==1)
 		var/turf/T = loc
 		hide(!T.is_plating())
@@ -35,43 +34,18 @@
 	return ..()
 
 /obj/machinery/power/deck_relay/process()
-	if(!anchored)
-		if(stat & BROKEN)
-			icon_state = "cablerelay-broken"
-		else
-			icon_state = "cablerelay-off"
-			if(patched)
-				icon_state = "cablerelay-off-patched"
-		if(connectionup) //Lose connections
+	if(!anchored || (stat & BROKEN))
+		if(connectionup)
 			connectionup.connectiondown = null
-			connectiondown = null
+			connectionup = null
 		if(connectiondown)
 			connectiondown.connectionup = null
-			connectionup = null
-		if(powernet)
-			powernet = null
-		return
-	if(stat & BROKEN)
-		if(connectionup) //Lose connections here too
-			connectionup.connectiondown = null
 			connectiondown = null
-		if(connectiondown)
-			connectiondown.connectionup = null
-			connectionup = null
-		if(powernet)
-			powernet = null
-		icon_state = "cablerelay-broken"
+		disconnect_from_network()
+		icon_state = (stat & BROKEN) ? "cablerelay-broken" : "cablerelay-off[patched ? "-patched" : ""]"
 		return
 	refresh() //Sometimes the powernets get lost, so we need to keep checking.
-	if(powernet && (powernet.avail <= 0))		// is it powered?
-		icon_state = "cablerelay-off"
-		if(patched)
-			icon_state = "cablerelay-off-patched"
-
-	else if(powernet && (powernet.avail > 0))
-		icon_state = "cablerelay-on"
-		if(patched)
-			icon_state = "cablerelay-on-patched"
+	icon_state = "cablerelay-[powernet?.avail > 0 ? "on" : "off"][patched ? "-patched" : ""]"
 
 /obj/machinery/power/deck_relay/hides_under_flooring()	//Some routing is just painful
 	return TRUE
@@ -95,15 +69,8 @@
 		//don't even bother, we're broken after all.
 		return
 
-	var/turf/T = get_turf(src)
-	if(!T || !istype(T))
-		return FALSE
-	connectiondown = null //in case we're re-establishing
-	connectionup = null
-	var/obj/structure/cable/C = T.get_cable_node() //check if we have a node cable on the machine turf, the first found is picked
-	if(C && C.powernet)
-		C.powernet.add_machine(src) //Nice we're in.
-		powernet = C.powernet
+	if(!powernet)
+		connect_to_network()
 
 	for(var/direction in list(DOWN, UP))
 		var/turf/TD = get_zstep(src, direction)
@@ -129,9 +96,12 @@
 	. += span_notice("Alt Click to initiate a power cycle and reconnect grids between decks.")
 
 /obj/machinery/power/deck_relay/click_alt(mob/living/user)	//Ctrl click is pull and it was annoying me
-	to_chat(user, span_warning("You push the reset button."))
-	addtimer(CALLBACK(src, PROC_REF(find_and_connect)), 3 SECONDS, TIMER_UNIQUE)
-	addtimer(CALLBACK(src, PROC_REF(refresh)), 5 SECONDS, TIMER_UNIQUE)
+	if(TIMER_COOLDOWN_RUNNING(src, COOLDOWN_POWERSYSTEM_SCAN))
+		to_chat(user, span_warning("\The [src] is still recalibrating."))
+		return
+	TIMER_COOLDOWN_START(src, COOLDOWN_POWERSYSTEM_SCAN, 10 SECONDS)
+	to_chat(user, span_notice("You push the reset button."))
+	find_and_connect()
 
 /obj/machinery/power/deck_relay/atom_deconstruct(disassembled = TRUE)
 	new /obj/item/stack/cable_coil/random(drop_location(), CABLE_CONSTRUCTIONS_COSTS)
@@ -141,22 +111,23 @@
 		if(anchored)
 			find_and_connect()
 		process()	//calling this updates the sprite as well as makes the powernet go brr. too many conditionals to update_icon()
-		return FALSE
+		return TRUE
 
 	if(O.has_tool_quality(TOOL_WIRECUTTER))
 		if(stat & BROKEN)
 			user.visible_message(span_warning("[user] is cutting out \the [src]!"), span_notice("You start to cut \the [src] completely out."))
 			playsound(src, O.usesound, 50, 1)
-			if(do_after(user, 2 SECONDS * O.toolspeed))
+			if(do_after(user, 2 SECONDS * O.toolspeed, target = src))
 				user.visible_message(span_warning("[user] removes \the [src]."), span_notice("You finish removing \the [src] entirely."))
 				message_admins("Deck Relay destroyed by [key_name(user, user.client)], [ADMIN_QUE(user)], [ADMIN_VERBOSEJMP(src)]",0,1)
 				log_game("Deck Relay [AREACOORD(src)] destroyed by [key_name(user)]")
 				investigate_log("destroyed by [user.key] At [AREACOORD(src)]", "powernet")
 				deconstruct()
+			return
 		else
 			user.visible_message(span_warning("[user] is cutting up \the [src]!"), span_notice("You start to cut \the [src]."))
 			playsound(src, O.usesound, 50, 1)
-			if(do_after(user, 2 SECONDS * O.toolspeed))
+			if(do_after(user, 2 SECONDS * O.toolspeed, target = src))
 				user.visible_message(span_notice("[user] mangles the wiring in \the [src]."), span_notice("You mangle the wires of \the [src]."))
 				message_admins("Deck Relay damaged by [key_name(user, user.client)], [ADMIN_QUE(user)], [ADMIN_VERBOSEJMP(src)]",0,1)
 				log_game("Deck Relay [AREACOORD(src)] damaged by [key_name(user)]")
@@ -164,7 +135,7 @@
 				stat |= BROKEN
 				patched = FALSE
 				process()
-				return
+			return
 
 	if(O.has_tool_quality(TOOL_CABLE_COIL))	//the rare heavy cable repair permitted, too.
 		var/obj/item/stack/cable_coil/cables = O
@@ -180,4 +151,7 @@
 			else
 				to_chat(user, span_warning("You need at least five lengths of cable to repair this relay."))
 				return
+		else
+			to_chat(user, span_notice("This relay isn't damaged."))
+			return
 	. = ..()

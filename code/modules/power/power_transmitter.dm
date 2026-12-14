@@ -62,8 +62,7 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 	component_parts += new	/obj/item/stock_parts/console_screen(src)
 	component_parts += new	/obj/item/stack/cable_coil(src, 10)
 
-	addtimer(CALLBACK(src, PROC_REF(find_buddy)), 3 SECONDS)
-	addtimer(CALLBACK(src, PROC_REF(refresh)), 5 SECONDS) //Wait a bit so we can find a valid partner, then get powering
+	addtimer(CALLBACK(src, PROC_REF(find_buddy)), 3 SECONDS) //Wait a bit so we can find a valid partner, then get powering
 
 /obj/machinery/power/power_transmitter/Destroy()
 	message_admins("Power Transmitter deleted at [AREACOORD(src)] - [ADMIN_VERBOSEJMP(loc)]",0,1)
@@ -153,6 +152,7 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 		connection_buddy = null
 	find_buddy()
 	refresh()
+	visible_message(connection_buddy ? span_notice("\The [src] connection light turns on.") : span_warning("\The [src] error light blinks."))
 
 ///Handles re-acquiring + merging powernets found by find_powernet()
 /obj/machinery/power/power_transmitter/proc/refresh()
