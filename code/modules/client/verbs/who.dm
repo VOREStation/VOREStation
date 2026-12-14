@@ -1,8 +1,6 @@
 #define NO_ADMINS_ONLINE_MESSAGE "Adminhelps are also sent through TGS to services like Discord. If no admins are available in game, sending an adminhelp might still be noticed and responded to."
 
-/client/verb/who()
-	set name = "Who"
-	set category = "OOC.Resources"
+GAME_VERB(/client, who, "Who", "OOC.Resources")
 
 	var/msg = span_bold("Current Players:") + "\n"
 
@@ -59,9 +57,7 @@
 	msg = span_filter_notice("[jointext(msg, "<br>")]")
 	to_chat(src,msg)
 
-/client/verb/staffwho()
-	set category = "Admin"
-	set name = "Staffwho"
+GAME_VERB(/client, staffwho, "Staffwho", "Admin")
 
 	var/header = GLOB.admins.len == 0 ? "No Admins Currently Online" : "Current Admins"
 
