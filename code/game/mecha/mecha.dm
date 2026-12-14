@@ -930,10 +930,7 @@
 	else if(istype(obstacle, /obj))//Then we check for regular obstacles.
 		var/obj/O = obstacle
 		if(istype(O, /obj/effect/portal))	//derpfix
-			src.anchored = 0				// Portals can only move unanchored objects.
 			O.Crossed(src)
-			spawn(0)//countering portal teleport spawn(0), hurr
-				src.anchored = 1
 		if(O.anchored)
 			obstacle.Bumped(src)
 		else
