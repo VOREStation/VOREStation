@@ -642,4 +642,4 @@ TOAST_NOTIFICATION_ON_INIT
 #ALLOW_TRACY_QUEUE
 
 ## allow mechas to trample people on the ground.
-ALLOW_MECH_TRAMPLING
+ALLOW_MECH_TRAMPLE
