@@ -1,6 +1,6 @@
 ///This bridges powernets betwen Z levels
 /obj/machinery/power/deck_relay
-	name = "Multi-deck power adapter"
+	name = "Multi-deck Power Adapter"
 	desc = "A huge bundle of double insulated cabling which seems to run up into the ceiling. There is no way to seperate power channels!"
 	icon = 'icons/obj/machines/power/structures/deck_relay.dmi'
 	icon_state = "cablerelay-off"
@@ -27,25 +27,42 @@
 
 /obj/machinery/power/deck_relay/Destroy()
 	investigate_log("<font color='red'>deleted</font> at [COORD(src)]","powernet")
-	if(connectionup) //Lose connections
-		connectionup.connectiondown = null
-	if(connectiondown)
-		connectiondown.connectionup = null
+	drop_links()
 	return ..()
 
 /obj/machinery/power/deck_relay/process()
 	if(!anchored || (stat & BROKEN))
-		if(connectionup)
-			connectionup.connectiondown = null
-			connectionup = null
-		if(connectiondown)
-			connectiondown.connectionup = null
-			connectiondown = null
+		drop_links()
 		disconnect_from_network()
 		icon_state = (stat & BROKEN) ? "cablerelay-broken" : "cablerelay-off[patched ? "-patched" : ""]"
 		return
 	refresh() //Sometimes the powernets get lost, so we need to keep checking.
 	icon_state = "cablerelay-[powernet?.avail > 0 ? "on" : "off"][patched ? "-patched" : ""]"
+
+//we need to make sure powernets are broken up properly and regenerated with the relay itself is broken
+/obj/machinery/power/deck_relay/proc/drop_links()
+	//not connected, whatever
+	if(!connectionup && !connectiondown)
+		return
+	//merge_powernets can't be undone, so propagate from our cable instead. Skipped while powernets are being rebuilt anyway
+	if(!SSmachines.powernet_is_defered())
+		var/turf/T = get_turf(src)
+		var/obj/structure/cable/C = T?.get_cable_node()
+		if(C)
+			propagate_network(C, new /datum/powernet)
+		//with decks both above and below, those two were only joined through the relay
+		if(connectionup && connectiondown)
+			T = get_turf(connectionup)
+			C = T?.get_cable_node()
+			if(C)
+				propagate_network(C, new /datum/powernet)
+	//clear our associations
+	if(connectionup)
+		connectionup.connectiondown = null
+		connectionup = null
+	if(connectiondown)
+		connectiondown.connectionup = null
+		connectiondown = null
 
 /obj/machinery/power/deck_relay/hides_under_flooring()	//Some routing is just painful
 	return TRUE
@@ -65,28 +82,31 @@
 
 ///Locates relays that are above and below this object
 /obj/machinery/power/deck_relay/proc/find_and_connect()
-	if(stat & BROKEN)
+	if(!anchored || (stat & BROKEN))
 		//don't even bother, we're broken after all.
-		return
+		return FALSE
 
 	if(!powernet)
 		connect_to_network()
 
+	//now try to find connection routes
 	for(var/direction in list(DOWN, UP))
 		var/turf/TD = get_zstep(src, direction)
 		if(!TD)
 			continue
-		var/obj/machinery/power/deck_relay/MZ = locate(/obj/machinery/power/deck_relay, TD)
-		if(!MZ)
+		var/obj/machinery/power/deck_relay/matchingrelay = locate(/obj/machinery/power/deck_relay, TD)
+		if(!matchingrelay || !matchingrelay.anchored || (matchingrelay.stat & BROKEN))
 			continue
 		if(direction == DOWN && (src.z in using_map.below_blocked_levels))
 			continue
-		if(direction == UP && (MZ.z in using_map.below_blocked_levels))
+		if(direction == UP && (matchingrelay.z in using_map.below_blocked_levels))
 			continue
 		if(direction == UP)
-			connectionup = MZ
+			connectionup = matchingrelay
+			matchingrelay.connectiondown = src
 		if(direction == DOWN)
-			connectiondown = MZ
+			connectiondown = matchingrelay
+			matchingrelay.connectionup = src
 	return TRUE
 
 /obj/machinery/power/deck_relay/examine(mob/user)
