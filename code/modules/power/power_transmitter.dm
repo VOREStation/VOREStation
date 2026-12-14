@@ -62,23 +62,23 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 	component_parts += new	/obj/item/stock_parts/console_screen(src)
 	component_parts += new	/obj/item/stack/cable_coil(src, 10)
 
-	addtimer(CALLBACK(src, PROC_REF(find_buddy)), 30)
-	addtimer(CALLBACK(src, PROC_REF(refresh)), 50) //Wait a bit so we can find a valid partner, then get powering
+	addtimer(CALLBACK(src, PROC_REF(find_buddy)), 3 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(refresh)), 5 SECONDS) //Wait a bit so we can find a valid partner, then get powering
 
 /obj/machinery/power/power_transmitter/Destroy()
-	. = ..()
 	message_admins("Power Transmitter deleted at [AREACOORD(src)] - [ADMIN_JMP(loc)]",0,1)
 	log_game("Power Transmitter deleted at [AREACOORD(src)].")
 	investigate_log("<font color='red'>deleted</font> at [AREACOORD(src)]","powernet")
 	if(connection_buddy) //Lose connections
 		connection_buddy.connection_buddy = null
-	if(powernet)
-		powernet = null
+		connection_buddy = null
 	GLOB.powertransmitters -= src
+	return ..()
 
 /obj/machinery/power/power_transmitter/forceMove(var/newloc)
 	. = ..(newloc)
-	ranging_level = z
+	if(z)
+		ranging_level = z
 
 /obj/machinery/power/power_transmitter/attack_hand(mob/user as mob)
 	add_fingerprint(user)
@@ -171,13 +171,16 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 		powernet = C.powernet
 
 	//unlike deck relays, we're magic machines
-	for(PT in GLOB.powertransmitters)
-		var/list/range_connect = using_map.get_map_levels(ranging_level, TRUE, 1)
-		if(PT && !(PT.z in range_connect))	//out of range
+	//but not so magical that we connect to ourselves!
+	var/list/range_connect = using_map.get_map_levels(ranging_level, TRUE, 1)
+	for(var/obj/machinery/power/power_transmitter/PT as anything in GLOB.powertransmitters)
+		if(PT == src || !PT.anchored || PT.id != id)
 			continue
-		if(PT && PT.id && PT.id == id)
-			connection_buddy = PT
-			PT.connection_buddy = src
+		if(!(PT.z in range_connect))
+			continue
+		connection_buddy = PT
+		PT.connection_buddy = src
+		break
 
 /obj/machinery/power/power_transmitter/examine(mob/user)
 	. = ..()

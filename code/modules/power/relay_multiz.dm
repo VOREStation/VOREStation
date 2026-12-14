@@ -27,15 +27,12 @@
 	update_icon()
 
 /obj/machinery/power/deck_relay/Destroy()
-	. = ..()
 	investigate_log("<font color='red'>deleted</font> at [COORD(src)]","powernet")
 	if(connectionup) //Lose connections
 		connectionup.connectiondown = null
 	if(connectiondown)
 		connectiondown.connectionup = null
-	if(powernet)
-		powernet = null
-	return TRUE
+	return ..()
 
 /obj/machinery/power/deck_relay/process()
 	if(!anchored)
@@ -111,11 +108,15 @@
 
 	for(var/direction in list(DOWN, UP))
 		var/turf/TD = get_zstep(src, direction)
-		if(!TD) continue
+		if(!TD)
+			continue
 		var/obj/machinery/power/deck_relay/MZ = locate(/obj/machinery/power/deck_relay, TD)
-		if(!MZ) continue
-		if(direction == DOWN && (src.z in using_map.below_blocked_levels)) continue
-		if(direction == UP && (MZ.z in using_map.below_blocked_levels)) continue
+		if(!MZ)
+			continue
+		if(direction == DOWN && (src.z in using_map.below_blocked_levels))
+			continue
+		if(direction == UP && (MZ.z in using_map.below_blocked_levels))
+			continue
 		if(direction == UP)
 			connectionup = MZ
 		if(direction == DOWN)
@@ -135,7 +136,7 @@
 
 /obj/machinery/power/deck_relay/deconstruct()
 	new /obj/item/stack/cable_coil/random(drop_location(), CABLE_CONSTRUCTIONS_COSTS)
-	qdel(src)
+	. = ..()
 
 /obj/machinery/power/deck_relay/attackby(obj/item/O, mob/user)
 	if(default_unfasten_wrench(user, O, 40))

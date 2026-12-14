@@ -657,6 +657,8 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 		return ..()
 
 /obj/item/stack/cable_coil/attack_self(mob/living/user)
+	. = ..()
+
 	if(!user)
 		return
 
@@ -749,13 +751,6 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 		src.use(CABLE_RESTRAINTS_COST)
 	else
 		to_chat(M, span_notice("You cannot do that."))
-
-/obj/item/stack/cable_coil/cyborg/verb/set_colour()
-	set name = "Change Colour"
-	set category = "Object"
-
-	var/selected_type = tgui_input_list(ui.user, "Pick new colour.", "Cable Colour", GLOB.possible_cable_coil_colours)
-	set_cable_color(selected_type, ui.user)
 
 // Items usable on a cable coil :
 //   - Wirecutters : cut them duh !
