@@ -25,8 +25,6 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 	var/integrity = 40
 	/// Connection partner
 	var/obj/machinery/power/power_transmitter/connection_buddy
-	/// Current level to prevent infinite range mischief
-	var/ranging_level = 0
 
 /obj/machinery/power/power_transmitter/preset
 	anchored = TRUE
@@ -49,12 +47,6 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 /obj/machinery/power/power_transmitter/Initialize(mapload)
 	. = ..()
 	GLOB.powertransmitters += src
-	//Set the ranging_level if there's none.
-	if(!ranging_level)
-		//Defaults to our Z level!
-		var/turf/position = get_turf(src)
-		ranging_level = position.z
-
 	component_parts = list()
 	component_parts += new	/obj/item/stock_parts/subspace/ansible(src)
 	component_parts += new	/obj/item/smes_coil/super_io(src)
@@ -75,11 +67,6 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 	drop_link()
 	GLOB.powertransmitters -= src
 	return ..()
-
-/obj/machinery/power/power_transmitter/forceMove(var/newloc)
-	. = ..(newloc)
-	if(z)
-		ranging_level = z
 
 /obj/machinery/power/power_transmitter/attack_hand(mob/user as mob)
 	add_fingerprint(user)
@@ -119,9 +106,7 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 	if(!anchored)
 		active = FALSE
 		icon_state = "transmitter_unsecured"
-		if(connection_buddy)
-			connection_buddy.connection_buddy = null
-			connection_buddy = null
+		drop_link()
 		return
 
 	if(anchored)
@@ -168,6 +153,7 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 		//out of range, shuttle mischief
 		visible_message(span_warning("\The [src] error light blinks as the link drops."))
 		drop_link()
+		return
 
 	if(!powernet)
 		connect_to_network()
@@ -199,11 +185,8 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 
 	//unlike deck relays, we're magic machines
 	//but not so magical that we connect to ourselves!
-	var/list/range_connect = using_map.get_map_levels(ranging_level, TRUE, 1)
 	for(var/obj/machinery/power/power_transmitter/PT as anything in GLOB.powertransmitters)
 		if(PT == src || !PT.anchored || PT.id != id || PT.connection_buddy)
-			continue
-		if(!(PT.z in range_connect))
 			continue
 		connection_buddy = PT
 		PT.connection_buddy = src

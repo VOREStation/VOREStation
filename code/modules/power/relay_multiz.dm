@@ -1,7 +1,7 @@
 ///This bridges powernets betwen Z levels
 /obj/machinery/power/deck_relay
-	name = "Multi-deck Power Adapter"
-	desc = "A huge bundle of double insulated cabling which seems to run up into the ceiling. There is no way to seperate power channels!"
+	name = "Multi-deck Power Relay"
+	desc = "A huge bundle of double insulated cabling which seems to run up into the ceiling and the floor."
 	icon = 'icons/obj/machines/power/structures/deck_relay.dmi'
 	icon_state = "cablerelay-off"
 	level = 1
