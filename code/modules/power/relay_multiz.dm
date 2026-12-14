@@ -26,7 +26,7 @@
 	update_icon()
 
 /obj/machinery/power/deck_relay/Destroy()
-	investigate_log("<font color='red'>deleted</font> at [COORD(src)]","powernet")
+	investigate_log(span_red("deleted") + " at [COORD(src)]","powernet")
 	drop_links()
 	return ..()
 
@@ -111,8 +111,10 @@
 
 /obj/machinery/power/deck_relay/examine(mob/user)
 	. = ..()
-	. += span_notice("[connectionup ? "Detected" : "Undetected"] hub UP.")
-	. += span_notice("[connectiondown ? "Detected" : "Undetected"] hub DOWN.")
+	var/good = span_green("Connected")
+	var/bad = span_red("Disconnected")
+	. += span_notice("[connectionup ? good : bad] relay UP.")
+	. += span_notice("[connectiondown ? good : bad] relay DOWN.")
 	. += span_notice("Alt Click to initiate a power cycle and reconnect grids between decks.")
 
 /obj/machinery/power/deck_relay/click_alt(mob/living/user)	//Ctrl click is pull and it was annoying me
@@ -141,7 +143,7 @@
 				user.visible_message(span_warning("[user] removes \the [src]."), span_notice("You finish removing \the [src] entirely."))
 				message_admins("Deck Relay destroyed by [key_name(user, user.client)], [ADMIN_QUE(user)], [ADMIN_VERBOSEJMP(src)]",0,1)
 				log_game("Deck Relay [AREACOORD(src)] destroyed by [key_name(user)]")
-				investigate_log("destroyed by [user.key] At [AREACOORD(src)]", "powernet")
+				investigate_log(span_red("destroyed") + " by [user.key] At [AREACOORD(src)]", "powernet")
 				deconstruct()
 			return
 		else
@@ -151,7 +153,7 @@
 				user.visible_message(span_notice("[user] mangles the wiring in \the [src]."), span_notice("You mangle the wires of \the [src]."))
 				message_admins("Deck Relay damaged by [key_name(user, user.client)], [ADMIN_QUE(user)], [ADMIN_VERBOSEJMP(src)]",0,1)
 				log_game("Deck Relay [AREACOORD(src)] damaged by [key_name(user)]")
-				investigate_log("damaged by [user.key] At [AREACOORD(src)]", "powernet")
+				investigate_log(span_red("damaged") + " by [user.key] At [AREACOORD(src)]", "powernet")
 				stat |= BROKEN
 				patched = FALSE
 				process()
