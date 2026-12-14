@@ -106,7 +106,7 @@
 
 	vore_selected.nom_atom(item_to_eat)
 	updateVRPanel()
-	log_admin("VORE: [src] used Eat Whole to swallow [item_to_eat].")
+	log_admin("VORE: [src] used All-Eater to swallow [item_to_eat].")
 	item_to_eat.after_trash_eaten(src)
 	visible_message(span_vwarning(src.vore_selected.belly_format_string(src.vore_selected.trash_eater_in, item_to_eat, item=item_to_eat)))
 	return TRUE
@@ -114,7 +114,7 @@
 /mob/living/proc/toggle_trash_catching() //Ported from chompstation
 	set name = "Toggle Vore Catching"
 	set category = "Abilities.Vore"
-	set desc = "Toggle All-Eater throw vore abilities."
+	set desc = "Toggle throw vore abilities."
 	trash_catching = !trash_catching
 	to_chat(src, span_vwarning("Trash catching [trash_catching ? "enabled" : "disabled"]."))
 
