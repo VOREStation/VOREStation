@@ -1,0 +1,6 @@
+author: "lbnesquik"
+delete-after: True
+changes:
+  - rscadd: "Added a backup RTEG for deadshifts power"
+  - qol: "Made it so pacmans have balloon alerts"
+  - maptweak: "Added the RTEG to the tether"
