@@ -16,21 +16,31 @@ GLOBAL_LIST_EMPTY(smeses)
 	use_power = USE_POWER_OFF
 	circuit = /obj/item/circuitboard/smes
 	clicksound = "switch"
+	/// maximum charge
+	var/capacity = 5 MEGAWATTS
+	/// actual charge
+	var/charge = 1 MEGAWATTS
 
-	var/capacity = 5 MEGAWATTS // maximum charge
-	var/charge = 1 MEGAWATTS // actual charge
-
-	var/input_attempt = 0 					// 1 = attempting to charge, 0 = not attempting to charge
-	var/inputting = 0 						// 1 = actually inputting, 0 = not inputting
-	var/input_level = 50 KILOWATTS 			// amount of power the SMES attempts to charge by
-	var/input_level_max = 200 KILOWATTS 	// cap on input_level
-	var/input_available = 0 				// amount of charge available from input last tick
-
-	var/output_attempt = 1 					// 1 = attempting to output, 0 = not attempting to output
-	var/outputting = 0 						// 1 = actually outputting, 0 = not outputting
-	var/output_level = 50 KILOWATTS			// amount of power the SMES attempts to output
-	var/output_level_max = 200 KILOWATTS 	// cap on output_level
-	var/output_used = 0						// amount of power actually outputted. may be less than output_level if the powernet returns excess power
+	/// TRUE = attempting to charge, FALSE = not attempting to charge
+	var/input_attempt = FALSE
+	/// TRUE = actually inputting, FALSE = not inputting
+	var/inputting = FALSE
+	/// amount of power the SMES attempts to charge by
+	var/input_level = 50 KILOWATTS
+	/// cap on input_level
+	var/input_level_max = 200 KILOWATTS
+	/// amount of charge available from input last tick
+	var/input_available = 0
+	/// TRUE = attempting to output, FALSE = not attempting to output
+	var/output_attempt = TRUE
+	/// TRUE = actually outputting, FALSE = not outputting
+	var/outputting = FALSE
+	/// amount of power the SMES attempts to output
+	var/output_level = 50 KILOWATTS
+	/// cap on output_level
+	var/output_level_max = 200 KILOWATTS
+	/// amount of power actually outputted. may be less than output_level if the powernet returns excess power
+	var/output_used = 0
 
 	//Holders for powerout event.
 	var/last_output_attempt	= 0
@@ -42,20 +52,29 @@ GLOBAL_LIST_EMPTY(smeses)
 	var/last_chrg
 	var/last_onln
 
+	///accumulated damage
 	var/damage = 0
-	var/maxdamage = 500 // Relatively resilient, given how expensive it is, but once destroyed produces small explosion.
+	///death cap
+	var/maxdamage = 500
 
-	var/input_cut = 0
-	var/input_pulsed = 0
-	var/output_cut = 0
-	var/output_pulsed = 0
+	var/input_cut = FALSE
+	var/input_pulsed = FALSE
+	var/output_cut = FALSE
+	var/output_pulsed = FALSE
 	var/target_load = 0
 
 	var/name_tag = null
-	var/building_terminal = 0 //Suggestions about how to avoid clickspam building several terminals accepted!
+	///Suggestions about how to avoid clickspam building several terminals accepted!
+	var/building_terminal = FALSE
 	var/list/terminals = list()
-	var/should_be_mapped = 0 // If this is set to 0 it will send out warning on New()
-	var/grid_check = FALSE // If true, suspends all I/O.
+	/// If this is set to 0 it will send out warning on New()
+	var/should_be_mapped = FALSE
+	/// If true, suspends all I/O.
+	var/grid_check = FALSE
+	/// are we really special (disable manipulating SMES iconstate)
+	var/snowflaked = FALSE
+	/// are we legacy or not? only for the most curmudged of engineering
+	var/legacy = FALSE
 
 /obj/machinery/power/smes/drain_power(drain_check, surge, amount = 0)
 
@@ -77,7 +96,7 @@ GLOBAL_LIST_EMPTY(smeses)
 	if(!powernet)
 		connect_to_network()
 	if(!should_be_mapped)
-		WARNING("Non-buildable or Non-magical SMES at [src.x]X [src.y]Y [src.z]Z")
+		WARNING("Non-buildable or Non-magical SMES at [AREACOORD(src)]")
 	if(mapload)
 		return INITIALIZE_HINT_LATELOAD
 
@@ -150,27 +169,28 @@ GLOBAL_LIST_EMPTY(smeses)
 /obj/machinery/power/smes/update_icon()
 	cut_overlays()
 	icon_state = "[initial(icon_state)]"	//more sanity than anything else.
+	var/paintjob = legacy ? "legacy" : ""
 
 	if(stat & BROKEN)
-		icon_state = "[icon_state]-off"	//for the "hybrid"/fancy SMES units mostly since they have a working screen animation
+		icon_state = "[icon_state]-off[paintjob]"	//for the "hybrid"/fancy SMES units mostly since they have a working screen animation
 		return
 	if(panel_open)
-		icon_state = "[icon_state]-o"
+		icon_state = "[icon_state]-o[paintjob]"
 		return	//effectively off, but visually update.
 
-	add_overlay("[icon_state]-op[outputting]")
+	add_overlay("[icon_state]-op[outputting][paintjob]")
 
 	if(inputting == 2)
-		add_overlay("[icon_state]-oc2")
+		add_overlay("[icon_state]-oc2[paintjob]")
 	else if (inputting == 1)
-		add_overlay("[icon_state]-oc1")
+		add_overlay("[icon_state]-oc1[paintjob]")
 	else
 		if(input_attempt)
-			add_overlay("[icon_state]-oc0")
+			add_overlay("[icon_state]-oc0[paintjob]")
 
 	var/clevel = chargedisplay()
 	if(clevel>0)
-		add_overlay("[icon_state]-og[clevel]")
+		add_overlay("[icon_state]-og[clevel][paintjob]")
 	return
 
 /obj/machinery/power/smes/proc/chargedisplay()
@@ -261,11 +281,11 @@ GLOBAL_LIST_EMPTY(smeses)
 		update_icon()
 	return
 
-//Will return 1 on failure
-/obj/machinery/power/smes/proc/make_terminal(const/mob/user)
+//Will return TRUE on failure
+/obj/machinery/power/smes/proc/make_terminal(const/mob/user, obj/item/stack/cable_coil/coil)
 	if (user.loc == loc)
 		to_chat(user, span_filter_notice(span_warning("You must not be on the same tile as the [src].")))
-		return 1
+		return TRUE
 
 	//Direction the terminal will face to
 	var/tempDir = get_dir(user, src)
@@ -277,31 +297,35 @@ GLOBAL_LIST_EMPTY(smeses)
 	var/turf/tempLoc = get_step(src, reverse_direction(tempDir))
 	if (istype(tempLoc, /turf/space))
 		to_chat(user, span_filter_notice(span_warning("You can't build a terminal on space.")))
-		return 1
+		return TRUE
 	else if (istype(tempLoc))
 		if(!tempLoc.is_plating())
 			to_chat(user, span_filter_notice(span_warning("You must remove the floor plating first.")))
-			return 1
+			return TRUE
 	if(check_terminal_exists(tempLoc, user, tempDir))
-		return 1
+		return TRUE
 	to_chat(user, span_filter_notice(span_notice("You start adding cable to the [src].")))
 	if(do_after(user, 5 SECONDS, target = src))
 		if(check_terminal_exists(tempLoc, user, tempDir))
-			return 1
+			return TRUE
+		// The cable is only spent once we know the terminal is really going down
+		if(QDELETED(coil) || !coil.apply_wiring(CABLE_CONSTRUCTIONS_COSTS))
+			to_chat(user, span_filter_notice(span_warning("You need more cables.")))
+			return TRUE
 		var/obj/machinery/power/terminal/term = new/obj/machinery/power/terminal(tempLoc)
 		term.set_dir(tempDir)
 		term.master = src
 		term.connect_to_network()
 		terminals |= term
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 /obj/machinery/power/smes/proc/check_terminal_exists(turf/location, mob/user, direction)
 	for(var/obj/machinery/power/terminal/term in location)
 		if(term.dir == direction)
 			to_chat(user, span_filter_notice(span_notice("There is already a terminal here.")))
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 /obj/machinery/power/smes/draw_power(amount)
 	var/drained = 0
@@ -309,7 +333,7 @@ GLOBAL_LIST_EMPTY(smeses)
 		if(!term.powernet)
 			continue
 		if((amount - drained) <= 0)
-			return 0
+			return FALSE
 		drained += term.powernet.draw_power(amount - drained)
 	return drained
 
@@ -328,8 +352,20 @@ GLOBAL_LIST_EMPTY(smeses)
 		return FALSE
 
 	if (!panel_open)
-		to_chat(user, span_filter_notice(span_warning("You need to open access hatch on [src] first!")))
-		return FALSE
+		//because I know people will get upset if they can't customize it back. They always do.
+		if(W.has_tool_quality(TOOL_MULTITOOL) && !snowflaked)
+			var/confirmation = tgui_alert(src, "Change the appearance of this SMES unit?", "Confirmation", list("Yes", "No"))
+			if(confirmation != "No")
+				legacy = !legacy
+				visible_message(\
+				span_filter_notice(span_notice("[user.name] shifts the [src] to the [legacy ? "legacy" : "modern"] look.")),\
+				span_filter_notice(span_notice("You change the look of the the [src]."))
+				)
+				update_icon()
+			return FALSE
+		else
+			to_chat(user, span_filter_notice(span_warning("You need to open access hatch on [src] first!")))
+			return FALSE
 
 	if(istype(W, /obj/item/fusion_coil))
 		var/obj/item/fusion_coil/FC = W
@@ -363,18 +399,17 @@ GLOBAL_LIST_EMPTY(smeses)
 			damage = 0
 		return FALSE
 
-	else if(istype(W, /obj/item/stack/cable_coil) && !building_terminal)
-		building_terminal = 1
+	else if((W.has_tool_quality(TOOL_CABLE_COIL)) && !building_terminal)
+		building_terminal = TRUE
 		var/obj/item/stack/cable_coil/CC = W
-		if (CC.get_amount() < 10)
+		if(CC.get_amount() < CABLE_CONSTRUCTIONS_COSTS) // early nag, so we don't start a 5s do_after for nothing
 			to_chat(user, span_filter_notice(span_warning("You need more cables.")))
-			building_terminal = 0
+			building_terminal = FALSE
 			return FALSE
-		if (make_terminal(user))
-			building_terminal = 0
+		if(make_terminal(user, CC))
+			building_terminal = FALSE
 			return FALSE
-		building_terminal = 0
-		CC.use(10)
+		building_terminal = FALSE
 		user.visible_message(\
 				span_filter_notice(span_notice("[user.name] has added cables to the [src].")),\
 				span_filter_notice(span_notice("You added cables to the [src].")))
@@ -409,7 +444,7 @@ GLOBAL_LIST_EMPTY(smeses)
 						building_terminal = FALSE
 						if(user.stunned)
 							return FALSE
-					new /obj/item/stack/cable_coil(loc,10)
+					new /obj/item/stack/cable_coil(loc, CABLE_CONSTRUCTIONS_COSTS)
 					user.visible_message(\
 						span_filter_notice(span_notice("[user.name] cut the cables and dismantled the power terminal.")),\
 						span_filter_notice(span_notice("You cut the cables and dismantle the power terminal.")))
@@ -510,20 +545,26 @@ GLOBAL_LIST_EMPTY(smeses)
 	if(!output_attempt)
 		outputting = 0
 
+/// we'll bang, ok?
+/obj/machinery/power/smes/proc/charge_explode()
+	var/blast = Percentage() / 100
+	explosion(get_turf(src), round(blast), round(2 * blast), min(1, round(4 * blast)), round(8 * blast))
+	/*		  D/H/L/F
+	76-100% = 1/2/4/8
+	41-75%	= 1/2/3/6
+	11-40%	= 0/1/2/3
+	6-10%	= 0/0/1/1
+	0-5%	= 0/0/1/0
+	There'll always be a small explosion
+	*/
+	qdel(src) // we want to ensure the SMES is deleted.
+
 /obj/machinery/power/smes/take_damage(amount)
 	amount = max(0, round(amount))
 	damage += amount
 	if(damage > maxdamage)
 		visible_message(span_filter_notice(span_danger("\The [src] explodes in large shower of sparks and smoke!")))
-		// Depending on stored charge percentage cause damage.
-		switch(Percentage())
-			if(75 to INFINITY)
-				explosion(get_turf(src), 1, 2, 4)
-			if(40 to 74)
-				explosion(get_turf(src), 0, 2, 3)
-			if(5 to 39)
-				explosion(get_turf(src), 0, 1, 2)
-		qdel(src) // Either way we want to ensure the SMES is deleted.
+		charge_explode()
 
 /obj/machinery/power/smes/emp_act(severity, recursive)
 	. = ..()
@@ -594,9 +635,9 @@ GLOBAL_LIST_EMPTY(smeses)
 /obj/machinery/power/smes/buildable/hybrid
 	name = "hybrid power storage unit"
 	desc = "A high-capacity superconducting magnetic energy storage (SMES) unit, modified with alien technology to generate small amounts of power from seemingly nowhere."
-	icon = 'icons/obj/machines/power/structures/power_vr.dmi'
+	icon = 'icons/obj/machines/power/structures/alien_smes.dmi'
+	snowflaked = TRUE
 	var/recharge_rate = 10 KILOWATTS
-	var/overlay_icon = 'icons/obj/machines/power/structures/power_vr.dmi'
 
 /obj/machinery/power/smes/buildable/hybrid/attackby(obj/item/W as obj, mob/user as mob)
 	if(W.has_tool_quality(TOOL_SCREWDRIVER) || W.has_tool_quality(TOOL_WIRECUTTER))
@@ -604,5 +645,7 @@ GLOBAL_LIST_EMPTY(smeses)
 		return FALSE
 
 /obj/machinery/power/smes/buildable/hybrid/process()
-	charge += min(recharge_rate, capacity - charge)
+	//add_charge lets it play nice with the powernet system accounting
+	if(!(stat & BROKEN))
+		add_charge(between(0, (capacity - charge) / SMESRATE, recharge_rate))
 	..()
