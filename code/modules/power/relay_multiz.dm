@@ -44,16 +44,20 @@
 				icon_state = "cablerelay-off-patched"
 		if(connectionup) //Lose connections
 			connectionup.connectiondown = null
+			connectiondown = null
 		if(connectiondown)
 			connectiondown.connectionup = null
+			connectionup = null
 		if(powernet)
 			powernet = null
 		return
 	if(stat & BROKEN)
 		if(connectionup) //Lose connections here too
 			connectionup.connectiondown = null
+			connectiondown = null
 		if(connectiondown)
 			connectiondown.connectionup = null
+			connectionup = null
 		if(powernet)
 			powernet = null
 		icon_state = "cablerelay-broken"
@@ -74,21 +78,16 @@
 
 ///Handles re-acquiring + merging powernets found by find_and_connect()
 /obj/machinery/power/deck_relay/proc/refresh()
-	if(connectiondown)
-		connectiondown.merge(src)
-	if(connectionup)
-		connectionup.merge(src)
+	if(!powernet)
+		connect_to_network()
+	connectiondown?.merge(src)
+	connectionup?.merge(src)
 
-/obj/machinery/power/deck_relay/proc/merge(var/obj/machinery/power/deck_relay/MZ)
-	if(!MZ)
+/obj/machinery/power/deck_relay/proc/merge(obj/machinery/power/deck_relay/MZ)
+	if(!MZ || !powernet || powernet == MZ.powernet)
 		return
-	var/turf/merge_from = get_turf(MZ)
-	var/turf/merge_to = get_turf(src)
-
-	var/obj/structure/cable/C = merge_from.get_cable_node()
-	var/obj/structure/cable/XR = merge_to.get_cable_node()
-	if(C && XR)
-		merge_powernets(XR.powernet,C.powernet)//Bridge the powernets.
+	//bridge the powernets
+	merge_powernets(powernet, MZ.powernet)
 
 ///Locates relays that are above and below this object
 /obj/machinery/power/deck_relay/proc/find_and_connect()
@@ -131,12 +130,11 @@
 
 /obj/machinery/power/deck_relay/click_alt(mob/living/user)	//Ctrl click is pull and it was annoying me
 	to_chat(user, span_warning("You push the reset button."))
-	addtimer(CALLBACK(src, PROC_REF(find_and_connect)), 30, TIMER_UNIQUE)
-	addtimer(CALLBACK(src, PROC_REF(refresh)), 50, TIMER_UNIQUE)
+	addtimer(CALLBACK(src, PROC_REF(find_and_connect)), 3 SECONDS, TIMER_UNIQUE)
+	addtimer(CALLBACK(src, PROC_REF(refresh)), 5 SECONDS, TIMER_UNIQUE)
 
-/obj/machinery/power/deck_relay/deconstruct()
+/obj/machinery/power/deck_relay/atom_deconstruct(disassembled = TRUE)
 	new /obj/item/stack/cable_coil/random(drop_location(), CABLE_CONSTRUCTIONS_COSTS)
-	. = ..()
 
 /obj/machinery/power/deck_relay/attackby(obj/item/O, mob/user)
 	if(default_unfasten_wrench(user, O, 40))
@@ -149,14 +147,20 @@
 		if(stat & BROKEN)
 			user.visible_message(span_warning("[user] is cutting out \the [src]!"), span_notice("You start to cut \the [src] completely out."))
 			playsound(src, O.usesound, 50, 1)
-			if(do_after(user, 20 * O.toolspeed))
+			if(do_after(user, 2 SECONDS * O.toolspeed))
 				user.visible_message(span_warning("[user] removes \the [src]."), span_notice("You finish removing \the [src] entirely."))
+				message_admins("Deck Relay destroyed by [key_name(user, user.client)], [ADMIN_QUE(user)], [ADMIN_VERBOSEJMP(src)]",0,1)
+				log_game("Deck Relay [AREACOORD(src)] destroyed by [key_name(user)]")
+				investigate_log("destroyed by [user.key] At [AREACOORD(src)]", "powernet")
 				deconstruct()
 		else
 			user.visible_message(span_warning("[user] is cutting up \the [src]!"), span_notice("You start to cut \the [src]."))
 			playsound(src, O.usesound, 50, 1)
-			if(do_after(user, 20 * O.toolspeed))
+			if(do_after(user, 2 SECONDS * O.toolspeed))
 				user.visible_message(span_notice("[user] mangles the wiring in \the [src]."), span_notice("You mangle the wires of \the [src]."))
+				message_admins("Deck Relay damaged by [key_name(user, user.client)], [ADMIN_QUE(user)], [ADMIN_VERBOSEJMP(src)]",0,1)
+				log_game("Deck Relay [AREACOORD(src)] damaged by [key_name(user)]")
+				investigate_log("damaged by [user.key] At [AREACOORD(src)]", "powernet")
 				stat |= BROKEN
 				patched = FALSE
 				process()
