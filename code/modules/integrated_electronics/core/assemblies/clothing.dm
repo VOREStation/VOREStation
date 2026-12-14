@@ -51,7 +51,7 @@
 
 	if(isrobot(user)) //snowflake gripper BS because it can't be done in get_active_hand without breaking everything
 		var/mob/living/silicon/robot/robot = user
-		if(istype(robot.module_active, /obj/item/gripper))
+		if(isgripper(robot.module_active))
 			var/obj/item/gripper/gripper = robot.module_active
 			I = gripper.get_wrapped_item()
 

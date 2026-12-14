@@ -250,7 +250,16 @@ GLOBAL_LIST_INIT(item_tf_options, list(
 	"Item - Plushie (snake)"					= /obj/item/toy/plushie/snakeplushie,
 	"Item - Plushie (spider)"					= /obj/item/toy/plushie/spider,
 	"Item - Plushie (vox)"						= /obj/item/toy/plushie/vox,
-	"Item - Towel"								= /obj/item/towel
+	"Item - Towel"								= /obj/item/towel,
+	// food items
+	"Food - Chocolate bar"						= /obj/item/reagent_containers/food/snacks/chocolatebar,
+	"Food - Muffin"								= /obj/item/reagent_containers/food/snacks/muffin,
+	"Food - Carmel Apple"						= /obj/item/reagent_containers/food/snacks/caramelapple,
+	"Food - Cake Slice"							= /obj/item/reagent_containers/food/snacks/slice/plaincake,
+	"Food - Brownie"							= /obj/item/reagent_containers/food/snacks/browniesslice,
+	"Food - Andromeda Bar"						= /obj/item/reagent_containers/food/snacks/cb05,
+	"Food - Rice Cake"							= /obj/item/reagent_containers/food/snacks/ricecake,
+	"Food - Slice of Bread"						= /obj/item/reagent_containers/food/snacks/slice/bread //being bread is fine actually
 	))
 
 GLOBAL_LIST_INIT(tf_vore_egg_types, list(

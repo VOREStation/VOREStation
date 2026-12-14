@@ -5,34 +5,40 @@
 	"version": "0.2.0",
 	"configurations": [
 		{
-			"type": "byond",
+			"type": "auxtools",
 			"request": "launch",
-			"name": "Launch DreamSeeker",
+			"name": "Launch DreamDaemon (With selected flags)",
 			"preLaunchTask": "Build All",
-			"dmb": "${workspaceFolder}/${command:CurrentDMB}"
+			"dmb": "${workspaceFolder}/${command:dreammaker.getFilenameDmb}",
+			"server": "dreamdaemon",
+			"defines": ["CBT"]
 		},
 		{
-			"type": "byond",
-			"request": "launch",
-			"name": "Launch DreamSeeker (low memory mode)",
-			"preLaunchTask": "Build All (low memory mode)",
-			"dmb": "${workspaceFolder}/${command:CurrentDMB}"
-		},
-		{
-			"type": "byond",
-			"request": "launch",
-			"name": "Launch DreamDaemon",
-			"preLaunchTask": "Build All",
-			"dmb": "${workspaceFolder}/${command:CurrentDMB}",
-			"dreamDaemon": true
-		},
-		{
-			"type": "byond",
+			"type": "auxtools",
 			"request": "launch",
 			"name": "Launch DreamDaemon (low memory mode)",
 			"preLaunchTask": "Build All (low memory mode)",
-			"dmb": "${workspaceFolder}/${command:CurrentDMB}",
-			"dreamDaemon": true
+			"dmb": "${workspaceFolder}/${command:dreammaker.getFilenameDmb}",
+			"server": "dreamdaemon",
+			"defines": ["CBT"]
+		},
+		{
+			"type": "auxtools",
+			"request": "launch",
+			"name": "Launch DreamSeeker (With selected flags)",
+			"preLaunchTask": "Build All",
+			"dmb": "${workspaceFolder}/${command:dreammaker.getFilenameDmb}",
+			"server": "dreamseeker",
+			"defines": ["CBT", "TESTING", "MAP_TEST"]
+		},
+		{
+			"type": "auxtools",
+			"request": "launch",
+			"name": "Launch DreamSeeker (low memory mode)",
+			"preLaunchTask": "Build All (low memory mode)",
+			"dmb": "${workspaceFolder}/${command:dreammaker.getFilenameDmb}",
+			"server": "dreamseeker",
+			"defines": ["CBT", "TESTING", "MAP_TEST"]
 		},
 		{
 			"name": "Debug External Libraries",

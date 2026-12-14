@@ -185,8 +185,8 @@ GLOBAL_LIST_EMPTY(mining_overlay_cache)
 
 /turf/simulated/mineral/proc/get_cached_border(cache_id, direction, icon_file, icon_state, offset = 32)
 	//Cache miss
-	if(!GLOB.mining_overlay_cache["[cache_id]_[direction]"])
-		var/image/new_cached_image = image(icon_state, dir = direction, layer = ABOVE_TURF_LAYER)
+	if(!GLOB.mining_overlay_cache["[cache_id]_[icon_file]_[direction]"])
+		var/image/new_cached_image = image(icon_file, icon_state = icon_state, dir = direction, layer = ABOVE_TURF_LAYER)
 		switch(direction)
 			if(NORTH)
 				new_cached_image.pixel_y = offset
@@ -196,11 +196,11 @@ GLOBAL_LIST_EMPTY(mining_overlay_cache)
 				new_cached_image.pixel_x = offset
 			if(WEST)
 				new_cached_image.pixel_x = -offset
-		GLOB.mining_overlay_cache["[cache_id]_[direction]"] = new_cached_image
+		GLOB.mining_overlay_cache["[cache_id]_[icon_file]_[direction]"] = new_cached_image
 		return new_cached_image
 
 	//Cache hit
-	return GLOB.mining_overlay_cache["[cache_id]_[direction]"]
+	return GLOB.mining_overlay_cache["[cache_id]_[icon_file]_[direction]"]
 
 /turf/simulated/mineral/Initialize(mapload)
 	. = ..()

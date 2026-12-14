@@ -1,0 +1,8 @@
+author: "ItsSelis"
+delete-after: True
+changes:
+  - rscadd: "Added new helpers for mapping (mainly under /obj/effect/mapping_helpers/)"
+  - rscadd: "Added python script in tools to help resolve access numbers"
+  - image: "added new map helper icons"
+  - image: "updated map merge conflict icon"
+  - code_imp: "updated StrongDMM to the latest version"

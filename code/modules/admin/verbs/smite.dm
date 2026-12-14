@@ -14,7 +14,7 @@
 	if(!smite_choice)
 		return
 
-	log_and_message_admins("has used SMITE ([smite_choice]) on [key_name(target)].", src)
+	log_and_message_admins("has used SMITE ([smite_choice]) on [key_name(target)] at [ADMIN_COORDJMP(target.loc)].", src)
 	feedback_add_details("admin_verb","SMITE") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 	switch(smite_choice)

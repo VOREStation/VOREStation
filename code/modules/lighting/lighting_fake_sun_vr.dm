@@ -152,7 +152,7 @@ GLOBAL_LIST_EMPTY(fake_sunlight_zs)
 			turfs_to_use += T
 
 	if(!turfs_to_use.len)
-		WARNING("Fake sun placed on a level where it can't find any outdoor turfs to color at [x],[y],[z].")
+		WARNING("Fake sun placed on a level where it can't find any outdoor turfs to color at [AREACOORD(loc)].")
 		return
 
 	sun = new(null)

@@ -388,10 +388,12 @@
 	return ..()
 
 /mob/living/silicon/robot/drop_from_inventory(obj/item/W, atom/target = null)
-	if(module_active && istype(module_active,/obj/item/gripper))
+	if(module_active && isgripper(module_active))
 		var/obj/item/gripper/robot_gripper = module_active
 		robot_gripper.drop_item_nm(target)
-	return FALSE //Dropping things from robots break everything.
+	if(W in contents)
+		return FALSE //Dropping things from robots break everything.
+	return ..()
 
 // CONTINUE CODING HERE
 /*
@@ -1387,7 +1389,7 @@
 
 
 /mob/living/silicon/robot/drop_item(atom/Target)
-	if(module_active && istype(module_active,/obj/item/gripper))
+	if(module_active && isgripper(module_active))
 		var/obj/item/gripper/robot_gripper = module_active
 		robot_gripper.drop_item_nm()
 

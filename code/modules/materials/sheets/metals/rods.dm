@@ -16,6 +16,16 @@
 
 	color = "#666666"
 
+/obj/item/stack/rods/five
+	amount = 5
+	stacktype = /obj/item/stack/rods
+	build_type = /obj/item/stack/rods
+
+/obj/item/stack/rods/ten
+	amount = 10
+	stacktype = /obj/item/stack/rods
+	build_type = /obj/item/stack/rods
+
 /obj/item/stack/rods/cyborg
 	name = "metal rod synthesizer"
 	desc = "A device that makes metal rods."

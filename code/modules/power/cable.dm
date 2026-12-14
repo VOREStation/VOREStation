@@ -994,6 +994,9 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 	amount = 30
 	. = ..()
 
+/obj/item/stack/cable_coil/five
+	amount = 5
+
 //Endless alien cable coil
 
 

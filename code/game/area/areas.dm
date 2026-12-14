@@ -54,6 +54,9 @@ GLOBAL_LIST_EMPTY(areas_by_type)
 	var/turf/base_turf //The base turf type of the area, which can be used to override the z-level's base turf
 	VAR_PROTECTED/color_grading = null // Color blending for clients that enter this area
 
+/area
+	ambience = AMBIENCE_GENERIC
+
 /area/New()
 	// Used by the maploader, this must be done in New, not init
 	GLOB.areas_by_type[type] = src
