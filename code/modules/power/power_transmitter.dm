@@ -58,7 +58,11 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 	component_parts = list()
 	component_parts += new	/obj/item/stock_parts/subspace/ansible(src)
 	component_parts += new	/obj/item/smes_coil/super_io(src)
-	component_parts += new	/obj/item/stock_parts/capacitor(src, 5)
+	component_parts += new	/obj/item/stock_parts/capacitor(src)
+	component_parts += new	/obj/item/stock_parts/capacitor(src)
+	component_parts += new	/obj/item/stock_parts/capacitor(src)
+	component_parts += new	/obj/item/stock_parts/capacitor(src)
+	component_parts += new	/obj/item/stock_parts/capacitor(src)
 	component_parts += new	/obj/item/stock_parts/console_screen(src)
 	component_parts += new	/obj/item/stack/cable_coil(src, 10)
 
@@ -68,9 +72,7 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 	message_admins("Power Transmitter deleted at [AREACOORD(src)] - [ADMIN_VERBOSEJMP(loc)]",0,1)
 	log_game("Power Transmitter deleted at [AREACOORD(src)].")
 	investigate_log("<font color='red'>deleted</font> at [AREACOORD(src)]","powernet")
-	if(connection_buddy) //Lose connections
-		connection_buddy.connection_buddy = null
-		connection_buddy = null
+	drop_link()
 	GLOB.powertransmitters -= src
 	return ..()
 
@@ -95,6 +97,7 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 				message_admins("Power Transmitter turned off by [key_name(user, user.client)], [ADMIN_QUE(user)], [ADMIN_VERBOSEJMP(src)]",0,1)
 				log_game("Power Transmitter [AREACOORD(src)] OFF by [key_name(user)]")
 				investigate_log("turned <font color='red'>off</font> by [user.key] At [AREACOORD(src)]", "powernet")
+				drop_link()
 			else
 				to_chat(user, "You turn on [src].")
 				message_admins("Power Transmitter turned on by [key_name(user, user.client)], [ADMIN_QUE(user)], [ADMIN_VERBOSEJMP(src)]",0,1)
@@ -144,36 +147,43 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 	//let's make sure it isn't too spammy
 	TIMER_COOLDOWN_START(src, COOLDOWN_POWERSYSTEM_SCAN, 10 SECONDS)
 	to_chat(user, span_notice("You push the reset button."))
-	message_admins("Power Transmitter reset by [key_name(user, user.client)], [ADMIN_QUE(user)], [ADMIN_VERBOSEJMP(src)]",0,1)
+	// log it, but we won't annoy admins outright
 	log_game("Power Transmitter [AREACOORD(src)] reset by [key_name(user)]")
 	investigate_log("reset by [user.key] At [AREACOORD(src)]", "powernet")
-	if(connection_buddy)
-		connection_buddy.connection_buddy = null
-		connection_buddy = null
+	// clear connections
+	drop_link()
+	// then try to find new ones
 	find_buddy()
+	// and refresh the handling
 	refresh()
+	// lastly, user feedback
 	visible_message(connection_buddy ? span_notice("\The [src] connection light turns on.") : span_warning("\The [src] error light blinks."))
 
-///Handles re-acquiring + merging powernets found by find_powernet()
+///Handles re-acquiring + merging powernets found by find_buddy()
 /obj/machinery/power/power_transmitter/proc/refresh()
 	if(!active || !connection_buddy || !connection_buddy.active)
 		return
+
+	if(connection_buddy.z != z && !(connection_buddy.z in using_map.get_map_levels(z, TRUE, 1)))
+		//out of range, shuttle mischief
+		visible_message(span_warning("\The [src] error light blinks as the link drops."))
+		drop_link()
+
 	if(!powernet)
 		connect_to_network()
 	merge_powernets(powernet, connection_buddy.powernet)
 
-/obj/machinery/power/power_transmitter/proc/merge(obj/machinery/power/power_transmitter/PT)
-	if(!PT)
+///Breaks the wireless link and splits the merged powernets back apart to avoid persistant connections without a connection
+/obj/machinery/power/power_transmitter/proc/drop_link()
+	if(!connection_buddy)
 		return
-	if(!active || !PT.active)
-		return	//we need to be turned on first!
-	var/turf/merge_from = get_turf(PT)
-	var/turf/merge_to = get_turf(src)
-
-	var/obj/structure/cable/C = merge_from.get_cable_node()
-	var/obj/structure/cable/XR = merge_to.get_cable_node()
-	if(C && XR)
-		merge_powernets(XR.powernet,C.powernet)//Bridge the powernets.
+	if(powernet && powernet == connection_buddy.powernet && !SSmachines.powernet_is_defered())
+		var/turf/T = get_turf(src)
+		var/obj/structure/cable/C = T?.get_cable_node()
+		if(C)
+			propagate_network(C, new /datum/powernet)
+	connection_buddy.connection_buddy = null
+	connection_buddy = null
 
 /obj/machinery/power/power_transmitter/proc/find_buddy()
 	//no id and not plugged in
@@ -230,11 +240,9 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 			var/new_ident = tgui_input_text(user, "Enter a new ident tag. Machines only work in pairs!", "Power Transmitter", id, MAX_NAME_LEN)
 			new_ident = sanitize(new_ident,MAX_NAME_LEN)
 			if(new_ident && user.Adjacent(src))
-				if(connection_buddy)
-					connection_buddy.connection_buddy = null
-					connection_buddy = null
+				drop_link()
 				id = new_ident
-			to_chat(user, span_notice("The id is now set to [id]"))
+				to_chat(user, span_notice("The id is now set to [id]"))
 			return
 		else
 			to_chat(user, span_warning("Access denied."))

@@ -670,19 +670,27 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 	multizadaptor.color = COLOR_WHITE
 
 	var/list/radial_menu = list(
-	"Multi-deck power adapter" = multizadaptor,
-	"Cable restraints" = restraints_icon
+	"Multi-deck Power Relay" = multizadaptor,
+	"Cable Restraints" = restraints_icon
 	)
 	var/choice = show_radial_menu(user, src, radial_menu, custom_check = CALLBACK(src, PROC_REF(check_menu), user), require_near = TRUE, tooltips = TRUE)
 	if(!check_menu(user))
 		return
 	switch(choice)
-		if("Multi-deck power adapter")
+		if("Multi-deck Power Relay")
+			var/turf/T = get_turf(user)
+			if(!isturf(user.loc) || !T.is_plating())
+				to_chat(user, span_warning("You can't install a power relay unless the floor tiles are removed."))
+				return
+			if(locate(/obj/machinery/power/deck_relay) in T)
+				to_chat(user, span_warning("There's already a power relay here."))
+				return
 			if (amount >= CABLE_CONSTRUCTIONS_COSTS)
 				if(use(CABLE_CONSTRUCTIONS_COSTS))
 					var/obj/machinery/power/deck_relay/relay = new /obj/machinery/power/deck_relay(user.loc)
 					relay.find_and_connect()
-		if("Cable restraints")
+
+		if("Cable Restraints")
 			if (amount >= CABLE_RESTRAINTS_COST)
 				if(use(CABLE_RESTRAINTS_COST))
 					var/obj/item/handcuffs/cable/restraints = new(null, color)
