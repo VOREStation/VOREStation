@@ -972,7 +972,7 @@
 	item_state = "plushie_awake"
 	pokephrase = "Ough..."
 
-/obj/item/toy/plush/awakened/Initialize(mapload)
+/obj/item/toy/plushie/awakened/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/edit_complainer)
 
