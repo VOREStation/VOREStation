@@ -64,6 +64,8 @@ SUBSYSTEM_DEF(emergency_shuttle)
 //called when the shuttle has arrived.
 
 /datum/controller/subsystem/emergency_shuttle/proc/shuttle_arrived()
+	if(!shuttle)
+		return FALSE
 	if(shuttle.location)	//at station
 		return
 
@@ -123,6 +125,8 @@ SUBSYSTEM_DEF(emergency_shuttle)
 
 //calls the shuttle for a routine crew transfer
 /datum/controller/subsystem/emergency_shuttle/proc/call_transfer()
+	if(!shuttle)
+		return FALSE
 	if(!can_call())
 		return
 
