@@ -66,7 +66,7 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 	addtimer(CALLBACK(src, PROC_REF(refresh)), 5 SECONDS) //Wait a bit so we can find a valid partner, then get powering
 
 /obj/machinery/power/power_transmitter/Destroy()
-	message_admins("Power Transmitter deleted at [AREACOORD(src)] - [ADMIN_JMP(loc)]",0,1)
+	message_admins("Power Transmitter deleted at [AREACOORD(src)] - [ADMIN_VERBOSEJMP(loc)]",0,1)
 	log_game("Power Transmitter deleted at [AREACOORD(src)].")
 	investigate_log("<font color='red'>deleted</font> at [AREACOORD(src)]","powernet")
 	if(connection_buddy) //Lose connections
@@ -93,14 +93,15 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 			active = !active
 			if(!active)
 				to_chat(user, "You turn off [src].")
-				message_admins("Power Transmitter turned off by [key_name(user, user.client)], [ADMIN_QUE(user)], [ADMIN_JMP(src)]",0,1)
+				message_admins("Power Transmitter turned off by [key_name(user, user.client)], [ADMIN_QUE(user)], [ADMIN_VERBOSEJMP(src)]",0,1)
 				log_game("Power Transmitter [AREACOORD(src)] OFF by [key_name(user)]")
 				investigate_log("turned <font color='red'>off</font> by [user.key] At [AREACOORD(src)]", "powernet")
 			else
 				to_chat(user, "You turn on [src].")
-				message_admins("Power Transmitter turned on by [key_name(user, user.client)], [ADMIN_QUE(user)], [ADMIN_JMP(src)]",0,1)
+				message_admins("Power Transmitter turned on by [key_name(user, user.client)], [ADMIN_QUE(user)], [ADMIN_VERBOSEJMP(src)]",0,1)
 				log_game("Power Transmitter [AREACOORD(src)] ON by [key_name(user)]")
 				investigate_log("turned <font color='green'>on</font> by [user.key] At [AREACOORD(src)]", "powernet")
+				find_buddy()
 			refresh()
 		else
 			to_chat(user, span_warning("The controls are locked!"))
@@ -118,7 +119,7 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 		icon_state = "transmitter_unsecured"
 		if(connection_buddy)
 			connection_buddy.connection_buddy = null
-		connection_buddy = null
+			connection_buddy = null
 		return
 
 	if(anchored)
@@ -133,12 +134,33 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 
 	if(active && (!connection_buddy || QDELETED(connection_buddy) || !connection_buddy.active))
 		icon_state = "transmitter_error"
-		find_buddy()
+
+/obj/machinery/power/power_transmitter/click_alt(mob/user)
+	if(!anchored)
+		to_chat(user, span_warning("\The [src] needs to be firmly secured to the floor first."))
+		return
+	if(TIMER_COOLDOWN_RUNNING(src, COOLDOWN_POWERSYSTEM_SCAN))
+		to_chat(user, span_warning("\The [src] is still recalibrating."))
+		return
+	//let's make sure it isn't too spammy
+	TIMER_COOLDOWN_START(src, COOLDOWN_POWERSYSTEM_SCAN, 10 SECONDS)
+	to_chat(user, span_notice("You push the reset button."))
+	message_admins("Power Transmitter reset by [key_name(user, user.client)], [ADMIN_QUE(user)], [ADMIN_VERBOSEJMP(src)]",0,1)
+	log_game("Power Transmitter [AREACOORD(src)] reset by [key_name(user)]")
+	investigate_log("reset by [user.key] At [AREACOORD(src)]", "powernet")
+	if(connection_buddy)
+		connection_buddy.connection_buddy = null
+		connection_buddy = null
+	find_buddy()
+	refresh()
 
 ///Handles re-acquiring + merging powernets found by find_powernet()
 /obj/machinery/power/power_transmitter/proc/refresh()
-	if(connection_buddy && connection_buddy.id == id)
-		connection_buddy.merge(src)
+	if(!active || !connection_buddy || !connection_buddy.active)
+		return
+	if(!powernet)
+		connect_to_network()
+	merge_powernets(powernet, connection_buddy.powernet)
 
 /obj/machinery/power/power_transmitter/proc/merge(obj/machinery/power/power_transmitter/PT)
 	if(!PT)
@@ -153,40 +175,37 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 	if(C && XR)
 		merge_powernets(XR.powernet,C.powernet)//Bridge the powernets.
 
-/obj/machinery/power/power_transmitter/proc/find_buddy(obj/machinery/power/power_transmitter/PT)
-	if(!id)	//We don't have an ID code, don't bother continuing
+/obj/machinery/power/power_transmitter/proc/find_buddy()
+	//no id and not plugged in
+	if(!id || !anchored)
 		return FALSE
 
-	if(!anchored)	//Can't work if we ain't secured or energized
-		return FALSE
+	//connected already, we don't need to find a new buddy
+	if(connection_buddy && !QDELETED(connection_buddy))
+		return TRUE
 
-	var/turf/T = get_turf(src)
-	if(!T || !istype(T))
-		return FALSE
-	connection_buddy = null //in case we're re-establishing
-	powernet = null
-	var/obj/structure/cable/C = T.get_cable_node() //check if we have a node cable on the machine turf
-	if(C && C.powernet)
-		C.powernet.add_machine(src) //Nice we're in.
-		powernet = C.powernet
+	if(!powernet)
+		connect_to_network()
 
 	//unlike deck relays, we're magic machines
 	//but not so magical that we connect to ourselves!
 	var/list/range_connect = using_map.get_map_levels(ranging_level, TRUE, 1)
 	for(var/obj/machinery/power/power_transmitter/PT as anything in GLOB.powertransmitters)
-		if(PT == src || !PT.anchored || PT.id != id)
+		if(PT == src || !PT.anchored || PT.id != id || PT.connection_buddy)
 			continue
 		if(!(PT.z in range_connect))
 			continue
 		connection_buddy = PT
 		PT.connection_buddy = src
-		break
+		return TRUE
+	return FALSE
 
 /obj/machinery/power/power_transmitter/examine(mob/user)
 	. = ..()
 	if(id)
-		. += "It is registered to the id tag of: [id]."
-	. += "Use a multitool to set a new ID tag. The sender and reciever must be identical!"
+		. += span_notice("It is registered to the id tag of: [id].")
+	. += span_notice("Use a multitool to set a new ID tag. The sender and reciever must be identical!")
+	. += span_notice("Alt Click to initiate a power cycle and reconnect power networks.")
 
 /obj/machinery/power/power_transmitter/attackby(obj/item/W, mob/user)
 	. = ..()
@@ -208,9 +227,12 @@ GLOBAL_LIST_EMPTY(powertransmitters)
 			to_chat(user, span_warning("You need to open access hatch on [src] first!"))
 			return FALSE
 		if(!locked)
-			var/new_ident = tgui_input_text(usr, "Enter a new ident tag.", "Power Transmitter", id, MAX_NAME_LEN)
+			var/new_ident = tgui_input_text(user, "Enter a new ident tag. Machines only work in pairs!", "Power Transmitter", id, MAX_NAME_LEN)
 			new_ident = sanitize(new_ident,MAX_NAME_LEN)
 			if(new_ident && user.Adjacent(src))
+				if(connection_buddy)
+					connection_buddy.connection_buddy = null
+					connection_buddy = null
 				id = new_ident
 			to_chat(user, span_notice("The id is now set to [id]"))
 			return

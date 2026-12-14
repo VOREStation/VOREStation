@@ -583,7 +583,6 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 
 #define MAXCOIL 30
 #define CABLE_RESTRAINTS_COST		15
-#define CABLE_CONSTRUCTIONS_COSTS	20
 
 /obj/item/stack/cable_coil
 	name = "cable coil"
@@ -1117,4 +1116,3 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 
 #undef MAXCOIL
 #undef CABLE_RESTRAINTS_COST
-#undef CABLE_CONSTRUCTIONS_COSTS
