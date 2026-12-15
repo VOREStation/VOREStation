@@ -383,10 +383,8 @@
 
 	load.forceMove(dest)
 	load.set_dir(get_dir(loc, dest))
-	if(ismecha(load))
-		load.anchored = TRUE
-	else
-		//we can only load non-anchored items, so it makes sense to set this to false
+	//we can only load non-anchored items, so it makes sense to set this to false
+	if(!ismecha(load))
 		load.anchored = FALSE
 	if(ismob(load))
 		var/mob/L = load
