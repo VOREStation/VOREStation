@@ -223,26 +223,12 @@
 	if(!intensity || !istype(user))
 		return
 
-	// Insulated gloves only help against the weaker arcs
-	var/protected = FALSE
-	var/used_hand = BP_R_HAND
-	var/mob/living/carbon/human/h_user = user
-	if(istype(h_user))
-		used_hand = h_user.hand ? BP_L_HAND : BP_R_HAND
-		var/obj/item/clothing/gloves/G = h_user.gloves
-		protected = G ? (G.siemens_coefficient == 0) : FALSE
-
 	log_game("SMES FAILURE: <b>[AREACOORD(src)]</b> User: [user.ckey], Intensity: [intensity]/100")
 	message_admins("SMES FAILURE: <b>[AREACOORD(src)]</b> User: [user.ckey], Intensity: [intensity]/100 - [ADMIN_COORDJMP(src)]")
 
 	// Prepare our lightshow
-	var/arc_size = "small"
-	var/burn_text = "sparks and burns your hand as you touch the [src]!"
 	var/sparks = 2
-	var/glove_save = 0 // % chance insulated gloves stop the arc completely
-	var/burn_damage = 0
-	var/weaken_time = 0
-	var/shock_damage = 0 // only used when the user is not protected, or if it is a meltdown
+	var/shock_damage // only used when the user is not protected, or if it is a meltdown
 	var/list/emp_ranges
 	var/apc_failure = 0 // % chance per APC
 	var/apc_lights = 0 // % chance per APC
@@ -251,26 +237,16 @@
 
 	switch(intensity)
 		if(0 to 15) // Small overcharge
-			glove_save = 80
-			burn_damage = rand(5, 10)
-			weaken_time = 2
+			shock_damage = rand(5, 20)
 
 		if(16 to 35) // Medium overcharge
-			arc_size = "medium"
-			burn_text = "sparks as you touch the [src], severely burning your hand!"
 			sparks = 4
-			glove_save = 25
-			burn_damage = rand(10, 25)
-			weaken_time = 5
+			shock_damage = rand(35, 75)
 			emp_ranges = list(1, 2, 3, 4)
 
 		if(36 to 60) // Strong overcharge
-			arc_size = "strong"
-			burn_text = "sparks between you and [src], ignoring your gloves and burning your hand!"
 			sparks = 7
-			burn_damage = rand(25, 60)
-			weaken_time = 8
-			shock_damage = rand(35, 75)
+			shock_damage = rand(45, 85)
 			emp_ranges = list(6, 8, 12, 16)
 			apc_failure = 1
 			apc_lights = 10
@@ -289,22 +265,28 @@
 	s.set_up(sparks, 1, src)
 	s.start()
 
-	// What happens to the person who caused it
+	// Insulated gloves come from electrocute_act, and handled acorrdingly. This just establishes immunity or not
+	var/glove_protect = 1
+	var/shock_immune = FALSE
+	var/used_hand = BP_R_HAND
+	var/mob/living/carbon/human/h_user = user
+	if(istype(h_user))
+		used_hand = h_user.hand ? BP_L_HAND : BP_R_HAND
+		if(h_user.species.siemens_coefficient <= 0 && !(h_user.species.flags & SHOCK_ABSORB)) //If we're shock immune, don't try the shock. If we absorb shock, shock us!
+			shock_immune = TRUE
+		else if(h_user.gloves)
+			var/obj/item/clothing/gloves/G = h_user.gloves
+			glove_protect = G.siemens_coefficient
+
+	// What happens to the person who caused it, electrocute_act handles damage
 	if(meltdown)
-		to_chat(user, span_danger("A massive electrical arc sparks between you and [src]. The last thing you can think about is \"Oh shit...\""))
-		user.electrocute_act(shock_damage, src, def_zone = BP_TORSO)
-	else if(protected && prob(glove_save))
-		to_chat(user, span_warning("A [arc_size] electrical arc almost burns your hand. Luckily you had your gloves on!"))
-	else if(shock_damage && !protected)
-		to_chat(user, span_danger("A [arc_size] electrical arc sparks between you and [src], knocking you out for a while!"))
-		user.electrocute_act(shock_damage, src, def_zone = BP_TORSO)
-	else
-		to_chat(user, span_danger("A [arc_size] electrical arc [burn_text]"))
-		if(istype(h_user))
-			h_user.adjustFireLossByPart(burn_damage, used_hand)
-		else
-			user.adjustFireLoss(burn_damage)
-		user.Weaken(weaken_time)
+		to_chat(user, span_danger("A massive electrical arc sparks between you and [src]. [shock_immune ? "It stings a little, but could have been so much worse." : "The last thing you can think about is \"Oh shit...\""]"))
+		user.electrocute_act(shock_damage, src, glove_protect, used_hand)
+	else if(shock_immune && glove_protect <= 0)
+		to_chat(user, span_warning("An electrical arc [shock_immune ? "dances harmlessly over you" : "jumps out at you, but you avoid injury"]!"))
+	else if(shock_damage && glove_protect > 0)
+		to_chat(user, span_danger("An electrical arc sparks between you and [src]!"))
+		user.electrocute_act(shock_damage, src, glove_protect, used_hand)
 
 	// What happens to everyone else
 	if(emp_ranges)
@@ -395,7 +377,7 @@
 	if (failing)
 		if(istype(W, /obj/item/stack/rods) && rod_discharge(W))
 			return
-		to_chat(user, span_danger("The [src]'s indicator lights are flashing wildly. It seems to be overloaded! Touching it now is probably not a good idea, but something conductive might bleed the charge off..."))
+		to_chat(user, span_danger("The [src]'s indicator lights are flashing wildly. It seems to be overloaded! Touching it now is probably not a good idea, but a conductive rod might bleed the charge off..."))
 		return
 	// If parent returned 1:
 	// - Hatch is open, so we can modify the SMES
@@ -464,3 +446,7 @@
 				recalc_coils()
 			else
 				to_chat(user, span_red("You can't insert more coils into this SMES unit!"))
+
+#undef SMES_ROD_BLEED
+#undef SMES_ROD_ZAP_POWER
+#undef SMES_CONTAINMENT_SAFE
