@@ -148,7 +148,6 @@
 	spawn_positions = 2
 	supervisors = "everyone from the security staff, and on occasion, other supervisors such as central staff."
 	selection_color = "#3f0000"
-	economic_modifier = 1
 	job_description = "A " + JOB_PRISONER + " is here to purge their sentence, wait until judgment, or pay back their debt to society, or corporate society!"
 	alt_titles = list(
 		JOB_ALT_CONVICT = /datum/alt_title/convict,
