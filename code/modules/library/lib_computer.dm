@@ -131,7 +131,11 @@
 						screenstate = SCREEN_ARCANE
 					return TRUE
 				if(SCREEN_HOME, SCREEN_INVENTORY, SCREEN_CHECKING, SCREEN_CHECKOUT, SCREEN_ONLINE, SCREEN_ARCHIVE)
+					if(screenstate == next_screen)
+						return FALSE
 					screenstate = next_screen
+					if(next_screen == SCREEN_ARCHIVE)
+						refresh_archive_page()
 					return TRUE
 
 			return FALSE

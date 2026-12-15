@@ -19,8 +19,6 @@
 /obj/machinery/librarycomp/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		if(CONFIG_GET(flag/sql_enabled))
-			refresh_archive_page()
 		ui = new(user, src, "LibraryPublicComp", name)
 		ui.set_autoupdate(FALSE)
 		ui.open()
@@ -59,8 +57,12 @@
 	switch(action)
 		if("switchscreen")
 			var/next_screen = params["switchscreen"]
+			if(screenstate == next_screen)
+				return FALSE
 			if(next_screen == SCREEN_PUBLICARCHIVE || next_screen == SCREEN_PUBLICONLINE)
 				screenstate = next_screen
+				if(next_screen == SCREEN_PUBLICARCHIVE)
+					refresh_archive_page()
 				playsound(src, "keyboard", 40)
 				return TRUE
 			return FALSE
