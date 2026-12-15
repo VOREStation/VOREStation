@@ -201,7 +201,7 @@
 			if(new_time == checkoutperiod)
 				return FALSE
 			playsound(src, "keyboard", 40)
-			checkoutperiod = min(5, new_time)
+			checkoutperiod = max(5, new_time)
 			return TRUE
 
 		if("checkout")
