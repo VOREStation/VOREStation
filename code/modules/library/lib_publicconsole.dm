@@ -86,6 +86,7 @@
 	tgui_interact(user)
 
 /obj/machinery/librarycomp/proc/refresh_archive_page()
+	refresh_page_count()
 	var/offset = (current_page - 1) * LIBRARY_PAGE_ENTRIES
 	var/list/new_cache = list()
 
@@ -119,7 +120,6 @@
 	qdel(query)
 
 	archive_cache = new_cache
-	refresh_page_count()
 
 	return TRUE
 
