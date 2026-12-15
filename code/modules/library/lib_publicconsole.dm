@@ -19,10 +19,10 @@
 		ui.open()
 
 /obj/machinery/librarypubliccomp/tgui_data(mob/user)
-	var/data[0]
-	data["admin_mode"] = FALSE
-	data["is_public"] = TRUE
-	data["screenstate"] = screenstate
+	var/list/data = list(
+		"is_public" = TRUE,
+		"screenstate" = screenstate
+	)
 	return data
 
 /obj/machinery/librarypubliccomp/tgui_static_data(mob/user)
@@ -46,13 +46,12 @@
 					book["protected"] = FALSE
 					book["unique"] = TRUE
 					book["type"] = "[/obj/item/book]"
-					inv += list(tgui_add_library_token(token))
+					UNTYPED_LIST_ADD(inv, tgui_add_library_token(token))
 				qdel(query)
 			else
-				for(var/token_id in SSpersistence.all_books)
-					token = SSpersistence.all_books[token_id]
-				if(token)
-					inv += list(tgui_add_library_token(token))
+				for(var/token_id, token in SSpersistence.all_books)
+					if(token)
+						UNTYPED_LIST_ADD(inv, tgui_add_library_token(token))
 
 		if(SCREEN_PUBLICONLINE) // internal archive (hardcoded books)
 			for(var/title, book in GLOB.all_books)

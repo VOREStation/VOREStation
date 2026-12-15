@@ -36,7 +36,7 @@ export const MenuUpload = (props) => {
               <Input
                 fluid
                 value={scanned.author}
-                onBlur={(value) => act('setauthor', { setauthor: value })}
+                onBlur={(value) => act('setauthor', { new_author: value })}
               />
             </LabeledList.Item>
             <LabeledList.Item label="Category">
@@ -44,7 +44,7 @@ export const MenuUpload = (props) => {
                 options={categories}
                 selected={scanned.category}
                 onSelected={(value) =>
-                  act('setcategory', { setcategory: value })
+                  act('setcategory', { new_category: value })
                 }
               />
             </LabeledList.Item>

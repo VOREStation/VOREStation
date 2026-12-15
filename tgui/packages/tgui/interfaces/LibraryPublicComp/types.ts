@@ -1,10 +1,10 @@
 export type Data = {
-  is_public: boolean;
+  is_public?: boolean;
   screenstate: string;
   emagged: boolean;
   // database
-  admin_mode: boolean;
-  inventory: Book[];
+  admin_mode?: boolean;
+  inventory: Book[] | null;
   inv_left: boolean;
   inv_right: boolean;
   // scanner
@@ -13,8 +13,7 @@ export type Data = {
   categories: string[];
   // checkout
   checkoutperiod: number;
-  world_time: number;
-  checks: CheckedOut[];
+  checks: CheckedOut[] | null;
   buffer_book: string;
   buffer_mob: string;
 };
@@ -36,6 +35,5 @@ type CheckedOut = {
   mobname: string;
   timetaken: number;
   timedue: number;
-  overdue: boolean;
   ref: string;
 };

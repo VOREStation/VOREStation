@@ -18,7 +18,7 @@ export const MenuCheckedOut = (props) => {
       <Stack vertical fill>
         <Stack.Item grow>
           <Section fill scrollable>
-            {checks.length > 0 ? (
+            {checks && checks.length > 0 ? (
               checks.map((checkout) => (
                 <LibraryList
                   title={checkout.bookname}
@@ -38,7 +38,7 @@ export const MenuCheckedOut = (props) => {
                       </Stack.Item>
                       <Stack.Item>
                         {`--- Taken: {checkout.timetaken} minutes ago, Due: in `}
-                        {checkout.overdue
+                        {checkout.timedue <= 0
                           ? '(OVERDUE)'
                           : `${checkout.timedue} minutes`}
                       </Stack.Item>

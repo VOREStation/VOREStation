@@ -23,25 +23,26 @@ export const MenuCheckingOut = (props) => {
             <LabeledList.Item label="Book">
               <Input
                 fluid
+                maxLength={52}
                 value={buffer_book}
-                onBlur={(value) => act('editbook', { editbook: value })}
+                onBlur={(value) => act('editbook', { book_name: value })}
               />
             </LabeledList.Item>
             <LabeledList.Item label="Recipient">
               <Input
                 fluid
+                maxLength={52}
                 value={buffer_mob}
-                onBlur={(value) => act('editmob', { editmob: value })}
+                onBlur={(value) => act('editmob', { recipient: value })}
               />
             </LabeledList.Item>
             <LabeledList.Divider />
             <LabeledList.Item label="Checkout Period">
               <NumberInput
                 fluid
+                minValue={5}
                 value={checkoutperiod}
-                onChange={(value) =>
-                  act('increasetime', { increasetime: value })
-                }
+                onChange={(value) => act('adjust_time', { new_time: value })}
               />
             </LabeledList.Item>
             <LabeledList.Divider />

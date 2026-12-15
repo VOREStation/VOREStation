@@ -18,7 +18,7 @@ export const MenuArchiveDownload = (props) => {
       <Stack vertical fill>
         <Stack.Item grow>
           <Section fill scrollable>
-            {inventory.length > 0 ? (
+            {inventory && inventory.length > 0 ? (
               inventory.map((book) => (
                 <LibraryList
                   title={book.deleted ? `DELETED - ${book.title}` : book.title}

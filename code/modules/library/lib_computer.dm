@@ -31,6 +31,12 @@
 
 	var/bibledelay = FALSE // LOL NO SPAM (1 minute delay) -- Doohl
 
+/obj/machinery/librarycomp/Destroy()
+	checkouts.Cut()
+	QDEL_LIST(inventory)
+	scanner = null
+	. = ..()
+
 /obj/machinery/librarycomp/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
@@ -38,35 +44,68 @@
 		ui.open()
 
 /obj/machinery/librarycomp/tgui_data(mob/user)
-	var/list/data = list()
-	data["admin_mode"] = check_rights_for(user.client, (R_ADMIN|R_MOD))
-	data["is_public"] = FALSE
-	data["screenstate"] = screenstate
-	data["emagged"] = emagged
+	var/list/data = list(
+		"admin_mode" = check_rights_for(user.client, (R_ADMIN|R_MOD)),
+		"screenstate" screenstate,
+		"emagged" = emagged,
+		"checks" = null,
+		"scanned" = null,
+		"scanner_error" = "",
+		"categories" = book_categories,
+		"checkoutperiod" = checkoutperiod,
+		"buffer_book" = buffer_book,
+		"buffer_mob" = buffer_mob,
+		"inventory" = null
+	)
+
+	// Checkout entrys
+
 	// Book storage
-	var/list/inv = list()
-	var/list/checks = list()
 	switch(screenstate)
 		if(SCREEN_CHECKOUT) // books checked out of the library
-			for(var/datum/borrowbook/BB in checkouts)
+			var/list/checks = list()
+			for(var/datum/borrowbook/borrowed_book as anything in checkouts)
 				// for returns
-				var/list/book = list()
-				book["bookname"] = BB.bookname
-				book["mobname"] = BB.mobname
 				var/timetaken = world.time - BB.getdate
-				timetaken /= 600
+				timetaken /= (1 MINUTE)
 				timetaken = round(timetaken)
 				var/timedue = BB.duedate - world.time
-				timedue /= 600
-				book["timetaken"] = round(timetaken)
-				book["timedue"] = round(timedue)
-				book["overdue"] = round(timedue) <= 0
-				book["ref"] = REF(BB)
+				timedue /= (1 MINUTE)
+
+				var/list/book = list(
+					"bookname" = borrowed_book.bookname,
+					"mobname" = borrowed_book.mobname,
+					"timetaken" = round(timetaken)
+					"timedue" = round(timedue)
+					"ref" = REF(borrowed_book)
+				)
 				UNTYPED_LIST_ADD(checks, book)
-	data["checks"] = checks
+			data["checks"] = checks
+
+		if(SCREEN_INVENTORY) // barcode scanned books for checkout
+			var/list/inv = list()
+			for(var/obj/item/book/book in inventory)
+				UNTYPED_LIST_ADD(inv, tgui_add_library_book(book))
+			data["inventory"] = inv
+
+		if(SCREEN_ONLINE) // internal archive (hardcoded books)
+			var/list/inv = list()
+			for(var/title, book in GLOB.all_books)
+				var/obj/item/book/our_book = book
+				UNTYPED_LIST_ADD(inv, tgui_add_library_book(our_book))
+			data["inventory"] = inv
+
+		if(SCREEN_ARCHIVE) // external archive (SSpersistance database)
+			var/list/inv = list()
+			if(CONFIG_GET(flag/sql_enabled))
+				to_chat(world, "TODO DATABASE") //-=================================================================================================== TODO HERE
+			else
+				for(var/token_id, token in SSpersistence.all_books)
+					if(token)
+						UNTYPED_LIST_ADD(inv, tgui_add_library_token(token))
+			data["inventory"] = inv
+
 	// Book scanner
-	data["scanned"] = null
-	data["scanner_error"] = ""
 	if(!scanner)
 		for(var/obj/machinery/libraryscanner/S in range(9))
 			scanner = S
@@ -77,36 +116,6 @@
 		data["scanner_error"] = "No data found in scanner memory."
 	else
 		data["scanned"] = tgui_add_library_book(scanner.cache)
-	// Checkout entrys
-	data["categories"] = book_categories
-	data["checkoutperiod"] = checkoutperiod
-	data["world_time"] = world.time
-	data["buffer_book"] = buffer_book
-	data["buffer_mob"] = buffer_mob
-	return data
-
-/obj/machinery/librarycomp/tgui_static_data(mob/user)
-	var/list/data = ..()
-	var/list/inv = list()
-	switch(screenstate)
-		if(SCREEN_INVENTORY) // barcode scanned books for checkout
-			for(var/obj/item/book/book in inventory)
-				UNTYPED_LIST_ADD(inv, tgui_add_library_book(book))
-
-		if(SCREEN_ONLINE) // internal archive (hardcoded books)
-			for(var/title, book in GLOB.all_books)
-				var/obj/item/book/our_book = book
-				UNTYPED_LIST_ADD(inv, tgui_add_library_book(our_book))
-
-		if(SCREEN_ARCHIVE) // external archive (SSpersistance database)
-			if(CONFIG_GET(flag/sql_enabled))
-				to_chat(world, "TODO DATABASE") //-=================================================================================================== TODO HERE
-			else
-				for(var/token_id, token in SSpersistence.all_books)
-					if(token)
-						UNTYPED_LIST_ADD(inv, tgui_add_library_token(token))
-
-	data["inventory"] = inv
 	return data
 
 /obj/machinery/librarycomp/tgui_act(action, list/params, datum/tgui/ui)
@@ -170,101 +179,122 @@
 			// TODO
 			return TRUE
 
-
-
-
-
-
- ///// TODO
-		if("increasetime")
-			playsound(src, "keyboard", 40)
-			checkoutperiod += 1
-			return TRUE
-
-		if("decreasetime")
-			playsound(src, "keyboard", 40)
-			checkoutperiod -= 1
-			if(checkoutperiod < 5)
-				checkoutperiod = 5
-			return TRUE
-
 		if("editbook")
+			var/new_value = sanitizeName(params["book_name"])
+			if(!new_value)
+				return FALSE
+			if(new_value == buffer_book)
+				return FALSE
 			playsound(src, "keyboard", 40)
-			buffer_book = tgui_input_text(ui.user, "Enter the book's title:")
+			buffer_book = new_value
 			return TRUE
 
 		if("editmob")
+			var/new_value = sanitizeName(params["recipient"])
+			if(!new_value)
+				return FALSE
+			if(new_value == buffer_mob)
+				return FALSE
 			playsound(src, "keyboard", 40)
-			buffer_mob = tgui_input_text(ui.user, "Enter the recipient's name:", null, null, MAX_NAME_LEN)
+			buffer_mob = new_value
+			return TRUE
+
+		if("adjust_time")
+			var/new_time = params["new_time"]
+			if(!isnum(new_time))
+				return FALSE
+			if(new_time == checkoutperiod)
+				return FALSE
+			playsound(src, "keyboard", 40)
+			checkoutperiod = min(5, new_time)
 			return TRUE
 
 		if("checkout")
 			playsound(src, "keyboard", 40)
-			var/datum/borrowbook/b = new /datum/borrowbook
-			b.bookname = sanitizeSafe(buffer_book)
-			b.mobname = sanitize(buffer_mob)
-			b.getdate = world.time
-			b.duedate = world.time + (checkoutperiod * 600)
-			checkouts.Add(b)
+			var/datum/borrowbook/book = new /datum/borrowbook
+			book.bookname = buffer_book
+			book.mobname = buffer_mob
+			book.getdate = world.time
+			book.duedate = world.time + (checkoutperiod * MINUTES)
+			checkouts += book
 			screenstate = SCREEN_CHECKOUT
 			return TRUE
 
 		if("checkin")
+			var/datum/borrowbook/book = locate(params["checkin"]) in checkouts
+			if(!book)
+				return FALSE
 			playsound(src, "keyboard", 40)
-			var/datum/borrowbook/b = locate(params["checkin"]) in checkouts
-			checkouts.Remove(b)
+			checkouts -= book
 			return TRUE
 
 		if("delbook")
+			var/datum/borrowbook/book = locate(params["delbook"]) in inventory
+			if(!book)
+				return FALSE
 			playsound(src, "keyboard", 40)
-			var/obj/item/book/b = locate(params["delbook"]) in inventory
-			inventory.Remove(b)
+			inventory -= book
 			return TRUE
 
 		if("quickcheck")
+			var/datum/borrowbook/book = locate(params["delbook"]) in inventory
+			if(!book)
+				return FALSE
 			playsound(src, "keyboard", 40)
-			var/obj/item/book/b = locate(params["delbook"]) in inventory
-			buffer_book = sanitize(b.title)
+			buffer_book = book.title
 			screenstate = SCREEN_CHECKING
 			return TRUE
 
 		if("setauthor")
+			if(!scanner)
+				return FALSE
+			var/new_author = sanitizeName(params["new_author"])
+			if(!new_author)
+				return FALSE
 			playsound(src, "keyboard", 40)
-			var/newauthor = tgui_input_text(ui.user, "Enter the author's name: ")
-			if(newauthor)
-				scanner.cache.author = newauthor
+			scanner.cache.author = new_author
 			return TRUE
 
 		if("setcategory")
+			if(!scanner)
+				return FALSE
+			var/new_category = params["new_category"]
+			if(!(new_category in book_categories))
+				return FALSE
 			playsound(src, "keyboard", 40)
-			var/newcategory = tgui_input_list(ui.user, "Choose a category: ", "Category", list("Fiction", "Non-Fiction", "Adult", "Reference", "Religion"))
-			if(newcategory)
-				scanner.cache.libcategory = newcategory
+			scanner.cache.libcategory = newcategory
 			return TRUE
+
+
+
+ ///// TODO
+
+
+
+
 
 		if("upload")
-			if(scanner)
-				if(scanner.cache)
-					if(!scanner.cache.unique)
-						playsound(src, "keyboard", 40)
-						if(CONFIG_GET(flag/sql_enabled))
-							to_chat(world, "TODO DATABASE") //-=================================================================================================== TODO HERE
-						else
-							var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
-							var/status = SSBooks.add_new_book(scanner.cache,ui.user.client)
-							switch(status)
-								if(LIBRARY_UPLOAD_STATUS_ISPROTECTED)
-									tgui_alert_async(ui.user, "Uploaded book \"[scanner.cache.name]\" by \"[scanner.cache.author]\" already exists, and is protected .")
-								if(LIBRARY_UPLOAD_STATUS_SUCCESSFUL)
-									tgui_alert_async(ui.user, "\"[scanner.cache.name]\" by \"[scanner.cache.author]\", Upload Complete!")
-								if(LIBRARY_UPLOAD_STATUS_REPLACED)
-									tgui_alert_async(ui.user, "Replaced book \"[scanner.cache.name]\" by \"[scanner.cache.author]\".")
-								if(LIBRARY_UPLOAD_STATUS_FAILPARSE)
-									tgui_alert_async(ui.user, "Upload failed to parse \"[scanner.cache.name]\" by \"[scanner.cache.author]\".")
-								if(LIBRARY_UPLOAD_STATUS_TIMEOUT)
-									tgui_alert_async(ui.user, "Please wait, still processing.")
-			return TRUE
+			if(!scanner?.cache)
+				return FALSE
 
+			playsound(src, "keyboard", 40)
+			if(CONFIG_GET(flag/sql_enabled))
+				to_chat(world, "TODO DATABASE") //-=================================================================================================== TODO HERE
+			else
+				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
+				var/status = SSBooks.add_new_book(scanner.cache, ui.user.client)
+				switch(status)
+					if(LIBRARY_UPLOAD_STATUS_ISPROTECTED)
+						to_chat(ui.user, span_notice("Uploaded book \"[scanner.cache.name]\" by \"[scanner.cache.author]\" already exists, and is protected ."))
+					if(LIBRARY_UPLOAD_STATUS_SUCCESSFUL)
+						to_chat(ui.user, span_notice("\"[scanner.cache.name]\" by \"[scanner.cache.author]\", Upload Complete!"))
+					if(LIBRARY_UPLOAD_STATUS_REPLACED)
+						to_chat(ui.user, span_notice("Replaced book \"[scanner.cache.name]\" by \"[scanner.cache.author]\"."))
+					if(LIBRARY_UPLOAD_STATUS_FAILPARSE)
+						to_chat(ui.user, span_warning("Upload failed to parse \"[scanner.cache.name]\" by \"[scanner.cache.author]\"."))
+					if(LIBRARY_UPLOAD_STATUS_TIMEOUT)
+						to_chat(ui.user, span_warning("Please wait, still processing."))
+			return TRUE
 
 
 		if("import_external")
@@ -274,8 +304,8 @@
 				to_chat(world, "TODO DATABASE") //-=================================================================================================== TODO HERE
 			else
 				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
-				if(isnull(SSBooks.get_stored_book(get_id,get_turf(src))))
-					tgui_alert_async(ui.user, "This book's data is invalid, please try another from the catalogue.")
+				if(isnull(SSBooks.get_stored_book(get_id, get_turf(src))))
+					to_chat(ui.user, span_warning("This book's data is invalid, please try another from the catalogue."))
 			return TRUE
 
 		if("delete_external")
@@ -299,14 +329,15 @@
 			return TRUE
 
 		if("protect_external")
-			if(check_rights_for(ui.user.client, (R_ADMIN|R_MOD)))
-				playsound(src, "keyboard", 40)
-				if(CONFIG_GET(flag/sql_enabled))
-					to_chat(world, "TODO DATABASE") //-=================================================================================================== TODO HERE
-				else
-					var/get_id = params["protect_external"]
-					var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
-					SSBooks.protect_stored_book(get_id)
+			if(!check_rights_for(ui.user.client, (R_ADMIN|R_MOD)))
+				return FALSE
+			playsound(src, "keyboard", 40)
+			if(CONFIG_GET(flag/sql_enabled))
+				to_chat(world, "TODO DATABASE") //-=================================================================================================== TODO HERE
+			else
+				var/get_id = params["protect_external"]
+				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
+				SSBooks.protect_stored_book(get_id)
 			return TRUE
 
 //// TODO END
@@ -324,11 +355,10 @@
 	if(istype(W, /obj/item/barcodescanner))
 		var/obj/item/barcodescanner/scanner = W
 		scanner.computer = src
-		to_chat(user, "[scanner]'s associated machine has been set to [src].")
-		for (var/mob/V in hearers(src))
-			V.show_message("[src] lets out a low, short blip.", 2)
-	else
-		..()
+		to_chat(user, span_notice("[scanner]'s associated machine has been set to [src]."))
+		visible_message("[src] lets out a low, short blip.", range = 2)
+		return
+	..()
 
 #undef SCREEN_HOME
 #undef SCREEN_INVENTORY
