@@ -42,7 +42,7 @@
 				for(var/token_id, token in SSpersistence.all_books)
 					if(token)
 						UNTYPED_LIST_ADD(inv, tgui_add_library_token(token))
-					data["inventory"] = inv
+				data["inventory"] = inv
 
 		if(SCREEN_PUBLICONLINE)
 			var/list/inv = list()
