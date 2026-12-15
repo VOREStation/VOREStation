@@ -356,7 +356,7 @@
 //___________________________________________________________
 
 
-// Station Sepcial jobs
+// Station Special jobs
 #define JOB_CLOWN "Clown"
 	// Clown alt titles
 	#define JOB_ALT_JESTER "Jester"
@@ -365,6 +365,12 @@
 #define JOB_MIME "Mime"
 	// Mime alt titles
 	#define JOB_ALT_PASEUR "Poseur"
+
+#define JOB_PRISONER "Prisoner"
+	// Prisoner alt titles
+	#define JOB_ALT_CONVICT "Convict"
+	#define JOB_ALT_CORPORATE_INTERNEE "Corporate Internee"
+	#define JOB_ALT_INMATE "Inmate"
 //___________________________________________________________
 
 
@@ -508,6 +514,7 @@
 #define PILOT (1<<13)
 #define ENTERTAINER (1<<14)
 #define ENTREPRENEUR (1<<15)
+#define PRISONER (1<<16)
 
 #define OTHER (1<<10) //VOREStation Note: Unused on VS. Used downstream.
 #define NONCREW (1<<0)

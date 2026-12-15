@@ -57,6 +57,7 @@ GLOBAL_LIST_INIT(spawntypes, populate_spawn_points())
 /datum/spawnpoint/gateway/New()
 	..()
 	turfs = GLOB.latejoin_gateway
+
 /* VOREStation Edit
 /datum/spawnpoint/elevator
 	display_name = "Elevator"
@@ -124,3 +125,13 @@ GLOBAL_LIST_INIT(spawntypes, populate_spawn_points())
 /datum/spawnpoint/vore/New()
 	..()
 	turfs = GLOB.latejoin
+
+// Prisoners only!
+/datum/spawnpoint/prison_gateway
+	display_name = "Prison Gateway"
+	msg = "has completed translation from an offsite prison gateway"
+	restrict_job = list(JOB_PRISONER)
+
+/datum/spawnpoint/prison_gateway/New()
+	..()
+	turfs = GLOB.latejoin_prison_gateway

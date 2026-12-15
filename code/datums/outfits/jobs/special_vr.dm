@@ -61,3 +61,14 @@
 	..()
 	if(H.backbag == 1)
 		H.equip_to_slot_or_del(new /obj/item/pen/crayon/mime(H), slot_l_hand)
+
+/datum/decl/hierarchy/outfit/job/prisoner
+	name = OUTFIT_JOB_NAME(JOB_PRISONER)
+	uniform = /obj/item/clothing/under/color/prison
+	shoes = /obj/item/clothing/shoes/orange
+	id_type = /obj/item/card/id/civilian/prisoner
+	pda_type = /obj/item/pda //Not sure they should have a PDA at all, but... We can remove it if it proves to be a bad idea.
+	back = NULL //No backpacks for you!
+
+/datum/decl/hierarchy/outfit/job/prisoner/post_equip(mob/living/carbon/human/H)
+	..()

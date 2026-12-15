@@ -60,6 +60,7 @@
 	//Do we forbid ourselves from earning PTO?
 	var/playtime_only = FALSE
 
+	// Can you request it through faxes
 	var/requestable = TRUE
 
 	VAR_PROTECTED/list/mail_goodies = null		  // Goodies that can be received via the mail system
