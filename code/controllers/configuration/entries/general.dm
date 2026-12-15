@@ -834,4 +834,3 @@
 
 /// If mechs can trample people laying down.
 /datum/config_entry/flag/allow_mech_trample
-	default = TRUE
