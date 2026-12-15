@@ -20,7 +20,6 @@
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		if(CONFIG_GET(flag/sql_enabled))
-			refresh_page_count()
 			refresh_archive_page()
 		ui = new(user, src, "LibraryPublicComp", name)
 		ui.set_autoupdate(FALSE)
@@ -120,6 +119,7 @@
 	qdel(query)
 
 	archive_cache = new_cache
+	refresh_page_count()
 
 	return TRUE
 
