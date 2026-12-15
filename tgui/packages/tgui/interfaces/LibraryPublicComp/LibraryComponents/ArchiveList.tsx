@@ -46,7 +46,7 @@ export const ArchiveList = (props: {
             <Stack.Item grow>
               <Input
                 fluid
-                placeholder="Search archive..."
+                placeholder="Search..."
                 value={search}
                 onChange={setSearch}
               />
