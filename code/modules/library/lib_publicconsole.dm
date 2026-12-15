@@ -28,31 +28,33 @@
 /obj/machinery/librarypubliccomp/tgui_static_data(mob/user)
 	var/list/data = ..()
 	var/list/inv = list()
+
 	switch(screenstate)
-		if(SCREEN_PUBLICARCHIVE) // external archive (SSpersistance database)
+		if(SCREEN_PUBLICARCHIVE)
 			if(CONFIG_GET(flag/sql_enabled))
-				var/SQLquery = "SELECT author, title, category, id FROM library WHERE author LIKE '%author%' AND title LIKE '%title%'" // FIXME!!!
-				var/datum/db_query/query = SSdbcore.NewQuery(SQLquery)
-				query.Execute()
-				var/list/book = list()
-				while(query.NextRow())
-					book["author"] = query.item[1]
-					book["title"] = query.item[2]
-					book["category"] = query.item[3]
-					book["id"] = query.item[4]
-					book["ref"] = query.item[4]
-					book["deleted"] = FALSE
-					book["protected"] = FALSE
-					book["unique"] = TRUE
-					book["type"] = "[/obj/item/book]"
-					UNTYPED_LIST_ADD(inv, tgui_add_library_token(book))
+				var/datum/db_query/query = SSdbcore.NewQuery(
+					"SELECT id, author, title, content, category FROM library"
+				)
+
+				if(query.Execute())
+					while(query.NextRow())
+						var/list/book = list(
+							"id" = text2num(query.item[1]),
+							"author" = query.item[2],
+							"title" = query.item[3],
+							"content" = query.item[4],
+							"category" = query.item[5],
+						)
+
+						UNTYPED_LIST_ADD(inv, book)
+
 				qdel(query)
 			else
 				for(var/token_id, token in SSpersistence.all_books)
 					if(token)
 						UNTYPED_LIST_ADD(inv, tgui_add_library_token(token))
 
-		if(SCREEN_PUBLICONLINE) // internal archive (hardcoded books)
+		if(SCREEN_PUBLICONLINE)
 			for(var/title, book in GLOB.all_books)
 				UNTYPED_LIST_ADD(inv, book)
 

@@ -115,7 +115,21 @@
 		if(SCREEN_ARCHIVE) // external archive (SSpersistance database)
 			var/list/inv = list()
 			if(CONFIG_GET(flag/sql_enabled))
-				to_chat(world, "TODO DATABASE") //-=================================================================================================== TODO HERE
+				var/datum/db_query/query = NewQuery(
+					"SELECT id, author, title, content, category FROM library"
+				)
+
+				if(query.Execute())
+					while(query.NextRow())
+						var/list/token = list(
+							"id" = text2num(query.item[1]),
+							"author" = query.item[2],
+							"title" = query.item[3],
+							"content" = query.item[4],
+							"category" = query.item[5],
+						)
+						UNTYPED_LIST_ADD(inv, token)
+				qdel(query)
 			else
 				for(var/token_id, token in SSpersistence.all_books)
 					if(token)
@@ -285,7 +299,23 @@
 
 			playsound(src, "keyboard", 40)
 			if(CONFIG_GET(flag/sql_enabled))
-				to_chat(world, "TODO DATABASE") //-=================================================================================================== TODO HERE
+				var/datum/db_query/query = SSdbcore.NewQuery({"
+					INSERT INTO [format_table_name("library")] (author, title, content, category)
+					VALUES (:author, :title, :content, :category)
+				"}, list(
+					"author" = scanner.cache.author,
+					"title" = scanner.cache.name,
+					"content" = scanner.cache.dat,
+					"category" = scanner.cache.libcategory
+				))
+
+				if(!query.Execute())
+					to_chat(ui.user, span_warning("Book upload failed."))
+					qdel(query)
+					return FALSE
+
+				qdel(query)
+				to_chat(ui.user, span_notice("\"[scanner.cache.name]\" by \"[scanner.cache.author]\", Upload Complete!"))
 			else
 				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
 				var/status = SSBooks.add_new_book(scanner.cache, ui.user.client)
@@ -305,9 +335,33 @@
 
 		if("import_external")
 			playsound(src, "sound/machines/printer.ogg", 50, 1)
-			var/get_id = params["import_external"]
+			var/get_id = text2num(params["import_external"])
+			if(!get_id)
+				return FALSE
 			if(CONFIG_GET(flag/sql_enabled))
-				to_chat(world, "TODO DATABASE") //-=================================================================================================== TODO HERE
+				var/datum/db_query/query = SSdbcore.NewQuery({"
+					SELECT author, title, content, category
+					FROM [format_table_name("library")]
+					WHERE id = :id
+				"}, list(
+					"id" = text2num(params["import_external"])
+				))
+
+				if(!query.Execute())
+					qdel(query)
+					return FALSE
+
+				if(query.NextRow())
+					var/obj/item/book/new_book = new(get_turf(src))
+					new_book.author = query.item[1]
+					new_book.name = query.item[2]
+					new_book.dat = query.item[3]
+					new_book.libcategory = query.item[4]
+					new_book.unique = TRUE
+				else
+					to_chat(ui.user, span_warning("This book's data is invalid, please try another from the catalogue."))
+
+				qdel(query)
 			else
 				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
 				if(isnull(SSBooks.get_stored_book(get_id, get_turf(src))))
@@ -315,11 +369,23 @@
 			return TRUE
 
 		if("delete_external")
+			var/get_id = text2num(params["delete_external"])
+			if(!get_id)
+				return FALSE
 			playsound(src, "keyboard", 40)
 			if(CONFIG_GET(flag/sql_enabled))
-				to_chat(world, "TODO DATABASE") //-=================================================================================================== TODO HERE
+				var/datum/db_query/query = SSdbcore.NewQuery({"
+					UPDATE [format_table_name("library")]
+					SET deleted = 1
+					WHERE id = :id
+				"}, list(
+					"id" = text2num(params["delete_external"])
+				))
+
+				var/success = query.Execute()
+				qdel(query)
+				return success
 			else
-				var/get_id = params["delete_external"]
 				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
 				SSBooks.delete_stored_book(get_id)
 			return TRUE
@@ -327,7 +393,17 @@
 		if("restore_external")
 			playsound(src, "keyboard", 40)
 			if(CONFIG_GET(flag/sql_enabled))
-				to_chat(world, "TODO DATABASE") //-=================================================================================================== TODO HERE
+				var/datum/db_query/query = SSdbcore.NewQuery({"
+					UPDATE [format_table_name("library")]
+					SET deleted = 0
+					WHERE id = :id
+				"}, list(
+					"id" = text2num(params["restore_external"])
+				))
+
+				var/success = query.Execute()
+				qdel(query)
+				return success
 			else
 				var/get_id = params["restore_external"]
 				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
@@ -335,13 +411,25 @@
 			return TRUE
 
 		if("protect_external")
+			var/get_id = text2num(params["protect_external"])
+			if(!get_id)
+				return FALSE
 			if(!check_rights_for(ui.user.client, (R_ADMIN|R_MOD)))
 				return FALSE
 			playsound(src, "keyboard", 40)
 			if(CONFIG_GET(flag/sql_enabled))
-				to_chat(world, "TODO DATABASE") //-=================================================================================================== TODO HERE
+				var/datum/db_query/query = SSdbcore.NewQuery({"
+					UPDATE [format_table_name("library")]
+					SET protected = 1
+					WHERE id = :id
+				"}, list(
+					"id" = get_id
+				))
+
+				var/success = query.Execute()
+				qdel(query)
+				return success
 			else
-				var/get_id = params["protect_external"]
 				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
 				SSBooks.protect_stored_book(get_id)
 			return TRUE
