@@ -92,6 +92,8 @@
 	tgui_interact(user)
 
 /obj/machinery/librarycomp/proc/refresh_archive_page()
+	if(!CONFIG_GET(flag/sql_enabled))
+		return FALSE
 	refresh_page_count()
 	var/offset = (current_page - 1) * LIBRARY_PAGE_ENTRIES
 	var/list/new_cache = list()
