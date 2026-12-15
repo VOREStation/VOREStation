@@ -355,7 +355,7 @@ GLOBAL_VAR_INIT(captain_spare_id_requested, FALSE)
 			addtimer(CALLBACK(src, PROC_REF(deliver_captain_spare_id), spare_id, delivery_target), 60 SECONDS)
 			delivery_target.atom_say("The Captain's spare ID has been requested. It will arrive in 60 seconds.")
 			GLOB.command_announcement.Announce("[ui.user.real_name] requested the Captain's spare ID at the [request_area.name]. It will arrive in 60 seconds.", "Station Access Department")
-			message_admins("[key_name_admin(ui.user)] requested the Captain's spare ID in [request_area.name] at ([request_turf.x], [request_turf.y], [request_turf.z]) [ADMIN_JMP(request_turf)]")
+			log_and_message_admins("requested the Captain's spare ID in [request_area.name] at ([request_turf.x], [request_turf.y], [request_turf.z]) [ADMIN_JMP(request_turf)]", ui.user)
 
 		// Status display stuff
 		if("setstat")
