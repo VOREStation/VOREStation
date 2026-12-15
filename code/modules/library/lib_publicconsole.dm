@@ -30,7 +30,6 @@
 	var/list/inv = list()
 	switch(screenstate)
 		if(SCREEN_PUBLICARCHIVE) // external archive (SSpersistance database)
-			var/list/token
 			if(CONFIG_GET(flag/sql_enabled))
 				var/SQLquery = "SELECT author, title, category, id FROM library WHERE author LIKE '%author%' AND title LIKE '%title%'" // FIXME!!!
 				var/datum/db_query/query = SSdbcore.NewQuery(SQLquery)
@@ -46,7 +45,7 @@
 					book["protected"] = FALSE
 					book["unique"] = TRUE
 					book["type"] = "[/obj/item/book]"
-					UNTYPED_LIST_ADD(inv, tgui_add_library_token(token))
+					UNTYPED_LIST_ADD(inv, tgui_add_library_token(book))
 				qdel(query)
 			else
 				for(var/token_id, token in SSpersistence.all_books)
