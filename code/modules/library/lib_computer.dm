@@ -65,17 +65,17 @@
 			var/list/checks = list()
 			for(var/datum/borrowbook/borrowed_book as anything in checkouts)
 				// for returns
-				var/timetaken = world.time - BB.getdate
+				var/timetaken = world.time - borrowed_book.getdate
 				timetaken /= (1 MINUTE)
 				timetaken = round(timetaken)
-				var/timedue = BB.duedate - world.time
+				var/timedue = borrowed_book.duedate - world.time
 				timedue /= (1 MINUTE)
 
 				var/list/book = list(
 					"bookname" = borrowed_book.bookname,
 					"mobname" = borrowed_book.mobname,
-					"timetaken" = round(timetaken)
-					"timedue" = round(timedue)
+					"timetaken" = round(timetaken),
+					"timedue" = round(timedue),
 					"ref" = REF(borrowed_book)
 				)
 				UNTYPED_LIST_ADD(checks, book)
