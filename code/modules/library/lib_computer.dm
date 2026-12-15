@@ -55,7 +55,6 @@
 		"checkoutperiod" = checkoutperiod,
 		"buffer_book" = buffer_book,
 		"buffer_mob" = buffer_mob,
-		"inventory" = null
 	)
 
 	// Checkout entrys
@@ -82,6 +81,24 @@
 				UNTYPED_LIST_ADD(checks, book)
 			data["checks"] = checks
 
+	// Book scanner
+	if(!scanner)
+		for(var/obj/machinery/libraryscanner/S in range(9))
+			scanner = S
+			break
+	if(!scanner)
+		data["scanner_error"] = "No scanner found within wireless network range."
+	else if(!scanner.cache)
+		data["scanner_error"] = "No data found in scanner memory."
+	else
+		data["scanned"] = tgui_add_library_book(scanner.cache)
+	return data
+
+/obj/machinery/librarycomp/tgui_static_data(mob/user)
+	var/list/data = list(
+		"inventory" = null
+	)
+	switch(screenstate)
 		if(SCREEN_INVENTORY) // barcode scanned books for checkout
 			var/list/inv = list()
 			for(var/obj/item/book/book in inventory)
@@ -105,17 +122,6 @@
 						UNTYPED_LIST_ADD(inv, tgui_add_library_token(token))
 			data["inventory"] = inv
 
-	// Book scanner
-	if(!scanner)
-		for(var/obj/machinery/libraryscanner/S in range(9))
-			scanner = S
-			break
-	if(!scanner)
-		data["scanner_error"] = "No scanner found within wireless network range."
-	else if(!scanner.cache)
-		data["scanner_error"] = "No data found in scanner memory."
-	else
-		data["scanned"] = tgui_add_library_book(scanner.cache)
 	return data
 
 /obj/machinery/librarycomp/tgui_act(action, list/params, datum/tgui/ui)
