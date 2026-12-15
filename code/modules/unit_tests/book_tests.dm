@@ -5,7 +5,7 @@
 	var/failed = FALSE
 	var/list/used_titles = list()
 	for(var/obj/item/book/path as anything in get_all_hardcoded_book_paths())
-		if(used_titles in initial(path.name))
+		if(initial(path.name) in used_titles)
 			TEST_ASSERT(initial(path.name), "[path] : Hardcoded Book - Name already in use.")
 			failed = TRUE
 		if(initial(path.name) != initial(path.title))
