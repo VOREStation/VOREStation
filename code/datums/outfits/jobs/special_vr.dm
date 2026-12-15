@@ -68,7 +68,6 @@
 	shoes = /obj/item/clothing/shoes/orange
 	id_type = /obj/item/card/id/civilian/prisoner
 	pda_type = /obj/item/pda //Not sure they should have a PDA at all, but... We can remove it if it proves to be a bad idea.
-	back = NULL //No backpacks for you!
 
 /datum/decl/hierarchy/outfit/job/prisoner/post_equip(mob/living/carbon/human/H)
 	..()

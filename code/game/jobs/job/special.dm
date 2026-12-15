@@ -155,7 +155,7 @@
 		JOB_ALT_INMATE = /datum/alt_title/inmate)
 	requestable = FALSE //Maybe it should be in, but I think it sounds weird.
 	outfit_type = /datum/decl/hierarchy/outfit/job/prisoner
-	pto_type = NULL
+	pto_type = null
 	account_allowed = FALSE //No money for you. Sorry bozo.
 	disallow_jobhop = TRUE
 
