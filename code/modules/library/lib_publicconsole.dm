@@ -19,6 +19,7 @@
 /obj/machinery/librarycomp/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
+		refresh_archive_page()
 		ui = new(user, src, "LibraryPublicComp", name)
 		ui.set_autoupdate(FALSE)
 		ui.open()
@@ -49,9 +50,6 @@
 			data["inventory"] = inv
 
 	return data
-
-/obj/machinery/librarycomp/tgui_static_data(mob/user)
-	refresh_archive_page()
 
 /obj/machinery/librarycomp/tgui_act(action, list/params, datum/tgui/ui)
 	if(..())
