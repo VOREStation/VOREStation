@@ -33,7 +33,7 @@
 		if(SCREEN_PUBLICARCHIVE)
 			if(CONFIG_GET(flag/sql_enabled))
 				var/datum/db_query/query = SSdbcore.NewQuery(
-					"SELECT id, author, title, content, category FROM library"
+					"SELECT id, author, title, category FROM library"
 				)
 
 				if(query.Execute())
@@ -42,7 +42,6 @@
 							"id" = text2num(query.item[1]),
 							"author" = query.item[2],
 							"title" = query.item[3],
-							"content" = query.item[4],
 							"category" = query.item[5],
 						)
 
