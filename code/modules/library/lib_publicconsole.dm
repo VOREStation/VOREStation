@@ -42,7 +42,7 @@
 							"id" = text2num(query.item[1]),
 							"author" = query.item[2],
 							"title" = query.item[3],
-							"category" = query.item[5],
+							"category" = query.item[4],
 						)
 
 						UNTYPED_LIST_ADD(inv, book)
