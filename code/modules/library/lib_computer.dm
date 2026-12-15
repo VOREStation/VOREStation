@@ -17,7 +17,6 @@
 	name = "Check-In/Out Computer"
 	desc = "Print books from the archives! (You aren't quite sure how they're printed by it, though.)"
 	screenstate = SCREEN_HOME
-	var/sortby = "author"
 	var/buffer_book
 	var/buffer_mob
 	var/static/list/book_categories = list("Fiction", "Non-Fiction", "Adult", "Reference", "Religion")
