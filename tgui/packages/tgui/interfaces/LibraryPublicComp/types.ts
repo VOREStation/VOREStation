@@ -24,11 +24,11 @@ type Book = {
   title: string;
   author: string;
   category: string;
-  deleted: boolean;
-  protected: boolean;
-  ref: string;
-  type: string;
-  unique: boolean;
+  protected?: boolean;
+  deleted?: boolean;
+  ref?: string;
+  type?: string;
+  unique?: boolean;
 };
 
 type CheckedOut = {

@@ -55,9 +55,8 @@
 					inv += list(tgui_add_library_token(token))
 
 		if(SCREEN_PUBLICONLINE) // internal archive (hardcoded books)
-			for(var/BP in GLOB.all_books)
-				var/obj/item/book/B = GLOB.all_books[BP]
-				inv += list(tgui_add_library_book(B))
+			for(var/title, book in GLOB.all_books)
+				UNTYPED_LIST_ADD(inv, book)
 
 	data["inventory"] = inv
 	return data
@@ -69,16 +68,16 @@
 	switch(action)
 		if("switchscreen")
 			playsound(src, "keyboard", 40)
-			screenstate = params["switchscreen"]
-			if(screenstate == SCREEN_PUBLICARCHIVE || screenstate == SCREEN_PUBLICONLINE)
-				update_tgui_static_data(ui.user)
+			var/next_screen = params["switchscreen"]
+			if(next_screen == SCREEN_PUBLICARCHIVE || next_screen == SCREEN_PUBLICONLINE)
+				screenstate = next_screen
 			return TRUE
 
 		if("inv_page")
 			playsound(src, "keyboard", 40)
 			return TRUE
 
-/obj/machinery/librarypubliccomp/attack_hand(mob/user as mob)
+/obj/machinery/librarypubliccomp/attack_hand(mob/user)
 	add_fingerprint(user)
 	tgui_interact(user)
 

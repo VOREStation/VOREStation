@@ -7,7 +7,7 @@ export const PageSelection = (props) => {
   return (
     <Stack justify="center">
       <Stack.Item>
-        <Button icon="chevron-left" onClick={() => act('inv_page')}>
+        <Button icon="chevron-left" onClick={() => act('dec_page')}>
           Prev
         </Button>
       </Stack.Item>
@@ -15,7 +15,7 @@ export const PageSelection = (props) => {
         <Button
           icon="chevron-right"
           iconPosition="right"
-          onClick={() => act('inv_page')}
+          onClick={() => act('inc_page')}
         >
           Next
         </Button>

@@ -7,6 +7,7 @@
 #define SCREEN_CHECKOUT "checkedout"
 #define SCREEN_ONLINE "online"
 #define SCREEN_ARCHIVE "archive"
+#define SCREEN_BIBLE "bible"
 #define SCREEN_ARCANE "arcane"
 
 // TODO: Make this an actual /obj/machinery/computer that can be crafted from circuit boards and such
@@ -22,12 +23,13 @@
 	var/sortby = "author"
 	var/buffer_book
 	var/buffer_mob
+	var/static/list/book_categories = list("Fiction", "Non-Fiction", "Adult", "Reference", "Religion")
 	var/list/checkouts = list()
 	var/list/inventory = list()
 	var/checkoutperiod = 5 // In minutes
 	var/obj/machinery/libraryscanner/scanner // Book scanner that will be used when uploading books to the Archive
 
-	var/bibledelay = 0 // LOL NO SPAM (1 minute delay) -- Doohl
+	var/bibledelay = FALSE // LOL NO SPAM (1 minute delay) -- Doohl
 
 /obj/machinery/librarycomp/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
@@ -60,7 +62,7 @@
 				book["timedue"] = round(timedue)
 				book["overdue"] = round(timedue) <= 0
 				book["ref"] = REF(BB)
-				checks += list(book)
+				UNTYPED_LIST_ADD(checks, book)
 	data["checks"] = checks
 	// Book scanner
 	data["scanned"] = null
@@ -76,7 +78,7 @@
 	else
 		data["scanned"] = tgui_add_library_book(scanner.cache)
 	// Checkout entrys
-	data["categories"] = list("Fiction", "Non-Fiction", "Adult", "Reference", "Religion") // just cruede for now, needs a define or such.... also redo that entire data by tab
+	data["categories"] = book_categories
 	data["checkoutperiod"] = checkoutperiod
 	data["world_time"] = world.time
 	data["buffer_book"] = buffer_book
@@ -88,22 +90,21 @@
 	var/list/inv = list()
 	switch(screenstate)
 		if(SCREEN_INVENTORY) // barcode scanned books for checkout
-			for(var/obj/item/book/B in inventory)
-				inv += list(tgui_add_library_book(B))
+			for(var/obj/item/book/book in inventory)
+				UNTYPED_LIST_ADD(inv, tgui_add_library_book(book))
 
 		if(SCREEN_ONLINE) // internal archive (hardcoded books)
-			for(var/BP in GLOB.all_books)
-				var/obj/item/book/B = GLOB.all_books[BP]
-				inv += list(tgui_add_library_book(B))
+			for(var/title, book in GLOB.all_books)
+				var/obj/item/book/our_book = book
+				UNTYPED_LIST_ADD(inv, tgui_add_library_book(our_book))
 
 		if(SCREEN_ARCHIVE) // external archive (SSpersistance database)
 			if(CONFIG_GET(flag/sql_enabled))
 				to_chat(world, "TODO DATABASE") //-=================================================================================================== TODO HERE
 			else
-				for(var/token_id in SSpersistence.all_books)
-					var/list/token = SSpersistence.all_books[token_id]
+				for(var/token_id, token in SSpersistence.all_books)
 					if(token)
-						inv += list(tgui_add_library_token(token))
+						UNTYPED_LIST_ADD(inv, tgui_add_library_token(token))
 
 	data["inventory"] = inv
 	return data
@@ -115,26 +116,66 @@
 	switch(action)
 		if("switchscreen")
 			playsound(src, "keyboard", 40)
-			if(params["switchscreen"] != "bible")
-				screenstate = params["switchscreen"]
-				if(screenstate == SCREEN_INVENTORY || screenstate == SCREEN_ONLINE || screenstate == SCREEN_ARCHIVE)
-					update_tgui_static_data(ui.user)
-			else
-				// don't change screens if printing a bible
-				if(!bibledelay)
-					new /obj/item/storage/bible(get_turf(src))
-					bibledelay = 1
-					spawn(60)
-						bibledelay = 0
-				else
-					visible_message(span_infoplain(span_bold("[src]") + "'s monitor flashes, \"Bible printer currently unavailable, please wait a moment.\""))
-			// Prevent access to forbidden lore vault if emag is fixed somehow
-			if(params["switchscreen"] == SCREEN_ARCANE)
-				if(!emagged)
-					screenstate = SCREEN_INVENTORY
-					update_tgui_static_data(ui.user)
+			var/next_screen = params["switchscreen"]
+			switch(next_screen)
+				if(SCREEN_BIBLE)
+					if(!bibledelay)
+						new /obj/item/storage/bible(get_turf(src))
+						bibledelay = TRUE
+						VARSET_IN(src, bibledelay, FALSE, 1 MINUTE)
+					else
+						visible_message(span_infoplain(span_bold("[src]") + "'s monitor flashes, \"Bible printer currently unavailable, please wait a moment.\""))
+					return TRUE
+				if(SCREEN_ARCANE)
+					if(emagged)
+						screenstate = SCREEN_ARCANE
+					return TRUE
+				if(SCREEN_HOME, SCREEN_INVENTORY, SCREEN_CHECKING, SCREEN_CHECKOUT, SCREEN_ONLINE, SCREEN_ARCHIVE)
+					screenstate = next_screen
+					return TRUE
+
+			return FALSE
+
+		if("arcane_checkout")
+			if(!emagged)
+				return FALSE
+			playsound(src, "keyboard", 40)
+			new /obj/item/book/tome(get_turf(src))
+			to_chat(ui.user, span_warning("Your sanity barely endures the seconds spent in the vault's browsing window. The only thing to remind you of this when you stop browsing is a dusty old tome sitting on the desk. You don't really remember printing it."))
+			ui.user.visible_message(span_infoplain(span_bold("\The [ui.user]") + " stares at the blank screen for a few moments, [ui.user.p_their()] expression frozen in fear. When [ui.user.p_they()] finally awaken from it, [ui.user.p_they()] look a lot older."), 2)
+			screenstate = SCREEN_HOME
+			emagged = FALSE // used up
 			return TRUE
 
+		if("hardprint")
+			playsound(src, "sound/machines/printer.ogg", 50, 1)
+			var/list/book_entry = GLOB.all_books[params["hardprint"]]
+			if(!book_entry)
+				return FALSE
+			var/new_path = book_entry["id"]
+			if(!new_path)
+				return FALSE
+			var/obj/item/book/NewBook = new new_path(get_turf(src))
+			NewBook.name = "Book: [NewBook.name]"
+			NewBook.unique = TRUE
+			return TRUE
+
+		if("dec_page")
+			playsound(src, "keyboard", 40)
+			// TODO
+			return TRUE
+
+		if("inc_page")
+			playsound(src, "keyboard", 40)
+			// TODO
+			return TRUE
+
+
+
+
+
+
+ ///// TODO
 		if("increasetime")
 			playsound(src, "keyboard", 40)
 			checkoutperiod += 1
@@ -187,10 +228,6 @@
 			screenstate = SCREEN_CHECKING
 			return TRUE
 
-		if("inv_page")
-			playsound(src, "keyboard", 40)
-			return TRUE
-
 		if("setauthor")
 			playsound(src, "keyboard", 40)
 			var/newauthor = tgui_input_text(ui.user, "Enter the author's name: ")
@@ -228,16 +265,7 @@
 									tgui_alert_async(ui.user, "Please wait, still processing.")
 			return TRUE
 
-		if("hardprint")
-			playsound(src, "sound/machines/printer.ogg", 50, 1)
-			var/newpath = params["hardprint"]
 
-			if(!is_path_in_list(text2path(newpath), typesof(/obj/item/book)))
-				return FALSE
-			var/obj/item/book/NewBook = new newpath(get_turf(src))
-			NewBook.name = "Book: [NewBook.name]"
-			NewBook.unique = TRUE
-			return TRUE
 
 		if("import_external")
 			playsound(src, "sound/machines/printer.ogg", 50, 1)
@@ -281,14 +309,7 @@
 					SSBooks.protect_stored_book(get_id)
 			return TRUE
 
-		if("arcane_checkout")
-			playsound(src, "keyboard", 40)
-			new /obj/item/book/tome(get_turf(src))
-			to_chat(ui.user, span_warning("Your sanity barely endures the seconds spent in the vault's browsing window. The only thing to remind you of this when you stop browsing is a dusty old tome sitting on the desk. You don't really remember printing it."))
-			ui.user.visible_message(span_infoplain(span_bold("\The [ui.user]") + " stares at the blank screen for a few moments, [ui.user.p_their()] expression frozen in fear. When [ui.user.p_they()] finally awaken from it, [ui.user.p_they()] look a lot older."), 2)
-			screenstate = SCREEN_HOME
-			emagged = FALSE // used up
-			return TRUE
+//// TODO END
 
 /obj/machinery/librarycomp/attack_hand(mob/user)
 	add_fingerprint(user)
@@ -315,4 +336,5 @@
 #undef SCREEN_CHECKOUT
 #undef SCREEN_ONLINE
 #undef SCREEN_ARCHIVE
+#undef SCREEN_BIBLE
 #undef SCREEN_ARCANE

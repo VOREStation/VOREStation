@@ -11,8 +11,8 @@ export const MENU_ENTRIES_ARCHIVE = [
 ] as const;
 
 export const MENU_ENTRIES_PUBLIC = [
-  ['Search Station Archive', 'publicarchive'],
-  ['Search Online Archive', 'publiconline'],
+  ['Search Station Archive', 'publicarchive', 'shuttle-space'],
+  ['Search Online Archive', 'publiconline', 'globe'],
 ] as const;
 
 export const MENU_ENTRIES_MISC = [['Print a Bible', 'bible', 'book-bible']];

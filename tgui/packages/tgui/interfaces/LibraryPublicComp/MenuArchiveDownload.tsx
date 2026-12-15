@@ -27,7 +27,9 @@ export const MenuArchiveDownload = (props) => {
                     <Button
                       icon="print"
                       disabled={book.deleted}
-                      onClick={() => act('hardprint', { hardprint: book.type })}
+                      onClick={() =>
+                        act('hardprint', { hardprint: book.title })
+                      }
                     >
                       Print
                     </Button>

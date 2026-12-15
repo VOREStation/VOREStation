@@ -1588,7 +1588,7 @@ GLOBAL_LIST_INIT(global_ammo_types, list(
 GLOBAL_LIST_EMPTY(rad_collectors)
 
 //READING RAINBOOOWWWWW
-GLOBAL_LIST_EMPTY(all_books)
+GLOBAL_LIST_INIT(all_books, load_books())
 
 //NIF
 GLOBAL_LIST_INIT(nif_look_messages, list(
