@@ -15,8 +15,8 @@
 	var/list/book = list(
 		"id" = book_path,
 		"title" = initial(book_path.name),
-		"category" = initial(book_path.libcategory),
-		"author" = author
+		"author" = author,
+		"category" = initial(book_path.libcategory)
 	)
 	return book
 
