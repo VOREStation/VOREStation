@@ -1,27 +1,69 @@
+import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Button, Section, Stack } from 'tgui-core/components';
-
+import { Button, Input, Section, Stack } from 'tgui-core/components';
+import { createSearch } from 'tgui-core/string';
 import {
   ErrorMessage,
   LibraryList,
 } from './LibraryComponents/HelperComponents';
-import type { Data } from './types';
+import type { CheckedOut, Data } from './types';
 
 export const MenuCheckedOut = (props) => {
   const { act, data } = useBackend<Data>();
-
   const { checks } = data;
+
+  const [search, setSearch] = useState('');
+  const [searchBook, setSearchBook] = useState(true);
+  const [searchMob, setSearchMob] = useState(true);
+
+  const checkoutSearch = createSearch<CheckedOut>(search, (checkout) =>
+    [
+      ...(searchBook ? [checkout.bookname] : []),
+      ...(searchMob ? [checkout.mobname] : []),
+    ].join(' '),
+  );
+
+  const filteredChecks = checks?.filter(checkoutSearch);
 
   return (
     <Section fill title="Checked Out Inventory">
       <Stack vertical fill>
+        <Stack.Item>
+          <Stack>
+            <Stack.Item grow>
+              <Input
+                fluid
+                placeholder="Search..."
+                value={search}
+                onChange={setSearch}
+              />
+            </Stack.Item>
+            <Stack.Item>
+              <Button.Checkbox
+                checked={searchBook}
+                onClick={() => setSearchBook(!searchBook)}
+              >
+                Book
+              </Button.Checkbox>
+            </Stack.Item>
+            <Stack.Item>
+              <Button.Checkbox
+                checked={searchMob}
+                onClick={() => setSearchMob(!searchMob)}
+              >
+                Mob
+              </Button.Checkbox>
+            </Stack.Item>
+          </Stack>
+        </Stack.Item>
+        <Stack.Divider />
         <Stack.Item grow>
           <Section fill scrollable>
-            {checks && checks.length > 0 ? (
-              checks.map((checkout) => (
+            {filteredChecks && filteredChecks.length > 0 ? (
+              filteredChecks.map((checkout) => (
                 <LibraryList
                   title={checkout.bookname}
-                  key={checkout.bookname}
+                  key={checkout.ref}
                   buttons={
                     <Button.Confirm
                       icon="eye"
@@ -48,7 +90,11 @@ export const MenuCheckedOut = (props) => {
             ) : (
               <ErrorMessage
                 errorTitle="CHECKOUT EMPTY"
-                errorBody="No books are currently checked out."
+                errorBody={
+                  search
+                    ? 'No matching checkouts found.'
+                    : 'No books are currently checked out.'
+                }
               />
             )}
           </Section>

@@ -30,7 +30,7 @@ export type Book = {
   unique?: boolean;
 };
 
-type CheckedOut = {
+export type CheckedOut = {
   bookname: string;
   mobname: string;
   timetaken: number;
