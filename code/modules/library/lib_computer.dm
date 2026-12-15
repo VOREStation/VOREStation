@@ -299,7 +299,7 @@
 
 		if("import_external")
 			if(CONFIG_GET(flag/sql_enabled))
-				get_id = text2num(params["delete_external"])
+				var/get_id = text2num(params["delete_external"])
 				if(!get_id)
 					return FALSE
 				var/datum/db_query/query = SSdbcore.NewQuery({"
@@ -326,7 +326,7 @@
 
 				qdel(query)
 			else
-				get_id = params["delete_external"]
+				var/get_id = params["delete_external"]
 				if(!get_id)
 					return FALSE
 				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
@@ -337,7 +337,7 @@
 
 		if("delete_external")
 			if(CONFIG_GET(flag/sql_enabled))
-				get_id = text2num(params["delete_external"])
+				var/get_id = text2num(params["delete_external"])
 				if(!get_id)
 					return FALSE
 				var/datum/db_query/query = SSdbcore.NewQuery({"
@@ -348,7 +348,7 @@
 					"id" = get_id
 				))
 
-				var/success = query.Execute()
+				query.Execute()
 				qdel(query)
 				playsound(src, "keyboard", 40)
 			else
@@ -385,7 +385,7 @@
 					"id" = get_id
 				))
 
-				var/success = query.Execute()
+				query.Execute()
 				qdel(query)
 			else
 				var/get_id = params["protect_external"]
