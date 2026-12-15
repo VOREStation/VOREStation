@@ -31,12 +31,12 @@ export const MenuCheckedOut = (props) => {
                     </Button.Confirm>
                   }
                   entry={
-                    <Stack>
+                    <Stack vertical>
                       <Stack.Item>
                         Checked out to: {checkout.bookname}
                       </Stack.Item>
                       <Stack.Item>
-                        {`--- Taken: {checkout.timetaken} minutes ago, Due: in `}
+                        {`--- Taken: ${checkout.timetaken} minutes ago, Due: in `}
                         {checkout.timedue <= 0
                           ? '(OVERDUE)'
                           : `${checkout.timedue} minutes`}
