@@ -1,5 +1,12 @@
 import { useBackend } from 'tgui/backend';
-import { Button, Divider, Section } from 'tgui-core/components';
+import {
+  Button,
+  Input,
+  LabeledList,
+  NumberInput,
+  Section,
+  Stack,
+} from 'tgui-core/components';
 
 import type { Data } from './types';
 
@@ -9,29 +16,47 @@ export const MenuCheckingOut = (props) => {
   const { buffer_book, buffer_mob, checkoutperiod } = data;
 
   return (
-    <Section title="Check out a Book">
-      <Button icon="eye" onClick={() => act('editbook', { editbook: 1 })}>
-        Edit
-      </Button>
-      Book: {buffer_book} <br />
-      <Button icon="eye" onClick={() => act('editmob', { editmob: 1 })}>
-        Edit
-      </Button>
-      Recipient: {buffer_mob} <br />
-      <Divider />
-      <Button onClick={() => act('decreasetime', { decreasetime: 1 })}>
-        -
-      </Button>
-      (Checkout Period: {checkoutperiod} minutes)
-      <Button onClick={() => act('increasetime', { increasetime: 1 })}>
-        +
-      </Button>
-      <Divider />
-      <center>
-        <Button icon="eye" onClick={() => act('checkout', { checkout: 1 })}>
-          Commit Entry
-        </Button>
-      </center>
+    <Section fill title="Check out a Book">
+      <Stack vertical>
+        <Stack.Item>
+          <LabeledList>
+            <LabeledList.Item label="Book">
+              <Input
+                fluid
+                value={buffer_book}
+                onBlur={(value) => act('editbook', { editbook: value })}
+              />
+            </LabeledList.Item>
+            <LabeledList.Item label="Recipient">
+              <Input
+                fluid
+                value={buffer_mob}
+                onBlur={(value) => act('editmob', { editmob: value })}
+              />
+            </LabeledList.Item>
+            <LabeledList.Divider />
+            <LabeledList.Item label="Checkout Period">
+              <NumberInput
+                fluid
+                value={checkoutperiod}
+                onChange={(value) =>
+                  act('increasetime', { increasetime: value })
+                }
+              />
+            </LabeledList.Item>
+            <LabeledList.Divider />
+          </LabeledList>
+        </Stack.Item>
+        <Stack.Item>
+          <Stack justify="center">
+            <Stack.Item>
+              <Button icon="pen-to-square" onClick={() => act('checkout')}>
+                Commit Entry
+              </Button>
+            </Stack.Item>
+          </Stack>
+        </Stack.Item>
+      </Stack>
     </Section>
   );
 };

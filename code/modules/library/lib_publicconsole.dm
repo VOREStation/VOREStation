@@ -32,9 +32,10 @@
 		if(SCREEN_PUBLICARCHIVE) // external archive (SSpersistance database)
 			var/list/token
 			if(CONFIG_GET(flag/sql_enabled))
-				var/SQLquery = "SELECT author, title, category, id FROM library WHERE author LIKE '%[author]%' AND title LIKE '%[title]%'"
+				var/SQLquery = "SELECT author, title, category, id FROM library WHERE author LIKE '%author%' AND title LIKE '%title%'" // FIXME!!!
 				var/datum/db_query/query = SSdbcore.NewQuery(SQLquery)
 				query.Execute()
+				var/list/book = list()
 				while(query.NextRow())
 					book["author"] = query.item[1]
 					book["title"] = query.item[2]

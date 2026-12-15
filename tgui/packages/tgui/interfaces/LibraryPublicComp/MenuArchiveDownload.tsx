@@ -1,6 +1,11 @@
 import { useBackend } from 'tgui/backend';
-import { Box, Button, Divider, Section } from 'tgui-core/components';
+import { Button, Section, Stack } from 'tgui-core/components';
 
+import {
+  ErrorMessage,
+  LibraryList,
+  PageSelection,
+} from './LibraryComponents/HelperComponents';
 import type { Data } from './types';
 
 export const MenuArchiveDownload = (props) => {
@@ -9,46 +14,40 @@ export const MenuArchiveDownload = (props) => {
   const { inventory } = data;
 
   return (
-    <Section title="Browsing Exonet">
-      {inventory.length > 0 ? (
-        inventory.map((book) => (
-          <Section
-            title={book.deleted ? `DELETED - ${book.title}` : book.title}
-            key={book.id}
-          >
-            {book.author} - {book.category}
-            <br />
-            <Button
-              icon="eye"
-              disabled={book.deleted}
-              onClick={() => act('hardprint', { hardprint: book.type })}
-            >
-              Print
-            </Button>
-            <Divider />
+    <Section fill title="Browsing Exonet">
+      <Stack vertical fill>
+        <Stack.Item grow>
+          <Section fill scrollable>
+            {inventory.length > 0 ? (
+              inventory.map((book) => (
+                <LibraryList
+                  title={book.deleted ? `DELETED - ${book.title}` : book.title}
+                  key={book.id}
+                  buttons={
+                    <Button
+                      icon="print"
+                      disabled={book.deleted}
+                      onClick={() => act('hardprint', { hardprint: book.type })}
+                    >
+                      Print
+                    </Button>
+                  }
+                  entry={`${book.author} - ${book.category}`}
+                />
+              ))
+            ) : (
+              <ErrorMessage
+                errorTitle="CANNOT CONNECT"
+                errorBody="Exonet archive could not be reached."
+              />
+            )}
           </Section>
-        ))
-      ) : (
-        <Box>
-          <br />
-          <center>
-            <h2>CANNOT CONNECT</h2>
-          </center>
-          <br />
-          <center>Exonet archive could not be reached.</center>
-        </Box>
-      )}
-      <Divider />
-      <Box>
-        <center>
-          <Button icon="eye" onClick={() => act('inv_page')}>
-            Prev
-          </Button>
-          <Button icon="eye" onClick={() => act('inv_page')}>
-            Next
-          </Button>
-        </center>
-      </Box>
+        </Stack.Item>
+        <Stack.Divider />
+        <Stack.Item>
+          <PageSelection />
+        </Stack.Item>
+      </Stack>
     </Section>
   );
 };

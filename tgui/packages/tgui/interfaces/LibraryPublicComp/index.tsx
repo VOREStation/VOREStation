@@ -16,12 +16,10 @@ import { MenuUpload } from './MenuUpload';
 import type { Data } from './types';
 
 export const LibraryPublicComp = (props) => {
-  const { act, data } = useBackend<Data>();
-
   return (
     <Window width={710} height={720}>
       <Window.Content>
-        <Stack>
+        <Stack fill>
           <Stack.Item basis="33%">
             <LibraryMainMenu />
           </Stack.Item>

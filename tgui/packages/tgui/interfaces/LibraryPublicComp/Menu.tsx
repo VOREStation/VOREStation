@@ -1,86 +1,99 @@
 import { useBackend } from 'tgui/backend';
-import { Box, Button, Section } from 'tgui-core/components';
-
+import { Button, Section, Stack } from 'tgui-core/components';
+import {
+  MENU_ENTRIES_ARCHIVE,
+  MENU_ENTRIES_CHECKOUT,
+  MENU_ENTRIES_MISC,
+  MENU_ENTRIES_PUBLIC,
+} from './constants';
 import type { Data } from './types';
-
 export const LibraryMainMenu = (props) => {
   const { act, data } = useBackend<Data>();
 
   const { is_public } = data;
 
-  const menu_entries_checkout = [
-    ['Scanned Inventory', 'inventory'],
-    ['Checkout a Book', 'checking'],
-    ['Checkout Status', 'checkedout'],
-  ];
-  const menu_entries_archive = [
-    ['Upload New Title to Archive', 'upload'],
-    ['Access Station Archive', 'archive'],
-    ['Download Books Online', 'online'],
-  ];
-  const menu_entries_public = [
-    ['Search Station Archive', 'publicarchive'],
-    ['Search Online Archive', 'publiconline'],
-  ];
-  let menu_entries_misc = [['Print a Bible', 'bible']];
-  if (data.emagged) {
-    const arcane_misc = [['Forbidden Lore Vault', 'arcane']];
-    menu_entries_misc = [...menu_entries_misc, ...arcane_misc];
-  }
+  const menu_entries_misc = data.emagged
+    ? [
+        ...MENU_ENTRIES_MISC,
+        ['Forbidden Lore Vault', 'arcane', 'book-journal-whills'] as const,
+      ]
+    : MENU_ENTRIES_MISC;
 
-  return is_public ? (
-    <Section>
-      <Section title="Catalog Browser">
-        {menu_entries_public.map((entry) => (
-          <Box key={entry[0]}>
-            <Button
-              icon="eye"
-              onClick={() => act('switchscreen', { switchscreen: entry[1] })}
-            >
-              {entry[0]}
-            </Button>
-          </Box>
-        ))}
-      </Section>
-    </Section>
-  ) : (
-    <Section>
-      <Section title="Checkout System">
-        {menu_entries_checkout.map((entry) => (
-          <Box key={entry[0]}>
-            <Button
-              icon="eye"
-              onClick={() => act('switchscreen', { switchscreen: entry[1] })}
-            >
-              {entry[0]}
-            </Button>
-          </Box>
-        ))}
-      </Section>
-      <Section title="Printable Archive">
-        {menu_entries_archive.map((entry) => (
-          <Box key={entry[0]}>
-            <Button
-              icon="eye"
-              onClick={() => act('switchscreen', { switchscreen: entry[1] })}
-            >
-              {entry[0]}
-            </Button>
-          </Box>
-        ))}
-      </Section>
-      <Section title="Misc">
-        {menu_entries_misc.map((entry) => (
-          <Box key={entry[0]}>
-            <Button
-              icon="eye"
-              onClick={() => act('switchscreen', { switchscreen: entry[1] })}
-            >
-              {entry[0]}
-            </Button>
-          </Box>
-        ))}
-      </Section>
+  return (
+    <Section fill scrollable>
+      {is_public ? (
+        <Section title="Catalog Browser">
+          <Stack fill vertical>
+            {MENU_ENTRIES_PUBLIC.map((entry) => (
+              <Stack.Item key={entry[0]}>
+                <Button
+                  fluid
+                  icon="eye"
+                  onClick={() =>
+                    act('switchscreen', { switchscreen: entry[1] })
+                  }
+                >
+                  {entry[0]}
+                </Button>
+              </Stack.Item>
+            ))}
+          </Stack>
+        </Section>
+      ) : (
+        <>
+          <Section title="Checkout System">
+            <Stack fill vertical>
+              {MENU_ENTRIES_CHECKOUT.map((entry) => (
+                <Stack.Item key={entry[0]}>
+                  <Button
+                    fluid
+                    icon={entry[2]}
+                    onClick={() =>
+                      act('switchscreen', { switchscreen: entry[1] })
+                    }
+                  >
+                    {entry[0]}
+                  </Button>
+                </Stack.Item>
+              ))}
+            </Stack>
+          </Section>
+          <Section title="Printable Archive">
+            <Stack fill vertical>
+              {MENU_ENTRIES_ARCHIVE.map((entry) => (
+                <Stack.Item key={entry[0]}>
+                  <Button
+                    fluid
+                    icon={entry[2]}
+                    onClick={() =>
+                      act('switchscreen', { switchscreen: entry[1] })
+                    }
+                  >
+                    {entry[0]}
+                  </Button>
+                </Stack.Item>
+              ))}
+            </Stack>
+          </Section>
+          <Section title="Misc">
+            <Stack fill vertical>
+              {menu_entries_misc.map((entry) => (
+                <Stack.Item key={entry[0]}>
+                  <Button
+                    fluid
+                    icon={entry[2]}
+                    onClick={() =>
+                      act('switchscreen', { switchscreen: entry[1] })
+                    }
+                  >
+                    {entry[0]}
+                  </Button>
+                </Stack.Item>
+              ))}
+            </Stack>
+          </Section>
+        </>
+      )}
     </Section>
   );
 };

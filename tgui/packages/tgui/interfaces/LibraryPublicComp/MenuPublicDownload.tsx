@@ -1,6 +1,11 @@
 import { useBackend } from 'tgui/backend';
-import { Box, Button, Divider, Section } from 'tgui-core/components';
+import { Section, Stack } from 'tgui-core/components';
 
+import {
+  ErrorMessage,
+  LibraryList,
+  PageSelection,
+} from './LibraryComponents/HelperComponents';
 import type { Data } from './types';
 
 export const MenuPublicDownload = (props) => {
@@ -10,37 +15,30 @@ export const MenuPublicDownload = (props) => {
 
   return (
     <Section title="Exonet Catalog">
-      {inventory.length > 0 ? (
-        inventory.map((book) => (
-          <Section
-            title={book.deleted ? `DELETED - ${book.title}` : book.title}
-            key={book.id}
-          >
-            {book.author} - {book.category}
-            <Divider />
+      <Stack vertical fill>
+        <Stack.Item grow>
+          <Section fill scrollable>
+            {inventory.length > 0 ? (
+              inventory.map((book) => (
+                <LibraryList
+                  title={book.deleted ? `DELETED - ${book.title}` : book.title}
+                  key={book.id}
+                  entry={`${book.author} - ${book.category}`}
+                />
+              ))
+            ) : (
+              <ErrorMessage
+                errorTitle="CANNOT CONNECT"
+                errorBody="Contact a librarian for support."
+              />
+            )}
           </Section>
-        ))
-      ) : (
-        <Box>
-          <br />
-          <center>
-            <h2>CANNOT CONNECT</h2>
-          </center>
-          <br />
-          <center>Contact a librarian for support.</center>
-        </Box>
-      )}
-      <Divider />
-      <Box>
-        <center>
-          <Button icon="eye" onClick={() => act('inv_page')}>
-            Prev
-          </Button>
-          <Button icon="eye" onClick={() => act('inv_page')}>
-            Next
-          </Button>
-        </center>
-      </Box>
+        </Stack.Item>
+        <Stack.Divider />
+        <Stack.Item>
+          <PageSelection />
+        </Stack.Item>
+      </Stack>
     </Section>
   );
 };

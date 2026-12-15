@@ -10,6 +10,7 @@ export type Data = {
   // scanner
   scanned: Book | null;
   scanner_error: string;
+  categories: string[];
   // checkout
   checkoutperiod: number;
   world_time: number;

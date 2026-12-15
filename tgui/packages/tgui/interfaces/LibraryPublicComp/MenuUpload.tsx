@@ -1,44 +1,57 @@
 import { useBackend } from 'tgui/backend';
-import { Button, Divider, Section } from 'tgui-core/components';
+import {
+  Button,
+  Dropdown,
+  Input,
+  LabeledList,
+  Section,
+} from 'tgui-core/components';
 
 import type { Data } from './types';
 
 export const MenuUpload = (props) => {
   const { act, data } = useBackend<Data>();
 
-  const { scanned, scanner_error } = data;
-
-  let scanerr = '';
-  if (scanned === null) {
-    scanerr = scanner_error;
-  }
+  const { scanned, scanner_error, categories } = data;
 
   return (
-    <Section title="Upload New Title">
+    <Section fill title="Upload New Title">
       Scanner Data:
-      {scanned !== null ? (
-        <Section title={scanned.title} key={scanned.id}>
-          {scanned.author} - {scanned.category}
-          <Divider />
-          <Button icon="eye" onClick={() => act('setauthor', { setauthor: 1 })}>
-            Change Author
-          </Button>
-          <Button
-            icon="eye"
-            onClick={() => act('setcategory', { setcategory: 1 })}
-          >
-            Change Category
-          </Button>
-          <Button.Confirm
-            icon="eye"
-            disabled={scanned.unique}
-            onClick={() => act('upload', { upload: 1 })}
-          >
-            Upload
-          </Button.Confirm>
+      {scanned ? (
+        <Section
+          title={scanned.title}
+          key={scanned.id}
+          buttons={
+            <Button.Confirm
+              icon="upload"
+              disabled={scanned.unique}
+              onClick={() => act('upload')}
+            >
+              Upload
+            </Button.Confirm>
+          }
+        >
+          <LabeledList>
+            <LabeledList.Item label="Author">
+              <Input
+                fluid
+                value={scanned.author}
+                onBlur={(value) => act('setauthor', { setauthor: value })}
+              />
+            </LabeledList.Item>
+            <LabeledList.Item label="Category">
+              <Dropdown
+                options={categories}
+                selected={scanned.category}
+                onSelected={(value) =>
+                  act('setcategory', { setcategory: value })
+                }
+              />
+            </LabeledList.Item>
+          </LabeledList>
         </Section>
       ) : (
-        ` - ${scanerr}`
+        ` - ${scanner_error}`
       )}
     </Section>
   );

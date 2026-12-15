@@ -36,7 +36,7 @@
 		ui.open()
 
 /obj/machinery/librarycomp/tgui_data(mob/user)
-	var/data[0]
+	var/list/data = list()
 	data["admin_mode"] = check_rights_for(user.client, (R_ADMIN|R_MOD))
 	data["is_public"] = FALSE
 	data["screenstate"] = screenstate
@@ -76,6 +76,7 @@
 	else
 		data["scanned"] = tgui_add_library_book(scanner.cache)
 	// Checkout entrys
+	data["categories"] = list("Fiction", "Non-Fiction", "Adult", "Reference", "Religion") // just cruede for now, needs a define or such.... also redo that entire data by tab
 	data["checkoutperiod"] = checkoutperiod
 	data["world_time"] = world.time
 	data["buffer_book"] = buffer_book
