@@ -208,7 +208,7 @@
 			book.bookname = buffer_book
 			book.mobname = buffer_mob
 			book.getdate = world.time
-			book.duedate = world.time + (checkoutperiod * MINUTES)
+			book.duedate = world.time + (checkoutperiod MINUTES)
 			checkouts += book
 			screenstate = SCREEN_CHECKOUT
 			return TRUE
