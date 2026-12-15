@@ -1,0 +1,5 @@
+author: "Kashargul"
+delete-after: True
+changes:
+  - bugfix: "portals no longer allow anchored objects through"
+  - bugfix: "areas being passed to admin jump macros"
