@@ -262,6 +262,7 @@
 
 		if("upload")
 			if(!scanner?.cache)
+				to_chat(ui.user, span_warning("Error: No scanner with cached data found."))
 				return FALSE
 
 			playsound(src, "keyboard", 40)

@@ -10,7 +10,7 @@ import type { Data } from './types';
 export const LibraryMainMenu = (props) => {
   const { act, data } = useBackend<Data>();
 
-  const { is_public } = data;
+  const { is_public, screenstate } = data;
 
   const menu_entries_misc = data.emagged
     ? [
@@ -28,6 +28,7 @@ export const LibraryMainMenu = (props) => {
               <Stack.Item key={entry[0]}>
                 <Button
                   fluid
+                  selected={entry[1] === screenstate}
                   icon="eye"
                   onClick={() =>
                     act('switchscreen', { switchscreen: entry[1] })
@@ -47,6 +48,7 @@ export const LibraryMainMenu = (props) => {
                 <Stack.Item key={entry[0]}>
                   <Button
                     fluid
+                    selected={entry[1] === screenstate}
                     icon={entry[2]}
                     onClick={() =>
                       act('switchscreen', { switchscreen: entry[1] })
@@ -64,6 +66,7 @@ export const LibraryMainMenu = (props) => {
                 <Stack.Item key={entry[0]}>
                   <Button
                     fluid
+                    selected={entry[1] === screenstate}
                     icon={entry[2]}
                     onClick={() =>
                       act('switchscreen', { switchscreen: entry[1] })
@@ -81,6 +84,7 @@ export const LibraryMainMenu = (props) => {
                 <Stack.Item key={entry[0]}>
                   <Button
                     fluid
+                    selected={entry[1] === screenstate}
                     icon={entry[2]}
                     onClick={() =>
                       act('switchscreen', { switchscreen: entry[1] })
