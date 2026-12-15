@@ -45,6 +45,7 @@ GLOBAL_LIST_INIT(spawntypes, populate_spawn_points())
 /datum/spawnpoint/arrivals
 	display_name = "Arrivals Shuttle"
 	msg = "will arrive to the station shortly by shuttle"
+	disallow_job = list(JOB_PRISONER)
 
 /datum/spawnpoint/arrivals/New()
 	..()
@@ -53,6 +54,7 @@ GLOBAL_LIST_INIT(spawntypes, populate_spawn_points())
 /datum/spawnpoint/gateway
 	display_name = "Gateway"
 	msg = "has completed translation from offsite gateway"
+	disallow_job = list(JOB_PRISONER)
 
 /datum/spawnpoint/gateway/New()
 	..()
@@ -71,6 +73,7 @@ GLOBAL_LIST_INIT(spawntypes, populate_spawn_points())
 	display_name = "Cryogenic Storage"
 	msg = "has completed cryogenic revival"
 	allowed_mob_types = JOB_CARBON
+	disallow_job = list(JOB_PRISONER)
 
 /datum/spawnpoint/cryo/New()
 	..()
@@ -104,6 +107,7 @@ GLOBAL_LIST_INIT(spawntypes, populate_spawn_points())
 /datum/spawnpoint/tram
 	display_name = "Tram Station"
 	msg = "will arrive to the station shortly by shuttle"
+	disallow_job = list(JOB_PRISONER)
 
 /datum/spawnpoint/tram/New()
 	..()

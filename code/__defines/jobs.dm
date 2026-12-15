@@ -514,11 +514,11 @@
 #define PILOT (1<<13)
 #define ENTERTAINER (1<<14)
 #define ENTREPRENEUR (1<<15)
-#define PRISONER (1<<16)
 
 #define OTHER (1<<10) //VOREStation Note: Unused on VS. Used downstream.
 #define NONCREW (1<<0)
 #define ANOMALY (1<<0) //VOREStation Note: Unused on VS. Used downstream.
+#define PRISONER (1<<0)
 
 #define TALON (1<<3)
 
