@@ -33,7 +33,7 @@ export const ErrorMessage = (props: {
   return (
     <Stack vertical textAlign="center" g={2}>
       <Stack.Item>
-        <Box color="red" fontSize="2em">
+        <Box bold color="red" fontSize="2em">
           {errorTitle}
         </Box>
       </Stack.Item>

@@ -8,16 +8,14 @@ export const MenuArcane = (props) => {
   return (
     <Section fill title="Forbidden Lore Vault v1.4">
       <Stack vertical textAlign="center" g={2}>
-        <Stack.Item>
+        <Stack.Item color="red">
           Are you absolutely sure you want to proceed? EldritchTomes Inc. takes
           no responsibilities for loss of sanity resulting from this action.
         </Stack.Item>
         <Stack.Item>
           <Button.Confirm
             icon="circle-down"
-            onClick={() =>
-              act('arcane_checkout', { arcane_checkout: 'arcane_checkout' })
-            }
+            onClick={() => act('arcane_checkout')}
           >
             Accept Responsibility
           </Button.Confirm>
