@@ -81,8 +81,7 @@
 		if(SCREEN_ONLINE) // internal archive (hardcoded books)
 			var/list/inv = list()
 			for(var/title, book in GLOB.all_books)
-				var/obj/item/book/our_book = book
-				UNTYPED_LIST_ADD(inv, tgui_add_library_book(our_book))
+				UNTYPED_LIST_ADD(inv, book)
 			data["inventory"] = inv
 
 		if(SCREEN_ARCHIVE) // external archive (SSpersistance database)
