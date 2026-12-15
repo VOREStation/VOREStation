@@ -2,6 +2,8 @@ export type Data = {
   is_public?: boolean;
   screenstate: string;
   emagged: boolean;
+  max_page: number;
+  current_page: number;
   // database
   admin_mode?: boolean;
   inventory: Book[] | null;

@@ -30,6 +30,8 @@
 	var/obj/machinery/libraryscanner/scanner // Book scanner that will be used when uploading books to the Archive
 
 	var/bibledelay = FALSE // LOL NO SPAM (1 minute delay) -- Doohl
+	var/max_page = 1
+	var/current_page = 1
 
 /obj/machinery/librarycomp/Destroy()
 	checkouts.Cut()
@@ -115,9 +117,17 @@
 		if(SCREEN_ARCHIVE) // external archive (SSpersistance database)
 			var/list/inv = list()
 			if(CONFIG_GET(flag/sql_enabled))
-				var/datum/db_query/query = NewQuery(
-					"SELECT id, author, title, category FROM library"
-				)
+				var/offset = (current_page - 1) * LIBRARY_PAGE_ENTRIES
+
+				var/datum/db_query/query = SSdbcore.NewQuery({"
+					SELECT id, author, title, category, protected
+					FROM [format_table_name("library")]
+					ORDER BY title ASC
+					LIMIT :limit OFFSET :offset
+				"}, list(
+					"limit" = entries_per_page,
+					"offset" = offset
+				))
 
 				if(query.Execute())
 					while(query.NextRow())
@@ -189,13 +199,17 @@
 			return TRUE
 
 		if("dec_page")
+			if(current_page <= 1)
+				return FALSE
+			current_page--
 			playsound(src, "keyboard", 40)
-			// TODO
 			return TRUE
 
 		if("inc_page")
+			if(current_page >= max_page)
+				return FALSE
+			current_page++
 			playsound(src, "keyboard", 40)
-			// TODO
 			return TRUE
 
 		if("editbook")
@@ -284,14 +298,6 @@
 			scanner.cache.libcategory = new_category
 			return TRUE
 
-
-
- ///// TODO
-
-
-
-
-
 		if("upload")
 			if(!scanner?.cache)
 				return FALSE
@@ -374,11 +380,11 @@
 			playsound(src, "keyboard", 40)
 			if(CONFIG_GET(flag/sql_enabled))
 				var/datum/db_query/query = SSdbcore.NewQuery({"
-					UPDATE [format_table_name("library")]
-					SET deleted = 1
+					DELETE FROM [format_table_name("library")]
 					WHERE id = :id
+					AND protected = 0
 				"}, list(
-					"id" = text2num(params["delete_external"])
+					"id" = get_id
 				))
 
 				var/success = query.Execute()
@@ -392,17 +398,7 @@
 		if("restore_external")
 			playsound(src, "keyboard", 40)
 			if(CONFIG_GET(flag/sql_enabled))
-				var/datum/db_query/query = SSdbcore.NewQuery({"
-					UPDATE [format_table_name("library")]
-					SET deleted = 0
-					WHERE id = :id
-				"}, list(
-					"id" = text2num(params["restore_external"])
-				))
-
-				var/success = query.Execute()
-				qdel(query)
-				return success
+				return FALSE // we delete directly from the DB
 			else
 				var/get_id = params["restore_external"]
 				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
@@ -419,7 +415,7 @@
 			if(CONFIG_GET(flag/sql_enabled))
 				var/datum/db_query/query = SSdbcore.NewQuery({"
 					UPDATE [format_table_name("library")]
-					SET protected = 1
+					SET protected = NOT protected
 					WHERE id = :id
 				"}, list(
 					"id" = get_id
@@ -432,8 +428,6 @@
 				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
 				SSBooks.protect_stored_book(get_id)
 			return TRUE
-
-//// TODO END
 
 /obj/machinery/librarycomp/attack_hand(mob/user)
 	add_fingerprint(user)

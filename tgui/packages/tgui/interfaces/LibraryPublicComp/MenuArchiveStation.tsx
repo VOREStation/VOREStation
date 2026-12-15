@@ -11,7 +11,7 @@ import type { Data } from './types';
 export const MenuArchiveStation = (props) => {
   const { act, data } = useBackend<Data>();
 
-  const { inventory } = data;
+  const { inventory, max_page, current_page } = data;
 
   return (
     <Section title="Station Archive">
@@ -88,7 +88,7 @@ export const MenuArchiveStation = (props) => {
         </Stack.Item>
         <Stack.Divider />
         <Stack.Item>
-          <PageSelection />
+          <PageSelection maxPage={max_page} curPage={current_page} />
         </Stack.Item>
       </Stack>
     </Section>

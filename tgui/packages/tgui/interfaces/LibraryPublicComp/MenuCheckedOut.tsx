@@ -4,7 +4,6 @@ import { Button, Section, Stack } from 'tgui-core/components';
 import {
   ErrorMessage,
   LibraryList,
-  PageSelection,
 } from './LibraryComponents/HelperComponents';
 import type { Data } from './types';
 
@@ -53,10 +52,6 @@ export const MenuCheckedOut = (props) => {
               />
             )}
           </Section>
-        </Stack.Item>
-        <Stack.Divider />
-        <Stack.Item>
-          <PageSelection />
         </Stack.Item>
       </Stack>
     </Section>

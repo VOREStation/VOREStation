@@ -11,6 +11,9 @@
 	anchored = TRUE
 	density = TRUE
 	var/screenstate = SCREEN_PUBLICARCHIVE
+	var/max_page = 1
+	var/current_page = 1
+	var/static/list/archive_cache = list()
 
 /obj/machinery/librarypubliccomp/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
@@ -21,7 +24,9 @@
 /obj/machinery/librarypubliccomp/tgui_data(mob/user)
 	var/list/data = list(
 		"is_public" = TRUE,
-		"screenstate" = screenstate
+		"screenstate" = screenstate,
+		"max_page" = max_page,
+		"current_page" = current_page
 	)
 	return data
 
@@ -32,9 +37,17 @@
 	switch(screenstate)
 		if(SCREEN_PUBLICARCHIVE)
 			if(CONFIG_GET(flag/sql_enabled))
-				var/datum/db_query/query = SSdbcore.NewQuery(
-					"SELECT id, author, title, category FROM library"
-				)
+				var/offset = (current_page - 1) * LIBRARY_PAGE_ENTRIES
+
+				var/datum/db_query/query = SSdbcore.NewQuery({"
+					SELECT id, author, title, category, protected
+					FROM [format_table_name("library")]
+					ORDER BY title ASC
+					LIMIT :limit OFFSET :offset
+				"}, list(
+					"limit" = entries_per_page,
+					"offset" = offset
+				))
 
 				if(query.Execute())
 					while(query.NextRow())
@@ -48,6 +61,19 @@
 						UNTYPED_LIST_ADD(inv, book)
 
 				qdel(query)
+
+				var/datum/db_query/query = SSdbcore.NewQuery({"
+					SELECT COUNT(*)
+					FROM [format_table_name("library")]
+				"})
+
+				if(query.Execute() && query.NextRow())
+					var/total_entries = text2num(query.item[1])
+					max_page = max(1, round((total_entries + LIBRARY_PAGE_ENTRIES - 1) / LIBRARY_PAGE_ENTRIES))
+
+				qdel(query)
+
+				current_page = clamp(current_page, 1, max_page)
 			else
 				for(var/token_id, token in SSpersistence.all_books)
 					if(token)
@@ -72,13 +98,80 @@
 				screenstate = next_screen
 			return TRUE
 
-		if("inv_page")
+		if("dec_page")
+			if(current_page <= 1)
+				return FALSE
+			current_page--
+			playsound(src, "keyboard", 40)
+			return TRUE
+
+		if("inc_page")
+			if(current_page >= max_page)
+				return FALSE
+			current_page++
 			playsound(src, "keyboard", 40)
 			return TRUE
 
 /obj/machinery/librarypubliccomp/attack_hand(mob/user)
 	add_fingerprint(user)
 	tgui_interact(user)
+
+/obj/machinery/librarypubliccomp/proc/refresh_archive_page()
+	var/offset = (current_page - 1) * LIBRARY_PAGE_ENTRIES
+	var/list/new_cache = list()
+
+	var/datum/db_query/query = SSdbcore.NewQuery({"
+		SELECT id, author, title, category, protected
+		FROM [format_table_name("library")]
+		ORDER BY title ASC
+		LIMIT :limit OFFSET :offset
+	"}, list(
+		"limit" = LIBRARY_PAGE_ENTRIES,
+		"offset" = offset
+	))
+
+	if(!query.Execute())
+		qdel(query)
+		return FALSE
+
+	while(query.NextRow())
+		var/list/book = list(
+			"id" = query.item[1],
+			"author" = query.item[2],
+			"title" = query.item[3],
+			"category" = query.item[4],
+			"protected" = text2num(query.item[5]),
+			"unique" = TRUE,
+			"type" = "[/obj/item/book]"
+		)
+
+		UNTYPED_LIST_ADD(new_cache, book)
+
+	qdel(query)
+
+	archive_cache = new_cache
+
+	return TRUE
+
+/obj/machinery/librarypubliccomp/proc/refresh_page_count()
+	var/datum/db_query/query = SSdbcore.NewQuery({"
+		SELECT COUNT(*)
+		FROM [format_table_name("library")]
+	"})
+
+	if(!query.Execute())
+		qdel(query)
+		return FALSE
+
+	if(query.NextRow())
+		var/total_entries = text2num(query.item[1])
+		max_page = max(1, round((total_entries + LIBRARY_PAGE_ENTRIES - 1) / LIBRARY_PAGE_ENTRIES))
+
+	qdel(query)
+
+	current_page = clamp(current_page, 1, max_page)
+
+	return TRUE
 
 #undef SCREEN_PUBLICONLINE
 #undef SCREEN_PUBLICARCHIVE

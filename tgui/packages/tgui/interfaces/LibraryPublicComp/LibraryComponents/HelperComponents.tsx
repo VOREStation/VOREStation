@@ -1,18 +1,27 @@
 import { useBackend } from 'tgui/backend';
 import { Box, Button, Divider, Section, Stack } from 'tgui-core/components';
 
-export const PageSelection = (props) => {
+export const PageSelection = (props: { curPage: number; maxPage: number }) => {
   const { act } = useBackend();
+  const { curPage, maxPage } = props;
 
   return (
     <Stack justify="center">
       <Stack.Item>
-        <Button icon="chevron-left" onClick={() => act('dec_page')}>
+        <Button
+          disabled={curPage <= 1}
+          icon="chevron-left"
+          onClick={() => act('dec_page')}
+        >
           Prev
         </Button>
       </Stack.Item>
       <Stack.Item>
+        {curPage} / {maxPage}
+      </Stack.Item>
+      <Stack.Item>
         <Button
+          disabled={curPage >= maxPage}
           icon="chevron-right"
           iconPosition="right"
           onClick={() => act('inc_page')}
