@@ -193,7 +193,7 @@
 			return TRUE
 
 		if("adjust_time")
-			var/new_time = params["new_time"]
+			var/new_time = text2num(params["new_time"])
 			if(!isnum(new_time))
 				return FALSE
 			if(new_time == checkoutperiod)
