@@ -12,7 +12,7 @@ import type { Data } from './types';
 export const MenuUpload = (props) => {
   const { act, data } = useBackend<Data>();
 
-  const { scanned, scanner_error, categories } = data;
+  const { scanned, scanner_error, categories = [] } = data;
 
   return (
     <Section fill title="Upload New Title">

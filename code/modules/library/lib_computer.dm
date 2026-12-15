@@ -37,6 +37,8 @@
 	var/list/data = list(
 		"admin_mode" = check_rights_for(user.client, (R_ADMIN|R_MOD)),
 		"screenstate" = screenstate,
+		"max_page" = max_page,
+		"current_page" = current_page,
 		"emagged" = emagged,
 		"checks" = null,
 		"scanned" = null,
