@@ -46,7 +46,7 @@
 /obj/machinery/librarycomp/tgui_data(mob/user)
 	var/list/data = list(
 		"admin_mode" = check_rights_for(user.client, (R_ADMIN|R_MOD)),
-		"screenstate" screenstate,
+		"screenstate" = screenstate,
 		"emagged" = emagged,
 		"checks" = null,
 		"scanned" = null,
@@ -247,7 +247,7 @@
 			if(!book)
 				return FALSE
 			playsound(src, "keyboard", 40)
-			buffer_book = book.title
+			buffer_book = book.bookname
 			screenstate = SCREEN_CHECKING
 			return TRUE
 
@@ -268,7 +268,7 @@
 			if(!(new_category in book_categories))
 				return FALSE
 			playsound(src, "keyboard", 40)
-			scanner.cache.libcategory = newcategory
+			scanner.cache.libcategory = new_category
 			return TRUE
 
 
