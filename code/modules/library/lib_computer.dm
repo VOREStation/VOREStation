@@ -298,17 +298,16 @@
 			return TRUE
 
 		if("import_external")
-			playsound(src, "sound/machines/printer.ogg", 50, 1)
-			var/get_id = text2num(params["import_external"])
-			if(!get_id)
-				return FALSE
 			if(CONFIG_GET(flag/sql_enabled))
+				get_id = text2num(params["delete_external"])
+				if(!get_id)
+					return FALSE
 				var/datum/db_query/query = SSdbcore.NewQuery({"
 					SELECT author, title, content, category
 					FROM [format_table_name("library")]
 					WHERE id = :id
 				"}, list(
-					"id" = text2num(params["import_external"])
+					"id" = get_id
 				))
 
 				if(!query.Execute())
@@ -327,17 +326,20 @@
 
 				qdel(query)
 			else
+				get_id = params["delete_external"]
+				if(!get_id)
+					return FALSE
 				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
 				if(isnull(SSBooks.get_stored_book(get_id, get_turf(src))))
 					to_chat(ui.user, span_warning("This book's data is invalid, please try another from the catalogue."))
+			playsound(src, "sound/machines/printer.ogg", 50, 1)
 			return TRUE
 
 		if("delete_external")
-			var/get_id = text2num(params["delete_external"])
-			if(!get_id)
-				return FALSE
-			playsound(src, "keyboard", 40)
 			if(CONFIG_GET(flag/sql_enabled))
+				get_id = text2num(params["delete_external"])
+				if(!get_id)
+					return FALSE
 				var/datum/db_query/query = SSdbcore.NewQuery({"
 					DELETE FROM [format_table_name("library")]
 					WHERE id = :id
@@ -348,10 +350,14 @@
 
 				var/success = query.Execute()
 				qdel(query)
-				return success
+				playsound(src, "keyboard", 40)
 			else
+				var/get_id = params["delete_external"]
+				if(!get_id)
+					return FALSE
 				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
 				SSBooks.delete_stored_book(get_id)
+			playsound(src, "keyboard", 40)
 			return TRUE
 
 		if("restore_external")
@@ -365,13 +371,12 @@
 			return TRUE
 
 		if("protect_external")
-			var/get_id = text2num(params["protect_external"])
-			if(!get_id)
-				return FALSE
 			if(!check_rights_for(ui.user.client, (R_ADMIN|R_MOD)))
 				return FALSE
-			playsound(src, "keyboard", 40)
 			if(CONFIG_GET(flag/sql_enabled))
+				var/get_id = text2num(params["protect_external"])
+				if(!get_id)
+					return FALSE
 				var/datum/db_query/query = SSdbcore.NewQuery({"
 					UPDATE [format_table_name("library")]
 					SET protected = NOT protected
@@ -382,10 +387,13 @@
 
 				var/success = query.Execute()
 				qdel(query)
-				return success
 			else
+				var/get_id = params["protect_external"]
+				if(!get_id)
+					return FALSE
 				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
 				SSBooks.protect_stored_book(get_id)
+			playsound(src, "keyboard", 40)
 			return TRUE
 
 /obj/machinery/librarycomp/checkin_out/emag_act(remaining_charges, mob/user)
