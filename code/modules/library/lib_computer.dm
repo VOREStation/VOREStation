@@ -7,6 +7,7 @@
 #define SCREEN_CHECKOUT "checkedout"
 #define SCREEN_ONLINE "online"
 #define SCREEN_ARCHIVE "archive"
+#define SCREEN_UPLOAD "upload"
 #define SCREEN_BIBLE "bible"
 #define SCREEN_ARCANE "arcane"
 
@@ -115,7 +116,6 @@
 
 	switch(action)
 		if("switchscreen")
-			playsound(src, "keyboard", 40)
 			var/next_screen = params["switchscreen"]
 			switch(next_screen)
 				if(SCREEN_BIBLE)
@@ -125,17 +125,25 @@
 						VARSET_IN(src, bibledelay, FALSE, 1 MINUTE)
 					else
 						visible_message(span_infoplain(span_bold("[src]") + "'s monitor flashes, \"Bible printer currently unavailable, please wait a moment.\""))
+					playsound(src, "keyboard", 40)
 					return TRUE
 				if(SCREEN_ARCANE)
 					if(emagged)
 						screenstate = SCREEN_ARCANE
+						playsound(src, "keyboard", 40)
 					return TRUE
-				if(SCREEN_HOME, SCREEN_INVENTORY, SCREEN_CHECKING, SCREEN_CHECKOUT, SCREEN_ONLINE, SCREEN_ARCHIVE)
+				if(SCREEN_HOME, SCREEN_INVENTORY, SCREEN_CHECKING, SCREEN_CHECKOUT, SCREEN_ONLINE, SCREEN_ONLINE, SCREEN_UPLOAD)
 					if(screenstate == next_screen)
 						return FALSE
 					screenstate = next_screen
-					if(next_screen == SCREEN_ARCHIVE)
-						refresh_archive_page()
+					playsound(src, "keyboard", 40)
+					return TRUE
+				if(SCREEN_ARCHIVE)
+					if(screenstate == next_screen)
+						return FALSE
+					screenstate = next_screen
+					refresh_archive_page()
+					playsound(src, "keyboard", 40)
 					return TRUE
 
 			return FALSE
@@ -162,20 +170,6 @@
 			var/obj/item/book/NewBook = new new_path(get_turf(src))
 			NewBook.name = "Book: [NewBook.name]"
 			NewBook.unique = TRUE
-			return TRUE
-
-		if("dec_page")
-			if(current_page <= 1)
-				return FALSE
-			current_page--
-			playsound(src, "keyboard", 40)
-			return TRUE
-
-		if("inc_page")
-			if(current_page >= max_page)
-				return FALSE
-			current_page++
-			playsound(src, "keyboard", 40)
 			return TRUE
 
 		if("editbook")
@@ -266,7 +260,6 @@
 
 		if("upload")
 			if(!scanner?.cache)
-				to_chat(ui.user, span_warning("Error: No scanner with cached data found."))
 				return FALSE
 
 			playsound(src, "keyboard", 40)
@@ -303,7 +296,6 @@
 					if(LIBRARY_UPLOAD_STATUS_TIMEOUT)
 						to_chat(ui.user, span_warning("Please wait, still processing."))
 			return TRUE
-
 
 		if("import_external")
 			playsound(src, "sound/machines/printer.ogg", 50, 1)
@@ -414,7 +406,8 @@
 #undef SCREEN_INVENTORY
 #undef SCREEN_CHECKING
 #undef SCREEN_CHECKOUT
-#undef SCREEN_ONLINE
+#undef SCREEN_UPLOAD
 #undef SCREEN_ARCHIVE
+#undef SCREEN_ONLINE
 #undef SCREEN_BIBLE
 #undef SCREEN_ARCANE

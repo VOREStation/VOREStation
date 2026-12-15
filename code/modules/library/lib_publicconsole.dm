@@ -59,12 +59,16 @@
 			var/next_screen = params["switchscreen"]
 			if(screenstate == next_screen)
 				return FALSE
-			if(next_screen == SCREEN_PUBLICARCHIVE || next_screen == SCREEN_PUBLICONLINE)
-				screenstate = next_screen
-				if(next_screen == SCREEN_PUBLICARCHIVE)
+			switch(next_screen)
+				if(SCREEN_PUBLICONLINE)
+					screenstate = next_screen
+					playsound(src, "keyboard", 40)
+					return TRUE
+				if(SCREEN_PUBLICARCHIVE)
+					screenstate = next_screen
 					refresh_archive_page()
-				playsound(src, "keyboard", 40)
-				return TRUE
+					playsound(src, "keyboard", 40)
+					return TRUE
 			return FALSE
 
 		if("dec_page")
