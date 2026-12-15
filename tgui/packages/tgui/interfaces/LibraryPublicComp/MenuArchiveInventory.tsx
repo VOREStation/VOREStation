@@ -13,7 +13,7 @@ export const MenuArchiveInventory = (props) => {
   const { inventory } = data;
 
   return (
-    <Section title="Scanned Inventory">
+    <Section fill title="Scanned Inventory">
       <Stack vertical fill>
         <Stack.Item grow>
           <Section fill scrollable>

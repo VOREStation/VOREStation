@@ -13,7 +13,7 @@ export const MenuCheckedOut = (props) => {
   const { checks } = data;
 
   return (
-    <Section title="Checked Out Inventory">
+    <Section fill title="Checked Out Inventory">
       <Stack vertical fill>
         <Stack.Item grow>
           <Section fill scrollable>

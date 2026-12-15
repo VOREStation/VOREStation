@@ -14,7 +14,7 @@ export const MenuArchiveStation = (props) => {
   const { inventory, max_page, current_page } = data;
 
   return (
-    <Section title="Station Archive">
+    <Section fill title="Station Archive">
       <Stack vertical fill>
         <Stack.Item grow>
           <Section fill scrollable>

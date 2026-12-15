@@ -13,7 +13,7 @@ export const MenuPublicStation = (props) => {
   const { inventory } = data;
 
   return (
-    <Section title="Exonet Catalog">
+    <Section fill title="Exonet Catalog">
       <Stack vertical fill>
         <Stack.Item grow>
           <Section fill scrollable>
