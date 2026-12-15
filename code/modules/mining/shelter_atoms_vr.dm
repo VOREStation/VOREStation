@@ -156,7 +156,7 @@ GLOBAL_LIST_EMPTY(unique_deployable)
 	if(unique_id)
 		GLOB.unique_deployable += unique_id
 
-	log_and_message_admins("[admin_log_verb] at [get_area(deploy_location)]!", user)
+	log_and_message_admins("[admin_log_verb] at [AREACOORD(deploy_location)]!", user)
 
 	playsound(src, 'sound/effects/phasein.ogg', 100, 1)
 

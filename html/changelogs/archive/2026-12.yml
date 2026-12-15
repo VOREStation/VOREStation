@@ -51,3 +51,46 @@
       on never hitting tick check
   - bugfix: mantraps hard refs
   - qol: adjust messages triggers to trigger once per mob, not per effect
+2026-12-13:
+  ItsSelis:
+  - refactor: sorts the monolith areas file into smaller files sorted by department/function
+  ItsSelis, Kashargul:
+  - code_imp: Updated vscode launch processes (build flags now technically supported)
+  - bugfix: quoted server-maint winset to prevent constant pop-ups on OpenDream
+  - refactor: moved /proc/REF to its own file and consolidated unsorted_vr.dm into
+      unsorted.dm
+  - refactor: removed most, if not all, {amount = n} from /obj/item/stack
+  - refactor: removed most, if not all, {anchored = FALSE} from /obj/machinery/chemical_dispenser
+  - bugfix: fixes execution permission on the pre-commit hook
+  - bugfix: fixes list issue in /datum/reagent/blood and a map file
+  - code_imp: updates storage.ts in common of tgui
+  Kashargul:
+  - bugfix: robots being unable to interact with some things, like casino prize purchases
+  - code_imp: moves the gripper istype to isgripper
+  - code_imp: update make_types_fancy
+  - bugfix: runtime for synth on item_tf
+  Poojawa:
+  - refactor: more usage of various area related macros, mainly for admin logging
+      to better identify a specific area something happened in
+  - admin: sneaky spawn menu usage has been narc'd, both the menu and the old spawn
+      verb now show area and coordinates alongside what item(s) were spawned. repent,
+      cheaters. Repent I say!
+  Will:
+  - rscadd: Upports holdout armory door from yawnwider
+  - code_imp: Arrivals shuttle roof turf assigned by default
+2026-12-14:
+  ItsSelis:
+  - rscadd: Added new helpers for mapping (mainly under /obj/effect/mapping_helpers/)
+  - rscadd: Added python script in tools to help resolve access numbers
+  - image: added new map helper icons
+  - image: updated map merge conflict icon
+  - code_imp: updated StrongDMM to the latest version
+  Kashargul:
+  - bugfix: preview and clear preview triggering unsaved changes
+  - code_imp: implements buid flags
+  - bugfix: non admins seeing the SDQL2 tab
+  lbnesquik:
+  - rscadd: Add a little thank you for playing at the end of the round!
+  - rscadd: Added a backup RTEG for deadshifts power
+  - qol: Made it so pacmans have balloon alerts
+  - maptweak: Added the RTEG to the tether

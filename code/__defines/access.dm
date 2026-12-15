@@ -118,3 +118,5 @@
 #define ACCESS_TALON_PILOT 307
 
 #define ACCESS_LOST 511 // For outsider borgs
+
+#define ACCESS_INACCESSIBLE 1000
