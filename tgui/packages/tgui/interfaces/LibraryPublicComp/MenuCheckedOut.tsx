@@ -33,7 +33,7 @@ export const MenuCheckedOut = (props) => {
                   entry={
                     <Stack vertical>
                       <Stack.Item>
-                        Checked out to: {checkout.bookname}
+                        Checked out to: {checkout.mobname}
                       </Stack.Item>
                       <Stack.Item>
                         {`--- Taken: ${checkout.timetaken} minutes ago, Due: in `}

@@ -18,7 +18,7 @@ export type Data = {
   buffer_mob?: string;
 };
 
-type Book = {
+export type Book = {
   id: string;
   title: string;
   author: string;
