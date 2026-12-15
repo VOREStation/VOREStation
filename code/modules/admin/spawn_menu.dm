@@ -53,7 +53,7 @@
 					var/atom/spawned = new path(target_turf)
 					spawned.flags |= ADMIN_SPAWNED
 
-			log_admin("[key_name(ui.user)] spawned [amount] x [path] at [AREACOORD(ui.user)]")
+			log_and_message_admins("spawned [amount] x [path] at [AREACOORD(ui.user)]", ui.user)
 			SStgui.close_uis(src)
 			return TRUE
 

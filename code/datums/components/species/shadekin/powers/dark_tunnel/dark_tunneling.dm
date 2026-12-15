@@ -71,7 +71,7 @@
 		playsound(src, 'sound/effects/phasein.ogg', 100, 1)
 		src.visible_message(span_notice("[src] finishes pulling dark energies around themselves, creating a portal."))
 
-		log_and_message_admins("[key_name_admin(src)] created a tunnel to the dark at [get_area(T)]!")
+		log_and_message_admins("[key_name_admin(src)] created a tunnel to the dark at [ADMIN_COORDJMP(T.loc)]!")
 		template.annihilate_plants(deploy_location)
 		template.load(deploy_location, centered = TRUE)
 		template.update_lighting(deploy_location)
