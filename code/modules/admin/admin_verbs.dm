@@ -546,8 +546,8 @@ ADMIN_VERB(removetickets, R_ADMIN, "Security Tickets", "Allows one to remove tic
 		tgui_alert_async(user, "The ticket list is empty.","Empty")
 
 ADMIN_VERB(delbook, R_ADMIN, "Delete Book", "Permamently deletes a book from the database.", ADMIN_CATEGORY_GAME)
-	var/obj/machinery/librarycomp/our_comp
-	for(var/obj/machinery/librarycomp/l in world)
+	var/obj/machinery/librarycomp/checkin_out/our_comp
+	for(var/obj/machinery/librarycomp/checkin_out/l in world)
 		our_comp = l
 		break
 

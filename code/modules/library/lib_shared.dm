@@ -7,42 +7,6 @@
 	var/getdate
 	var/duedate
 
-/proc/tgui_add_library_book(obj/item/book/book)
-	var/author = book.author
-	if(!author)
-		author = "Anonymous"
-
-	var/list/book_data = list(
-		"id" = book.type,
-		"title" = book.name,
-		"author" = author,
-		"category" = book.libcategory,
-		"protected" = TRUE,
-		"unique" = book.unique,
-		"ref" = "[REF(book)]",
-		"type" = "[book.type]"
-	)
-
-	return book_data
-
-/proc/tgui_add_library_token(list/token)
-	var/author = token["author"]
-	if(!author)
-		author = "Anonymous"
-
-	var/list/book_data = list(
-		"id" = token["uid"],
-		"title" = token["title"],
-		"author" = author,
-		"category" = token["libcategory"],
-		"deleted" = token["deleted"],
-		"protected" = token["protected"], // ADMIN deletion prevention
-		"ref" = token["uid"],
-		"type" = "[/obj/item/book]"
-	)
-
-	return book_data
-
 /proc/init_book_values(obj/item/book/book_path)
 	var/author = initial(book_path.author)
 	if(!author)

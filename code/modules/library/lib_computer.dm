@@ -12,14 +12,10 @@
 
 // TODO: Make this an actual /obj/machinery/computer that can be crafted from circuit boards and such
 // It is August 22nd, 2012... This TODO has already been here for months.. I wonder how long it'll last before someone does something about it. // Nov 2019. Nope.
-/obj/machinery/librarycomp
+/obj/machinery/librarycomp/checkin_out
 	name = "Check-In/Out Computer"
 	desc = "Print books from the archives! (You aren't quite sure how they're printed by it, though.)"
-	icon = 'icons/obj/library.dmi'
-	icon_state = "computer"
-	anchored = TRUE
-	density = TRUE
-	var/screenstate = SCREEN_HOME
+	screenstate = SCREEN_HOME
 	var/sortby = "author"
 	var/buffer_book
 	var/buffer_mob
@@ -30,22 +26,14 @@
 	var/obj/machinery/libraryscanner/scanner // Book scanner that will be used when uploading books to the Archive
 
 	var/bibledelay = FALSE // LOL NO SPAM (1 minute delay) -- Doohl
-	var/max_page = 1
-	var/current_page = 1
 
-/obj/machinery/librarycomp/Destroy()
+/obj/machinery/librarycomp/checkin_out/Destroy()
 	checkouts.Cut()
 	QDEL_LIST(inventory)
 	scanner = null
 	. = ..()
 
-/obj/machinery/librarycomp/tgui_interact(mob/user, datum/tgui/ui)
-	ui = SStgui.try_update_ui(user, src, ui)
-	if(!ui)
-		ui = new(user, src, "LibraryPublicComp", name)
-		ui.open()
-
-/obj/machinery/librarycomp/tgui_data(mob/user)
+/obj/machinery/librarycomp/checkin_out/tgui_data(mob/user)
 	var/list/data = list(
 		"admin_mode" = check_rights_for(user.client, (R_ADMIN|R_MOD)),
 		"screenstate" = screenstate,
@@ -57,6 +45,7 @@
 		"checkoutperiod" = checkoutperiod,
 		"buffer_book" = buffer_book,
 		"buffer_mob" = buffer_mob,
+		"inventory" = null
 	)
 
 	// Checkout entrys
@@ -83,24 +72,6 @@
 				UNTYPED_LIST_ADD(checks, book)
 			data["checks"] = checks
 
-	// Book scanner
-	if(!scanner)
-		for(var/obj/machinery/libraryscanner/S in range(9))
-			scanner = S
-			break
-	if(!scanner)
-		data["scanner_error"] = "No scanner found within wireless network range."
-	else if(!scanner.cache)
-		data["scanner_error"] = "No data found in scanner memory."
-	else
-		data["scanned"] = tgui_add_library_book(scanner.cache)
-	return data
-
-/obj/machinery/librarycomp/tgui_static_data(mob/user)
-	var/list/data = list(
-		"inventory" = null
-	)
-	switch(screenstate)
 		if(SCREEN_INVENTORY) // barcode scanned books for checkout
 			var/list/inv = list()
 			for(var/obj/item/book/book in inventory)
@@ -115,39 +86,29 @@
 			data["inventory"] = inv
 
 		if(SCREEN_ARCHIVE) // external archive (SSpersistance database)
-			var/list/inv = list()
 			if(CONFIG_GET(flag/sql_enabled))
-				var/offset = (current_page - 1) * LIBRARY_PAGE_ENTRIES
-
-				var/datum/db_query/query = SSdbcore.NewQuery({"
-					SELECT id, author, title, category, protected
-					FROM [format_table_name("library")]
-					ORDER BY title ASC
-					LIMIT :limit OFFSET :offset
-				"}, list(
-					"limit" = entries_per_page,
-					"offset" = offset
-				))
-
-				if(query.Execute())
-					while(query.NextRow())
-						var/list/token = list(
-							"id" = text2num(query.item[1]),
-							"author" = query.item[2],
-							"title" = query.item[3],
-							"category" = query.item[4],
-						)
-						UNTYPED_LIST_ADD(inv, token)
-				qdel(query)
+				data["inventory"] = archive_cache
 			else
+				var/list/inv = list()
 				for(var/token_id, token in SSpersistence.all_books)
 					if(token)
 						UNTYPED_LIST_ADD(inv, tgui_add_library_token(token))
-			data["inventory"] = inv
+				data["inventory"] = inv
 
+	// Book scanner
+	if(!scanner)
+		for(var/obj/machinery/libraryscanner/S in range(9))
+			scanner = S
+			break
+	if(!scanner)
+		data["scanner_error"] = "No scanner found within wireless network range."
+	else if(!scanner.cache)
+		data["scanner_error"] = "No data found in scanner memory."
+	else
+		data["scanned"] = tgui_add_library_book(scanner.cache)
 	return data
 
-/obj/machinery/librarycomp/tgui_act(action, list/params, datum/tgui/ui)
+/obj/machinery/librarycomp/checkin_out/tgui_act(action, list/params, datum/tgui/ui)
 	if(..())
 		return TRUE
 
@@ -429,16 +390,12 @@
 				SSBooks.protect_stored_book(get_id)
 			return TRUE
 
-/obj/machinery/librarycomp/attack_hand(mob/user)
-	add_fingerprint(user)
-	tgui_interact(user)
-
-/obj/machinery/librarycomp/emag_act(remaining_charges, mob/user)
+/obj/machinery/librarycomp/checkin_out/emag_act(remaining_charges, mob/user)
 	if (density && !emagged)
 		emagged = 1
 		return 1
 
-/obj/machinery/librarycomp/attackby(obj/item/W, mob/user)
+/obj/machinery/librarycomp/checkin_out/attackby(obj/item/W, mob/user)
 	if(istype(W, /obj/item/barcodescanner))
 		var/obj/item/barcodescanner/scanner = W
 		scanner.computer = src
