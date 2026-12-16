@@ -1,4 +1,0 @@
-author: "ItsSelis"
-delete-after: True
-changes:
-  - bugfix: "Fixes tgui-dev-server on linux"
