@@ -696,6 +696,9 @@
 	go_in(target, user)
 
 /obj/machinery/cryopod/proc/go_in(mob/M, mob/user)
+	if(refusing_exit)
+		to_chat(usr, span_warning("You can't leave through this gateway."))
+		return
 	if(!check_occupant_allowed(M))
 		return
 	if(!M)

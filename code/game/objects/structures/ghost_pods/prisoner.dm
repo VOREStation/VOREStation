@@ -6,8 +6,8 @@
 	name = "prison cryopod"
 	desc = "A cryopod allowing for suspended animation of prisoners. It is linked to a large, heavily armored storage in the walls. A cheap placard states : Time Spent in Suspended Animation may or may not count towards the duration of your sentence."
 	icon = 'icons/obj/Cryogenic2.dmi'
-	icon_state = "sleeper_1"
-	icon_state_opened = "sleeper_0"
+	icon_state = "cryopod_1"
+	icon_state_opened = "cryopod_0"
 	density = FALSE
 	ghost_query_type = /datum/ghost_query/prisoner
 	anchored = TRUE
