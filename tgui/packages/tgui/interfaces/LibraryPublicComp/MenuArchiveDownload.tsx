@@ -15,7 +15,7 @@ export const MenuArchiveDownload = (props) => {
       title="Browsing Exonet"
       errorTitle="CANNOT CONNECT"
       errorBody="Exonet archive could not be reached."
-      buttons={(book) => (
+      buttonActions={(book) => (
         <Button
           icon="print"
           disabled={book.deleted}

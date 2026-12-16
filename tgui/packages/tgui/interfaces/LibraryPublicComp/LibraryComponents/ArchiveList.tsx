@@ -9,7 +9,7 @@ export const ArchiveList = (props: {
   title: string;
   errorTitle: string;
   errorBody: string;
-  buttons?: (book: Book) => React.JSX.Element;
+  buttonActions?: (book: Book) => React.JSX.Element;
   max_page?: number;
   current_page?: number;
 }) => {
@@ -18,7 +18,7 @@ export const ArchiveList = (props: {
     title,
     errorTitle,
     errorBody,
-    buttons,
+    buttonActions,
     max_page,
     current_page,
   } = props;
@@ -85,7 +85,7 @@ export const ArchiveList = (props: {
                 <LibraryList
                   title={book.deleted ? `DELETED - ${book.title}` : book.title}
                   key={book.id}
-                  buttons={buttons?.(book)}
+                  buttons={buttonActions?.(book)}
                   entry={`${book.author} - ${book.category}`}
                 />
               ))

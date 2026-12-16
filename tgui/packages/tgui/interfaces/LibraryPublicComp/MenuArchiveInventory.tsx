@@ -15,7 +15,7 @@ export const MenuArchiveInventory = (props) => {
       title="Scanned Inventory"
       errorTitle="CHECKOUT INVENTORY EMPTY"
       errorBody="Scan books with a barcode scanner in mode 3 to add them to the inventory. The inventory is visible from the guest computer."
-      buttons={(book) => (
+      buttonActions={(book) => (
         <Stack>
           <Stack.Item>
             <Button.Confirm

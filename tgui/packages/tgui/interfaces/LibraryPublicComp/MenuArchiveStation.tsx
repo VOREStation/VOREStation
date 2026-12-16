@@ -17,7 +17,7 @@ export const MenuArchiveStation = (props) => {
       errorBody="Use linked scanner to upload new titles."
       max_page={max_page}
       current_page={current_page}
-      buttons={(book) => (
+      buttonActions={(book) => (
         <Stack>
           <Stack.Item>
             <Button
