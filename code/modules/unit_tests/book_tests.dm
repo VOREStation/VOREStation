@@ -11,7 +11,12 @@
 		if(initial(path.name) != initial(path.title))
 			TEST_NOTICE(src, "[path] : Hardcoded Book - Name \"[initial(path.name)]\" did not match title \"[initial(path.title)]\".")
 			failed = TRUE
-		if(!length(initial(path.pages)) && isnull(initial(path.dat)))
+		if(is_type_in_list(path, typesof(/obj/item/book/bundle)))
+			var/obj/item/book/bundle/bun_path = path
+			if(!length(initial(bun_path.pages)))
+				TEST_NOTICE(src, "[bun_path] : Hardcoded Book - Did not have any contents.")
+				failed = TRUE
+		else if(isnull(initial(path.dat)))
 			TEST_NOTICE(src, "[path] : Hardcoded Book - Did not have any contents.")
 			failed = TRUE
 		if(!icon_exists(initial(path.icon), initial(path.icon_state)))
