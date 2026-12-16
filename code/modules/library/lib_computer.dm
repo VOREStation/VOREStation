@@ -119,6 +119,7 @@
 			switch(next_screen)
 				if(SCREEN_BIBLE)
 					if(!bibledelay)
+						playsound(src, "sound/machines/printer.ogg", 50, 1)
 						new /obj/item/storage/bible(get_turf(src))
 						bibledelay = TRUE
 						VARSET_IN(src, bibledelay, FALSE, 1 MINUTE)
