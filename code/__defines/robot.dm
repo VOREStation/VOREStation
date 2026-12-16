@@ -9,4 +9,4 @@
 #define WIRE_SYNTH "Wire Synthesizer"
 #define CLOTH_SYNTH "Cloth Synthesizer"
 
-#define ROBOT_ANIMATION_FLAG_SIT (1<<0)
+#define ROBOT_SIT_EFFECT_LARGE 2

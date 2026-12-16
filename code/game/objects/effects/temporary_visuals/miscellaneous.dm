@@ -112,6 +112,36 @@
 	pixel_x = rand(-12, 12)
 	pixel_y = rand(-9, 0)
 	. = ..()
+
+
+/obj/effect/temp_visual/BorgSit
+	name = "impact cloud"
+	icon = 'icons/mob/robot/tallrobot_effects.dmi'
+	icon_state = "impact_cloud"
+	plane = ABOVE_MOB_PLANE
+	layer = ABOVE_MOB_LAYER
+	duration = 15
+	alpha = 68
+	pixel_x = -18
+	pixel_y = -13
+	var/IconSize = 64
+
+/obj/effect/temp_visual/BorgSit/Initialize(mapload, mob/living/Sitter)
+	. = ..()
+	if(!Sitter)
+		return
+	var/CloudScaleX = Sitter.size_multiplier * Sitter.icon_scale_x
+	var/CloudScaleY = Sitter.size_multiplier * Sitter.icon_scale_y
+	var/matrix/CloudTransform = matrix()
+	CloudTransform.Scale(CloudScaleX, CloudScaleY)
+	CloudTransform.Translate((1 - CloudScaleX) * (world.icon_size / 2 - (pixel_x + IconSize / 2)), (1 - CloudScaleY) * -(pixel_y + IconSize / 2))
+	transform = CloudTransform
+
+/obj/effect/temp_visual/BorgSit/Large
+	icon = 'icons/mob/robot/tallrobot_effects_large.dmi'
+	pixel_x = -32
+	IconSize = 96
+
 // VOREStation Add End
 
 /obj/effect/temp_visual/circle_wave

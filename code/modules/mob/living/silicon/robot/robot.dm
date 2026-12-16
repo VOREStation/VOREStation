@@ -17,6 +17,7 @@
 
 	var/lights_on = FALSE // Is our integrated light on?
 	var/grabbable = FALSE //disables/enables pick-up mechanics.
+	var/SitEffectEnabled = TRUE
 	var/robot_light_col = "#FFFFFF"
 	var/used_power_this_tick = 0
 	var/sight_mode = 0
@@ -562,6 +563,18 @@
 	set name = "Toggle Pickup"
 	grabbable = !grabbable
 	to_chat(src, span_filter_notice("You feel [grabbable ? "more" : "less"] grabbable."))
+
+/mob/living/silicon/robot/verb/ToggleSitEffect()
+	set category = "Abilities.Settings"
+	set name = "Toggle Sit Effect"
+	if(!sprite_datum?.HasSitEffect)
+		to_chat(src, span_filter_notice("Your current shell does not have a sit effect."))
+		return
+	SitEffectEnabled = !SitEffectEnabled
+	if(SitEffectEnabled)
+		to_chat(src, span_filter_notice("Your thighs feel more heavy."))
+	else
+		to_chat(src, span_filter_notice("Your thighs feel less heavy."))
 
 // this function displays jetpack pressure in the stat panel
 /mob/living/silicon/robot/proc/show_jetpack_pressure()
@@ -1415,6 +1428,14 @@
 /mob/living/silicon/robot/lay_down()
 	. = ..()
 	update_icon()
+	if(resting && stat == CONSCIOUS && sprite_datum?.HasSitEffect && SitEffectEnabled)
+		var/turf/T = get_turf(src)
+		if(sprite_datum.HasSitEffect == ROBOT_SIT_EFFECT_LARGE)
+			new /obj/effect/temp_visual/BorgSit/Large(T, src)
+		else
+			new /obj/effect/temp_visual/BorgSit(T, src)
+		playsound(src, 'sound/effects/robot_sit.ogg', 25)
+		//if(sprite_datum.module_type == "clown") for specific chassis types
 
 /mob/living/silicon/robot/verb/rest_style()
 	set name = "Switch Rest Style"
