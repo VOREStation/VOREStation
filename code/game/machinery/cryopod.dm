@@ -220,6 +220,7 @@
 	var/obj/machinery/computer/cryopod/control_computer
 	var/last_no_computer_message = 0
 	var/applies_stasis = 0	//VOREStation Edit: allow people to change their mind
+	var/refusing_exit = FALSE //If you want a one way thing.
 
 /obj/machinery/cryopod/robot
 	name = "robotic storage unit"
@@ -607,6 +608,10 @@
 	set name = "Enter Pod"
 	set category = "Object"
 	set src in oview(1)
+
+	if(refusing_exit)
+		to_chat(usr, span_warning("You can't leave through this gateway."))
+		return
 
 	if(usr.stat != 0 || !check_occupant_allowed(usr))
 		return

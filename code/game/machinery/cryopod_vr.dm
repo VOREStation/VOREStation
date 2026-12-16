@@ -40,6 +40,16 @@
 	name = "teleport oversight console"
 	desc = "An interface between visitors and the teleport oversight systems tasked with keeping track of all visitors who enter or exit from the teleporters."
 
+/obj/machinery/cryopod/robot/door/gateway
+	name = "prison teleporter"
+	desc = "The short-range teleporter you might've came in from."
+	icon = 'icons/obj/stationobjs.dmi'
+	icon_state = "tele0"
+	base_icon_state = "tele0"
+	occupied_icon_state = "tele1"
+	spawnpoint_type = /datum/spawnpoint/prison_gateway
+	refusing_exit = TRUE
+
 /* VOREStation Edit
 /obj/machinery/cryopod/robot/door/dorms
 	desc = "A small elevator that goes down to the residential district."
