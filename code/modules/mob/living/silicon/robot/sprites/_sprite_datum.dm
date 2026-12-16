@@ -12,6 +12,8 @@
 
 	var/has_eye_sprites = TRUE
 	var/has_eye_light_sprites = FALSE
+	var/HasAnimationFlag = FALSE
+	var/SitEffectType = /obj/effect/temp_visual/BorgSit
 	var/has_custom_open_sprites = FALSE
 	var/has_vore_belly_sprites = FALSE
 	var/has_vore_belly_resting_sprites = FALSE
@@ -255,6 +257,7 @@
 	has_dead_sprite = TRUE
 	has_dead_sprite_overlay = TRUE
 	has_custom_equipment_sprites = TRUE
+	HasAnimationFlag = TRUE
 	pixel_x = -16
 	icon_x = 64
 	icon_y = 32
@@ -263,6 +266,7 @@
 /datum/robot_sprite/dogborg/tall
 	has_dead_sprite_overlay = FALSE
 	has_custom_equipment_sprites = FALSE
+	HasAnimationFlag = TRUE
 	vis_height = 64
 	icon_x = 64
 	icon_y = 64
