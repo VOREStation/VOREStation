@@ -8,8 +8,8 @@
 		if(initial(path.name) in used_titles)
 			TEST_NOTICE(src,"[path] : Hardcoded Book - Name \"[initial(path.name)]\" already in use.")
 			failed = TRUE
-		if(initial(path.name) != initial(path.title))
-			TEST_NOTICE(src, "[path] : Hardcoded Book - Name \"[initial(path.name)]\" did not match title \"[initial(path.title)]\".")
+		if(initial(path.name) == /obj/item/book::name)
+			TEST_NOTICE(src, "[path] : Hardcoded Book - Name \"[initial(path.name)]\" did not have an assigned name.")
 			failed = TRUE
 		if(!is_path_in_list(path, typesof(/obj/item/book/bundle)) && !is_path_in_list(path, typesof(/obj/item/book/codex)) && isnull(initial(path.dat)))
 			TEST_NOTICE(src, "[path] : Hardcoded Book - Did not have any contents.")

@@ -181,7 +181,6 @@ Book Cart End
 	var/author		 // Who wrote the thing, can be changed by pen or PC. It is not automatically assigned
 	var/libcategory = "Miscellaneous"	// The library category this book sits in. "Fiction", "Non-Fiction", "Adult", "Reference", "Religion"
 	var/unique = 0   // 0 - Normal book, 1 - Should not be treated as normal book, unable to be copied, unable to be modified
-	var/title		 // The real name of the book.
 	var/carved = 0	 // Has the book been hollowed out for use as a secret storage item?
 	var/obj/item/store	//What's in the book?
 	var/occult_tier = 0 //If the book is an occult book or not and how strong it is. Used for attack_self
@@ -201,16 +200,16 @@ Book Cart End
 		return FALSE
 	if(carved)
 		if(store)
-			to_chat(user, span_notice("[store] falls out of [title]!"))
+			to_chat(user, span_notice("[store] falls out of [display_title()]!"))
 			store.forceMove(get_turf(src.loc))
 			store = null
 			return
 		else
-			to_chat(user, span_notice("The pages of [title] have been cut out!"))
+			to_chat(user, span_notice("The pages of [display_title()] have been cut out!"))
 			return
 	if(dat)
 		display_content(user)
-		user.visible_message("[user] opens a book titled \"[src.title]\" and begins reading intently.")
+		user.visible_message("[user] opens a book titled \"[display_title()]\" and begins reading intently.")
 		playsound(src, 'sound/bureaucracy/bookopen.ogg', 50, 1)
 		onclose(user, "book")
 		playsound(src, 'sound/bureaucracy/bookclose.ogg', 50, 1)
@@ -222,6 +221,9 @@ Book Cart End
 		dat = "<html>[dat]</html>"
 	user << browse(replacetext(dat, "<html>", "<html><TT><I>Penned by [author].</I></TT> <BR>"), "window=book")
 
+/obj/item/book/proc/display_title()
+	return name == /obj/item/book::name ? "the book" : name
+
 /obj/item/book/attackby(obj/item/W, mob/user)
 	if(carved)
 		if(!store)
@@ -229,13 +231,13 @@ Book Cart End
 				user.drop_item()
 				W.loc = src
 				store = W
-				to_chat(user, span_notice("You put [W] in [title]."))
+				to_chat(user, span_notice("You put [W] in [display_title()]."))
 				return
 			else
-				to_chat(user, span_notice("[W] won't fit in [title]."))
+				to_chat(user, span_notice("[W] won't fit in [display_title()]."))
 				return
 		else
-			to_chat(user, span_notice("There's already something in [title]!"))
+			to_chat(user, span_notice("There's already something in [display_title()]!"))
 			return
 	if(istype(W, /obj/item/pen))
 		if(unique)
@@ -249,8 +251,7 @@ Book Cart End
 					to_chat(user, "The title is invalid.")
 					return
 				else
-					src.name = newtitle
-					src.title = newtitle
+					name = newtitle
 			if("Contents")
 				var/content = tgui_input_text(user, "Write your book's contents (HTML NOT allowed):", max_length=MAX_BOOK_MESSAGE_LEN, multiline=TRUE)
 				if(!content)
@@ -278,12 +279,12 @@ Book Cart End
 					to_chat(user, "[W]'s screen flashes: 'Book stored in buffer.'")
 				if(1)
 					scanner.book = src
-					scanner.computer.buffer_book = src.name
+					scanner.computer.buffer_book = name
 					to_chat(user, "[W]'s screen flashes: 'Book stored in buffer. Book title stored in associated computer buffer.'")
 				if(2)
 					scanner.book = src
 					for(var/datum/borrowbook/b in scanner.computer.checkouts)
-						if(b.bookname == src.name)
+						if(b.bookname == name)
 							scanner.computer.checkouts.Remove(b)
 							to_chat(user, "[W]'s screen flashes: 'Book stored in buffer. Book has been checked in.'")
 							return
@@ -298,9 +299,9 @@ Book Cart End
 					to_chat(user, "[W]'s screen flashes: 'Book stored in buffer. Title added to general inventory.'")
 	else if(istype(W, /obj/item/material/knife) || W.has_tool_quality(TOOL_WIRECUTTER))
 		if(carved)	return
-		to_chat(user, span_notice("You begin to carve out [title]."))
+		to_chat(user, span_notice("You begin to carve out [display_title()]."))
 		if(do_after(user, 3 SECONDS, target = src))
-			to_chat(user, span_notice("You carve out the pages from [title]! You didn't want to read it anyway."))
+			to_chat(user, span_notice("You carve out the pages from [display_title()]! You didn't want to read it anyway."))
 			playsound(src, 'sound/bureaucracy/papercrumple.ogg', 50, 1)
 			new /obj/item/shreddedp(get_turf(src))
 			carved = 1

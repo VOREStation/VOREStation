@@ -148,7 +148,6 @@
 		// normal book
 		NewBook = new(location)
 	NewBook.name = "[data["name"]]"
-	NewBook.title = "[data["title"]]"
 	NewBook.dat = "[data["dat"]]"
 	NewBook.libcategory = "[data["libcategory"]]"
 	NewBook.author = "[data["author"]]"

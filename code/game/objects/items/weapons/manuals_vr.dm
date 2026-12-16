@@ -4,7 +4,6 @@
 	icon_state = "sop"
 	icon = 'icons/obj/library.dmi'
 	author = "NanoTrasen"
-	title = "Standard Operating Procedure"
 
 /obj/item/book/manual/standard_operating_procedure/Initialize(mapload)
 	. = ..()
@@ -27,7 +26,6 @@
 	icon_state = "commandGuide"
 	icon = 'icons/obj/library.dmi'
 	author = "Jeremiah Acacius"
-	title = "Corporate Regulations"
 
 /obj/item/book/manual/command_guide/Initialize(mapload)
 	. = ..()
@@ -51,7 +49,6 @@
 	icon_state = "cook-guide"
 	icon = 'icons/obj/library.dmi'
 	author = "Ali Big"
-	title = "Food for Dummies 2"
 
 /obj/item/book/manual/cook_guide/Initialize(mapload)
 	. = ..()
@@ -135,7 +132,6 @@
 	icon_state = "bar-guide"
 	icon = 'icons/obj/library.dmi'
 	author = "Ali Big"
-	title = "How to Alcohol (And other Drinks)"
 
 /obj/item/book/manual/bar_guide/Initialize(mapload)
 	. = ..()
@@ -348,7 +344,6 @@
 	icon_state ="rulebook"
 	item_state = "book15"
 	author = "Engineering Encyclopedia"
-	title = "Rotary Electric Generator Manual"
 
 /obj/item/book/manual/rotary_electric_generator/Initialize(mapload)
 	. = ..()
@@ -445,7 +440,6 @@
 	desc = "The basc history of synthetic life as the galaxy knows it."
 	icon_state = "evabook"
 	author = "Pontifex Publishing"
-	title = "Synthetics"
 
 /obj/item/book/manual/synthetic_life/Initialize(mapload)
 	. = ..()
