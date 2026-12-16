@@ -518,7 +518,6 @@
 #define OTHER (1<<10) //VOREStation Note: Unused on VS. Used downstream.
 #define NONCREW (1<<0)
 #define ANOMALY (1<<0) //VOREStation Note: Unused on VS. Used downstream.
-#define PRISONER (1<<0)
 
 #define TALON (1<<3)
 
@@ -528,6 +527,12 @@
 #define TALSEC (1<<3)
 #define TALENG (1<<4)
 #define TALMIN (1<<5)
+
+// Pretty much an overflow for other roles!
+#define MISC (1<<4)
+
+#define PRISONER (1<<0)
+
 
 GLOBAL_LIST_INIT(command_positions, list(
 	JOB_SITE_MANAGER,

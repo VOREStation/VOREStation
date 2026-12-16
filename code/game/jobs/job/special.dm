@@ -142,7 +142,7 @@
 	title = JOB_PRISONER
 	flag = PRISONER
 	departments = list(DEPARTMENT_CIVILIAN) //Should this be their own DEPARTMENT_OTHER?
-	department_flag = CIVILIAN
+	department_flag = MISC
 	faction = FACTION_STATION
 	total_positions = 5
 	spawn_positions = 2
