@@ -8,3 +8,5 @@
 #define PLASTIC_SYNTH "Plastic Synthesizer"
 #define WIRE_SYNTH "Wire Synthesizer"
 #define CLOTH_SYNTH "Cloth Synthesizer"
+
+#define ROBOT_ANIMATION_FLAG_SIT (1<<0)
