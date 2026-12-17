@@ -24871,6 +24871,15 @@
 	},
 /turf/simulated/floor/tiled,
 /area/engineering/atmos)
+"aRf" = (
+/obj/effect/floor_decal/corner/lightorange{
+	dir = 6
+	},
+/obj/effect/landmark{
+	name = "JoinLatePrison"
+	},
+/turf/simulated/floor/tiled,
+/area/tether/surfacebase/security/brig)
 "aRg" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan,
 /obj/effect/floor_decal/borderfloor{
@@ -48065,7 +48074,7 @@ lEg
 tdh
 tdh
 mYO
-mYO
+aRf
 fqa
 fOy
 rSG
