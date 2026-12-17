@@ -635,14 +635,6 @@
 /obj/item/storage/firstaid/fire,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/specops)
-"bN" = (
-/obj/machinery/door/airlock/centcom{
-	name = "General Access";
-	req_access = list(101)
-	},
-/obj/effect/mapping_helpers/airlock/access/all/admin/general,
-/turf/simulated/floor/tiled,
-/area/centcom/control)
 "bS" = (
 /obj/machinery/door/blast/regular{
 	dir = 4;
@@ -1661,8 +1653,9 @@
 "fz" = (
 /obj/machinery/door/airlock/centcom{
 	name = "General Access";
-	req_access = list(101)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/general,
 /turf/unsimulated/floor/steel,
 /area/tdome/tdomeadmin)
 "fA" = (
@@ -3555,9 +3548,9 @@
 /obj/machinery/door/airlock/angled_bay/standard/glass{
 	door_color = "#9fccc7";
 	name = "Cockpit";
-	req_access = list(67);
 	stripe_color = "#ffffff"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/service/pilot,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/shuttle/ccboat)
 "md" = (
@@ -3632,8 +3625,13 @@
 /obj/machinery/portable_atmospherics/canister/phoron,
 /obj/effect/floor_decal/industrial/outline/red,
 /obj/machinery/door/window/southright{
-	dir = 8;
-	req_one_access = list(11,67)
+	dir = 8
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/any/service/pilot{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/eris/dark/cargo,
 /area/shuttle/ccboat)
@@ -10804,12 +10802,6 @@
 /obj/item/storage/box/ids,
 /turf/simulated/floor/tiled,
 /area/centcom/command)
-"NH" = (
-/obj/machinery/door/airlock/security{
-	name = "Security"
-	},
-/turf/simulated/floor/tiled/dark,
-/area/centcom/security)
 "NI" = (
 /obj/machinery/computer/secure_data{
 	dir = 8
@@ -12223,10 +12215,12 @@
 /obj/structure/table/steel_reinforced,
 /obj/machinery/door/window/northright{
 	dir = 2;
-	name = "Cargo Ordering";
-	req_access = list(50)
+	name = "Cargo Ordering"
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/supply/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled,
 /area/centcom)
 "Ry" = (
@@ -12333,9 +12327,7 @@
 	},
 /obj/machinery/door/blast/shutters{
 	id = "RiotCon";
-	name = "Riot Control";
-	req_access = list(63);
-	req_one_access = list(1)
+	name = "Riot Control"
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
@@ -12355,9 +12347,7 @@
 "RP" = (
 /obj/machinery/door/blast/shutters{
 	id = "RiotCon";
-	name = "Riot Control";
-	req_access = list(63);
-	req_one_access = list(1)
+	name = "Riot Control"
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
@@ -12395,9 +12385,7 @@
 	},
 /obj/machinery/door/blast/shutters{
 	id = "RiotCon";
-	name = "Riot Control";
-	req_access = list(63);
-	req_one_access = list(1)
+	name = "Riot Control"
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
@@ -14094,14 +14082,16 @@
 /obj/structure/table/reinforced,
 /obj/machinery/door/window/brigdoor{
 	dir = 8;
-	req_access = list(63);
-	req_one_access = newlist()
+	req_access = null
 	},
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 8
 	},
 /obj/effect/floor_decal/corner/blue/border{
 	dir = 8
+	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
@@ -28037,8 +28027,8 @@ aj
 md
 md
 aj
-bN
-bN
+kJ
+kJ
 aj
 md
 md
@@ -32200,12 +32190,12 @@ ln
 as
 Ry
 GO
-NH
+bH
 GO
 VI
 We
 GO
-NH
+bH
 GO
 SG
 Zl

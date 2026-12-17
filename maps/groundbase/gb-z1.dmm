@@ -6943,10 +6943,7 @@
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/or2)
 "oU" = (
-/obj/machinery/door/airlock{
-	name = "Giggledome";
-	req_access = list(136)
-	},
+/obj/machinery/door/airlock,
 /obj/machinery/door/firedoor,
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -6958,6 +6955,8 @@
 	dir = 8
 	},
 /obj/item/bananapeel,
+/obj/effect/mapping_helpers/airlock/access/all/service/clown,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/clown)
 "oV" = (

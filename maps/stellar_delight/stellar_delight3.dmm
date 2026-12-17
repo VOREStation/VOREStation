@@ -5587,8 +5587,13 @@
 	dir = 1
 	},
 /obj/machinery/door/window/southleft{
-	dir = 1;
-	req_one_access = list(11,67)
+	dir = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/any/service/pilot{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled,
 /area/shuttle/sdboat/aft/airless_base)
@@ -9615,12 +9620,13 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/angled_bay/hatch{
-	name = "Clown and Mime Office";
-	req_one_access = list(138,136);
 	stripe_color = "#454545"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/mapping_helpers/airlock/access/any/service/clown,
+/obj/effect/mapping_helpers/airlock/access/any/service/mime,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor,
 /area/stellardelight/deck3/clownmimeoffice)
 "IU" = (
@@ -11586,16 +11592,15 @@
 /area/ai_upload)
 "Pl" = (
 /obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/glass{
-	name = "Starstuff Cockpit";
-	req_one_access = list(67)
-	},
+/obj/machinery/door/airlock/glass,
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "sdboat"
 	},
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/service/pilot,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled,
 /area/shuttle/sdboat/fore/airless_base)
 "Pm" = (
@@ -11712,7 +11717,7 @@
 	},
 /obj/machinery/door/window/brigdoor/eastright{
 	name = "Head of Personnel's Desk";
-	req_access = list(57)
+	req_access = null
 	},
 /obj/structure/cable/green{
 	icon_state = "1-8"
@@ -11724,6 +11729,9 @@
 	name = "HoP's Shutters"
 	},
 /obj/structure/table/reinforced,
+/obj/effect/mapping_helpers/airlock/access/all/command/hop{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled,
 /area/crew_quarters/heads/hop)
 "PL" = (
@@ -12269,11 +12277,16 @@
 	dir = 1
 	},
 /obj/machinery/door/window/southright{
-	dir = 1;
-	req_one_access = list(11,67)
+	dir = 1
 	},
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "sdboat"
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/any/service/pilot{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled,
 /area/shuttle/sdboat/aft/airless_base)

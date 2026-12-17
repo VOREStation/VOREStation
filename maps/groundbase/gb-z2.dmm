@@ -4574,10 +4574,7 @@
 /area/groundbase/civilian/chapel)
 "lY" = (
 /obj/machinery/door/firedoor,
-/obj/machinery/door/airlock{
-	name = "Temple of Silence";
-	req_access = list(138)
-	},
+/obj/machinery/door/airlock,
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
@@ -4587,6 +4584,8 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
+/obj/effect/mapping_helpers/airlock/autoname,
+/obj/effect/mapping_helpers/airlock/access/all/service/mime,
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/mime)
 "lZ" = (
@@ -17350,13 +17349,16 @@
 /obj/machinery/door/window/brigdoor/eastright{
 	dir = 1;
 	name = "Head of Personnel's Desk";
-	req_access = list(57)
+	req_access = null
 	},
 /obj/machinery/door/blast/shutters{
 	dir = 2;
 	id = "hop_office_desk";
 	layer = 3.1;
 	name = "HoP's Shutters"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/command/hop{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/command/hop)

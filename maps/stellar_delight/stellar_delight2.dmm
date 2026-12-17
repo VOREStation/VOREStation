@@ -4549,8 +4549,7 @@
 	layer = 2.6
 	},
 /obj/machinery/door/window/northleft{
-	name = "Atmospherics Hardsuits";
-	req_access = list(24)
+	name = "Atmospherics Hardsuits"
 	},
 /obj/item/clothing/shoes/magboots,
 /obj/item/clothing/shoes/magboots,
@@ -4565,6 +4564,9 @@
 	},
 /obj/structure/window/reinforced{
 	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/atmos{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/eris/dark/orangecorner,
 /area/engineering/engine_eva)
@@ -5073,8 +5075,6 @@
 /obj/machinery/door/airlock/angled_bay/standard/color{
 	door_color = "#323d80";
 	name = "Bridge";
-	req_access = list(19);
-	req_one_access = list(19);
 	stripe_color = "#f7d35c"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -5403,8 +5403,7 @@
 /obj/item/clothing/shoes/magboots,
 /obj/machinery/door/window/southright{
 	dir = 1;
-	name = "Engineering Hardsuits";
-	req_one_access = list(11)
+	name = "Engineering Hardsuits"
 	},
 /obj/structure/window/reinforced{
 	dir = 4
@@ -5415,6 +5414,9 @@
 /obj/item/clothing/suit/space/void/engineering,
 /obj/item/clothing/head/helmet/space/void/engineering,
 /obj/item/clothing/head/helmet/space/void/engineering,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/engine_equipment{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/eris/dark/orangecorner,
 /area/engineering/engine_eva)
 "ll" = (
@@ -5634,24 +5636,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/carpet/turcarpet,
 /area/crew_quarters/recreation_area)
-"lH" = (
-/obj/machinery/door/firedoor/glass,
-/obj/machinery/door/blast/angled/open{
-	dir = 4;
-	id = "bridgelockdown"
-	},
-/obj/machinery/door/airlock/angled_bay/standard/glass{
-	dir = 4;
-	door_color = "#323d80";
-	name = "Bridge";
-	req_access = list(19);
-	req_one_access = list(19);
-	stripe_color = "#f7d35c"
-	},
-/obj/effect/mapping_helpers/airlock/access/all/command/general,
-/obj/effect/mapping_helpers/airlock/autoname,
-/turf/simulated/floor/tiled/steel_ridged,
-/area/bridge)
 "lI" = (
 /obj/structure/table/steel_reinforced,
 /obj/machinery/door/window/westleft,
@@ -5845,8 +5829,7 @@
 "lX" = (
 /obj/machinery/door/window/southright{
 	dir = 1;
-	name = "Jetpack Storage";
-	req_one_access = list(11,24)
+	name = "Jetpack Storage"
 	},
 /obj/structure/table/rack{
 	dir = 8;
@@ -5854,6 +5837,12 @@
 	},
 /obj/item/tank/jetpack/carbondioxide,
 /obj/item/tank/jetpack/carbondioxide,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/eris/dark/orangecorner,
 /area/engineering/engine_eva)
 "lY" = (
@@ -8601,9 +8590,9 @@
 /obj/machinery/door/airlock/angled_bay/standard/glass{
 	door_color = "#a6753d";
 	name = "Cargo Office";
-	req_access = list(31);
 	stripe_color = "#3b2b1a"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/supply/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/quartermaster/storage)
 "sl" = (
@@ -8961,8 +8950,7 @@
 	},
 /obj/machinery/door/window/westleft{
 	dir = 4;
-	name = "Chemistry";
-	req_one_access = list(33)
+	name = "Chemistry"
 	},
 /obj/machinery/door/blast/shutters{
 	dir = 8;
@@ -8979,6 +8967,9 @@
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/chemistry{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/white,
 /area/medical/chemistry)
@@ -11420,13 +11411,13 @@
 	door_color = "#e6ab22";
 	locked = 1;
 	name = "Burn Chamber";
-	req_one_access = list(24);
 	stripe_color = "#e6ab22"
 	},
 /obj/machinery/door/blast/angled/open{
 	dir = 2;
 	id = "burnchamberlockdown"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/atmos,
 /turf/simulated/floor/reinforced,
 /area/stellardelight/deck2/combustionworkshop)
 "yP" = (
@@ -17060,8 +17051,7 @@
 /obj/structure/table/steel_reinforced,
 /obj/machinery/door/window/northright{
 	dir = 2;
-	name = "Cargo Ordering";
-	req_access = list(50)
+	name = "Cargo Ordering"
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/blast/shutters{
@@ -17069,6 +17059,9 @@
 	layer = 3.3;
 	name = "Cargo Shutters";
 	dir = 2
+	},
+/obj/effect/mapping_helpers/airlock/access/all/supply/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/monotile,
 /area/quartermaster/storage)
@@ -18000,8 +17993,7 @@
 /obj/item/clothing/shoes/magboots,
 /obj/item/clothing/shoes/magboots,
 /obj/machinery/door/window/northleft{
-	name = "Engineering Hardsuits";
-	req_access = list(11)
+	name = "Engineering Hardsuits"
 	},
 /obj/structure/window/reinforced{
 	dir = 8
@@ -18012,6 +18004,9 @@
 /obj/item/clothing/suit/space/void/engineering,
 /obj/item/clothing/head/helmet/space/void/engineering,
 /obj/item/clothing/head/helmet/space/void/engineering,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/engine_equipment{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/eris/dark/orangecorner,
 /area/engineering/engine_eva)
 "Nu" = (
@@ -19611,10 +19606,12 @@
 "QT" = (
 /obj/structure/table/reinforced,
 /obj/machinery/door/window/westleft{
-	name = "Engineering Reception Desk";
-	req_access = list(10)
+	name = "Engineering Reception Desk"
 	},
 /obj/item/folder/yellow,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/eris/dark/gray_platform,
 /area/engineering/engineering_monitoring)
 "QU" = (
@@ -19699,8 +19696,7 @@
 	},
 /obj/machinery/door/window/westleft{
 	dir = 4;
-	name = "Chemistry";
-	req_one_access = list(33)
+	name = "Chemistry"
 	},
 /obj/machinery/door/blast/shutters{
 	dir = 8;
@@ -19709,6 +19705,9 @@
 	name = "Chemistry Shutters"
 	},
 /obj/structure/table/reinforced,
+/obj/effect/mapping_helpers/airlock/access/all/medical/chemistry{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/white,
 /area/medical/chemistry)
 "Rd" = (
@@ -21068,9 +21067,9 @@
 	door_color = "#a6753d";
 	fill_color = "#75736f";
 	name = "Quartermaster";
-	req_access = list(41);
 	stripe_color = "#3b2b1a"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/supply/qm,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/quartermaster/qm)
 "Un" = (
@@ -21482,9 +21481,9 @@
 	dir = 4;
 	door_color = "#a6753d";
 	name = "Cargo Office";
-	req_access = list(31);
 	stripe_color = "#3b2b1a"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/supply/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/quartermaster/storage)
 "Vk" = (
@@ -23545,14 +23544,16 @@
 	pixel_y = 7
 	},
 /obj/machinery/door/window/westright{
-	name = "Engineering Reception Desk";
-	req_access = list(10)
+	name = "Engineering Reception Desk"
 	},
 /obj/item/pen/blue{
 	pixel_x = 4;
 	pixel_y = 4
 	},
 /obj/item/pen/red,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/eris/dark/gray_platform,
 /area/engineering/engineering_monitoring)
 "ZS" = (
@@ -32642,7 +32643,7 @@ kF
 nK
 nK
 nK
-lH
+Rd
 xd
 Pl
 OL
