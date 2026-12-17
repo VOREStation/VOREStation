@@ -831,3 +831,6 @@
 
 /// log vore interactions
 /datum/config_entry/flag/log_vore
+
+/// If mechs can trample people laying down.
+/datum/config_entry/flag/allow_mech_trample
