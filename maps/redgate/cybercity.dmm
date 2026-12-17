@@ -11633,7 +11633,7 @@
 /area/redgate/city/shooting)
 "pht" = (
 /obj/structure/table/woodentable,
-/obj/machinery/librarycomp,
+/obj/machinery/librarycomp/checkin_out,
 /turf/simulated/floor/wood,
 /area/redgate/city/library)
 "phF" = (

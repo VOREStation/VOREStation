@@ -13473,7 +13473,7 @@
 /area/centcom/terminal)
 "SK" = (
 /obj/structure/table/reinforced,
-/obj/machinery/librarycomp,
+/obj/machinery/librarycomp/checkin_out,
 /turf/simulated/floor/tiled,
 /area/centcom/control)
 "SL" = (
