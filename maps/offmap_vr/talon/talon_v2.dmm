@@ -5455,7 +5455,7 @@
 	id = "talontrash"
 	},
 /obj/effect/mapping_helpers/airlock/access/any/talon/engineer{
-	apply_to_windoors = s
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/plating,
 /area/talon_v2/engineering/starboard)
