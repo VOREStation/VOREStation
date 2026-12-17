@@ -31,7 +31,7 @@
 	belly_capacity_list = list("sleeper" = 2, "throat" = 2)
 	sprite_flags = ROBOT_HAS_MELEE_SPRITE //Hammer
 	hat_offset = GOOBORG_HAT_OFFSET
-	HasSitEffect = ROBOT_SIT_EFFECT_LARGE
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /datum/robot_sprite/dogborg/tall/mining/gooborg/miner
 	name = "Gooborg - Miner"
@@ -59,7 +59,7 @@
 	rest_sprite_options = list("Default", "Bellyup", "Sit")
 	belly_capacity_list = list("sleeper" = 2, "throat" = 2)
 	hat_offset = GOOBORG_HAT_OFFSET
-	HasSitEffect = ROBOT_SIT_EFFECT_LARGE
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /// Crisis
 /datum/robot_sprite/dogborg/tall/crisis/gooborg
@@ -78,7 +78,7 @@
 	belly_capacity_list = list("sleeper" = 2, "throat" = 2)
 	module_type = list("Crisis", "Surgeon")
 	hat_offset = GOOBORG_HAT_OFFSET
-	HasSitEffect = ROBOT_SIT_EFFECT_LARGE
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /// Science
 /datum/robot_sprite/dogborg/tall/science/gooborg
@@ -96,7 +96,7 @@
 	rest_sprite_options = list("Default", "Bellyup", "Sit")
 	belly_capacity_list = list("sleeper" = 2, "throat" = 2)
 	hat_offset = GOOBORG_HAT_OFFSET
-	HasSitEffect = ROBOT_SIT_EFFECT_LARGE
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /// Security
 /datum/robot_sprite/dogborg/tall/security/gooborg
@@ -115,7 +115,7 @@
 	belly_capacity_list = list("sleeper" = 2, "throat" = 2)
 	sprite_flags = ROBOT_HAS_SPEED_SPRITE | ROBOT_HAS_SHIELD_SPRITE | ROBOT_HAS_DISABLER_SPRITE | ROBOT_HAS_TASER_SPRITE | ROBOT_HAS_LASER_SPRITE | ROBOT_HAS_MELEE_SPRITE //Melee is baton.
 	hat_offset = GOOBORG_HAT_OFFSET
-	HasSitEffect = ROBOT_SIT_EFFECT_LARGE
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /datum/robot_sprite/dogborg/tall/security/gooborg/get_eyes_overlay(mob/living/silicon/robot/ourborg)
 	if(ourborg.has_active_type(/obj/item/borg/combat/mobility))
@@ -140,7 +140,7 @@
 	belly_capacity_list = list("sleeper" = 2, "throat" = 2)
 	module_type = list("Service", "Clerical")
 	hat_offset = GOOBORG_HAT_OFFSET
-	HasSitEffect = ROBOT_SIT_EFFECT_LARGE
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /datum/robot_sprite/dogborg/tall/janitor/gooborg
 	name = "Gooborg"
@@ -157,7 +157,7 @@
 	rest_sprite_options = list("Default", "Bellyup", "Sit")
 	belly_capacity_list = list("sleeper" = 2, "throat" = 2)
 	hat_offset = GOOBORG_HAT_OFFSET
-	HasSitEffect = ROBOT_SIT_EFFECT_LARGE
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /datum/robot_sprite/dogborg/tall/combat/gooborg
 	name = "Gooborg"
@@ -175,7 +175,7 @@
 	belly_capacity_list = list("sleeper" = 2, "throat" = 2)
 	sprite_flags = ROBOT_HAS_SHIELD_SPRITE | ROBOT_HAS_SPEED_SPRITE | ROBOT_HAS_DISABLER_SPRITE | ROBOT_HAS_TASER_SPRITE | ROBOT_HAS_LASER_SPRITE | ROBOT_HAS_MELEE_SPRITE //Baton
 	hat_offset = GOOBORG_HAT_OFFSET
-	HasSitEffect = ROBOT_SIT_EFFECT_LARGE
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /datum/robot_sprite/dogborg/tall/combat/gooborg/get_eyes_overlay(mob/living/silicon/robot/ourborg)
 	if(ourborg.has_active_type(/obj/item/borg/combat/mobility))
@@ -197,7 +197,7 @@
 	rest_sprite_options = list("Default", "Bellyup", "Sit")
 	belly_capacity_list = list("sleeper" = 2, "throat" = 2)
 	hat_offset = GOOBORG_HAT_OFFSET
-	HasSitEffect = ROBOT_SIT_EFFECT_LARGE
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 //Exploration.
 /datum/robot_sprite/dogborg/tall/explorer/gooborg
@@ -215,7 +215,7 @@
 	rest_sprite_options = list("Default", "Bellyup", "Sit")
 	belly_capacity_list = list("sleeper" = 2, "throat" = 2)
 	hat_offset = GOOBORG_HAT_OFFSET
-	HasSitEffect = ROBOT_SIT_EFFECT_LARGE
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /datum/robot_sprite/dogborg/tall/ninja/gooborg
 	name = "Gooborg"
@@ -234,7 +234,7 @@
 	sprite_flags = ROBOT_HAS_SPEED_SPRITE | ROBOT_HAS_SHIELD_SPRITE | ROBOT_HAS_BLADE_SPRITE //esword
 	sprite_hud_icon_state = "malf" //malf!!
 	hat_offset = GOOBORG_HAT_OFFSET
-	HasSitEffect = ROBOT_SIT_EFFECT_LARGE
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /datum/robot_sprite/dogborg/tall/ninja/gooborg/get_eyes_overlay(mob/living/silicon/robot/ourborg)
 	if(ourborg.has_active_type(/obj/item/borg/combat/mobility))
@@ -260,7 +260,7 @@
 	sprite_flags = ROBOT_HAS_SPEED_SPRITE | ROBOT_HAS_GUN_SPRITE | ROBOT_HAS_BLADE_SPRITE //esword
 	module_type = list("Combat Medic", "Mechanist", "Protector") //You get all three modules.
 	hat_offset = GOOBORG_HAT_OFFSET
-	HasSitEffect = ROBOT_SIT_EFFECT_LARGE
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /datum/robot_sprite/dogborg/tall/combat_medic/gooborg/get_eyes_overlay(mob/living/silicon/robot/ourborg)
 	if(ourborg.has_active_type(/obj/item/borg/combat/mobility))
@@ -283,7 +283,7 @@
 	rest_sprite_options = list("Default", "Bellyup", "Sit")
 	belly_capacity_list = list("sleeper" = 2, "throat" = 2)
 	hat_offset = GOOBORG_HAT_OFFSET
-	HasSitEffect = ROBOT_SIT_EFFECT_LARGE
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 //Standard
 /datum/robot_sprite/dogborg/tall/standard/gooborg
@@ -301,7 +301,7 @@
 	rest_sprite_options = list("Default", "Bellyup", "Sit")
 	belly_capacity_list = list("sleeper" = 2, "throat" = 2)
 	hat_offset = GOOBORG_HAT_OFFSET
-	HasSitEffect = ROBOT_SIT_EFFECT_LARGE
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /datum/robot_sprite/dogborg/tall/standard/gooborg_rgb
 	name = "Gooborg - RGB"
@@ -319,4 +319,4 @@
 	rest_sprite_options = list("Default", "Bellyup", "Sit")
 	belly_capacity_list = list("sleeper" = 2, "throat" = 2)
 	hat_offset = GOOBORG_HAT_OFFSET
-	HasSitEffect = ROBOT_SIT_EFFECT_LARGE
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE

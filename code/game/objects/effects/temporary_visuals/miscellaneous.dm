@@ -114,7 +114,7 @@
 	. = ..()
 
 
-/obj/effect/temp_visual/BorgSit
+/obj/effect/temp_visual/borg_sit
 	name = "impact cloud"
 	icon = 'icons/mob/robot/tallrobot_effects.dmi'
 	icon_state = "impact_cloud"
@@ -124,23 +124,23 @@
 	alpha = 68
 	pixel_x = -18
 	pixel_y = -13
-	var/IconSize = 64
+	var/icon_size = 64
 
-/obj/effect/temp_visual/BorgSit/Initialize(mapload, mob/living/Sitter)
+/obj/effect/temp_visual/borg_sit/Initialize(mapload, mob/living/sitter)
 	. = ..()
-	if(!Sitter)
+	if(!sitter)
 		return
-	var/CloudScaleX = Sitter.size_multiplier * Sitter.icon_scale_x
-	var/CloudScaleY = Sitter.size_multiplier * Sitter.icon_scale_y
-	var/matrix/CloudTransform = matrix()
-	CloudTransform.Scale(CloudScaleX, CloudScaleY)
-	CloudTransform.Translate((1 - CloudScaleX) * (world.icon_size / 2 - (pixel_x + IconSize / 2)), (1 - CloudScaleY) * -(pixel_y + IconSize / 2))
-	transform = CloudTransform
+	var/cloud_scale_x = sitter.size_multiplier * sitter.icon_scale_x
+	var/cloud_scale_y = sitter.size_multiplier * sitter.icon_scale_y
+	var/matrix/cloud_transform = matrix()
+	cloud_transform.Scale(cloud_scale_x, cloud_scale_y)
+	cloud_transform.Translate((1 - cloud_scale_x) * (world.icon_size / 2 - (pixel_x + icon_size / 2)), (1 - cloud_scale_y) * -(pixel_y + icon_size / 2))
+	transform = cloud_transform
 
-/obj/effect/temp_visual/BorgSit/Large
+/obj/effect/temp_visual/borg_sit/large
 	icon = 'icons/mob/robot/tallrobot_effects_large.dmi'
 	pixel_x = -32
-	IconSize = 96
+	icon_size = 96
 
 // VOREStation Add End
 

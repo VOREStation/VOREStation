@@ -17,7 +17,7 @@
 
 	var/lights_on = FALSE // Is our integrated light on?
 	var/grabbable = FALSE //disables/enables pick-up mechanics.
-	var/SitEffectEnabled = TRUE
+	var/sit_effect_enabled = TRUE
 	var/robot_light_col = "#FFFFFF"
 	var/used_power_this_tick = 0
 	var/sight_mode = 0
@@ -567,14 +567,14 @@
 /mob/living/silicon/robot/verb/ToggleSitEffect()
 	set category = "Abilities.Settings"
 	set name = "Toggle Sit Effect"
-	if(!sprite_datum?.HasSitEffect)
+	if(!sprite_datum?.has_sit_effect)
 		to_chat(src, span_filter_notice("Your current shell does not have a sit effect."))
 		return
-	SitEffectEnabled = !SitEffectEnabled
-	if(SitEffectEnabled)
+	sit_effect_enabled = !sit_effect_enabled
+	if(sit_effect_enabled)
 		to_chat(src, span_filter_notice("Your thighs feel more heavy."))
-	else
-		to_chat(src, span_filter_notice("Your thighs feel less heavy."))
+		return
+	to_chat(src, span_filter_notice("Your thighs feel less heavy."))
 
 // this function displays jetpack pressure in the stat panel
 /mob/living/silicon/robot/proc/show_jetpack_pressure()
@@ -1428,12 +1428,12 @@
 /mob/living/silicon/robot/lay_down()
 	. = ..()
 	update_icon()
-	if(resting && stat == CONSCIOUS && sprite_datum?.HasSitEffect && SitEffectEnabled)
+	if(resting && stat == CONSCIOUS && sprite_datum?.has_sit_effect&& sit_effect_enabled)
 		var/turf/T = get_turf(src)
-		if(sprite_datum.HasSitEffect == ROBOT_SIT_EFFECT_LARGE)
-			new /obj/effect/temp_visual/BorgSit/Large(T, src)
+		if(sprite_datum.has_sit_effect== ROBOT_SIT_EFFECT_LARGE)
+			new /obj/effect/temp_visual/borg_sit/large(T, src)
 		else
-			new /obj/effect/temp_visual/BorgSit(T, src)
+			new /obj/effect/temp_visual/borg_sit(T, src)
 		playsound(src, 'sound/effects/robot_sit.ogg', 25)
 		//if(sprite_datum.module_type == "clown") for specific chassis types
 
