@@ -381,6 +381,13 @@ ADMIN_VERB(toggledrones, R_ADMIN|R_FUN|R_EVENT, "Toggle maintenance drones", "To
 	CONFIG_SET(flag/allow_drone_spawn, !CONFIG_GET(flag/allow_drone_spawn))
 	message_admins("Admin [key_name_admin(user)] has [CONFIG_GET(flag/allow_drone_spawn) ? "en" : "dis"]abled maintenance drones.")
 
+ADMIN_VERB(togglemechtrample, R_ADMIN|R_FUN|R_EVENT, "Toggle mech trampling", "Toggles mech trampling.", ADMIN_CATEGORY_SERVER_GAME)
+	if(!config)
+		return
+	CONFIG_SET(flag/allow_mech_trample, !CONFIG_GET(flag/allow_mech_trample))
+	message_admins("Admin [key_name_admin(user)] has [CONFIG_GET(flag/allow_mech_trample) ? "en" : "dis"]abled mech trampling.")
+
+
 ADMIN_VERB(man_up, R_ADMIN|R_FUN, "Man Up", "Tells mob to man up and deal with it.", ADMIN_CATEGORY_FUN_DO_NOT)
 	var/mob/living/living_target = tgui_input_list(user, "Who to tell to man up and deal with it.", "Man up", GLOB.mob_list)
 	if(!living_target)

@@ -640,3 +640,6 @@ TOAST_NOTIFICATION_ON_INIT
 
 ## Uncomment to allow admins with +DEBUG to queue the next round to run the byond-tracy profiler.
 #ALLOW_TRACY_QUEUE
+
+## allow mechas to trample people on the ground.
+#ALLOW_MECH_TRAMPLE
