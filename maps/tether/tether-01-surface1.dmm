@@ -25778,6 +25778,7 @@
 	id = "SurfaceBrigFlash"
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/machinery/cryopod/robot/door/gateway/prison,
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/security/brig)
 "aTa" = (

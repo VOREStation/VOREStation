@@ -40,7 +40,7 @@
 	name = "teleport oversight console"
 	desc = "An interface between visitors and the teleport oversight systems tasked with keeping track of all visitors who enter or exit from the teleporters."
 
-/obj/machinery/cryopod/robot/door/gateway
+/obj/machinery/cryopod/robot/door/gateway/prison
 	name = "prison teleporter"
 	desc = "The short-range teleporter you might've came in from."
 	icon = 'icons/obj/stationobjs.dmi'
