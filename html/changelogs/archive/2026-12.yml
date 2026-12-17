@@ -101,3 +101,6 @@
   - code_imp: some more lazy lists
   - bugfix: portals no longer allow anchored objects through
   - bugfix: areas being passed to admin jump macros
+2026-12-17:
+  ItsSelis:
+  - bugfix: more useful error messages on tgui window crashes
