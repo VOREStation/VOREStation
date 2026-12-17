@@ -1,9 +1,3 @@
-#define MECHA_OPERATING     0
-#define MECHA_BOLTS_SECURED 1
-#define MECHA_PANEL_LOOSE   2
-#define MECHA_CELL_OPEN     3
-#define MECHA_CELL_OUT      4
-
 /obj/mecha
 	name = "Mecha"
 	desc = "Exosuit"
@@ -2924,9 +2918,3 @@
 	playsound(src, 'sound/effects/attackblob.ogg', 50, 1)
 
 	return ..()
-
-#undef MECHA_OPERATING
-#undef MECHA_BOLTS_SECURED
-#undef MECHA_PANEL_LOOSE
-#undef MECHA_CELL_OPEN
-#undef MECHA_CELL_OUT
