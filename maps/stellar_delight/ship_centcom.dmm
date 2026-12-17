@@ -577,14 +577,6 @@
 /turf/simulated/floor/tiled,
 /area/shuttle/centcom/ccbay)
 "bH" = (
-/obj/machinery/door/airlock/security{
-	name = "Security";
-	req_one_access = null
-	},
-/obj/effect/mapping_helpers/airlock/access/any/security/general,
-/turf/simulated/floor/tiled/dark,
-/area/centcom/security)
-"bI" = (
 /obj/machinery/door/airlock/glass_security{
 	name = "Security";
 	req_one_access = null
@@ -10802,6 +10794,14 @@
 /obj/item/storage/box/ids,
 /turf/simulated/floor/tiled,
 /area/centcom/command)
+"NH" = (
+/obj/machinery/door/airlock/security{
+	name = "Security";
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general,
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "NI" = (
 /obj/machinery/computer/secure_data{
 	dir = 8
@@ -31619,10 +31619,10 @@ Rb
 RP
 GO
 GO
-bH
+NH
 GO
 GO
-bH
+NH
 Uk
 Uk
 Uk
@@ -32190,12 +32190,12 @@ ln
 as
 Ry
 GO
-bH
+NH
 GO
 VI
 We
 GO
-bH
+NH
 GO
 SG
 Zl
@@ -33722,7 +33722,7 @@ Uk
 Uk
 Uk
 Uk
-bI
+bH
 Uk
 Gy
 So
@@ -33864,7 +33864,7 @@ Uk
 Uk
 Uk
 Uk
-bI
+bH
 Uk
 sC
 Vc

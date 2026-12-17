@@ -326,7 +326,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/event/trader,
 /obj/machinery/door/airlock/glass_medical{
 	name = "Medical Bay";
-	   req_access = null
+	  req_access = null
 	},
 /turf/simulated/shuttle/floor/black/virgo3b,
 /area/tether/surfacebase/crash)
@@ -719,7 +719,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/event/trader,
 /obj/machinery/door/window/westleft{
 	name = "Storefront";
-	   req_access = null
+	  req_access = null
 	},
 /obj/structure/window/reinforced,
 /obj/structure/table/marble,
@@ -873,7 +873,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/event/trader,
 /obj/machinery/door/airlock/glass_engineering{
 	name = "Engineering";
-	   req_access = null
+	  req_access = null
 	},
 /turf/simulated/shuttle/floor/black/virgo3b,
 /area/tether/surfacebase/crash)
