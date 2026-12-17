@@ -222,7 +222,7 @@
 			return TRUE
 
 		if("delbook")
-			var/datum/borrowbook/book = locate(params["delbook"]) in inventory
+			var/obj/item/book/book = locate(params["delbook"]) in inventory
 			if(!book)
 				return FALSE
 			playsound(src, "keyboard", 40)
@@ -230,11 +230,11 @@
 			return TRUE
 
 		if("quickcheck")
-			var/datum/borrowbook/book = locate(params["delbook"]) in inventory
+			var/obj/item/book/book = locate(params["delbook"]) in inventory
 			if(!book)
 				return FALSE
 			playsound(src, "keyboard", 40)
-			buffer_book = book.bookname
+			buffer_book = book.name
 			screenstate = SCREEN_CHECKING
 			return TRUE
 
@@ -268,7 +268,7 @@
 					INSERT INTO [format_table_name("library")] (author, title, content, category)
 					VALUES (:author, :title, :content, :category)
 				"}, list(
-					"author" = scanner.cache.author,
+					"author" = scanner.cache.author || "Anonymous",
 					"title" = scanner.cache.name,
 					"content" = scanner.cache.dat,
 					"category" = scanner.cache.libcategory
@@ -299,7 +299,7 @@
 
 		if("import_external")
 			if(CONFIG_GET(flag/sql_enabled))
-				var/get_id = text2num(params["delete_external"])
+				var/get_id = text2num(params["import_external"])
 				if(!get_id)
 					return FALSE
 				var/datum/db_query/query = SSdbcore.NewQuery({"
