@@ -1374,7 +1374,7 @@
 /obj/effect/mapping_helpers/airlock/access/any/security/general,
 /obj/machinery/door/airlock/security{
 	locked = 1;
-	  req_one_access = null
+	 req_one_access = null
 	},
 /turf/simulated/floor/tiled/steel,
 /area/awaymission/snow_outpost/powered)
