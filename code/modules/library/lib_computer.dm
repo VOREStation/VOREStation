@@ -76,8 +76,8 @@
 
 		if(SCREEN_INVENTORY) // barcode scanned books for checkout
 			var/list/inv = list()
-			for(var/obj/item/book/book in inventory)
-				UNTYPED_LIST_ADD(inv, tgui_add_library_book(book))
+			for(var/obj/item/book/inv_book in inventory)
+				UNTYPED_LIST_ADD(inv, tgui_add_library_book(inv_book))
 			data["inventory"] = inv
 
 		if(SCREEN_ONLINE) // internal archive (hardcoded books)
@@ -167,9 +167,9 @@
 			var/new_path = book_entry["id"]
 			if(!new_path)
 				return FALSE
-			var/obj/item/book/NewBook = new new_path(get_turf(src))
-			NewBook.name = "Book: [NewBook.name]"
-			NewBook.unique = TRUE
+			var/obj/item/book/new_book = new new_path(get_turf(src))
+			new_book.name = "Book: [new_book.name]"
+			new_book.unique = TRUE
 			return TRUE
 
 		if("editbook")
@@ -222,19 +222,19 @@
 			return TRUE
 
 		if("delbook")
-			var/obj/item/book/book = locate(params["delbook"]) in inventory
-			if(!book)
+			var/obj/item/book/del_book = locate(params["delbook"]) in inventory
+			if(!del_book)
 				return FALSE
 			playsound(src, "keyboard", 40)
-			inventory -= book
+			inventory -= del_book
 			return TRUE
 
 		if("quickcheck")
-			var/obj/item/book/book = locate(params["delbook"]) in inventory
-			if(!book)
+			var/obj/item/book/check_book = locate(params["delbook"]) in inventory
+			if(!check_book)
 				return FALSE
 			playsound(src, "keyboard", 40)
-			buffer_book = book.name
+			buffer_book = check_book.name
 			screenstate = SCREEN_CHECKING
 			return TRUE
 
