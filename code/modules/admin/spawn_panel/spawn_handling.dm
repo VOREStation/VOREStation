@@ -145,7 +145,7 @@
 	if(pod)
 		pod.podfall()
 
-	log_and_message_admins("[key_name_admin(user)] created [amount == 1 ? "an instance" : "[amount] instances"] of [atom_to_spawn.type] at [AREACOORD(atom_to_spawn)].", user)
+	log_and_message_admins("[key_name_admin(user)] created [amount == 1 ? "an instance" : "[amount] instances"] of [atom_to_spawn.type] at [AREACOORD(target)].", user)
 
 #undef WHERE_FLOOR_BELOW_MOB
 #undef WHERE_SUPPLY_BELOW_MOB

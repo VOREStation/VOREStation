@@ -179,6 +179,9 @@ type ByondType = {
    */
   iconRefMap: Readonly<Record<string, string | undefined>>;
 
+  /** Bundle url to source map url. Only set on CDN servers, since maps are fetched after a crash. */
+  sourceMaps?: Record<string, string>;
+
   /**
    * Downloads a blob, platform-agnostic
    */
