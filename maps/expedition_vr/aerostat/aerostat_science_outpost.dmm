@@ -464,12 +464,14 @@
 /area/shuttle/aerostat)
 "bh" = (
 /obj/machinery/door/airlock/glass_external{
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 6
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/shuttle/aerostat)
 "bi" = (
@@ -651,7 +653,10 @@
 /obj/machinery/portable_atmospherics/canister/empty,
 /obj/machinery/door/window/brigdoor/eastleft{
 	dir = 2;
-	req_access = list(7)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/science/toxins{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/white,
 /area/offmap/aerostat/inside/toxins)
@@ -877,18 +882,17 @@
 /area/offmap/aerostat/inside/easthall)
 "cr" = (
 /obj/machinery/door/airlock/glass_external{
-	icon_state = "door_locked";
 	id_tag = "anomaly_testing_exterior";
-	locked = 1;
 	name = "Anomaly Secure Testing";
-	req_access = list(65);
-	req_one_access = list(47)
+	req_one_access = null
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/locked,
+/obj/effect/mapping_helpers/airlock/access/all/science/xenoarch,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/xenoarch)
 "cs" = (
@@ -1015,9 +1019,7 @@
 /obj/effect/floor_decal/industrial/warning/dust{
 	dir = 1
 	},
-/obj/machinery/door/airlock/external{
-	locked = 1
-	},
+/obj/machinery/door/airlock/external,
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
@@ -1025,6 +1027,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/airlock/west)
 "cJ" = (
@@ -1744,18 +1747,17 @@
 /area/offmap/aerostat/inside/lobby)
 "eG" = (
 /obj/machinery/door/airlock/glass_external{
-	icon_state = "door_locked";
 	id_tag = "anomaly_testing_interior";
-	locked = 1;
 	name = "Anomaly Secure Testing";
-	req_access = list(65);
-	req_one_access = list(47)
+	req_one_access = null
 	},
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/effect/mapping_helpers/airlock/locked,
+/obj/effect/mapping_helpers/airlock/access/all/science/xenoarch,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/xenoarch)
 "eJ" = (
@@ -1808,8 +1810,10 @@
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_research{
-	name = "Xenoarchaeology Storage"
+	name = "Xenoarchaeology Storage";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/xenoarch)
 "eT" = (
@@ -2269,12 +2273,14 @@
 "gz" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_research{
-	name = "Telescience"
+	name = "Telescience";
+	req_one_access = null
 	},
 /obj/machinery/door/blast/regular/open{
 	id = "telesci_blast";
 	name = "Blast Door"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/reinforced,
 /area/offmap/aerostat/inside/telesci)
 "gC" = (
@@ -2683,7 +2689,10 @@
 /obj/machinery/portable_atmospherics/canister/nitrogen,
 /obj/machinery/door/window/brigdoor/eastleft{
 	dir = 2;
-	req_access = list(7)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/science/toxins{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/white,
 /area/offmap/aerostat/inside/toxins)
@@ -2725,7 +2734,8 @@
 "iz" = (
 /obj/machinery/door/airlock/glass_research{
 	id_tag = "xenobio";
-	name = "Xenobiology"
+	name = "Xenobiology";
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/blast/regular/open{
@@ -2736,6 +2746,7 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/mapping_helpers/airlock/access/any/science/xenobio,
 /turf/simulated/floor/tiled,
 /area/offmap/aerostat/inside/xenobiolab)
 "iC" = (
@@ -3038,9 +3049,11 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/airlock/glass_research{
-	name = "Telescience"
+	name = "Telescience";
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/telesci)
 "jR" = (
@@ -3711,7 +3724,8 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_research{
-	name = "Genetics Lab"
+	name = "Genetics Lab";
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -3719,6 +3733,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/genetics)
 "mt" = (
@@ -3760,7 +3775,10 @@
 /obj/machinery/portable_atmospherics/canister/nitrous_oxide,
 /obj/machinery/door/window/brigdoor/eastleft{
 	dir = 2;
-	req_access = list(7)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/science/toxins{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/white,
 /area/offmap/aerostat/inside/toxins)
@@ -3853,7 +3871,8 @@
 	},
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/door/airlock/glass_external{
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
 /obj/machinery/access_button{
 	command = "cycle_interior";
@@ -3863,6 +3882,7 @@
 	pixel_y = 32;
 	req_one_access = list(13)
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/toxins)
 "mR" = (
@@ -4028,8 +4048,10 @@
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_research{
-	name = "Toxins Lab"
+	name = "Toxins Lab";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/toxins)
 "nw" = (
@@ -4048,9 +4070,11 @@
 /area/offmap/aerostat/inside/atmos)
 "nz" = (
 /obj/machinery/door/airlock/glass_research{
-	name = "Toxins Lab"
+	name = "Toxins Lab";
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/toxins)
 "nB" = (
@@ -4316,14 +4340,13 @@
 	},
 /obj/machinery/door/airlock/external{
 	frequency = 1089;
-	icon_state = "door_locked";
-	id_tag = "aerostat_door_outer";
-	locked = 1
+	id_tag = "aerostat_door_outer"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/airlock/east)
 "oA" = (
@@ -4356,7 +4379,10 @@
 	},
 /obj/machinery/door/window/brigdoor/eastleft{
 	dir = 2;
-	req_access = list(7)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/science/toxins{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/white,
 /area/offmap/aerostat/inside/toxins)
@@ -4504,8 +4530,7 @@
 /obj/structure/table/steel_reinforced,
 /obj/machinery/door/window/brigdoor/eastright{
 	dir = 2;
-	req_access = null;
-	req_one_access = list(1337)
+	req_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/blast/shutters{
@@ -4513,6 +4538,9 @@
 	id = "zorrenpartyroom";
 	layer = 3.3;
 	name = "shutter"
+	},
+/obj/effect/mapping_helpers/airlock/inaccessible{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/plating,
 /area/offmap/aerostat/inside/zorrenoffice)
@@ -4654,7 +4682,8 @@
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/machinery/door/airlock/glass_external{
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
 /obj/machinery/access_button{
 	command = "cycle_interior";
@@ -4664,6 +4693,7 @@
 	pixel_y = 32;
 	req_one_access = list(13)
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/toxins)
 "pY" = (
@@ -5475,8 +5505,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_research{
-	name = "Toxins Lab"
+	name = "Toxins Lab";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/toxins)
 "ty" = (
@@ -5535,8 +5567,10 @@
 	dir = 4
 	},
 /obj/machinery/door/airlock/glass_research{
-	name = "Xenoarchaeology Prep Room"
+	name = "Xenoarchaeology Prep Room";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/xenoarch)
 "tM" = (
@@ -5591,9 +5625,11 @@
 "ua" = (
 /obj/machinery/door/airlock/glass_research{
 	name = "Atmospherics";
-	req_one_access = list(47,10)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/atmos)
 "ud" = (
@@ -6268,9 +6304,11 @@
 	icon_state = "1-8"
 	},
 /obj/machinery/door/airlock/glass_mining{
-	name = "Drilling Equipment"
+	name = "Drilling Equipment";
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/supply/mining,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/drillstorage)
 "xc" = (
@@ -6435,10 +6473,10 @@
 	},
 /obj/machinery/door/airlock/medical{
 	name = "Virology Lab";
-	req_access = list(39);
 	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/medical/virology,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/virology)
 "xD" = (
@@ -6515,7 +6553,10 @@
 /obj/machinery/portable_atmospherics/canister/phoron,
 /obj/machinery/door/window/brigdoor/eastleft{
 	dir = 2;
-	req_access = list(7)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/science/toxins{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/white,
 /area/offmap/aerostat/inside/toxins)
@@ -6806,9 +6847,11 @@
 /area/offmap/aerostat/solars)
 "zn" = (
 /obj/machinery/door/airlock/glass_research{
-	name = "Xenoarchaeology"
+	name = "Xenoarchaeology";
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/xenoarch)
 "zo" = (
@@ -6978,7 +7021,8 @@
 /area/offmap/aerostat/inside/arm/ne)
 "zV" = (
 /obj/machinery/door/airlock/glass_research{
-	name = "Toxins Lab"
+	name = "Toxins Lab";
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -6994,6 +7038,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/blue,
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/toxins)
 "zW" = (
@@ -7057,9 +7102,11 @@
 /area/offmap/aerostat/inside/arm/se)
 "Ae" = (
 /obj/machinery/door/airlock/glass_research{
-	name = "Xenoarchaeology Storage"
+	name = "Xenoarchaeology Storage";
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/xenoarch)
 "Ah" = (
@@ -7142,19 +7189,23 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_research{
-	name = "Xenoarchaeology Prep Room"
+	name = "Xenoarchaeology Prep Room";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/xenoarch)
 "As" = (
 /obj/machinery/door/airlock/glass_research{
 	name = "Atmospherics";
-	req_one_access = list(47,10)
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/atmos)
 "At" = (
@@ -7380,14 +7431,13 @@
 "Bo" = (
 /obj/machinery/door/airlock/external{
 	frequency = 1089;
-	icon_state = "door_locked";
-	id_tag = "aerostat_door_inner";
-	locked = 1
+	id_tag = "aerostat_door_inner"
 	},
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/airlock/east)
 "Bp" = (
@@ -7889,13 +7939,13 @@
 "DF" = (
 /obj/machinery/door/airlock/multi_tile/metal{
 	dir = 1;
-	name = "Zorren Representative Kiosk";
-	req_one_access = list(1337)
+	name = "Zorren Representative Kiosk"
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/techfloor,
 /area/offmap/aerostat/inside/zorrenoffice)
 "DG" = (
@@ -7932,10 +7982,10 @@
 /area/offmap/aerostat/inside/toxins)
 "DK" = (
 /obj/machinery/door/airlock/multi_tile/glass{
-	name = "Toxins Lab";
-	req_one_access = list(47)
+	name = "Toxins Lab"
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/powercontrol)
 "DL" = (
@@ -9013,10 +9063,12 @@
 /area/offmap/aerostat/inside/toxins)
 "HY" = (
 /obj/machinery/door/airlock/glass_external{
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/machinery/atmospherics/pipe/simple/hidden,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/shuttle/aerostat)
 "Id" = (
@@ -9373,9 +9425,11 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/glass_research{
-	name = "Toxins Lab"
+	name = "Toxins Lab";
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/toxins)
 "JE" = (
@@ -9534,10 +9588,12 @@
 /area/offmap/aerostat/inside/lobby)
 "Ki" = (
 /obj/machinery/door/airlock/glass_external{
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/simple/hidden,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/shuttle/aerostat)
 "Kj" = (
@@ -9623,8 +9679,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_research{
-	name = "Toxins Lab"
+	name = "Toxins Lab";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/toxins)
 "KE" = (
@@ -9671,9 +9729,9 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/medical{
 	name = "Virology Isolation Room";
-	req_access = list(39);
 	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/virology,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/virology)
 "KN" = (
@@ -9697,11 +9755,10 @@
 /area/offmap/aerostat/inside/toxins)
 "KW" = (
 /obj/effect/floor_decal/industrial/warning/dust,
-/obj/machinery/door/airlock/external{
-	locked = 1
-	},
+/obj/machinery/door/airlock/external,
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/manifold/hidden,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/airlock/west)
 "KZ" = (
@@ -10028,13 +10085,12 @@
 /area/offmap/aerostat/inside/xenoarch)
 "Ms" = (
 /obj/effect/floor_decal/industrial/warning/dust,
-/obj/machinery/door/airlock/external{
-	locked = 1
-	},
+/obj/machinery/door/airlock/external,
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 5
 	},
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/airlock/west)
 "Mu" = (
@@ -10162,10 +10218,7 @@
 /obj/effect/floor_decal/industrial/warning/dust{
 	dir = 1
 	},
-/obj/machinery/door/airlock/external{
-	icon_state = "door_locked";
-	locked = 1
-	},
+/obj/machinery/door/airlock/external,
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 8
@@ -10173,6 +10226,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/airlock/west)
 "Ne" = (
@@ -10495,7 +10549,8 @@
 /area/offmap/aerostat/inside/toxins)
 "Oy" = (
 /obj/machinery/door/airlock/glass_research{
-	name = "Xenoarchaeology"
+	name = "Xenoarchaeology";
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -10503,6 +10558,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/toxins)
 "Oz" = (
@@ -10571,8 +10627,10 @@
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_research{
-	name = "Xenobiology"
+	name = "Xenobiology";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/xenobio,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/xenobiolab)
 "OJ" = (
@@ -10610,13 +10668,13 @@
 	},
 /obj/machinery/door/airlock/medical{
 	name = "Virology Lab";
-	req_access = list(39);
 	req_one_access = null
 	},
 /obj/machinery/door/blast/regular/open{
 	id = 2;
 	name = "Virology Emergency Quarantine"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/virology,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/virology)
 "OR" = (
@@ -10963,12 +11021,14 @@
 /area/offmap/aerostat/solars)
 "Qy" = (
 /obj/machinery/door/airlock/glass_external{
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 9
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/shuttle/aerostat)
 "Qz" = (
@@ -11494,9 +11554,11 @@
 	dir = 4
 	},
 /obj/machinery/door/airlock/glass_research{
-	name = "Toxins Lab"
+	name = "Toxins Lab";
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/toxins)
 "SB" = (
@@ -11832,7 +11894,10 @@
 /obj/machinery/portable_atmospherics/canister/oxygen,
 /obj/machinery/door/window/brigdoor/eastleft{
 	dir = 2;
-	req_access = list(7)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/science/toxins{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/white,
 /area/offmap/aerostat/inside/toxins)
@@ -12078,13 +12143,15 @@
 "US" = (
 /obj/machinery/door/airlock/glass_research{
 	name = "Atmospherics";
-	req_one_access = list(47,10)
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/black,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/atmos)
 "UV" = (
@@ -12988,10 +13055,10 @@
 "Ys" = (
 /obj/machinery/door/airlock/multi_tile/metal{
 	dir = 1;
-	name = "Zorren Representative Kiosk";
-	req_one_access = list(1337)
+	name = "Zorren Representative Kiosk"
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/techfloor,
 /area/offmap/aerostat/inside/zorrenoffice)
 "Yt" = (
@@ -13261,14 +13328,13 @@
 /obj/effect/floor_decal/industrial/warning/dust,
 /obj/machinery/door/airlock/external{
 	frequency = 1089;
-	icon_state = "door_locked";
-	id_tag = "aerostat_door_outer";
-	locked = 1
+	id_tag = "aerostat_door_outer"
 	},
 /obj/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 4
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/offmap/aerostat/inside/airlock/east)
 "Zz" = (
