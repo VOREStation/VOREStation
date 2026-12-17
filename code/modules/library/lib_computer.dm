@@ -326,7 +326,7 @@
 
 				qdel(query)
 			else
-				var/get_id = params["delete_external"]
+				var/get_id = params["import_external"]
 				if(!get_id)
 					return FALSE
 				var/datum/persistent/library_books/SSBooks = SSpersistence.persistence_datums[/datum/persistent/library_books]
@@ -407,6 +407,7 @@
 		scanner.computer = src
 		to_chat(user, span_notice("[scanner]'s associated machine has been set to [src]."))
 		visible_message("[src] lets out a low, short blip.", range = 2)
+		tgui_interact(user)
 		return
 	..()
 
