@@ -204,9 +204,6 @@
 /obj/machinery/door/airlock/glass_external/public{
 	req_one_access = null
 	},
-/obj/machinery/door/airlock/glass_external/public{
-	req_one_access = null
-	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander_wreck)
 "cY" = (

@@ -21627,7 +21627,9 @@
 /obj/effect/mapping_helpers/airlock/access/any/service/kitchen{
 	apply_to_windoors = 1
 	},
-/obj/effect/mapping_helpers/airlock/access/any/service/bar,
+/obj/effect/mapping_helpers/airlock/access/any/service/bar{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/white,
 /area/crew_quarters/kitchen)
 "aKm" = (
