@@ -47,6 +47,7 @@
 	var/secured_wires = 0
 	var/security_level = 1 //Acts as a multiplier on the time required to hack an airlock with a hacktool
 
+	var/autoname = FALSE
 	var/open_sound_powered = 'sound/machines/door/covert1o.ogg'
 	var/open_sound_unpowered = 'sound/machines/door/airlockforced.ogg'
 	var/close_sound_powered = 'sound/machines/door/covert1c.ogg'

@@ -193,7 +193,6 @@
 
 /obj/item/transfer_valve/proc/toggle_valve()
 	if(!valve_open && (tank_one && tank_two))
-		var/turf/bombturf = get_turf(src)
 		var/attacher_name = ""
 		if(!attacher)
 			attacher_name = "Unknown"
