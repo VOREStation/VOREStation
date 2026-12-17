@@ -6240,7 +6240,7 @@
 "uF" = (
 /obj/machinery/door/window/brigdoor/eastleft{
 	dir = 1;
-	req_access = list(302,306)
+	req_access = null
 	},
 /obj/machinery/door/window/brigdoor/eastleft{
 	dir = 2;
@@ -8943,7 +8943,7 @@
 "ED" = (
 /obj/machinery/door/window/brigdoor/eastleft{
 	dir = 1;
-	req_access = list(302,306)
+	req_access = null
 	},
 /obj/machinery/door/window/brigdoor/eastleft{
 	dir = 2;
@@ -12157,8 +12157,7 @@
 /area/talon_v2/crew_quarters/restrooms)
 "OE" = (
 /obj/machinery/door/window/brigdoor/eastright{
-	req_access = list();
-	req_one_access = list(301)
+	req_access = null
 	},
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4
@@ -14627,9 +14626,9 @@
 "WN" = (
 /obj/machinery/door/firedoor/glass/talon,
 /obj/machinery/door/airlock/glass{
-	name = "Hangar Bay";
-	req_one_access = list(301)
+	name = "Hangar Bay"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/talon/general,
 /turf/simulated/floor/tiled/techfloor,
 /area/talon_v2/hangar)
 "WQ" = (

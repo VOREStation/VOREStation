@@ -989,10 +989,12 @@
 /area/awaymission/zoo)
 "in" = (
 /obj/machinery/door/window/northright{
-	name = "Telecoms Mainframe";
-	req_access = list(150)
+	name = "Telecoms Mainframe"
 	},
 /obj/machinery/telecomms/relay/preset/station,
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/shuttle/floor/darkred,
 /area/awaymission/zoo/syndieship)
 "io" = (

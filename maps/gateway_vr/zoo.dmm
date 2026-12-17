@@ -1019,8 +1019,9 @@
 "de" = (
 /obj/machinery/door/airlock/glass_medical{
 	name = "Medical Bay";
-	req_access = list(160)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/event/trader,
 /turf/simulated/shuttle/floor{
 	icon_state = "floor7"
 	},
@@ -1611,10 +1612,12 @@
 /area/awaymission/zoo/tradeship)
 "eN" = (
 /obj/machinery/door/window/westright{
-	name = "Storefront";
-	req_access = list(160)
+	name = "Storefront"
 	},
 /obj/structure/table/marble,
+/obj/effect/mapping_helpers/airlock/access/all/event/trader{
+	apply_to_windoors = 1
+	},
 /turf/simulated/shuttle/floor/black,
 /area/awaymission/zoo/tradeship)
 "eO" = (
@@ -1668,7 +1671,10 @@
 /turf/simulated/shuttle/floor/black,
 /area/awaymission/zoo/tradeship)
 "eW" = (
-/obj/machinery/door/airlock/command,
+/obj/machinery/door/airlock/command{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/command/general,
 /turf/simulated/shuttle/floor/black,
 /area/awaymission/zoo/tradeship)
 "eX" = (
@@ -1695,11 +1701,13 @@
 /area/awaymission/zoo/tradeship)
 "fb" = (
 /obj/machinery/door/window/westleft{
-	name = "Storefront";
-	req_access = list(160)
+	name = "Storefront"
 	},
 /obj/structure/window/reinforced,
 /obj/structure/table/marble,
+/obj/effect/mapping_helpers/airlock/access/all/event/trader{
+	apply_to_windoors = 1
+	},
 /turf/simulated/shuttle/floor/black,
 /area/awaymission/zoo/tradeship)
 "fc" = (
@@ -1806,6 +1814,9 @@
 /area/awaymission/zoo/tradeship)
 "fr" = (
 /obj/machinery/door/window/westright,
+/obj/effect/mapping_helpers/airlock/access/all/event/trader{
+	apply_to_windoors = 1
+	},
 /turf/simulated/shuttle/floor/black,
 /area/awaymission/zoo/tradeship)
 "fs" = (
@@ -1931,8 +1942,9 @@
 "fO" = (
 /obj/machinery/door/airlock/glass_engineering{
 	name = "Engineering";
-	req_access = list(160)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/event/trader,
 /turf/simulated/shuttle/floor{
 	icon_state = "floor7"
 	},
@@ -3162,8 +3174,10 @@
 	intercept = 1
 	},
 /obj/machinery/door/window/northright{
-	name = "Telecoms Mainframe";
-	req_access = list(150)
+	name = "Telecoms Mainframe"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/shuttle/floor/darkred,
 /area/awaymission/zoo/syndieship)

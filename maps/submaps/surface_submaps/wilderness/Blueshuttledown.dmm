@@ -337,7 +337,9 @@
 /turf/simulated/floor/tiled/steel,
 /area/submap/Blackshuttledown)
 "bd" = (
-/obj/machinery/door/airlock/security,
+/obj/machinery/door/airlock/security{
+	req_one_access = null
+	},
 /obj/effect/mapping_helpers/airlock/access/any/security/general,
 /obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/steel,

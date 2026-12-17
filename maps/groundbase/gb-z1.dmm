@@ -7537,7 +7537,8 @@
 "qr" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/medical{
-	name = "Medical"
+	name = "Medical";
+	req_one_access = null
 	},
 /obj/structure/cable/yellow{
 	icon_state = "4-8"

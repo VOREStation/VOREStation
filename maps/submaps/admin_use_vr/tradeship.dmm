@@ -1256,8 +1256,7 @@
 /area/shuttle/trade)
 "cY" = (
 /obj/machinery/door/window/westleft{
-	name = "Storefront";
-	req_access = list(160)
+	name = "Storefront"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/event/trader{
 	apply_to_windoors = 1

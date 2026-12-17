@@ -942,11 +942,16 @@
 	dir = 6
 	},
 /obj/machinery/door/window/brigdoor/southright{
-	req_access = list();
-	req_one_access = list(5,24)
+	req_access = null
 	},
 /obj/structure/window/reinforced{
 	dir = 8
+	},
+/obj/effect/mapping_helpers/airlock/access/any/medical/general{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/white,
 /area/tether/surfacebase/medical/triage)
@@ -2015,7 +2020,7 @@
 	id_tag = "BrigFoyer";
 	layer = 2.8;
 	name = "Security";
-	req_one_access = list(38,63)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/structure/disposalpipe/segment{
@@ -2027,6 +2032,8 @@
 /obj/effect/floor_decal/corner/red/border{
 	dir = 1
 	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general,
+/obj/effect/mapping_helpers/airlock/access/any/service/lawyer,
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/security/lobby)
 "adj" = (
@@ -2910,8 +2917,9 @@
 /obj/machinery/door/airlock/glass_security/polarized{
 	id_tint = "sec_processing";
 	name = "Security Processing";
-	req_access = list(63)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general,
 /turf/simulated/floor/tiled/steel_grid,
 /area/tether/surfacebase/security/processing)
 "aez" = (
@@ -3882,8 +3890,7 @@
 /obj/machinery/atmospherics/portables_connector,
 /obj/item/tool/wrench,
 /obj/machinery/door/window/brigdoor/southright{
-	req_access = list();
-	req_one_access = list(5)
+	req_access = null
 	},
 /obj/machinery/alarm{
 	pixel_y = 25
@@ -3896,6 +3903,12 @@
 	},
 /obj/structure/window/reinforced{
 	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/access/any/medical/general{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/white,
 /area/tether/surfacebase/medical/triage)
@@ -4415,7 +4428,8 @@
 	dir = 9
 	},
 /obj/machinery/door/window/brigdoor/eastright{
-	dir = 1
+	dir = 1;
+	req_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
@@ -4423,6 +4437,9 @@
 /obj/machinery/recharger,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/item/ticket_printer,
+/obj/effect/mapping_helpers/airlock/access/any/security/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/security/lobby)
 "agQ" = (
@@ -4820,7 +4837,7 @@
 	id_tag = "BrigFoyer";
 	layer = 2.8;
 	name = "Security";
-	req_one_access = list(38,63)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/structure/cable/green{
@@ -4837,6 +4854,8 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general,
+/obj/effect/mapping_helpers/airlock/access/any/service/lawyer,
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/security/lobby)
 "ahx" = (
@@ -5213,13 +5232,17 @@
 	},
 /obj/structure/window/reinforced,
 /obj/machinery/door/window/brigdoor/eastright{
-	dir = 8
+	dir = 8;
+	req_access = null
 	},
 /obj/machinery/door/window/westleft{
 	dir = 4
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/security/lobby)
@@ -7238,7 +7261,7 @@
 /obj/machinery/door/window/brigdoor/eastright{
 	dir = 8;
 	name = "Head of Personnel's Desk";
-	req_access = list(57)
+	req_access = null
 	},
 /obj/structure/cable/green{
 	icon_state = "1-8"
@@ -7248,6 +7271,9 @@
 	id = "hop_office_desk";
 	layer = 3.1;
 	name = "HoP's Shutters"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/command/hop{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled,
 /area/crew_quarters/heads/hop)
@@ -8717,10 +8743,13 @@
 /obj/machinery/door/window/brigdoor/northleft{
 	dir = 2;
 	name = "Bar";
-	req_access = list(25)
+	req_access = null
 	},
 /obj/effect/floor_decal/spline/plain{
 	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/access/all/service/bar{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/freezer,
 /area/crew_quarters/recreation_area)
@@ -13856,13 +13885,13 @@
 "axn" = (
 /obj/machinery/door/airlock/glass_security{
 	name = "Front Desk";
-	req_access = list(63);
-	req_one_access = list(63)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general,
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/security/lobby)
 "axo" = (
@@ -21587,12 +21616,17 @@
 /obj/machinery/door/window/brigdoor/northleft{
 	dir = 2;
 	name = "Bar";
-	req_access = list(25)
+	req_access = null
 	},
 /obj/machinery/door/window/westright{
 	dir = 1;
-	name = "Kitchen";
-	req_access = list(28)
+	name = "Kitchen"
+	},
+/obj/effect/mapping_helpers/airlock/access/any/service/kitchen{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/all/service/bar{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/white,
 /area/crew_quarters/kitchen)
@@ -26979,8 +27013,7 @@
 	},
 /obj/machinery/door/window/westleft{
 	dir = 4;
-	name = "Chemistry";
-	req_one_access = list(33)
+	name = "Chemistry"
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -26991,6 +27024,9 @@
 	id = "chemistry";
 	layer = 3.1;
 	name = "Chemistry Shutters"
+	},
+/obj/effect/mapping_helpers/airlock/access/any/medical/chemistry{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/white,
 /area/tether/surfacebase/medical/chemistry)
@@ -27077,14 +27113,16 @@
 	},
 /obj/machinery/door/window/westright{
 	dir = 4;
-	name = "Chemistry";
-	req_access = list(33)
+	name = "Chemistry"
 	},
 /obj/machinery/door/blast/shutters{
 	dir = 8;
 	id = "chemistry";
 	layer = 3.1;
 	name = "Chemistry Shutters"
+	},
+/obj/effect/mapping_helpers/airlock/access/any/medical/chemistry{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/white,
 /area/tether/surfacebase/medical/chemistry)
@@ -31052,13 +31090,17 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/window/westright{
 	dir = 1;
-	name = "Botany";
-	req_one_access = list(35,28)
+	name = "Botany"
 	},
 /obj/machinery/door/window/westright{
 	dir = 2;
-	name = "Kitchen";
-	req_access = list(28)
+	name = "Kitchen"
+	},
+/obj/effect/mapping_helpers/airlock/access/any/service/kitchen{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/any/service/hydroponics{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/white,
 /area/crew_quarters/kitchen)
@@ -45641,9 +45683,7 @@
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/shuttle_pad)
 "wKZ" = (
-/obj/machinery/door/window/eastleft{
-	req_access = list(5)
-	},
+/obj/machinery/door/window/eastleft,
 /obj/effect/floor_decal/borderfloorwhite{
 	dir = 1
 	},
@@ -45658,6 +45698,9 @@
 	},
 /obj/machinery/light{
 	dir = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/any/medical/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/white,
 /area/tether/surfacebase/medical/lobby)
@@ -46227,10 +46270,10 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/glass{
-	name = "Tourbus Cockpit";
-	req_one_access = list(67)
+	name = "Tourbus Cockpit"
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/service/pilot,
 /turf/simulated/floor/tiled,
 /area/shuttle/tourbus/cockpit)
 "xQv" = (

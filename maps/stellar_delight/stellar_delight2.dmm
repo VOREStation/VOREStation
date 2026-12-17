@@ -17196,7 +17196,8 @@
 /area/stellardelight/deck2/aftstarboard)
 "LL" = (
 /obj/machinery/door/window/brigdoor/northleft{
-	name = "Bar"
+	name = "Bar";
+	req_access = null
 	},
 /obj/machinery/light{
 	dir = 4

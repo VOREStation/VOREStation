@@ -774,8 +774,7 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/firedoor/multi_tile{
-	dir = 1;
-	req_one_access = list(103)
+	dir = 1
 	},
 /obj/machinery/door/airlock/multi_tile/glass{
 	dir = 1;

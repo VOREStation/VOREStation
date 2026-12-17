@@ -386,6 +386,11 @@
 	access_list += ACCESS_CLOWN
 	return access_list
 
+/obj/effect/mapping_helpers/airlock/access/any/service/tomfoolery/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TOMFOOLERY
+	return access_list
+
 /obj/effect/mapping_helpers/airlock/access/any/service/mime/get_access()
 	var/list/access_list = ..()
 	access_list += ACCESS_MIME
@@ -988,6 +993,11 @@
 /obj/effect/mapping_helpers/airlock/access/all/service/clown/get_access()
 	var/list/access_list = ..()
 	access_list += ACCESS_CLOWN
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/all/service/tomfoolery/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TOMFOOLERY
 	return access_list
 
 /obj/effect/mapping_helpers/airlock/access/all/service/mime/get_access()

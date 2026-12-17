@@ -507,9 +507,8 @@
 /turf/simulated/floor/reinforced,
 /area/submap/spa)
 "bF" = (
-/obj/machinery/door/airlock/multi_tile/metal/mait{
-	req_one_access = list(160)
-	},
+/obj/machinery/door/airlock/multi_tile/metal/mait,
+/obj/effect/mapping_helpers/airlock/access/any/event/trader,
 /turf/simulated/floor/reinforced,
 /area/submap/spa)
 "bG" = (

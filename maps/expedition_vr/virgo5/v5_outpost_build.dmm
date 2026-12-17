@@ -94,12 +94,14 @@
 	frequency = 1379;
 	icon_state = "door_locked";
 	id_tag = "v5_airlock_inner";
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
 /obj/machinery/access_button/airlock_interior{
 	master_tag = "v5_airlock";
 	pixel_y = -20
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/plating,
 /area/submap/v5/outpost_airlock)
 "bq" = (
@@ -273,7 +275,10 @@
 /obj/machinery/atmospherics/binary/pump/high_power/on{
 	dir = 1
 	},
-/obj/machinery/door/airlock/glass_atmos,
+/obj/machinery/door/airlock/glass_atmos{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
 /turf/simulated/floor/plating,
 /area/submap/v5/outpost_atmos)
 "eN" = (
@@ -302,11 +307,13 @@
 	frequency = 1379;
 	icon_state = "door_locked";
 	id_tag = "v5_airlock_outer";
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
 /obj/structure/cable/orange{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_grid,
 /area/submap/v5/outpost_airlock)
 "fp" = (
@@ -694,7 +701,10 @@
 /turf/simulated/shuttle/floor/voidcraft/dark,
 /area/submap/v5/outpost_bar)
 "mj" = (
-/obj/machinery/door/airlock/alien/locked,
+/obj/machinery/door/airlock/alien/locked{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating/blue,
 /area/submap/v5/alien_ship)
 "mq" = (
@@ -1217,11 +1227,13 @@
 	frequency = 1379;
 	icon_state = "door_locked";
 	id_tag = "v5_airlock_inner";
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
 /obj/structure/cable/orange{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_grid,
 /area/submap/v5/outpost_airlock)
 "ur" = (
@@ -1304,7 +1316,10 @@
 "wJ" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/universal,
 /obj/machinery/meter,
-/obj/machinery/door/airlock/glass_atmos,
+/obj/machinery/door/airlock/glass_atmos{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
 /turf/simulated/floor/plating,
 /area/submap/v5/outpost_atmos)
 "wM" = (
@@ -1921,8 +1936,11 @@
 /obj/structure/cable/orange{
 	icon_state = "1-2"
 	},
-/obj/machinery/door/airlock/glass_atmos,
+/obj/machinery/door/airlock/glass_atmos{
+	req_one_access = null
+	},
 /obj/machinery/meter,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
 /turf/simulated/floor/plating,
 /area/submap/v5/outpost_atmos)
 "Hj" = (
@@ -2013,11 +2031,17 @@
 /obj/structure/cable/orange{
 	icon_state = "1-2"
 	},
-/obj/machinery/door/airlock/glass_engineering,
+/obj/machinery/door/airlock/glass_engineering{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/plating,
 /area/submap/v5/outpost_atmos)
 "Ih" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/shuttle/floor/voidcraft/dark,
 /area/submap/v5/mech_pod)
 "Ip" = (
@@ -2274,8 +2298,10 @@
 	frequency = 1379;
 	icon_state = "door_locked";
 	id_tag = "v5_airlock_inner";
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/plating,
 /area/submap/v5/outpost_airlock)
 "LY" = (
@@ -2382,8 +2408,10 @@
 	frequency = 1379;
 	icon_state = "door_locked";
 	id_tag = "v5_airlock_outer";
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/plating,
 /area/submap/v5/outpost_airlock)
 "MN" = (
@@ -2424,7 +2452,10 @@
 /turf/simulated/floor/plating,
 /area/submap/v5/outpost_wr2)
 "Nk" = (
-/obj/machinery/door/airlock/glass_atmos,
+/obj/machinery/door/airlock/glass_atmos{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
 /turf/simulated/floor/plating,
 /area/submap/v5/outpost_atmos)
 "Nl" = (
@@ -2778,7 +2809,10 @@
 	},
 /area/submap/v5/outpost_power)
 "SN" = (
-/obj/machinery/door/airlock/glass_engineering,
+/obj/machinery/door/airlock/glass_engineering{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/plating,
 /area/submap/v5/outpost_atmos)
 "SV" = (
@@ -3170,12 +3204,14 @@
 	frequency = 1379;
 	icon_state = "door_locked";
 	id_tag = "v5_airlock_outer";
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
 /obj/machinery/access_button/airlock_exterior{
 	master_tag = "v5_airlock";
 	pixel_y = -20
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/plating,
 /area/submap/v5/outpost_airlock)
 "YL" = (

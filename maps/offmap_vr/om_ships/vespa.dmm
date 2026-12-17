@@ -703,8 +703,10 @@
 "bP" = (
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1449;
-	id_tag = "northint"
+	id_tag = "northint";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/expe/northairlock)
 "bQ" = (
@@ -9656,9 +9658,14 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/expe/seccells)
 "st" = (
-/obj/machinery/door/window/brigdoor/northleft,
+/obj/machinery/door/window/brigdoor/northleft{
+	req_access = null
+	},
 /obj/effect/floor_decal/borderfloorblack/full,
 /obj/effect/floor_decal/corner/red/borderfull,
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/expe/seccells)
 "su" = (
