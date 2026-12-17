@@ -41,6 +41,9 @@
 				log_mapping("[src] failed to find an airlock at [AREACOORD(src)], AND no windoors were found.")
 			return
 
+		for(var/obj/machinery/door/morgue/morguedoor in loc)
+			payload(morguedoor)
+
 		log_mapping("[src] failed to find an airlock at [AREACOORD(src)]")
 		return
 

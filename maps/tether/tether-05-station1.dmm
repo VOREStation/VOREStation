@@ -4197,7 +4197,6 @@
 	name = "exterior access button";
 	pixel_y = 32
 	},
-/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/dark,
 /area/ai_monitored/storage/eva)
 "ahT" = (
@@ -4544,7 +4543,6 @@
 	name = "interior access button";
 	pixel_y = -32
 	},
-/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/dark,
 /area/ai_monitored/storage/eva)
 "aiM" = (
@@ -4694,7 +4692,6 @@
 	req_one_access = null
 	},
 /obj/effect/map_helper/airlock/door/int_door,
-/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/dark,
 /area/ai_monitored/storage/eva)
 "ajw" = (
@@ -10590,7 +10587,6 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/effect/mapping_helpers/airlock/access/any/engineering/external,
-/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor,
 /area/engineering/engineering_airlock)
 "aCE" = (
@@ -11304,7 +11300,6 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/effect/mapping_helpers/airlock/access/any/engineering/external,
-/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/dark,
 /area/engineering/engineering_airlock)
 "aHT" = (
@@ -11318,7 +11313,6 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/effect/mapping_helpers/airlock/access/any/engineering/external,
-/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/dark,
 /area/engineering/engineering_airlock)
 "aHY" = (
@@ -15328,7 +15322,6 @@
 	req_one_access = null
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
-/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/dark,
 /area/ai_monitored/storage/eva)
 "ctI" = (

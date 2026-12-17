@@ -8581,7 +8581,9 @@
 	dir = 8;
 	req_access = null
 	},
-/obj/effect/mapping_helpers/airlock/access/all/security/armory,
+/obj/effect/mapping_helpers/airlock/access/all/security/armory{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "Im" = (
@@ -10296,7 +10298,9 @@
 	req_access = list(63);
 	req_one_access = list(1)
 	},
-/obj/effect/mapping_helpers/airlock/access/all/security/armory,
+/obj/effect/mapping_helpers/airlock/access/all/security/armory{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "Mv" = (
