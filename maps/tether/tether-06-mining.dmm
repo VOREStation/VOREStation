@@ -293,10 +293,8 @@
 /turf/simulated/floor/virgo3b,
 /area/mine/explored)
 "aO" = (
-/obj/structure/cable/ender{
-	icon_state = "1-2";
-	id = "surface-mining"
-	},
+/obj/machinery/power/power_transmitter/preset/mining,
+/obj/structure/cable/heavyduty,
 /turf/simulated/floor/virgo3b,
 /area/mine/explored)
 "aP" = (

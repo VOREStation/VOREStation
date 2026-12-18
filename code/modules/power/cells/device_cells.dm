@@ -169,7 +169,7 @@
 
 // Bloo friendlier hybrid tech
 /obj/item/cell/device/weapon/recharge/alien/hybrid
-	icon = 'icons/obj/power_vr.dmi'
+	icon = 'icons/obj/machines/power/structures/power_vr.dmi'
 	icon_state = "cellb"
 	swaps_to = /obj/item/cell/void/hybrid
 

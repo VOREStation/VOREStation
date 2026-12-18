@@ -16,8 +16,7 @@
 "ab" = (
 /obj/machinery/pointdefense_control{
 	id_tag = "axolotl_pd";
-	name = "axolotl defense control";
-	req_one_access = null
+	name = "axolotl defense control"
 	},
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/axolotl_cockpit)
@@ -35,8 +34,7 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden,
 /obj/machinery/airlock_sensor{
 	dir = 4;
-	pixel_x = -21;
-	req_one_access = null
+	pixel_x = -21
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel,
 /obj/structure/cable{
@@ -133,9 +131,7 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/door/airlock/voidcraft{
-	req_one_access = null
-	},
+/obj/machinery/door/airlock/voidcraft,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl_q1)
 "bc" = (
@@ -354,8 +350,7 @@
 	},
 /obj/machinery/airlock_sensor{
 	dir = 4;
-	pixel_x = -21;
-	req_one_access = null
+	pixel_x = -21
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
@@ -363,8 +358,7 @@
 /obj/effect/map_helper/airlock/sensor/int_sensor,
 /obj/machinery/airlock_sensor{
 	dir = 8;
-	pixel_x = 21;
-	req_one_access = null
+	pixel_x = 21
 	},
 /obj/structure/handrail{
 	dir = 8
@@ -440,11 +434,6 @@
 /obj/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/plating,
 /area/shuttle/axolotl_engineering)
-"dX" = (
-/turf/unsimulated/wall/planetary{
-	icon_state = "riveted"
-	},
-/area/submap/groundbase/wilderness/west)
 "ea" = (
 /obj/structure/bed/pod,
 /obj/item/bedsheet/blue,
@@ -516,9 +505,7 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/door/airlock/voidcraft{
-	req_one_access = null
-	},
+/obj/machinery/door/airlock/voidcraft,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl_head)
 "eB" = (
@@ -874,14 +861,14 @@
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_hallway)
 "hV" = (
-/obj/structure/cable/ender{
-	icon_state = "4-8";
-	id = "westwilds"
-	},
+/obj/machinery/power/power_transmitter/preset/solar,
 /obj/structure/railing{
 	dir = 1
 	},
 /obj/structure/railing,
+/obj/structure/cable/heavyduty{
+	icon_state = "0-8"
+	},
 /turf/simulated/floor{
 	edge_blending_priority = -1
 	},
@@ -1203,8 +1190,7 @@
 /area/groundbase/science/outpost/anomaly_lab)
 "kU" = (
 /obj/machinery/door/airlock/multi_tile/glass{
-	dir = 2;
-	req_one_access = null
+	dir = 2
 	},
 /obj/machinery/door/firedoor/multi_tile{
 	dir = 1
@@ -1853,9 +1839,7 @@
 /turf/simulated/floor,
 /area/groundbase/science/outpost/toxins_storage)
 "qf" = (
-/obj/machinery/computer/ship/sensors{
-	req_one_access = null
-	},
+/obj/machinery/computer/ship/sensors,
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/axolotl_cockpit)
 "qg" = (
@@ -1906,9 +1890,7 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/door/airlock/voidcraft{
-	req_one_access = null
-	},
+/obj/machinery/door/airlock/voidcraft,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl_q2)
 "qw" = (
@@ -2589,9 +2571,7 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/door/airlock/voidcraft{
-	req_one_access = null
-	},
+/obj/machinery/door/airlock/voidcraft,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl_galley)
 "wp" = (
@@ -2770,8 +2750,7 @@
 /area/groundbase/science/outpost/atmos)
 "yd" = (
 /obj/machinery/computer/ship/engines{
-	dir = 1;
-	req_one_access = null
+	dir = 1
 	},
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/axolotl_cockpit)
@@ -4272,8 +4251,7 @@
 	},
 /obj/machinery/door/airlock/multi_tile/metal{
 	dir = 2;
-	name = "Salamander Engineering Bay";
-	req_one_access = null
+	name = "Salamander Engineering Bay"
 	},
 /obj/machinery/door/firedoor/multi_tile{
 	dir = 1
@@ -5340,8 +5318,7 @@
 /obj/effect/map_helper/airlock/sensor/int_sensor,
 /obj/machinery/airlock_sensor{
 	dir = 8;
-	pixel_x = 21;
-	req_one_access = null
+	pixel_x = 21
 	},
 /obj/structure/handrail{
 	dir = 8
@@ -25718,7 +25695,7 @@ aQ
 aQ
 aQ
 aQ
-dX
+lO
 yn
 yn
 yn
@@ -25860,7 +25837,7 @@ vw
 vw
 ue
 lO
-dX
+lO
 lO
 lO
 lO
