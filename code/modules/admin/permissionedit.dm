@@ -399,6 +399,32 @@ GLOBAL_LIST_INIT(permission_action_types, list(
 				<hr style='background:#000000; border:0; height:1px'>
 			"}
 
+		output += "<h3>Admins with empty permissions</h3>"
+
+		var/datum/db_query/query_empty_admins = SSdbcore.NewQuery("SELECT ckey, `rank` FROM [format_table_name("admin")] WHERE `rank` IS NULL OR TRIM(`rank`) = '' ORDER BY ckey")
+
+		if(!query_empty_admins.warn_execute())
+			qdel(query_empty_admins)
+			return
+
+		var/empty_admin_count = 0
+
+		while(query_empty_admins.NextRow())
+			var/admin_ckey = query_empty_admins.item[1]
+
+			empty_admin_count++
+
+			output += {"
+				[admin_ckey] has no rank |
+				<a href='byond://?_src_=holder;[HrefToken()];editrightsbrowserhousekeep=1;editrightsremove=[admin_ckey]'>\[Remove\]</a>
+				<hr style='background:#000000; border:0; height:1px'>
+			"}
+
+		QDEL_NULL(query_empty_admins)
+
+		if(!empty_admin_count)
+			output += "No admins with empty permissions found."
+
 	if(QDELETED(usr))
 		return
 	usr << browse("<!DOCTYPE html><html>[jointext(output, "")]</html>","window=editrights;size=1000x650")
