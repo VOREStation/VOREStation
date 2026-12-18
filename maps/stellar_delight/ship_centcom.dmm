@@ -4515,7 +4515,7 @@
 /area/shuttle/ccboat)
 "qB" = (
 /obj/structure/table/reinforced,
-/obj/machinery/librarycomp,
+/obj/machinery/librarycomp/checkin_out,
 /turf/simulated/floor/tiled,
 /area/centcom/control)
 "qE" = (

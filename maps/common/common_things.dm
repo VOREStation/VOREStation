@@ -260,7 +260,6 @@
 	icon_state ="newscodex"
 	item_state = "newscodex"
 	author = "Central Command"		 // Who wrote the thing, can be changed by pen or PC. It is not automatically assigned
-	title = "Stellar Delight User's Guide"
 	dat = {"<html>
 				<head>
 				<style>

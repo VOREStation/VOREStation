@@ -381,6 +381,13 @@ ADMIN_VERB(toggledrones, R_ADMIN|R_FUN|R_EVENT, "Toggle maintenance drones", "To
 	CONFIG_SET(flag/allow_drone_spawn, !CONFIG_GET(flag/allow_drone_spawn))
 	message_admins("Admin [key_name_admin(user)] has [CONFIG_GET(flag/allow_drone_spawn) ? "en" : "dis"]abled maintenance drones.")
 
+ADMIN_VERB(togglemechtrample, R_ADMIN|R_FUN|R_EVENT, "Toggle mech trampling", "Toggles mech trampling.", ADMIN_CATEGORY_SERVER_GAME)
+	if(!config)
+		return
+	CONFIG_SET(flag/allow_mech_trample, !CONFIG_GET(flag/allow_mech_trample))
+	message_admins("Admin [key_name_admin(user)] has [CONFIG_GET(flag/allow_mech_trample) ? "en" : "dis"]abled mech trampling.")
+
+
 ADMIN_VERB(man_up, R_ADMIN|R_FUN, "Man Up", "Tells mob to man up and deal with it.", ADMIN_CATEGORY_FUN_DO_NOT)
 	var/mob/living/living_target = tgui_input_list(user, "Who to tell to man up and deal with it.", "Man up", GLOB.mob_list)
 	if(!living_target)
@@ -545,8 +552,8 @@ ADMIN_VERB(removetickets, R_ADMIN, "Security Tickets", "Allows one to remove tic
 		tgui_alert_async(user, "The ticket list is empty.","Empty")
 
 ADMIN_VERB(delbook, R_ADMIN, "Delete Book", "Permamently deletes a book from the database.", ADMIN_CATEGORY_GAME)
-	var/obj/machinery/librarycomp/our_comp
-	for(var/obj/machinery/librarycomp/l in world)
+	var/obj/machinery/librarycomp/checkin_out/our_comp
+	for(var/obj/machinery/librarycomp/checkin_out/l in world)
 		our_comp = l
 		break
 
@@ -563,7 +570,7 @@ ADMIN_VERB(delbook, R_ADMIN, "Delete Book", "Permamently deletes a book from the
 		dat += {"<A href='byond://?our_comp=\ref[our_comp];[HrefToken()];orderbyid=1'>(Order book by SS<sup>13</sup>BN)</A><BR><BR>
 		<table>
 		<tr><td><A href='byond://?our_comp=\ref[our_comp];[HrefToken()];sort=author>AUTHOR</A></td><td><A href='byond://?our_comp=\ref[our_comp];[HrefToken()];sort=title>TITLE</A></td><td><A href='byond://?our_comp=\ref[our_comp];[HrefToken()];sort=category>CATEGORY</A></td><td></td></tr>"}
-		var/datum/db_query/query = SSdbcore.NewQuery("SELECT id, author, title, category FROM library ORDER BY [our_comp.sortby]")
+		var/datum/db_query/query = SSdbcore.NewQuery("SELECT id, author, title, category FROM library ORDER BY author")
 		query.Execute()
 
 		while(query.NextRow())

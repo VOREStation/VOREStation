@@ -218,6 +218,7 @@ CREATE TABLE IF NOT EXISTS `library` (
   `title` TEXT NOT NULL,
   `content` TEXT NOT NULL,
   `category` TEXT NOT NULL,
+  `protected` tinyint(1) DEFAULT '0',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 ;
 
