@@ -2149,8 +2149,18 @@
 /turf/simulated/floor/tiled,
 /area/gateway/honlethhighlands/town/supply)
 "Kk" = (
-/obj/structure/cable/ender{
-	icon_state = "0-2";
+/obj/machinery/power/power_transmitter/preset/poi{
+	id = "togateway"
+	},
+/obj/structure/cable/heavyduty{
+	icon_state = "0-2"
+	},
+/obj/merge_conflict_marker{
+	name = "---Merge Conflict Marker---";
+	
+	desc = "A best-effort merge was performed. You must resolve this conflict yourself (manually) and remove this object once complete."
+	},
+/obj/machinery/power/power_transmitter/preset/poi{
 	id = "togateway"
 	},
 /turf/simulated/floor/plating{
@@ -2274,8 +2284,18 @@
 	},
 /area/gateway/honlethhighlands/beach)
 "MR" = (
-/obj/structure/cable/ender{
-	icon_state = "0-8";
+/obj/machinery/power/power_transmitter/preset/poi{
+	id = "togateway"
+	},
+/obj/structure/cable/heavyduty{
+	icon_state = "0-8"
+	},
+/obj/merge_conflict_marker{
+	name = "---Merge Conflict Marker---";
+	
+	desc = "A best-effort merge was performed. You must resolve this conflict yourself (manually) and remove this object once complete."
+	},
+/obj/machinery/power/power_transmitter/preset/poi{
 	id = "togateway"
 	},
 /turf/simulated/floor/plating{

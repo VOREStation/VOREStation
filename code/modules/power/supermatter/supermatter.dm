@@ -48,7 +48,7 @@
 /obj/machinery/power/supermatter
 	name = "Supermatter"
 	desc = "A strangely translucent and iridescent crystal. " + span_red("You get headaches just from looking at it.")
-	icon = 'icons/obj/supermatter.dmi'
+	icon = 'icons/obj/machines/power/supermatter.dmi'
 	icon_state = "darkmatter"
 	plane = MOB_PLANE // So people can walk behind the top part
 	layer = ABOVE_MOB_LAYER // So people can walk behind the top part
@@ -573,7 +573,7 @@
 /obj/item/broken_sm
 	name = "shattered supermatter plinth"
 	desc = "The shattered remains of a supermatter shard plinth. It doesn't look safe to be around."
-	icon = 'icons/obj/supermatter.dmi'
+	icon = 'icons/obj/machines/power/supermatter.dmi'
 	icon_state = "darkmatter_broken"
 	var/last_event = 0
 	/// Mutex to prevent infinite recursion when propagating radiation pulses

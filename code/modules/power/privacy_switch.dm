@@ -1,7 +1,7 @@
 /obj/structure/privacyswitch
 	name = "privacy switch"
 	desc = "A special switch to increase the room's privavy. (Blocks ghosts from seeing the area, green indicates that ghosts are blocked.) Please disable this after use so that people can see the room is free more easily."
-	icon = 'icons/obj/power_vr.dmi'
+	icon = 'icons/obj/machines/power/structures/power_vr.dmi'
 	icon_state = "privacy0"
 	var/nextUse = 0
 

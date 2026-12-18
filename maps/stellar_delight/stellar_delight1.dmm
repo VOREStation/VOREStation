@@ -10615,12 +10615,6 @@
 /area/stellardelight/deck1/exterior)
 "vG" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/structure/cable/green{
-	icon_state = "0-4"
-	},
-/obj/structure/cable/green{
-	icon_state = "16-0"
-	},
 /obj/structure/disposalpipe/up{
 	dir = 4
 	},
@@ -10664,9 +10658,7 @@
 /turf/simulated/floor/tiled/eris,
 /area/rnd/storage)
 "vJ" = (
-/obj/machinery/mineral/stacking_unit_console{
-	density = 0
-	},
+/obj/machinery/mineral/stacking_unit_console,
 /turf/simulated/wall/bay/brown,
 /area/stellardelight/deck1/oreprocessing)
 "vK" = (
@@ -11955,12 +11947,6 @@
 /area/prison/cell_block/C)
 "yC" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/structure/cable{
-	icon_state = "0-2"
-	},
-/obj/structure/cable{
-	icon_state = "16-0"
-	},
 /obj/machinery/door/firedoor/glass,
 /turf/simulated/floor,
 /area/maintenance/stellardelight/deck1/starboardcent)
@@ -12891,7 +12877,10 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/machinery/alarm/angled,
+/obj/machinery/power/deck_relay,
+/obj/structure/cable{
+	icon_state = "0-2"
+	},
 /turf/simulated/floor,
 /area/maintenance/stellardelight/deck1/starboardcent)
 "AD" = (
@@ -15869,14 +15858,15 @@
 /turf/simulated/floor,
 /area/stellardelight/deck1/exploequipment)
 "Hg" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
 /obj/structure/disposalpipe/sortjunction{
 	dir = 4;
 	name = "Security";
 	sortType = "Security"
 	},
+/obj/structure/cable/green{
+	icon_state = "0-4"
+	},
+/obj/machinery/power/deck_relay,
 /turf/simulated/floor,
 /area/maintenance/stellardelight/deck1/portcent)
 "Hi" = (
@@ -15917,7 +15907,6 @@
 /area/stellardelight/deck1/port)
 "Hn" = (
 /obj/machinery/mineral/processing_unit_console{
-	density = 0;
 	pixel_x = 32
 	},
 /turf/simulated/floor/tiled/eris/steel/cargo,
@@ -16612,6 +16601,7 @@
 /obj/effect/mouse_hole_spawner{
 	dir = 1
 	},
+/obj/machinery/alarm/angled,
 /turf/simulated/floor,
 /area/maintenance/stellardelight/deck1/starboardcent)
 "IH" = (
@@ -18981,11 +18971,9 @@
 /obj/structure/railing/grey{
 	dir = 1
 	},
+/obj/machinery/power/deck_relay,
 /obj/structure/cable/yellow{
 	icon_state = "0-2"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "16-0"
 	},
 /turf/simulated/floor,
 /area/stellardelight/deck1/mining)
@@ -21972,12 +21960,6 @@
 /area/medical/exam_room)
 "TZ" = (
 /obj/structure/cable{
-	icon_state = "1-8"
-	},
-/obj/structure/cable{
-	icon_state = "1-4"
-	},
-/obj/structure/cable{
 	icon_state = "4-8"
 	},
 /obj/machinery/light/small,
@@ -22206,6 +22188,9 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "1-8"
 	},
 /turf/simulated/floor,
 /area/maintenance/stellardelight/deck1/starboardcent)
@@ -24870,10 +24855,8 @@
 /obj/structure/cable/orange{
 	icon_state = "0-4"
 	},
-/obj/structure/cable/orange{
-	icon_state = "16-0"
-	},
 /obj/machinery/door/firedoor/glass,
+/obj/machinery/power/deck_relay,
 /turf/simulated/floor,
 /area/maintenance/stellardelight/deck1/exploration)
 "ZT" = (

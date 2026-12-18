@@ -108,25 +108,32 @@
 
 	netexcess = avail - load
 
+	//SMES units get the first call on real generation (never on other SMES output), whatever is left is shared out between the APCs.
+	//Badly set SMES units can therefore eat all of the generation and leave the APCs with nothing.
+	var/smes_claim = min(smes_demand, max(newavail - smes_newavail, 0))
+
 	if(numapc)
-		//very simple load balancing. If there was a net excess this tick then it must have been that some APCs used less than perapc, since perapc*numapc = avail
+		//very simple load balancing. If there was a net excess this tick then it must have been that some APCs used less than perapc, since perapc*numapc = what was left after the SMES claim
 		//Therefore we can raise the amount of power rationed out to APCs on the assumption that those APCs that used less than perapc will continue to do so.
 		//If that assumption fails, then some APCs will miss out on power next tick, however it will be rebalanced for the tick after.
-		if (netexcess >= 0)
-			perapc_excess += min(netexcess/numapc, (avail - perapc) - perapc_excess)
+		var/apc_pool = max(newavail - smes_claim, 0)
+		var/apc_unused = netexcess - smes_claim
+		if (apc_unused >= 0)
+			perapc_excess += min(apc_unused/numapc, (apc_pool - perapc) - perapc_excess)
 		else
 			perapc_excess = 0
 
-		perapc = avail/numapc + perapc_excess
+		perapc = apc_pool/numapc + perapc_excess
 
 
 	// At this point, all other machines have finished using power. Anything left over may be used up to charge SMESs.
+	var/smes_drawn = 0
 	if(inputting.len && smes_demand)
 		var/smes_input_percentage = between(0, (netexcess / smes_demand) * 100, 100)
 		for(var/obj/machinery/power/terminal/T in inputting)
 			var/obj/machinery/power/smes/S = T.master
 			if(istype(S))
-				S.input_power(smes_input_percentage, T)
+				smes_drawn += S.input_power(smes_input_percentage, T)
 
 	netexcess = avail - load
 	if(netexcess)
@@ -135,8 +142,11 @@
 			S.restore(perc)
 
 	//updates the viewed load (as seen on power computers)
-	viewavail = round(0.8 * viewavail + 0.2 * avail)
-	viewload = round(0.8 * viewload + 0.2 * load)
+	//SMES units charging from their own (or each other's) output only move power in a circle, so it is not shown as supply or demand.
+	var/gen_surplus = max((avail - smes_avail) - (load - smes_drawn), 0)
+	var/circulating = max(smes_drawn - gen_surplus, 0)
+	viewavail = round(0.8 * viewavail + 0.2 * (avail - circulating))
+	viewload = round(0.8 * viewload + 0.2 * (load - circulating))
 
 	//reset the powernet
 	load = 0
