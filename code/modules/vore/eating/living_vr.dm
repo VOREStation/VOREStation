@@ -1572,11 +1572,11 @@
 	to_chat(src, span_vwarning("Entrance logs [mute_entry ? "disabled" : "enabled"]."))
 
 /mob/living/proc/restrict_trasheater()
-	set name = "Restrict Trash Eater"
+	set name = "Restrict All-Eater"
 	set category = "Abilities.Vore"
-	set desc = "Toggle Trash Eater restriction level."
+	set desc = "Toggle All-Eater restriction level."
 	expanded_trasheat = !expanded_trasheat
-	to_chat(src, span_vwarning("Trash Eater restriction level set to [expanded_trasheat ? "everything not blacklisted" : "only whitelisted items"]."))
+	to_chat(src, span_vwarning("All-Eater restriction level set to [expanded_trasheat ? "everything not blacklisted" : "only whitelisted items"]."))
 
 /mob/living/proc/liquidbelly_visuals()
 	set name = "Toggle Liquidbelly Visuals"
