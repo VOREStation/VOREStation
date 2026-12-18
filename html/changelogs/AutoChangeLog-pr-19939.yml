@@ -1,5 +1,0 @@
-author: "lbnesquik"
-delete-after: True
-changes:
-  - rscadd: "Make it possible to load disabled mechs onto cargo trolleys"
-  - code_imp: "Moved some mecha defines around"

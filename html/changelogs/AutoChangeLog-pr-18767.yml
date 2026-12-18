@@ -1,5 +1,0 @@
-author: "Will, Kash"
-delete-after: True
-changes:
-  - refactor: "Complete tgui rebuild of library computers"
-  - code_imp: "SSpersistence support for books if no DB is enabled"
