@@ -31,3 +31,10 @@
 #define EQUIP_FAIL_DUPLICATE 2
 #define EQUIP_FAIL_SPACE 3
 #define EQUIP_FAIL_TYPE 4
+
+// Mecha states
+#define MECHA_OPERATING     0
+#define MECHA_BOLTS_SECURED 1
+#define MECHA_PANEL_LOOSE   2
+#define MECHA_CELL_OPEN     3
+#define MECHA_CELL_OUT      4

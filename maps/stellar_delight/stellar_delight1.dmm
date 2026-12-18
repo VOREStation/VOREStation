@@ -3168,7 +3168,7 @@
 "fX" = (
 /obj/structure/table/woodentable,
 /obj/machinery/alarm/angled,
-/obj/machinery/librarypubliccomp,
+/obj/machinery/librarycomp,
 /turf/simulated/floor/wood,
 /area/library)
 "fY" = (
@@ -13945,7 +13945,7 @@
 /area/prison/cell_block/C)
 "CO" = (
 /obj/structure/table/woodentable,
-/obj/machinery/librarycomp,
+/obj/machinery/librarycomp/checkin_out,
 /turf/simulated/floor/carpet,
 /area/library)
 "CP" = (

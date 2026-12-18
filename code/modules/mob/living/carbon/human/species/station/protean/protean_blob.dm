@@ -45,6 +45,7 @@
 	var/human_brute = 0
 	var/human_burn = 0
 
+	var/runechat_extra_y_offset = 20
 	player_msg = "In this form, your health will regenerate as long as you have metal in you."
 
 	can_buckle = TRUE
@@ -161,7 +162,13 @@
 	return
 
 /mob/living/simple_mob/protean_blob/runechat_y_offset(width, height)
-	return (..()) - (20*size_multiplier)
+	var/offset = ..() - (runechat_extra_y_offset * size_multiplier)
+	if(ishuman(humanform))
+		var/mob/living/carbon/human/H = humanform
+		var/datum/species/protean/S = H.species
+		if(istype(S) && S.blob_appearance == "dragon")
+			offset += -30 * (size_multiplier - 1) // scales with size change tested from 50 - 200
+	return offset
 
 /mob/living/simple_mob/protean_blob/Destroy()
 	humanform = null
@@ -663,6 +670,7 @@
 /mob/living/simple_mob/protean_blob/update_icon()
 	..()
 	if(humanform)
+		runechat_extra_y_offset = 20
 		vis_height = 32
 		cut_overlays()
 		var/list/wide_icons = list(
@@ -684,11 +692,12 @@
 		pixel_x = 0
 		vore_capacity = 1
 		if(S.blob_appearance == "dragon")
+			runechat_extra_y_offset = resting ? -30 : -45
 			vore_capacity = 2
 			icon = 'icons/mob/vore128x64.dmi'
 			mount_offset_y = 32
 			mount_offset_x = -16
-			var/image/I = image(icon, "[S.dragon_overlays[1]][resting? "-rest" : (vore_fullness? "-[vore_fullness]" : null)]", pixel_x = -48)
+			var/image/I = image(icon, "[S.dragon_overlays[1]][resting ? "-rest" : (vore_fullness ? "-[vore_fullness]" : null)]", pixel_x = -48)
 			I.color = S.dragon_overlays[S.dragon_overlays[1]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -696,7 +705,7 @@
 			add_overlay(I)
 			qdel(I)
 
-			I = image(icon, "[S.dragon_overlays[2]][resting? "-rest" : null]", pixel_x = -48)
+			I = image(icon, "[S.dragon_overlays[2]][resting ? "-rest" : null]", pixel_x = -48)
 			I.color = S.dragon_overlays[S.dragon_overlays[2]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -704,7 +713,7 @@
 			add_overlay(I)
 			qdel(I)
 
-			I = image(icon, "[S.dragon_overlays[3]][resting? "-rest" : null]", pixel_x = -48)
+			I = image(icon, "[S.dragon_overlays[3]][resting ? "-rest" : null]", pixel_x = -48)
 			I.color = S.dragon_overlays[S.dragon_overlays[3]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -712,7 +721,7 @@
 			add_overlay(I)
 			qdel(I)
 
-			I = image(icon, "[S.dragon_overlays[4]][resting? "-rest" : null]", pixel_x = -48)
+			I = image(icon, "[S.dragon_overlays[4]][resting ? "-rest" : null]", pixel_x = -48)
 			I.color = S.dragon_overlays[S.dragon_overlays[4]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -720,7 +729,7 @@
 			add_overlay(I)
 			qdel(I)
 
-			I = image(icon, "[S.dragon_overlays[5]][resting? "-rest" : null]", pixel_x = -48)
+			I = image(icon, "[S.dragon_overlays[5]][resting ? "-rest" : null]", pixel_x = -48)
 			I.color = S.dragon_overlays[S.dragon_overlays[5]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -728,7 +737,7 @@
 			add_overlay(I)
 			qdel(I)
 
-			I = image(icon, "[S.dragon_overlays[6]][resting? "-rest" : null]", pixel_x = -48)
+			I = image(icon, "[S.dragon_overlays[6]][resting ? "-rest" : null]", pixel_x = -48)
 			I.color = S.dragon_overlays[S.dragon_overlays[6]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = PLANE_LIGHTING_ABOVE
@@ -736,9 +745,10 @@
 			qdel(I)
 
 		if(S.blob_appearance == "dullahan")
+			runechat_extra_y_offset = resting ? -5 : -16
 			icon = 'icons/mob/robot/dullahan/v1/Dullahanprotean64x64.dmi'
 			vis_height = 64
-			var/image/I = image(icon, "[S.dullahan_overlays[1]][resting? "-rest" : (vore_fullness? "-[vore_fullness]" : null)]", pixel_x = -16)
+			var/image/I = image(icon, "[S.dullahan_overlays[1]][resting ? "-rest" : (vore_fullness ? "-[vore_fullness]" : null)]", pixel_x = -16)
 			I.color = S.dullahan_overlays[S.dullahan_overlays[1]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -746,7 +756,7 @@
 			add_overlay(I)
 			qdel(I)
 
-			I = image(icon, "[S.dullahan_overlays[2]][resting? "-rest" : (vore_fullness? "-[vore_fullness]" : null)]", pixel_x = -16)
+			I = image(icon, "[S.dullahan_overlays[2]][resting ? "-rest" : (vore_fullness ? "-[vore_fullness]" : null)]", pixel_x = -16)
 			I.color = S.dullahan_overlays[S.dullahan_overlays[2]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -754,7 +764,7 @@
 			add_overlay(I)
 			qdel(I)
 
-			I = image(icon, "[S.dullahan_overlays[3]][resting? "-rest" : (vore_fullness? "-[vore_fullness]" : null)]", pixel_x = -16)
+			I = image(icon, "[S.dullahan_overlays[3]][resting ? "-rest" : (vore_fullness ? "-[vore_fullness]" : null)]", pixel_x = -16)
 			I.color = S.dullahan_overlays[S.dullahan_overlays[3]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -762,7 +772,7 @@
 			add_overlay(I)
 			qdel(I)
 
-			I = image(icon, "[S.dullahan_overlays[4]][resting? "-rest" : (vore_fullness? "-[vore_fullness]" : null)]", pixel_x = -16)
+			I = image(icon, "[S.dullahan_overlays[4]][resting ? "-rest" : (vore_fullness ? "-[vore_fullness]" : null)]", pixel_x = -16)
 			I.color = S.dullahan_overlays[S.dullahan_overlays[4]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -770,7 +780,7 @@
 			add_overlay(I)
 			qdel(I)
 
-			I = image(icon, "[S.dullahan_overlays[5]][resting? "-rest" : (vore_fullness? "-[vore_fullness]" : null)]", pixel_x = -16)
+			I = image(icon, "[S.dullahan_overlays[5]][resting ? "-rest" : (vore_fullness ? "-[vore_fullness]" : null)]", pixel_x = -16)
 			I.color = S.dullahan_overlays[S.dullahan_overlays[5]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -778,7 +788,7 @@
 			add_overlay(I)
 			qdel(I)
 
-			I = image(icon, "[S.dullahan_overlays[6]][resting? "-rest" : (vore_fullness? "-[vore_fullness]" : null)]", pixel_x = -16)
+			I = image(icon, "[S.dullahan_overlays[6]][resting ? "-rest" : (vore_fullness ? "-[vore_fullness]" : null)]", pixel_x = -16)
 			I.color = S.dullahan_overlays[S.dullahan_overlays[6]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -786,7 +796,7 @@
 			add_overlay(I)
 			qdel(I)
 
-			I = image(icon, "[S.dullahan_overlays[7]][resting? "-rest" : (vore_fullness? "-[vore_fullness]" : null)]", pixel_x = -16)
+			I = image(icon, "[S.dullahan_overlays[7]][resting ? "-rest" : (vore_fullness ? "-[vore_fullness]" : null)]", pixel_x = -16)
 			I.color = S.dullahan_overlays[S.dullahan_overlays[7]]
 			I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 			I.plane = MOB_PLANE
@@ -804,19 +814,21 @@
 			default_pixel_x = -16
 			pixel_x = -16
 			vis_height = 64
+			if(S.blob_appearance == "teppi")
+				runechat_extra_y_offset = resting ? 4 : 4
 		if(S.blob_appearance in big_icons)
 			icon = 'icons/mob/species/protean/protean128x64.dmi'
 			default_pixel_x = -48
 			pixel_x = -48
 			vis_height = 64
-		var/image/I = image(icon, S.blob_appearance+"[resting? "_rest":null][vore_fullness? "-[vore_fullness]" : null]")
+		var/image/I = image(icon, S.blob_appearance+"[resting ? "_rest":null][vore_fullness ? "-[vore_fullness]" : null]")
 		I.color = S.blob_color_1
 		I.appearance_flags |= (RESET_COLOR|PIXEL_SCALE)
 		I.plane = MOB_PLANE
 		I.layer = MOB_LAYER
 		add_overlay(I)
 		qdel(I)
-		eye_layer = image(icon, "[S.blob_appearance][resting? "_rest" : null]-eyes")
+		eye_layer = image(icon, "[S.blob_appearance][resting ? "_rest" : null]-eyes")
 		eye_layer.appearance_flags = appearance_flags
 		eye_layer.color = S.blob_color_2
 		eye_layer.plane = PLANE_LIGHTING_ABOVE
