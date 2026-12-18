@@ -335,7 +335,10 @@
 /turf/simulated/wall/r_wall,
 /area/gateway/arynthilake/underground/maintenance)
 "Wm" = (
-/obj/machinery/door/airlock/maintenance/engi,
+/obj/machinery/door/airlock/maintenance/engi{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/gateway/arynthilake/engine)
 "WB" = (

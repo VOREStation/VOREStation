@@ -49,7 +49,6 @@
 /obj/structure/bed/chair/bay/comfy{
 	dir = 4
 	},
-/obj/item/trash/spacercake_wrap,
 /turf/simulated/floor/tiled/techmaint,
 /area/tether_away/beach/resort)
 "cR" = (
@@ -83,9 +82,10 @@
 /area/tether_away/beach)
 "eQ" = (
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list(160)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/event/trader,
 /turf/simulated/floor/tiled/techmaint,
 /area/tether_away/beach/resort)
 "fC" = (
@@ -272,8 +272,9 @@
 "nL" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list(160)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/trader,
 /turf/simulated/floor/tiled/techmaint,
 /area/tether_away/beach/resort)
 "nV" = (
@@ -284,8 +285,7 @@
 /area/tether_away/beach/resort)
 "oe" = (
 /obj/machinery/door/airlock/multi_tile/glass{
-	dir = 2;
-	req_one_access = list(160)
+	dir = 2
 	},
 /obj/machinery/door/firedoor/multi_tile{
 	dir = 1
@@ -296,6 +296,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/trader,
 /turf/simulated/floor/tiled/techmaint,
 /area/tether_away/beach/resort)
 "oB" = (
@@ -375,7 +376,9 @@
 /turf/simulated/floor/tiled/techmaint,
 /area/tether_away/beach/resort)
 "rN" = (
-/obj/machinery/door/airlock/glass_external/public,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/int_door,
 /turf/simulated/floor/tiled/techmaint,
 /area/tether_away/beach/resort)
@@ -589,10 +592,12 @@
 /obj/machinery/door/window/brigdoor/eastleft{
 	layer = 2.9;
 	open_layer = 2.9;
-	req_access = list();
-	req_one_access = list(160)
+	req_access = null
 	},
 /obj/random/mug,
+/obj/effect/mapping_helpers/airlock/access/any/event/trader{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/tether_away/beach/resort)
 "yw" = (
@@ -606,7 +611,9 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/tether_away/beach/resort)
 "Af" = (
-/obj/machinery/door/airlock/glass_external/public,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /turf/simulated/floor/tiled/techmaint,
 /area/tether_away/beach/resort)
@@ -836,9 +843,8 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/door/airlock/voidcraft{
-	req_one_access = list(160)
-	},
+/obj/machinery/door/airlock/voidcraft,
+/obj/effect/mapping_helpers/airlock/access/any/event/trader,
 /turf/simulated/floor/tiled/techmaint,
 /area/tether_away/beach/resort)
 "Mr" = (
@@ -1095,8 +1101,10 @@
 /obj/machinery/door/window/brigdoor/eastright{
 	layer = 2.9;
 	open_layer = 2.9;
-	req_access = list();
-	req_one_access = list(160)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/trader{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/tether_away/beach/resort)
@@ -1148,7 +1156,9 @@
 /turf/simulated/floor/plating,
 /area/tether_away/beach/resort)
 "Xf" = (
-/obj/machinery/door/airlock/glass_external/public,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/effect/map_helper/airlock/sensor/ext_sensor,
 /obj/machinery/airlock_sensor/airlock_exterior/shuttle{

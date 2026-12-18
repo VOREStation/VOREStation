@@ -3767,7 +3767,11 @@
 /area/redgate/city/supermarket)
 "fcp" = (
 /obj/machinery/door/window/brigdoor{
-	dir = 2
+	dir = 2;
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/dark,
 /area/redgate/city/police)
@@ -6050,7 +6054,10 @@
 /turf/simulated/floor/tiled/milspec,
 /area/redgate/city/science)
 "ifo" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/eris/white/brown_platform,
 /area/redgate/city/lasertag)
 "ifu" = (

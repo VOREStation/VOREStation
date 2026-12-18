@@ -53,8 +53,9 @@
 	id_tag = "engine_access_hatch";
 	locked = 1;
 	name = "Fusion Core Access";
-	req_access = list(11)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/engine_equipment,
 /turf/simulated/floor,
 /area/engineering/engine_room)
 "ah" = (
@@ -184,7 +185,10 @@
 /area/engineering/engine_room)
 "aE" = (
 /obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/glass_engineering,
+/obj/machinery/door/airlock/glass_engineering{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/general,
 /turf/simulated/floor,
 /area/engineering/engine_room)
 "aF" = (

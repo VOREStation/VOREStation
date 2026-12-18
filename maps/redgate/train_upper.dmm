@@ -1569,8 +1569,9 @@
 "wg" = (
 /obj/machinery/door/airlock/hatch{
 	name = "equipment door";
-	req_one_access = list(900)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/shuttle/floor/black,
 /area/redgate/train/gear)
 "wk" = (

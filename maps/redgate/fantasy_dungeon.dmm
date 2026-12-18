@@ -2432,9 +2432,9 @@
 /area/redgate/fantasy/dungeon)
 "XP" = (
 /obj/machinery/door/airlock/angled_tgmc/secure{
-	dir = 4;
-	req_one_access = list(900)
+	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/techfloor,
 /area/redgate/fantasy/alienbasement)
 "XX" = (

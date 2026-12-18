@@ -44,9 +44,9 @@
 	density = 1;
 	frequency = 1331;
 	id_tag = "merc_shuttle_outer";
-	name = "Ship External Access";
-	req_access = list(150)
+	name = "Ship External Access"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/simulated/floor/tiled/steel,
 /area/submap/virgo2/Blackshuttledown)
 "am" = (
@@ -210,8 +210,10 @@
 /area/submap/virgo2/Blackshuttledown)
 "aN" = (
 /obj/machinery/door/airlock/security{
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general,
 /turf/simulated/floor/tiled/steel,
 /area/submap/virgo2/Blackshuttledown)
 "aO" = (

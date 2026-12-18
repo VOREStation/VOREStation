@@ -92,8 +92,9 @@
 "av" = (
 /obj/machinery/door/airlock/maintenance/rnd{
 	name = "Research Airlock";
-	req_one_access = list(0)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/airless,
 /area/submap/debrisfield/sci_overrun)
 "aw" = (
@@ -150,8 +151,9 @@
 /area/submap/debrisfield/sci_overrun)
 "aE" = (
 /obj/machinery/door/airlock/science{
-	req_one_access = list(0)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/white/airless,
 /area/submap/debrisfield/sci_overrun)
 "aF" = (
@@ -246,8 +248,9 @@
 "aU" = (
 /obj/machinery/door/airlock/command{
 	name = "Research Airlock";
-	req_one_access = list(0)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/white/airless,
 /area/submap/debrisfield/sci_overrun)
 "aV" = (
