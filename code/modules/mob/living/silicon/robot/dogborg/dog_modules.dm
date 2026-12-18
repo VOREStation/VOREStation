@@ -132,6 +132,8 @@
 	var/busy = 0 	//prevents abuse and runtimes
 	flags = NOBLUDGEON | ALLOW_ATTACK_ANIMATIONS | HIDE_ATTACK_MESSAGE
 	no_attack_log = TRUE
+	/// maths related to how food nutrition = battery charge, cells are already divided by three when licked up
+	var/food_charge_divisor = 3
 
 /obj/item/robot_tongue/attack_self(mob/user)
 	. = ..(user)
@@ -188,30 +190,91 @@
 	if(user.client && (target in user.client.screen))
 		to_chat(user, span_warning("You need to take \the [target.name] off before cleaning it!"))
 		return
-	else if(istype(target,/obj/item))
-		if(istype(target,/obj/item/trash))
-			user.visible_message(span_filter_notice("[user] nibbles away at \the [target.name]."), span_notice("You begin to nibble away at \the [target.name]..."))
-			busy = 1
-			if(do_after (user, 5 SECONDS, target))
-				user.visible_message(span_filter_notice("[user] finishes eating \the [target.name]."), span_notice("You finish eating \the [target.name]."))
-				to_chat(user, span_notice("You finish off \the [target.name]."))
-				qdel(target)
-				var/mob/living/silicon/robot/R = user
-				R.cell.charge += 250
-			busy = 0
+	if(istype(target,/obj/item/trash))
+		var/obj/item/trash/trash_item = target
+		// bug check
+		if(!trash_item.standard_feed_mob(user, user))
 			return
-		if(istype(target,/obj/item/cell))
-			user.visible_message(span_filter_notice("[user] begins cramming \the [target.name] down its throat."), span_notice("You begin cramming \the [target.name] down your throat..."))
-			busy = 1
-			if(do_after (user, 5 SECONDS, target))
-				user.visible_message(span_filter_notice("[user] finishes gulping down \the [target.name]."), span_notice("You finish swallowing \the [target.name]."))
-				to_chat(user, span_notice("You finish off \the [target.name], and gain some charge!"))
-				var/mob/living/silicon/robot/R = user
-				var/obj/item/cell/C = target
-				R.cell.charge += C.charge / 3
-				qdel(target)
-			busy = 0
+		user.visible_message(span_filter_notice("[user] nibbles away at \the [target.name]."), span_notice("You begin to nibble away at \the [target.name]..."))
+		busy = TRUE
+		if(do_after (user, 5 SECONDS, target))
+			user.visible_message(span_filter_notice("[user] finishes eating \the [target.name]."), span_notice("You finish eating \the [target.name]."))
+			to_chat(user, span_notice("You finish off \the [target.name]."))
+			qdel(target)
+			var/mob/living/silicon/robot/R = user
+			R.cell.charge += 250
+		busy = FALSE
+		return
+	if(istype(target,/obj/item/cell))
+		user.visible_message(span_filter_notice("[user] begins cramming \the [target.name] down its throat."), span_notice("You begin cramming \the [target.name] down your throat..."))
+		busy = TRUE
+		if(do_after (user, 5 SECONDS, target))
+			user.visible_message(span_filter_notice("[user] finishes gulping down \the [target.name]."), span_notice("You finish swallowing \the [target.name]."))
+			to_chat(user, span_notice("You finish off \the [target.name], and gain some charge!"))
+			var/mob/living/silicon/robot/R = user
+			var/obj/item/cell/C = target
+			R.cell.charge += C.charge / 3
+			qdel(target)
+		busy = FALSE
+		return
+	// added expressedly to address borgs being unable to lick up food, which would impede all my micro interactions for borg
+	// food gives power cell charge but the amount can be adjusted by food_charge_divisor if found to be too stronk.
+	if(istype(target, /obj/item/reagent_containers/food))
+		var/obj/item/reagent_containers/food/snackrifice = target
+		var/mob/living/silicon/robot/hound = user
+		if(!snackrifice.reagents?.total_volume)
+			to_chat(user, span_warning("There's nothing left of \the [snackrifice.name]."))
 			return
+		/* //if borgs are given overflow clamps, here go that part, commented out because Pooj isn't allowed to do balance changes.
+		if(!hound.cell || hound.cell.charge >= hound.cell.maxcharge)
+			to_chat(user, span_warning("Your power cell is already full."))
+			return
+		*/
+		// same human/simple mob preference checks
+		if(!snackrifice.standard_feed_mob(hound, hound))
+			return
+		//check if the snack is sealed
+		var/sealed = FALSE
+		var/bite = snackrifice.reagents.total_volume
+		if(istype(snackrifice, /obj/item/reagent_containers/food/snacks))
+			var/obj/item/reagent_containers/food/snacks/snack = snackrifice
+			sealed = snack.package || snack.canned
+			bite = min(bite, snack.bitesize)
+		else
+			sealed = !snackrifice.is_open_container()
+			bite = min(bite, snackrifice.amount_per_transfer_from_this)
+		if(sealed)
+			bite = snackrifice.reagents.total_volume
+			user.visible_message(span_notice("[user] begins cramming \the [snackrifice.name] down its throat."), span_notice("You begin cramming \the [snackrifice.name] down your throat..."))
+		// charge from this bite's share of the nutrition, worked out before it's removed
+		var/food_nutrition = 0
+		for(var/datum/reagent/nutriment/nutriment_reagent in snackrifice.reagents.reagent_list)
+			food_nutrition += nutriment_reagent.nutriment_factor * nutriment_reagent.volume
+		for(var/datum/reagent/drink/drink_reagent in snackrifice.reagents.reagent_list)
+			food_nutrition += drink_reagent.nutrition * drink_reagent.volume
+		var/bite_nutrition = food_nutrition * (bite / snackrifice.reagents.total_volume)
+		var/taste_text = snackrifice.reagents.generate_taste_message()
+		busy = TRUE
+		if(do_after(user, 2 SECONDS, target))
+			hound.cell.give(bite_nutrition / food_charge_divisor)
+			//we're swallowing the whole thing if it's sealed, and micros can't climb in, but being destroyed will still tump one out if they somehow found their way in
+			if(sealed)
+				to_chat(user, span_notice("You finish swallowing \the [snackrifice.name]. You taste [taste_text]."))
+				qdel(snackrifice)
+				busy = FALSE
+				return
+			//but if it isn't sealed, we're calling the On_consume which has micro handling code in it anyway.
+			snackrifice.reagents.remove_any(bite)
+			to_chat(user, span_notice("You lick up some of \the [snackrifice.name]. Your taste sensors pick up[taste_text]."))
+			if(istype(snackrifice, /obj/item/reagent_containers/food/snacks))
+				var/obj/item/reagent_containers/food/snacks/snack = snackrifice
+				snack.bitecount++
+				snack.On_Consume(hound, hound)
+			else if(istype(snackrifice, /obj/item/reagent_containers/food/drinks))
+				var/obj/item/reagent_containers/food/drinks/drink = snackrifice
+				drink.On_Consume(hound, hound, TRUE)
+		busy = FALSE
+		return
 	return
 
 /obj/item/pupscrubber

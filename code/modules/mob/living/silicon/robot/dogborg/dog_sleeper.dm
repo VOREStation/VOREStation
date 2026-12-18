@@ -91,7 +91,15 @@
 	if(length(contents) >= max_item_count)
 		to_chat(user, span_warning("Your [src.name] is full. Eject or process contents to continue."))
 		return
-
+	if(isitem(target))
+		var/obj/item/target_item = target
+		// micros stuffed in food, drinks or utensils have a say in this too, because preferences...
+		for(var/mob/living/micro in target_item.get_held_micros())
+			if(!can_food_vore(user, micro))
+				to_chat(user, span_vwarning("Vore preferences do not align for \the [micro] in \the [target_item]!"))
+				to_chat(micro, span_vwarning("Your vore preferences do not allow \the [target_item] to be eaten by \the [user]!"))
+				return
+	//non-medical sleeper, preference check because non medical/sec related interactions.
 	if(compactor)
 		if(is_type_in_list(target, GLOB.item_vore_blacklist))
 			to_chat(user, span_warning("You are hard-wired to not ingest this item."))
@@ -133,6 +141,10 @@
 			if(trashman.buckled)
 				to_chat(user, span_warning("[trashman] is buckled and can not be put into your [src.name]."))
 				return
+			// hey why didn't this respect vore prefs anyway??
+			if(!can_vore(user, trashman))
+				to_chat(user, span_warning("[trashman] can't be put into your [src.name]."))
+				return
 			user.visible_message(span_warning("[user.name] is ingesting [trashman] into their [src.name]."), span_notice("You start ingesting [trashman] into your [src.name]..."))
 			if(do_after(user, 3 SECONDS, target = trashman) && !patient && !trashman.buckled && length(contents) < max_item_count)
 				trashman.forceMove(src)
@@ -148,7 +160,7 @@
 				update_patient(user)
 			return
 		return
-
+	//medical sleeper, k9 belly brig and Medihound. no preference checks for human mobs
 	else if(ishuman(target))
 		var/mob/living/carbon/human/H = target
 		if(H.buckled)
