@@ -356,7 +356,7 @@
 //___________________________________________________________
 
 
-// Station Sepcial jobs
+// Station Special jobs
 #define JOB_CLOWN "Clown"
 	// Clown alt titles
 	#define JOB_ALT_JESTER "Jester"
@@ -365,6 +365,12 @@
 #define JOB_MIME "Mime"
 	// Mime alt titles
 	#define JOB_ALT_PASEUR "Poseur"
+
+#define JOB_PRISONER "Prisoner"
+	// Prisoner alt titles
+	#define JOB_ALT_CONVICT "Convict"
+	#define JOB_ALT_CORPORATE_INTERNEE "Corporate Internee"
+	#define JOB_ALT_INMATE "Inmate"
 //___________________________________________________________
 
 
@@ -521,6 +527,12 @@
 #define TALSEC (1<<3)
 #define TALENG (1<<4)
 #define TALMIN (1<<5)
+
+// Pretty much an overflow for other roles!
+#define MISC (1<<4)
+
+#define PRISONER (1<<0)
+
 
 GLOBAL_LIST_INIT(command_positions, list(
 	JOB_SITE_MANAGER,

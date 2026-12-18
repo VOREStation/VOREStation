@@ -22259,6 +22259,18 @@
 	},
 /turf/simulated/floor/tiled,
 /area/engineering/atmos)
+"aMt" = (
+/obj/effect/floor_decal/corner/lightorange{
+	dir = 6
+	},
+/obj/effect/floor_decal/corner/lightorange{
+	dir = 9
+	},
+/obj/structure/ghost_pod/ghost_activated/prison{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/tether/surfacebase/security/brig)
 "aMu" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 10
@@ -24842,6 +24854,16 @@
 /obj/machinery/atmospherics/pipe/simple/visible/red,
 /turf/simulated/floor/tiled,
 /area/engineering/atmos)
+"aRd" = (
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/effect/landmark/start/prisoner,
+/turf/simulated/floor/tiled,
+/area/tether/surfacebase/security/brig)
 "aRe" = (
 /obj/machinery/atmospherics/pipe/simple/visible/yellow,
 /obj/machinery/atmospherics/pipe/simple/visible/green{
@@ -24849,6 +24871,15 @@
 	},
 /turf/simulated/floor/tiled,
 /area/engineering/atmos)
+"aRf" = (
+/obj/effect/floor_decal/corner/lightorange{
+	dir = 6
+	},
+/obj/effect/landmark{
+	name = "JoinLatePrison"
+	},
+/turf/simulated/floor/tiled,
+/area/tether/surfacebase/security/brig)
 "aRg" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan,
 /obj/effect/floor_decal/borderfloor{
@@ -25756,6 +25787,7 @@
 	id = "SurfaceBrigFlash"
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/machinery/cryopod/robot/door/gateway/prison,
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/security/brig)
 "aTa" = (
@@ -47754,7 +47786,7 @@ aah
 pCj
 afW
 tdh
-pKE
+aRd
 jDI
 ptv
 pCj
@@ -48042,7 +48074,7 @@ lEg
 tdh
 tdh
 mYO
-mYO
+aRf
 fqa
 fOy
 rSG
@@ -48184,7 +48216,7 @@ tdh
 hQg
 nvD
 eBd
-eBd
+aMt
 fqa
 fOy
 xtS

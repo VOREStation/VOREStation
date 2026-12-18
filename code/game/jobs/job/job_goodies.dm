@@ -716,3 +716,22 @@
 		/obj/item/ammo_magazine/m45/flash = 25,
 	)
 	mail_color = COMMS_COLOR_SECURITY
+
+
+// Assistant
+
+/datum/job/prisoner
+	mail_goodies = list(
+		/obj/item/reagent_containers/glass/bottle/diethylamine = 350,
+		/obj/item/reagent_containers/spray/plantbgone = 150,
+		/obj/item/reagent_containers/glass/bottle/eznutrient = 200,
+		/obj/item/reagent_containers/glass/bottle/left4zed = 200,
+		/obj/item/reagent_containers/glass/bottle/robustharvest = 200,
+		/obj/item/reagent_containers/spray/plantbgone = 150,
+		/obj/item/book/bundle/custom_library/nonfiction/riseandfallofpersianempire = 100,
+		/obj/item/book/bundle/custom_library/nonfiction/skrelliancastesystem = 100,
+		/obj/item/book/bundle/custom_library/religious/zoroastrianism = 100,
+		/obj/item/pizzavoucher = 300,
+		/obj/random/donkpocketbox = 150
+	)
+	mail_color = COMMS_COLOR_ENTERTAIN

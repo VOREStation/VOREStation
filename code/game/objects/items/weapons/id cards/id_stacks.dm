@@ -353,3 +353,8 @@
 /obj/item/card/id/civilian/lurker
 	name = "Outdated ID"
 	initial_sprite_stack = list("base-stamp", "stamp-silhouette", "top-olive", "digested")
+
+/obj/item/card/id/civilian/prisoner
+	name = JOB_PRISONER + "'s ID"
+	initial_sprite_stack = list("base-stamp", "stamp-silhouette", "top-olive", "digested")
+	rank = JOB_PRISONER
