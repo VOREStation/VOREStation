@@ -47,6 +47,8 @@
 
 	//First, draw from the internal power cell to recharge/repair/etc the occupant
 	if(occupant)
+		if(occupant.loc != src)
+			occupant = null
 		process_occupant()
 
 	//Then, if external power is available, recharge the internal cell
@@ -302,6 +304,11 @@
 	set src in oview(1)
 
 	if(usr.incapacitated() || !isliving(usr))
+		return
+
+	if(occupant.loc != src) // Somehow?
+		occupant = null
+		update_icon()
 		return
 
 	go_out()
