@@ -1,0 +1,4 @@
+author: "Guti"
+delete-after: True
+changes:
+  - bugfix: "Fixes blood being donated through the medical stand not counting towards the round goal"
