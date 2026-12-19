@@ -12,7 +12,7 @@
 /obj/item/communicator/Destroy()
 	if(cam_screen)
 		QDEL_NULL(cam_screen)
-	QDEL_LIST_NULL(cam_plane_masters)
+	QDEL_LIST(cam_plane_masters)
 	if(cam_background)
 		QDEL_NULL(cam_background)
 	local_skybox = null

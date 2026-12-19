@@ -164,7 +164,7 @@
 	if(cell)
 		QDEL_NULL(cell)
 	if(LAZYLEN(deployed_shields))
-		QDEL_NULL_LIST(deployed_shields)
+		QDEL_LIST(deployed_shields)
 
 	. = ..()
 

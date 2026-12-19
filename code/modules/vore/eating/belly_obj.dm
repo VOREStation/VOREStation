@@ -896,8 +896,7 @@
 		M.tf_mob_holder.enabled = TRUE
 		M.tf_mob_holder.loc = M.loc
 		M.tf_mob_holder.forceMove(M.loc)
-		QDEL_LIST_NULL(M.tf_mob_holder.vore_organs)
-		M.tf_mob_holder.vore_organs = list()
+		QDEL_LIST(M.tf_mob_holder.vore_organs)
 		M.tf_mob_holder.mob_belly_transfer(M)
 
 	if(M.tf_mob_holder)

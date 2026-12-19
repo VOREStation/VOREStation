@@ -183,7 +183,7 @@ GLOBAL_LIST_EMPTY(vending_products)
 	wires = null
 	qdel(coin)
 	coin = null
-	QDEL_NULL_LIST(product_records)
+	QDEL_LIST(product_records)
 	return ..()
 
 /obj/machinery/vending/ex_act(severity)

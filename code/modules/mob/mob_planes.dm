@@ -63,7 +63,7 @@
 
 /datum/plane_holder/Destroy()
 	my_mob = null
-	QDEL_LIST_NULL(plane_masters) //Goodbye my children, be free
+	QDEL_LIST(plane_masters) //Goodbye my children, be free
 	return ..()
 
 /datum/plane_holder/proc/set_vis(which = null, state = FALSE)
