@@ -222,7 +222,7 @@ GLOBAL_LIST_INIT(global_huds, list(
 	if(mymob.hud_used == src)
 		mymob.hud_used = null
 
-	QDEL_NULL_LIST(minihuds)
+	QDEL_LIST(minihuds)
 
 	// Actions
 	QDEL_NULL(toggle_palette)
