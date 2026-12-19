@@ -1041,10 +1041,10 @@
 
 /datum/tgui_module/appearance_changer/vore/tgui_close(mob/user)
 	. = ..()
-    user.client?.clear_map(cam_background)
+	user.client?.clear_map(cam_background)
 	for(var/plane in cam_plane_masters)
 		user.client?.clear_map(plane)
-    user.client?.clear_map(cam_screen)
+	user.client?.clear_map(cam_screen)
 	if(!QDELETED(src))
 		qdel(src)
 
