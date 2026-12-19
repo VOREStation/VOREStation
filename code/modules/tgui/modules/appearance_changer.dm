@@ -103,7 +103,7 @@
 
 /datum/tgui_module/appearance_changer/Destroy()
 	QDEL_NULL(cam_screen)
-	QDEL_LIST(cam_plane_masters)
+	QDEL_LIST_NULL(cam_plane_masters)
 	QDEL_NULL(cam_background)
 	local_skybox = null
 	return ..()
