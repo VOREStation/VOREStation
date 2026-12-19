@@ -220,9 +220,9 @@
 			if("edit_notes")
 				// The modal input in tgui is busted for this sadly...
 				var/new_notes = strip_html_simple(tgui_input_text(ui.user,"Enter new information here.","Character Preference", html_decode(active1.fields["notes"]), MAX_RECORD_LENGTH, TRUE, prevent_enter = TRUE), MAX_RECORD_LENGTH)
-				if(ui.user.Adjacent(src))
+				if(ui.user?.Adjacent(src))
 					if(new_notes != "" || tgui_alert(ui.user, "Are you sure you want to delete the current record's notes?", "Confirm Delete", list("Delete", "No")) == "Delete")
-						if(ui.user.Adjacent(src))
+						if(ui.user?.Adjacent(src))
 							active1.fields["notes"] = new_notes
 			if("del_r")
 				if(GLOB.PDA_Manifest)

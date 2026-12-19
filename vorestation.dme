@@ -3427,7 +3427,6 @@
 #include "code\modules\mob\mob_helpers_vr.dm"
 #include "code\modules\mob\mob_movement.dm"
 #include "code\modules\mob\mob_planes.dm"
-#include "code\modules\mob\mob_planes_vr.dm"
 #include "code\modules\mob\mob_transformation_simple.dm"
 #include "code\modules\mob\motiontracker.dm"
 #include "code\modules\mob\say.dm"

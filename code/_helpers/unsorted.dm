@@ -1134,7 +1134,7 @@ GLOBAL_DATUM(dview_mob, /mob/dview)
 /proc/dview(range = world.view, center, invis_flags = 0)
 	if(!center)
 		return
-	if(!GLOB.dview_mob) //VOREStation Add: Debugging
+	if(!GLOB.dview_mob)
 		GLOB.dview_mob = new
 
 	GLOB.dview_mob.loc = center
@@ -1374,7 +1374,7 @@ GLOBAL_DATUM(dview_mob, /mob/dview)
 	. += new /atom/movable/screen/plane_master/main{plane = MOB_PLANE}
 	. += new /atom/movable/screen/plane_master/cloaked								//Cloaked atoms!
 
-	//VOREStation Add - Random other plane masters
+	// Random other plane masters
 	. += new /atom/movable/screen/plane_master{plane = PLANE_CH_STATUS_R}			//Right-side status icon
 	. += new /atom/movable/screen/plane_master{plane = PLANE_CH_HEALTH_VR}			//Health bar but transparent at 100
 	. += new /atom/movable/screen/plane_master{plane = PLANE_CH_BACKUP}				//Backup implant status
@@ -1382,7 +1382,8 @@ GLOBAL_DATUM(dview_mob, /mob/dview)
 	. += new /atom/movable/screen/plane_master{plane = PLANE_CH_STOMACH}				//Stomachs
 	. += new /atom/movable/screen/plane_master{plane = PLANE_AUGMENTED}				//Augmented reality
 	. += new /atom/movable/screen/plane_master{plane = PLANE_SOULCATCHER}			//Soulcatcher
-	//VOREStation Add End
+	. += new /atom/movable/screen/plane_master{plane = PLANE_INVIS_EVENT}			//Things only specific players can see at any time.
+
 /proc/CallAsync(datum/source, proctype, list/arguments)
 	set waitfor = FALSE
 	return call(source, proctype)(arglist(arguments))
