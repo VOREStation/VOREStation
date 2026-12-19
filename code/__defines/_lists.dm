@@ -34,7 +34,7 @@
 #define LAZYACCESSASSOC(L, I, K) L ? L[I] ? L[I][K] ? L[I][K] : null : null : null
 
 ///Qdel every item in the list before setting the list to null
-#define QDEL_LAZYLIST(L) for(var/I in L) qdel(I); L = null;
+#define QDEL_LAZYLIST(L) if(L) { for(var/I in L) qdel(I); L.Cut(); L = null; }
 // Sets a list to null
 #define LAZYNULL(L) L = null
 
