@@ -158,7 +158,7 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 	if(awaygate.calibrated)
 		where = get_step(awaygate.loc, SOUTH)
 	else
-		if(L.client && !L.stat)
+		if(L && L.client && !L.stat)
 			var/tool = "You will need a multitool to calibrate the gateway in order to return."
 			if(istype(awaygate, /obj/machinery/gateway/centeraway/mcguffin))
 				tool = "You will need to locate the key to unlock the gateway in order to return."
@@ -177,9 +177,10 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 			if(tgui_alert(M, "The gateway is issuing an atmosphere discrepancy alert. The air on the far side is different from the air on this side. Special equipment may be required. Will you enter?", "Atmosphere Alert", list("No Thanks", "Let's go!")) != "Let's go!")
 				return
 
-	if(!Adjacent(L))	//Since we may be offering them some dialogue before the action we need to worry about this now.
+	if(!Adjacent(M))	//Since we may be offering them some dialogue before the action we need to worry about this now.
 		return
-	use_power(5000)
+
+	use_power(5000)		//Okay teleporting happens now wahoo!
 	M << 'sound/effects/phasein.ogg'
 	playsound(src, 'sound/effects/phasein.ogg', 100, 1)
 	M.forceMove(where)

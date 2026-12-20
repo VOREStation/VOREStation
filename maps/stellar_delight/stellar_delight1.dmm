@@ -10630,23 +10630,16 @@
 /turf/simulated/floor,
 /area/maintenance/stellardelight/deck1/portcent)
 "vH" = (
-/obj/machinery/button/remote/blast_door{
-	id = "GatewayShutterE";
-	name = "EVA Shutter";
-	pixel_x = 5;
-	pixel_y = 24
-	},
-/obj/machinery/button/remote/blast_door{
-	id = "GatewayShutterW";
-	name = "EVA Shutter";
-	pixel_x = -5;
-	pixel_y = 24
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
+	},
+/obj/machinery/button/remote/blast_door{
+	id = "GatewayShutter";
+	name = "EVA Shutter";
+	pixel_y = 24
 	},
 /turf/simulated/floor/tiled/eris/white/gray_platform,
 /area/gateway)
@@ -11376,6 +11369,12 @@
 	},
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
+	},
+/obj/machinery/button/remote/blast_door{
+	id = "GatewayShutterE";
+	name = "EVA Shutter";
+	pixel_x = -13;
+	pixel_y = 24
 	},
 /turf/simulated/floor/tiled/eris/white/gray_platform,
 /area/gateway)
