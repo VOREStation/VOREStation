@@ -145,86 +145,105 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 	if(!active)		return
 	if(!awaygate)	return
 
+	//VOREStation Addition Start: Gateway interrogation
+	var/turf/where
+	var/obj/effect/landmark/dest
+	if(isliving(M))
+		var/mob/living/L = M
+		if(!L.checkClickCooldown())	//Bump happens a lot, let's have this happen less often since we're going to do some interesting things.
+			return
+		L.setClickCooldown(50)
+
+	if(awaygate.calibrated)
+		where = get_step(awaygate.loc, SOUTH)
+	else
+		if(L.client && !L.stat)
+			if(tgui_alert(M, "The gateway is not calibrated, this means it may be difficult to return if you pass through. You will need to find the gateway on the other side, and use a multitool on it to calibrate it and return. Will you enter?", "GATEWAY WARNING", list("No Thanks", "Let's go!")) != "Let's go!")
+				return
+		dest = pick(GLOB.awaydestinations)
+		if(dest)
+			where = get_turf(dest)
+	if(!where)
+		return
+//	if(airnotsafe(where))
+//		if(tgui_alert(M, "The air on the other side of the gateway appears to be unsafe. Will you enter?", "GATEWAY WARNING", list("No Thanks", "Let's go!")) != "Let's go!")
+//			return
+
+	//VOREStation Addition End: Gateway interrogation
 	use_power(5000)
 	M << 'sound/effects/phasein.ogg'
 	playsound(src, 'sound/effects/phasein.ogg', 100, 1)
+	M.forceMove(where)	//VOREStation Edit
+	M.set_dir(SOUTH)	//VOREStation Edit
 	if(awaygate.calibrated)
-		M.forceMove(get_step(awaygate.loc, SOUTH))
-		M.set_dir(SOUTH)
 		return
-	else
-		//VOREStation Addition Start: Prevent abuse
-		if(istype(M, /obj/item/uav))
-			var/obj/item/uav/L = M
-			L.power_down()
-		if(isliving(M))
-			var/mob/living/L = M
-			if(LAZYLEN(L.buckled_mobs))
-				var/datum/riding/R = L.riding_datum
-				for(var/rider in L.buckled_mobs)
-					R.force_dismount(rider)
-		//VOREStation Addition End: Prevent abuse
-		var/obj/effect/landmark/dest = pick(GLOB.awaydestinations)
-		if(dest)
-			M.forceMove(dest.loc)
-			M.set_dir(SOUTH)
-			//VOREStation Addition Start: Mcguffin time!
-			if(ishuman(M))
-				var/mob/living/carbon/human/H = M
-				if(H.client)
-					awaygate.entrydetect()
-			//VOREStation Addition End: Mcguffin time!
-
-			//VOREStation Addition Start: Abduction!
-			if(isliving(M) && dest.abductor)
-				var/mob/living/L = M
-				if(L.nutrition > 500)
-					L.nutrition = 500 //If the aim is to negate people overpreparing, then they shouldn't be able to stuff themselves full of food either.
-				//Situations to get the mob out of
-				if(L.buckled)
-					L.buckled.unbuckle_mob()
-				if(istype(L.loc,/obj/mecha))
-					var/obj/mecha/ME = L.loc
-					ME.go_out()
-				else if(istype(L.loc,/obj/machinery/sleeper))
-					var/obj/machinery/sleeper/SL = L.loc
-					SL.go_out()
-				else if(istype(L.loc,/obj/machinery/recharge_station))
-					var/obj/machinery/recharge_station/RS = L.loc
-					RS.go_out()
-				if(!issilicon(L)) //Don't drop borg modules...
-					var/list/mob_contents = list() //Things which are actually drained as a result of the above not being null.
-					mob_contents |= L // The recursive check below does not add the object being checked to its list.
-					mob_contents |= recursive_content_check(L, mob_contents, recursion_limit = 3, client_check = 0, sight_check = 0, include_mobs = 1, include_objects = 1, ignore_show_messages = 1)
-					for(var/obj/item/holder/I in mob_contents)
-						var/obj/item/holder/H = I
-						var/mob/living/MI = H.held_mob
-						MI.forceMove(get_turf(H))
-						if(!issilicon(MI)) //Don't drop borg modules...
-							for(var/obj/item/II in MI)
-								if(istype(II,/obj/item/implant) || istype(II,/obj/item/nif))
-									continue
-								MI.drop_from_inventory(II, dest.loc)
-						var/obj/effect/landmark/finaldest = pick(GLOB.awayabductors)
-						MI.forceMove(finaldest.loc)
-						sleep(1)
-						MI.Paralyse(10)
-						MI.Sleeping(10)
-						MI << 'sound/effects/bamf.ogg'
-						to_chat(MI,span_warning("You're starting to come to. You feel like you've been out for a few minutes, at least..."))
-					for(var/obj/item/I in L)
-						if(istype(I,/obj/item/implant) || istype(I,/obj/item/nif))
+	//VOREStation Edit Start: Minor refactor, because some checks happen earlier we don't need so many tabs
+	//VOREStation Addition Start: Prevent abuse
+	if(istype(M, /obj/item/uav))
+		var/obj/item/uav/L = M
+		L.power_down()
+	if(!isliving(M))
+		return
+	var/mob/living/L = M
+	if(LAZYLEN(L.buckled_mobs))
+		var/datum/riding/R = L.riding_datum
+		for(var/rider in L.buckled_mobs)
+			R.force_dismount(rider)
+	//VOREStation Addition End: Prevent abuse
+	//VOREStation Addition Start: Mcguffin time!
+	if(ishuman(M))
+		var/mob/living/carbon/human/H = M
+		if(H.client)
+			awaygate.entrydetect()
+	//VOREStation Addition End: Mcguffin time!
+	//VOREStation Addition Start: Abduction!
+	if(dest.abductor)
+		if(L.nutrition > 500)
+			L.nutrition = 500 //If the aim is to negate people overpreparing, then they shouldn't be able to stuff themselves full of food either.
+		//Situations to get the mob out of
+		if(istype(L.loc,/obj/mecha))
+			var/obj/mecha/ME = L.loc
+			ME.go_out()
+		else if(istype(L.loc,/obj/machinery/sleeper))
+			var/obj/machinery/sleeper/SL = L.loc
+			SL.go_out()
+		else if(istype(L.loc,/obj/machinery/recharge_station))
+			var/obj/machinery/recharge_station/RS = L.loc
+			RS.go_out()
+		if(!issilicon(L)) //Don't drop borg modules...
+			var/list/mob_contents = list() //Things which are actually drained as a result of the above not being null.
+			mob_contents |= L // The recursive check below does not add the object being checked to its list.
+			mob_contents |= recursive_content_check(L, mob_contents, recursion_limit = 3, client_check = 0, sight_check = 0, include_mobs = 1, include_objects = 1, ignore_show_messages = 1)
+			for(var/obj/item/holder/I in mob_contents)
+				var/obj/item/holder/H = I
+				var/mob/living/MI = H.held_mob
+				MI.forceMove(get_turf(H))
+				if(!issilicon(MI)) //Don't drop borg modules...
+					for(var/obj/item/II in MI)
+						if(istype(II,/obj/item/implant) || istype(II,/obj/item/nif))
 							continue
-						L.drop_from_inventory(I, dest.loc)
+						MI.drop_from_inventory(II, dest.loc)
 				var/obj/effect/landmark/finaldest = pick(GLOB.awayabductors)
-				L.forceMove(finaldest.loc)
+				MI.forceMove(finaldest.loc)
 				sleep(1)
-				L.Paralyse(10)
-				L.Sleeping(10)
-				L << 'sound/effects/bamf.ogg'
-				to_chat(L,span_warning("You're starting to come to. You feel like you've been out for a few minutes, at least..."))
-			//VOREStation Addition End
-		return
+				MI.Paralyse(10)
+				MI.Sleeping(10)
+				MI << 'sound/effects/bamf.ogg'
+				to_chat(MI,span_warning("You're starting to come to. You feel like you've been out for a few minutes, at least..."))
+			for(var/obj/item/I in L)
+				if(istype(I,/obj/item/implant) || istype(I,/obj/item/nif))
+					continue
+				L.drop_from_inventory(I, dest.loc)
+		var/obj/effect/landmark/finaldest = pick(GLOB.awayabductors)
+		L.forceMove(finaldest.loc)
+		sleep(1)
+		L.Paralyse(10)
+		L.Sleeping(10)
+		L << 'sound/effects/bamf.ogg'
+		to_chat(L,span_warning("You're starting to come to. You feel like you've been out for a few minutes, at least..."))
+		//VOREStation Addition End
+	//VOREStation Edit End: Minor refactor, because some checks happen earlier we don't need so many tabs
+
 
 /obj/machinery/gateway/centerstation/attackby(obj/item/W as obj, mob/user as mob)
 	if(istype(W,/obj/item/multitool))
