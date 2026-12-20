@@ -8061,8 +8061,7 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/multi_tile/glass{
 	dir = 2;
-	name = "Gateway/EVA Prep Room";
-	req_one_access = list(18,19,43,67)
+	name = "Gateway/EVA Prep Room"
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/gateway/prep_room)
@@ -14934,8 +14933,7 @@
 	id = "GateShut";
 	name = "Gateway Shutter";
 	pixel_x = 26;
-	pixel_y = -32;
-	req_access = list(62)
+	pixel_y = -32
 	},
 /turf/simulated/floor/tiled/dark,
 /area/gateway/prep_room)

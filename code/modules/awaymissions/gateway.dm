@@ -148,8 +148,10 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 	//VOREStation Addition Start: Gateway interrogation
 	var/turf/where
 	var/obj/effect/landmark/dest
+	var/mob/living/L
+
 	if(isliving(M))
-		var/mob/living/L = M
+		L = M
 		if(!L.checkClickCooldown())	//Bump happens a lot, let's have this happen less often since we're going to do some interesting things.
 			return
 		L.setClickCooldown(50)
@@ -158,17 +160,26 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 		where = get_step(awaygate.loc, SOUTH)
 	else
 		if(L.client && !L.stat)
-			if(tgui_alert(M, "The gateway is not calibrated, this means it may be difficult to return if you pass through. You will need to find the gateway on the other side, and use a multitool on it to calibrate it and return. Will you enter?", "GATEWAY WARNING", list("No Thanks", "Let's go!")) != "Let's go!")
+			var/tool = "You will need a multitool to calibrate the gateway in order to return."
+			if(istype(awaygate, /obj/machinery/gateway/centeraway/mcguffin))
+				tool = "You will need to locate the key to unlock the gateway in order to return."
+			if(tgui_alert(M, "The gateway is issuing a calibration alert. You may appear at an unexpected location, away from the gateway. [tool] Will you enter?", "Calibration Alert", list("No Thanks", "Let's go!")) != "Let's go!")
 				return
 		dest = pick(GLOB.awaydestinations)
 		if(dest)
 			where = get_turf(dest)
+
 	if(!where)
 		return
-//	if(airnotsafe(where))
-//		if(tgui_alert(M, "The air on the other side of the gateway appears to be unsafe. Will you enter?", "GATEWAY WARNING", list("No Thanks", "Let's go!")) != "Let's go!")
-//			return
 
+	if(L && L.client && !L.stat)
+		var/turf/home = get_turf(src)
+		if(!home.air.compare(where.air)) //If the air is different enough that it would mix, that's probably not good for you, and that's good enough for me to warn you about it.
+			if(tgui_alert(M, "The gateway is issuing an atmosphere discrepancy alert. The air on the far side is different from the air on this side. Special equipment may be required. Will you enter?", "Atmosphere Alert", list("No Thanks", "Let's go!")) != "Let's go!")
+				return
+
+	if(!Adjacent(L))	//Since we may be offering them some dialogue before the action we need to worry about this now.
+		return
 	//VOREStation Addition End: Gateway interrogation
 	use_power(5000)
 	M << 'sound/effects/phasein.ogg'
@@ -180,11 +191,10 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 	//VOREStation Edit Start: Minor refactor, because some checks happen earlier we don't need so many tabs
 	//VOREStation Addition Start: Prevent abuse
 	if(istype(M, /obj/item/uav))
-		var/obj/item/uav/L = M
-		L.power_down()
-	if(!isliving(M))
+		var/obj/item/uav/U = M
+		U.power_down()
+	if(!L)
 		return
-	var/mob/living/L = M
 	if(LAZYLEN(L.buckled_mobs))
 		var/datum/riding/R = L.riding_datum
 		for(var/rider in L.buckled_mobs)
