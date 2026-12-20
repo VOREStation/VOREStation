@@ -126,3 +126,9 @@
       damage, or gib them. You monster.
   - rscadd: Make it possible to load disabled mechs onto cargo trolleys
   - code_imp: Moved some mecha defines around
+2026-12-20:
+  Cerami:
+  - rscadd: AR Icon for telecomms specialist
+  Guti:
+  - bugfix: Fixes blood being donated through the medical stand not counting towards
+      the round goal
