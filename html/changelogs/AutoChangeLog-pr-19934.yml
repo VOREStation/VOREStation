@@ -1,0 +1,6 @@
+author: "lbnesquik"
+delete-after: True
+changes:
+  - qol: "Doubled the amount of oitment and bruise packs (2->4)"
+  - qol: "Added dylovene autoinjectors. Weak ones."
+  - qol: "Renamed the empty injector as it isn't actually empty"
