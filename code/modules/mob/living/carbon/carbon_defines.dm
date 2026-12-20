@@ -44,3 +44,6 @@
 	var/obj/item/r_ear = null
 	///Only used by humans.
 	var/list/worn_clothing = list()	//Contains all CLOTHING items worn
+
+	var/pullup_active = TRUE //Will pull up people who are resting
+	var/stubborn_rest_active = FALSE //Will resist attempts to pull them up while they are laying down
