@@ -494,7 +494,7 @@
 
 /obj/machinery/shower/examine(mob/user)
 	. = ..()
-	. += span_notice("You can <b>alt-click</b> to change the temperature.")
+	. += span_notice("You can " + span_bold("alt-click") + " to change the temperature.")
 
 /obj/machinery/shower/update_icon()
 	cut_overlays()
