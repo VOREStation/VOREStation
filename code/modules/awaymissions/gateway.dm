@@ -172,8 +172,8 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 		return
 
 	if(L && L.client && !L.stat)
-		var/turf/home = get_turf(src)
-		if(!home.air.compare(where.air)) //If the air is different enough that it would mix, that's probably not good for you, and that's good enough for me to warn you about it.
+		var/datum/gas_mixture/mysterious_wind = where.return_air()
+		if(!mysterious_wind || !mysterious_wind.compare(return_air())) //If the air is different enough that it would mix, that's probably not good for you, and that's good enough for me to warn you about it.
 			if(tgui_alert(M, "The gateway is issuing an atmosphere discrepancy alert. The air on the far side is different from the air on this side. Special equipment may be required. Will you enter?", "Atmosphere Alert", list("No Thanks", "Let's go!")) != "Let's go!")
 				return
 
