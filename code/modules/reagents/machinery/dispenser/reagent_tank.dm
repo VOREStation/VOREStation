@@ -125,7 +125,7 @@
 
 /obj/structure/reagent_dispensers/fueltank/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_FUEL,1000)
+	reagents.add_reagent(REAGENT_ID_FUEL, 1000)
 	AddElement(/datum/element/climbable)
 
 /obj/structure/reagent_dispensers/fueltank/high
@@ -135,7 +135,7 @@
 
 /obj/structure/reagent_dispensers/fueltank/high/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_FUEL,4000)
+	reagents.add_reagent(REAGENT_ID_FUEL, 4000)
 
 //Foam
 /obj/structure/reagent_dispensers/foam
@@ -146,7 +146,7 @@
 
 /obj/structure/reagent_dispensers/foam/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_FIREFOAM,1000)
+	reagents.add_reagent(REAGENT_ID_FIREFOAM, 1000)
 	AddElement(/datum/element/climbable)
 
 //Helium3
@@ -158,7 +158,7 @@
 
 /obj/structure/reagent_dispensers/he3/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_HELIUM3,1000)
+	reagents.add_reagent(REAGENT_ID_HELIUM3, 1000)
 	AddElement(/datum/element/climbable)
 
 /*
@@ -299,7 +299,7 @@
 
 /obj/structure/reagent_dispensers/peppertank/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_CONDENSEDCAPSAICIN,1000)
+	reagents.add_reagent(REAGENT_ID_CONDENSEDCAPSAICIN, 1000)
 
 /obj/structure/reagent_dispensers/virusfood
 	name = "Virus Food Dispenser"
@@ -348,7 +348,7 @@
 /obj/structure/reagent_dispensers/water_cooler/Initialize(mapload)
 	. = ..()
 	if(bottle)
-		reagents.add_reagent(REAGENT_ID_WATER,2000)
+		reagents.add_reagent(REAGENT_ID_WATER, 2000)
 	update_icon()
 	AddElement(/datum/element/climbable)
 	AddElement(/datum/element/rotatable)
@@ -518,7 +518,7 @@
 
 /obj/structure/reagent_dispensers/cookingoil/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_COOKINGOIL,5000)
+	reagents.add_reagent(REAGENT_ID_COOKINGOIL, 5000)
 	AddElement(/datum/element/climbable)
 
 /obj/structure/reagent_dispensers/cookingoil/bullet_act(obj/item/projectile/Proj)
