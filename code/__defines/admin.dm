@@ -43,11 +43,12 @@
 #define R_HOST (1<<15) //higher than this will overflow
 #define R_MENTOR (1<<16)
 #define R_DBRANKS (1<<17)
+#define R_BUGHUNT (1<<18)
 
 #define R_DEFAULT R_NONE
 
 #define R_EVERYTHING (1<<18)-1 //the sum of all other rank permissions, used for +EVERYTHING
-#define R_HOLDER ((R_EVERYTHING) & (~(R_MENTOR | R_STEALTH)))
+#define R_HOLDER ((R_EVERYTHING) & (~(R_MENTOR | R_STEALTH | R_BUGHUNT)))
 
 #define SMITE_BREAKLEGS				"Break Legs"
 #define SMITE_BLUESPACEARTILLERY	"Bluespace Artillery"

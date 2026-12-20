@@ -180,6 +180,8 @@ GLOBAL_LIST_INIT(modulo_angle_to_dir, list(NORTH,NORTHEAST,EAST,SOUTHEAST,SOUTH,
 		. += "[seperator]SERVER"
 	if(rights & R_DEBUG)
 		. += "[seperator]DEBUG"
+	if(rights & R_BUGHUNT)
+		. += "[seperator]BUGHUNT"
 	if(rights & R_POSSESS)
 		. += "[seperator]POSSESS"
 	if(rights & R_PERMISSIONS)
