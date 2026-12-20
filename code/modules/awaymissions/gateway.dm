@@ -145,7 +145,6 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 	if(!active)		return
 	if(!awaygate)	return
 
-	//VOREStation Addition Start: Gateway interrogation
 	var/turf/where
 	var/obj/effect/landmark/dest
 	var/mob/living/L
@@ -180,16 +179,13 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 
 	if(!Adjacent(L))	//Since we may be offering them some dialogue before the action we need to worry about this now.
 		return
-	//VOREStation Addition End: Gateway interrogation
 	use_power(5000)
 	M << 'sound/effects/phasein.ogg'
 	playsound(src, 'sound/effects/phasein.ogg', 100, 1)
-	M.forceMove(where)	//VOREStation Edit
-	M.set_dir(SOUTH)	//VOREStation Edit
+	M.forceMove(where)
+	M.set_dir(SOUTH)
 	if(awaygate.calibrated)
 		return
-	//VOREStation Edit Start: Minor refactor, because some checks happen earlier we don't need so many tabs
-	//VOREStation Addition Start: Prevent abuse
 	if(istype(M, /obj/item/uav))
 		var/obj/item/uav/U = M
 		U.power_down()
@@ -199,14 +195,10 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 		var/datum/riding/R = L.riding_datum
 		for(var/rider in L.buckled_mobs)
 			R.force_dismount(rider)
-	//VOREStation Addition End: Prevent abuse
-	//VOREStation Addition Start: Mcguffin time!
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
 		if(H.client)
 			awaygate.entrydetect()
-	//VOREStation Addition End: Mcguffin time!
-	//VOREStation Addition Start: Abduction!
 	if(dest.abductor)
 		if(L.nutrition > 500)
 			L.nutrition = 500 //If the aim is to negate people overpreparing, then they shouldn't be able to stuff themselves full of food either.
@@ -251,9 +243,6 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 		L.Sleeping(10)
 		L << 'sound/effects/bamf.ogg'
 		to_chat(L,span_warning("You're starting to come to. You feel like you've been out for a few minutes, at least..."))
-		//VOREStation Addition End
-	//VOREStation Edit End: Minor refactor, because some checks happen earlier we don't need so many tabs
-
 
 /obj/machinery/gateway/centerstation/attackby(obj/item/W as obj, mob/user as mob)
 	if(istype(W,/obj/item/multitool))
