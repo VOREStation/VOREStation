@@ -1,0 +1,7 @@
+author: "ItsSelis, Kashargul"
+delete-after: True
+changes:
+  - rscadd: "Added GAME_VERB macros for regular client verbs"
+  - rscadd: "Added admin verb panel"
+  - rscadd: "Added handlers for verb stuff in tgui-panel"
+  - rscadd: "Added new housekeeping section \"Admins with empty permissions\" in the permissions panel"
