@@ -54,6 +54,9 @@
 	attached = null
 	. = ..()
 
+/obj/machinery/smartfridge/chemistry/chemvator/stored_count()
+	return max(length(contents), length(attached?.contents)) - SELF_COMPONENTS
+
 /obj/machinery/smartfridge/chemistry/chemvator/accept_check(obj/item/O as obj)
 	if(istype(O,/obj/item/storage/pill_bottle) || istype(O,/obj/item/reagent_containers) || istype(O,/obj/item/reagent_containers/glass/))
 		return 1
@@ -75,6 +78,7 @@
 	item_records = attached.item_records
 
 
+
 /*
  * Hydroponics 'plantavator' (multi-z plant storage)
  */
@@ -90,6 +94,9 @@
 		attached.attached = null
 	attached = null
 	. = ..()
+
+/obj/machinery/smartfridge/produce/plantvator/stored_count()
+	return max(length(contents), length(attached?.contents)) - SELF_COMPONENTS
 
 /obj/machinery/smartfridge/produce/plantvator/down
 	name = "\improper Smart Plantavator - Lower"
