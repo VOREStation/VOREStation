@@ -12,7 +12,7 @@ SUBSYSTEM_DEF(weather)
 	name = "Weather"
 	priority = FIRE_PRIORITY_WEATHER
 	wait = 2 SECONDS
-	flags = SS_BACKGROUND
+	flags = SS_BACKGROUND | SS_NO_INIT
 	runlevels = RUNLEVEL_GAME | RUNLEVEL_POSTGAME
 	dependencies = list(
 		/datum/controller/subsystem/planets
