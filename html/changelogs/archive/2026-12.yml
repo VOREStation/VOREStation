@@ -94,3 +94,63 @@
   - rscadd: Added a backup RTEG for deadshifts power
   - qol: Made it so pacmans have balloon alerts
   - maptweak: Added the RTEG to the tether
+2026-12-15:
+  ItsSelis:
+  - bugfix: Fixes tgui-dev-server on linux
+  Kashargul:
+  - code_imp: some more lazy lists
+  - bugfix: portals no longer allow anchored objects through
+  - bugfix: areas being passed to admin jump macros
+2026-12-17:
+  ItsSelis:
+  - bugfix: more useful error messages on tgui window crashes
+2026-12-18:
+  Asher-42:
+  - rscadd: dullahan sprite names
+  - rscadd: adjusted offsets on some protean forms
+  - rscadd: added sit effect verb to cyborgs. smoke cloud on sit.
+  Kashargul:
+  - code_imp: update dependencies
+  - qol: allow unlimited tgui windows
+  ReoDaProtovali:
+  - rscadd: Add Awakened Plushies, who complain when admins have fun
+  SabreKnight:
+  - rscadd: 'Festive Teshari clothing sprites!
+
+      :cl:'
+  Will, Kash:
+  - refactor: Complete tgui rebuild of library computers
+  - code_imp: SSpersistence support for books if no DB is enabled
+  lbnesquik:
+  - balance: Added mecha trampling. Walk ON a person or animal with harm intent to
+      damage, or gib them. You monster.
+  - rscadd: Make it possible to load disabled mechs onto cargo trolleys
+  - code_imp: Moved some mecha defines around
+2026-12-20:
+  Cerami:
+  - rscadd: AR Icon for telecomms specialist
+  Guti:
+  - bugfix: Fixes blood being donated through the medical stand not counting towards
+      the round goal
+2026-12-21:
+  ItsSelis, Kashargul:
+  - rscadd: Added GAME_VERB macros for regular client verbs
+  - rscadd: Added admin verb panel
+  - rscadd: Added handlers for verb stuff in tgui-panel
+  - rscadd: Added new housekeeping section "Admins with empty permissions" in the
+      permissions panel
+  Kashargul:
+  - bugfix: missing ears 3 color
+  - bugfix: ammo UI duplicating on hand swap
+  - bugfix: some runtimes
+  Poojawa:
+  - admin: add BugHunter rank which is only given +DEBUG flag and nothing else, for
+      provisional non-staff to be able to assist in runtime resolutions.
+  Sharkmare:
+  - server: Improve Lighting underlay handling.
+  - rscadd: Add a lighting test map.
+  lbnesquik:
+  - balance: absorbed peeps don't get announced on the radio when departing
+  - qol: Doubled the amount of oitment and bruise packs (2->4)
+  - qol: Added dylovene autoinjectors. Weak ones.
+  - qol: Renamed the empty injector as it isn't actually empty

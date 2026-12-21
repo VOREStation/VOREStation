@@ -12,7 +12,7 @@
 /obj/item/communicator/Destroy()
 	if(cam_screen)
 		QDEL_NULL(cam_screen)
-	QDEL_LIST_NULL(cam_plane_masters)
+	QDEL_LIST(cam_plane_masters)
 	if(cam_background)
 		QDEL_NULL(cam_background)
 	local_skybox = null
@@ -112,6 +112,13 @@
 // Description: This tells TGUI to only allow us to be interacted with while in a mob inventory.
 /obj/item/communicator/tgui_state(mob/user)
 	return GLOB.tgui_inventory_state
+
+/obj/item/communicator/tgui_close(mob/user)
+	user.client?.register_map_obj(cam_screen)
+	for(var/plane in cam_plane_masters)
+		user.client?.register_map_obj(plane)
+	user.client?.register_map_obj(cam_background)
+	. = ..()
 
 // Proc: tgui_interact()
 // Parameters: User, UI, Parent UI

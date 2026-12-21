@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
 	"assist": {
 		"actions": {
 			"source": {
@@ -78,9 +78,7 @@
 	},
 	"overrides": [
 		{
-			"includes": [
-				"**/build_flags.jsonc"
-			],
+			"includes": ["**/build_flags.jsonc"],
 			"json": {
 				"parser": {
 					"allowTrailingCommas": true

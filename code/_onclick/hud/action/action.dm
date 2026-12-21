@@ -69,7 +69,7 @@
 	if(owner)
 		Remove(owner)
 	target = null
-	QDEL_LIST_ASSOC_VAL_NULL(viewers)
+	QDEL_LIST_ASSOC_VAL(viewers)
 	return ..()
 
 

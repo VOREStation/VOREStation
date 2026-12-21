@@ -427,7 +427,7 @@
 				gloves = H.gloves //Fallback
 			H.unEquip(H.gloves, TRUE, src)
 			if(!(flags & THICKMATERIAL))
-				if(istype(G, /obj/item/clothing/gloves) || istype(G, /obj/item/clothing/accessory)) //Because sometimes you can wear non-glove items on your hands.
+				if(ring && (istype(G, /obj/item/clothing/gloves) || istype(G, /obj/item/clothing/accessory))) //Because sometimes you can wear non-glove items on your hands.
 					punch_force += ring.punch_force
 		return
 

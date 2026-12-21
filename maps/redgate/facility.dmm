@@ -9574,7 +9574,7 @@
 /area/redgate/facility/office11)
 "nAy" = (
 /obj/structure/table/standard,
-/obj/machinery/librarypubliccomp,
+/obj/machinery/librarycomp,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},

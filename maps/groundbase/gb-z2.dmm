@@ -5004,7 +5004,7 @@
 /area/groundbase/science/server)
 "nn" = (
 /obj/structure/table/woodentable,
-/obj/machinery/librarycomp,
+/obj/machinery/librarycomp/checkin_out,
 /turf/simulated/floor/carpet,
 /area/groundbase/civilian/library)
 "no" = (
@@ -6822,7 +6822,7 @@
 /area/groundbase/command/bridge)
 "sy" = (
 /obj/structure/table/woodentable,
-/obj/machinery/librarypubliccomp,
+/obj/machinery/librarycomp,
 /obj/machinery/light{
 	dir = 1
 	},

@@ -1,0 +1,6 @@
+author: "Will"
+delete-after: True
+changes:
+  - rscadd: "Plantavator for multi-z hydroponics storage"
+  - bugfix: "Smartfridge harddels"
+  - bugfix: "Chemavator and plantavator show contents overlays on both upper and lower level"

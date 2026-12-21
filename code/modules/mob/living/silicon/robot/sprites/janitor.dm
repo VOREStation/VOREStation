@@ -254,7 +254,7 @@
 /datum/robot_sprite/dogborg/tall/janitor/dullahanv3
 	name = "Dullahan v3"
 	sprite_icon = 'icons/mob/robot/dullahan/v3/janitor.dmi'
-	sprite_icon_state = "dullahanjanitor"
+	sprite_icon_state = "dullahan"
 	has_eye_light_sprites = TRUE
 	has_rest_sprites = TRUE
 	has_vore_belly_sprites = TRUE
