@@ -587,6 +587,8 @@ GLOBAL_LIST_INIT(global_huds, list(
 /datum/hud/proc/add_ammo_hud(mob/living/user, obj/item/gun/G)
 	if(length(ammo_hud_list) >= MAX_AMMO_HUD_POSSIBLE)
 		return
+	if(ammo_hud_list[G])
+		return
 	var/atom/movable/screen/ammo/ammo_hud = new
 	ammo_hud_list[G] = ammo_hud
 	ammo_hud.screen_loc = ammo_hud.ammo_screen_loc_list[length(ammo_hud_list)]
