@@ -32,6 +32,7 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 
 	//warping vars
 	var/list/linked = list()
+	var/list/pending_confirmations = list()	//A list of mobs that have an alert open. We use this inside of bump to prevent doing all the work to present the warnings more than once.
 	var/ready = 0				//have we got all the parts for a gateway?
 	var/wait = 0				//this just grabs world.time at world start
 	var/obj/machinery/gateway/centeraway/awaygate = null
@@ -144,26 +145,25 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 	if(!ready)		return
 	if(!active)		return
 	if(!awaygate)	return
+	if(M in pending_confirmations)	//Don't ask 9000 times pls
+		return
 
 	var/turf/where
 	var/obj/effect/landmark/dest
 	var/mob/living/L
+	var/warn_cal = FALSE
+	var/warn_air = FALSE
+	var/tool = "You will need a multitool to calibrate the gateway in order to return."
 
 	if(isliving(M))
 		L = M
-		if(!L.checkClickCooldown())	//Bump happens a lot, let's have this happen less often since we're going to do some interesting things.
-			return
-		L.setClickCooldown(50)
 
 	if(awaygate.calibrated)
 		where = get_step(awaygate.loc, SOUTH)
 	else
-		if(L && L.client && !L.stat)
-			var/tool = "You will need a multitool to calibrate the gateway in order to return."
-			if(istype(awaygate, /obj/machinery/gateway/centeraway/mcguffin))
-				tool = "You will need to locate the key to unlock the gateway in order to return."
-			if(tgui_alert(M, "The gateway is issuing a calibration alert. You may appear at an unexpected location, away from the gateway. [tool] Will you enter?", "Calibration Alert", list("No Thanks", "Let's go!")) != "Let's go!")
-				return
+		warn_cal = TRUE
+		if(istype(awaygate, /obj/machinery/gateway/centeraway/mcguffin))
+			tool = "You will need to locate the key to unlock the gateway in order to return."
 		dest = pick(GLOB.awaydestinations)
 		if(dest)
 			where = get_turf(dest)
@@ -171,11 +171,34 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 	if(!where)
 		return
 
-	if(L && L.client && !L.stat)
-		var/datum/gas_mixture/mysterious_wind = where.return_air()
-		if(!mysterious_wind || !mysterious_wind.compare(return_air())) //If the air is different enough that it would mix, that's probably not good for you, and that's good enough for me to warn you about it.
-			if(tgui_alert(M, "The gateway is issuing an atmosphere discrepancy alert. The air on the far side is different from the air on this side. Special equipment may be required. Will you enter?", "Atmosphere Alert", list("No Thanks", "Let's go!")) != "Let's go!")
-				return
+	if(L)
+		if(L.client && !L.stat)
+			var/datum/gas_mixture/mysterious_wind = where.return_air()
+			if(!mysterious_wind || !mysterious_wind.compare(return_air())) //If the air is different enough that it would mix, that's probably not good for you, and that's good enough for me to warn you about it.
+				warn_air = TRUE
+			var/preamble = "The gateway is issuing "
+			var/warn_msg = ""
+			if(warn_cal)
+				preamble += "a CALIBRATION ALERT"
+				warn_msg += "You may appear at an unexpected location, away from the gateway. [tool]"
+			if(warn_air)
+				if(preamble == "The gateway is issuing ")
+					preamble += "an ATMOSPHERE ALERT"
+				else
+					preamble += " and an ATMOSPHERE ALERT"
+				if(warn_msg != "")
+					warn_msg += " "
+				warn_msg += "The air on the far side is different from the air on this side. Special equipment may be required."
+			if(warn_msg != "")
+				if(!gateway_alert(L, "[preamble]. [warn_msg]"))
+					return
+
+	if(L.buckled)
+		L.buckled.unbuckle_mob(L)
+	if(LAZYLEN(L.buckled_mobs))
+		var/datum/riding/R = L.riding_datum
+		for(var/rider in L.buckled_mobs)
+			R.force_dismount(rider)
 
 	if(!Adjacent(M))	//Since we may be offering them some dialogue before the action we need to worry about this now.
 		return
@@ -192,12 +215,6 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 		U.power_down()
 	if(!L)
 		return
-	if(L.buckled)
-		L.buckled.unbuckle_mob(L)
-	if(LAZYLEN(L.buckled_mobs))
-		var/datum/riding/R = L.riding_datum
-		for(var/rider in L.buckled_mobs)
-			R.force_dismount(rider)
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
 		if(H.client)
@@ -246,6 +263,11 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 		L.Sleeping(10)
 		L << 'sound/effects/bamf.ogg'
 		to_chat(L,span_warning("You're starting to come to. You feel like you've been out for a few minutes, at least..."))
+
+/obj/machinery/gateway/centerstation/proc/gateway_alert(mob/living/user, message)
+	pending_confirmations += user
+	. = tgui_alert(user, "[message] Will you enter?", "Gateway Alert", list("No Thanks", "Let's go!")) == "Let's go!"
+	pending_confirmations -= user
 
 /obj/machinery/gateway/centerstation/attackby(obj/item/W as obj, mob/user as mob)
 	if(istype(W,/obj/item/multitool))
