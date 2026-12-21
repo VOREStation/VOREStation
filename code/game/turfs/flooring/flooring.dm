@@ -202,10 +202,10 @@ GLOBAL_LIST_INIT(flooring_types, populate_flooring_types())
 	icon_base = "snow"
 
 /datum/decl/flooring/snow/fake
-		desc = "A coating of fake snow, looks surprisingly realistic, though not as cold as the real thing."
-		icon = 'icons/turf/flooring/fakesnow.dmi'
-		icon_base = "snow"
-		flags = TURF_HAS_EDGES | TURF_HAS_CORNERS | TURF_REMOVE_SHOVEL
+	desc = "A coating of fake snow, looks surprisingly realistic, though not as cold as the real thing."
+	icon = 'icons/turf/flooring/fakesnow.dmi'
+	icon_base = "snow"
+	flags = TURF_HAS_EDGES | TURF_HAS_CORNERS | TURF_REMOVE_SHOVEL
 
 /datum/decl/flooring/snow/snow2
 	name = "snow"
@@ -216,11 +216,13 @@ GLOBAL_LIST_INIT(flooring_types, populate_flooring_types())
 
 /datum/decl/flooring/snow/gravsnow
 	name = "snow"
+	icon = 'icons/turf/snow.dmi'
 	icon_base = "gravsnow"
 
 /datum/decl/flooring/snow/plating
 	name = "snowy plating"
 	desc = "Steel plating coated with a light layer of snow."
+	icon = 'icons/turf/snow.dmi'
 	icon_base = "snowyplating"
 	flags = NONE
 
