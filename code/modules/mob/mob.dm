@@ -516,9 +516,7 @@
 		M.mind.reset()
 	return
 
-/client/verb/changes()
-	set name = "Changelog"
-	set category = "OOC.Resources"
+GAME_VERB(/client, changelog, "Changelog", "OOC.Resources")
 
 	if(!GLOB.changelog_tgui)
 		GLOB.changelog_tgui = new /datum/changelog()

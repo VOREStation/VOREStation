@@ -279,7 +279,8 @@
 		disposal_holder.destinationTag = sortTag
 
 // Mail spawn for events
-ADMIN_VERB(spawn_mail, R_SPAWN, "Spawn Mail", "Spawn mail for a specific player, with a specific item.", ADMIN_CATEGORY_FUN_EVENT_KIT, object as text)
+ADMIN_VERB(spawn_mail, R_SPAWN, "Spawn Mail", "Spawn mail for a specific player, with a specific item.", ADMIN_CATEGORY_FUN_EVENT_KIT)
+	VERB_ARG(object, VERB_ARG_TYPE_TEXT, VERB_ARG_SOURCE_INPUT)
 	var/list/types = typesof(/atom)
 	var/list/matches = new()
 	var/list/recipients = list()
