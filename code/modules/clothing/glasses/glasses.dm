@@ -643,3 +643,41 @@ BLIND     // can't see anything
 			to_chat(usr, "You push \the [src] up from in front of your eyes.")
 		update_clothing_icon()
 		usr.update_mob_action_buttons()
+
+/obj/item/clothing/glasses/steampunk
+	name = "steampunk goggles"
+	desc = "A set of brass and glass lenses on a leather strap."
+	icon_state = "steampunk"
+	item_state_slots = list(slot_r_hand_str = "welding-g", slot_l_hand_str = "welding-g")
+	actions_types = list(/datum/action/item_action/adjust_steampunk_goggles)
+	item_flags = AIRTIGHT
+	var/up = 0
+	body_parts_covered = EYES
+	specialty_goggles = TRUE
+
+/obj/item/clothing/glasses/steampunk/attack_self(mob/user)
+	. = ..(user)
+	if(.)
+		return TRUE
+	toggle()
+
+/obj/item/clothing/glasses/steampunk/verb/toggle()
+	set category = "Object"
+	set name = "Adjust steampunk goggles"
+	set src in usr
+
+	if(usr.canmove && !usr.stat && !usr.restrained())
+		if(src.up)
+			src.up = !src.up
+			flags_inv |= HIDEEYES
+			body_parts_covered |= EYES
+			icon_state = initial(icon_state)
+			to_chat(usr, "You flip \the [src] down to protect your eyes.")
+		else
+			src.up = !src.up
+			flags_inv &= ~HIDEEYES
+			body_parts_covered &= ~EYES
+			icon_state = "[initial(icon_state)]up"
+			to_chat(usr, "You push \the [src] up from in front of your eyes.")
+		update_clothing_icon()
+		usr.update_mob_action_buttons()

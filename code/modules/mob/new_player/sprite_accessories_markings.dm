@@ -3145,3 +3145,15 @@ includes scars and tattoos
 	body_parts = list(BP_L_FOOT, BP_R_FOOT, BP_L_LEG,BP_R_LEG, BP_L_HAND, BP_R_HAND, BP_HEAD)
 	species_allowed = list(SPECIES_TESHARI)
 	color_blend_mode = ICON_MULTIPLY
+
+/datum/sprite_accessory/marking/back_spots_small
+	name = "Back Spots, Small"
+	icon_state = "back_spots_small"
+	body_parts = list(BP_TORSO)
+	color_blend_mode = ICON_MULTIPLY
+
+/datum/sprite_accessory/marking/back_spots_large
+	name = "Back Spots, Large"
+	icon_state = "back_spots_large"
+	body_parts = list(BP_TORSO)
+	color_blend_mode = ICON_MULTIPLY

@@ -311,3 +311,8 @@
 	path = /obj/item/clothing/glasses/omnihud/mantle/cmd
 	cost = 2
 	allowed_roles = list(JOB_SITE_MANAGER,JOB_HEAD_OF_PERSONNEL)
+
+/datum/gear/eyes/steampunk
+	display_name = "Steampunk Goggles"
+	description = "A set of brass and glass lenses on a leather strap."
+	path = /obj/item/clothing/glasses/steampunk
