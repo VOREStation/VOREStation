@@ -1,0 +1,4 @@
+author: "ItsSelis"
+delete-after: True
+changes:
+  - maptweak: "Replaces hardcoded req_access and req_one_access with access mapping_helpers"
