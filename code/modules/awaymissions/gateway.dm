@@ -223,7 +223,7 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 		if(L.nutrition > 500)
 			L.nutrition = 500 //If the aim is to negate people overpreparing, then they shouldn't be able to stuff themselves full of food either.
 		//Situations to get the mob out of
-		if(istype(L.loc,/obj/mecha))
+		if(ismecha(L.loc))
 			var/obj/mecha/ME = L.loc
 			ME.go_out()
 		else if(istype(L.loc,/obj/machinery/sleeper))
