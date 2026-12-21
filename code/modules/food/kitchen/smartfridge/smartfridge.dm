@@ -47,9 +47,7 @@
 
 /obj/machinery/smartfridge/Destroy()
 	qdel(wires)
-	for(var/A in item_records)	//Get rid of item records.
-		qdel(A)
-	item_records.Cut()
+	QDEL_LIST(item_records) //Get rid of item records.
 	wires = null
 	if(persistent)
 		SSpersistence.forget_value(src, persistent)
