@@ -129,7 +129,7 @@
 	if(holdingitems.len >= limit)
 		return FALSE
 	if(ismob(AM) && !emagged) // To my knowledge, EMAGGED obj_flag isnt yet implemented, lol
-		return
+		return FALSE
 	if(!GLOB.sheet_reagents[AM.type] && !GLOB.ore_reagents[AM.type] && (!AM.reagents || !AM.reagents.total_volume))
 		return FALSE
 	AM.forceMove(src)
