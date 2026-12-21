@@ -8,8 +8,12 @@ export const vorespawnAbsorbedColor = [undefined, 'green', 'orange'] as const;
 
 export const selectiveBellyOptions = ['Digest', 'Absorb'];
 
-export const resistAnimationOptions = ['None', 'Only Normal Prey', 'Only Absorb Prey','Both'];
-
+export const resistAnimationOptions = [
+  { value: '0', displayText: 'None' },
+  { value: '1', displayText: 'Only Normal Prey' },
+  { value: '2', displayText: 'Only Absorbed Prey' },
+  { value: '3', displayText: 'Both' },
+];
 
 export const digestModeToColor = {
   Default: undefined,

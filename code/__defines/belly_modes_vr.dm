@@ -106,4 +106,4 @@
 #define SQUIRM_NONE				0x0
 #define SQUIRM_NORMAL			0x1
 #define SQUIRM_ABSORB			0x2
-#define SQUIRM_BOTH				0x4
+#define SQUIRM_BOTH				(SQUIRM_NORMAL | SQUIRM_ABSORB)
