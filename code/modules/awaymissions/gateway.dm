@@ -171,27 +171,26 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 	if(!where)
 		return
 
-	if(L)
-		if(L.client && !L.stat)
-			var/datum/gas_mixture/mysterious_wind = where.return_air()
-			if(!mysterious_wind || !mysterious_wind.compare(return_air())) //If the air is different enough that it would mix, that's probably not good for you, and that's good enough for me to warn you about it.
-				warn_air = TRUE
-			var/preamble = "The gateway is issuing "
-			var/warn_msg = ""
-			if(warn_cal)
-				preamble += "a CALIBRATION ALERT"
-				warn_msg += "You may appear at an unexpected location, away from the gateway. [tool]"
-			if(warn_air)
-				if(preamble == "The gateway is issuing ")
-					preamble += "an ATMOSPHERE ALERT"
-				else
-					preamble += " and an ATMOSPHERE ALERT"
-				if(warn_msg != "")
-					warn_msg += " "
-				warn_msg += "The air on the far side is different from the air on this side. Special equipment may be required."
+	if(L && L.client && !L.stat)
+		var/datum/gas_mixture/mysterious_wind = where.return_air()
+		if(!mysterious_wind || !mysterious_wind.compare(return_air())) //If the air is different enough that it would mix, that's probably not good for you, and that's good enough for me to warn you about it.
+			warn_air = TRUE
+		var/preamble = "The gateway is issuing "
+		var/warn_msg = ""
+		if(warn_cal)
+			preamble += "a CALIBRATION ALERT"
+			warn_msg += "You may appear at an unexpected location, away from the gateway. [tool]"
+		if(warn_air)
+			if(preamble == "The gateway is issuing ")
+				preamble += "an ATMOSPHERE ALERT"
+			else
+				preamble += " and an ATMOSPHERE ALERT"
 			if(warn_msg != "")
-				if(!gateway_alert(L, "[preamble]. [warn_msg]"))
-					return
+				warn_msg += " "
+			warn_msg += "The air on the far side is different from the air on this side. Special equipment may be required."
+		if(warn_msg != "")
+			if(!gateway_alert(L, "[preamble]. [warn_msg]"))
+				return
 
 	if(!Adjacent(M))	//Since we may be offering them some dialogue before the action we need to worry about this now.
 		return
