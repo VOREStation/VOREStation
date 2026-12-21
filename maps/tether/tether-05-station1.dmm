@@ -15020,8 +15020,7 @@
 	id = "GateShut";
 	name = "Gateway Shutter";
 	pixel_x = 26;
-	pixel_y = -32;
-	req_access = list(62)
+	pixel_y = -32
 	},
 /turf/simulated/floor/tiled/dark,
 /area/gateway/prep_room)

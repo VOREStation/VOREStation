@@ -10667,25 +10667,16 @@
 /turf/simulated/floor,
 /area/maintenance/stellardelight/deck1/portcent)
 "vH" = (
-/obj/machinery/button/remote/blast_door{
-	id = "GatewayShutterE";
-	name = "EVA Shutter";
-	pixel_x = 5;
-	pixel_y = 24;
-	req_one_access = list(18,19,43,67)
-	},
-/obj/machinery/button/remote/blast_door{
-	id = "GatewayShutterW";
-	name = "EVA Shutter";
-	pixel_x = -5;
-	pixel_y = 24;
-	req_one_access = list(18,19,43,67)
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
+	},
+/obj/machinery/button/remote/blast_door{
+	id = "GatewayShutter";
+	name = "Gateway Shutter";
+	pixel_y = 24
 	},
 /turf/simulated/floor/tiled/eris/white/gray_platform,
 /area/gateway)
@@ -10701,9 +10692,7 @@
 /turf/simulated/floor/tiled/eris,
 /area/rnd/storage)
 "vJ" = (
-/obj/machinery/mineral/stacking_unit_console{
-	density = 0
-	},
+/obj/machinery/mineral/stacking_unit_console,
 /turf/simulated/wall/bay/brown,
 /area/stellardelight/deck1/oreprocessing)
 "vK" = (
@@ -11417,6 +11406,12 @@
 	},
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
+	},
+/obj/machinery/button/remote/blast_door{
+	id = "GatewayShutterE";
+	name = "EVA Shutter";
+	pixel_x = -13;
+	pixel_y = 24
 	},
 /turf/simulated/floor/tiled/eris/white/gray_platform,
 /area/gateway)
@@ -15974,7 +15969,6 @@
 /area/stellardelight/deck1/port)
 "Hn" = (
 /obj/machinery/mineral/processing_unit_console{
-	density = 0;
 	pixel_x = 32
 	},
 /turf/simulated/floor/tiled/eris/steel/cargo,
@@ -18071,12 +18065,6 @@
 /turf/simulated/floor/tiled/steel_ridged,
 /area/chapel/chapel_morgue)
 "LJ" = (
-/obj/machinery/button/remote/blast_door{
-	id = "GatewayShutter";
-	name = "Gateway Shutter";
-	pixel_y = 24;
-	req_access = list(62)
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
@@ -24712,8 +24700,7 @@
 	dir = 4;
 	id = "GatewayShutterE";
 	name = "EVA Shutter";
-	pixel_x = -23;
-	req_one_access = list(18,19,43,67)
+	pixel_x = -23
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/stellardelight/deck1/starboard)
