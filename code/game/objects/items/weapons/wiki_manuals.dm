@@ -47,7 +47,6 @@
 	icon_state ="bookEngineering"
 	item_state = "book3"
 	author = "Engineering Encyclopedia"		 // Who wrote the thing, can be changed by pen or PC. It is not automatically assigned
-	title = "Station Repairs and Construction"
 
 	page_link = "Guide_to_Construction"
 
@@ -56,16 +55,15 @@
 	icon_state ="bookHacking"
 	item_state = "book2"
 	author = "Engineering Encyclopedia"		 // Who wrote the thing, can be changed by pen or PC. It is not automatically assigned
-	title = "Hacking"
 
 	page_link = "Hacking"
 
 /obj/item/book/manual/wiki/robotics_manual
 	name = "Guide to Robotics"
+	desc = "Everything you need to know for proper maintenance of cyborgs, mechatronic machinery and more. Experience not included. "
 	icon_state ="evabook"
 	item_state = "book3"
 	author = "Simple Robotics"		 // Who wrote the thing, can be changed by pen or PC. It is not automatically assigned
-	title = "Guide to Robotics"
 
 	page_link = "Guide_to_Robotics"
 
@@ -75,7 +73,6 @@
 	icon_state = "bookSpaceLaw"
 	item_state = "book13"
 	author = "The Company"
-	title = "Corporate Regulations"
 
 	page_link = "Corporate_Regulations"
 
@@ -84,8 +81,6 @@
 	desc = "First, do no harm. A detailed medical practitioner's guide."
 	icon_state = "bookMedical"
 	item_state = "book12"
-	author = "Medical Department"
-	title = "Medical Diagnostics Manual"
 
 /obj/item/book/manual/wiki/medical_diagnostics_manual/display_content(mob/living/user)
 	var/wiki_url = CONFIG_GET(string/wikiurl)
@@ -140,7 +135,6 @@
 	icon_state ="bookEngineering2"
 	item_state = "book3"
 	author = "Engineering Encyclopedia"
-	title = "Engineering Textbook"
 
 	page_link = "Guide_to_Engineering"
 

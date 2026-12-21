@@ -6,6 +6,7 @@
 
 import { createRoot } from 'react-dom/client';
 import { createLogger } from 'tgui/logging';
+import { reportUncaughtError } from 'tgui/stack';
 import { Tooltip } from 'tgui-core/components';
 import { EventEmitter } from 'tgui-core/events';
 import { classes } from 'tgui-core/react';
@@ -521,7 +522,7 @@ class ChatRenderer {
 
   tryTTS(message: SerializedMessage, node: HTMLElement) {
     if (this.ttsCategories[message.type]) {
-      const utterance = new SpeechSynthesisUtterance(node.innerText);
+      const utterance = new SpeechSynthesisUtterance(node.textContent);
 
       const voice = window.speechSynthesis
         .getVoices()
@@ -626,12 +627,22 @@ class ChatRenderer {
             outputProps[canon_name] = working_value;
           }
           const oldHtml = { __html: childNode.innerHTML };
+          const Element = TGUI_CHAT_COMPONENTS[targetName];
+          if (!Element) {
+            logger.error(
+              `Error: unknown chat component "${targetName}" in message`,
+              message,
+            );
+            childNode.removeAttribute('data-component');
+            continue;
+          }
           while (childNode.firstChild) {
             childNode.removeChild(childNode.firstChild);
           }
-          const Element = TGUI_CHAT_COMPONENTS[targetName];
 
-          const reactRoot = createRoot(childNode);
+          const reactRoot = createRoot(childNode, {
+            onUncaughtError: reportUncaughtError,
+          });
 
           reactRoot.render(
             <Element {...outputProps}>

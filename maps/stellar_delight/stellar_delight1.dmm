@@ -3168,7 +3168,7 @@
 "fX" = (
 /obj/structure/table/woodentable,
 /obj/machinery/alarm/angled,
-/obj/machinery/librarypubliccomp,
+/obj/machinery/librarycomp,
 /turf/simulated/floor/wood,
 /area/library)
 "fY" = (
@@ -7936,7 +7936,7 @@
 "pL" = (
 /obj/machinery/door/window/brigdoor/southright{
 	req_access = list(77);
-	req_one_access = newlist()
+	req_one_access = list()
 	},
 /obj/structure/cable/green{
 	color = "#42038a";
@@ -13945,7 +13945,7 @@
 /area/prison/cell_block/C)
 "CO" = (
 /obj/structure/table/woodentable,
-/obj/machinery/librarycomp,
+/obj/machinery/librarycomp/checkin_out,
 /turf/simulated/floor/carpet,
 /area/library)
 "CP" = (

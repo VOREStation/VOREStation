@@ -1,6 +1,7 @@
 GLOBAL_VAR_INIT(global_vantag_hud, 0)
 
-ADMIN_VERB(drop_everything, R_ADMIN, "Drop Everything", ADMIN_VERB_NO_DESCRIPTION, ADMIN_CATEGORY_HIDDEN, mob/living/dropee in GLOB.mob_list)
+ADMIN_VERB(drop_everything, R_ADMIN, "Drop Everything", ADMIN_VERB_NO_DESCRIPTION, ADMIN_CATEGORY_HIDDEN)
+	VERB_ARG_TYPED(dropee, VERB_ARG_TYPE_MOB, VERB_ARG_SOURCE_WORLD, /mob/living)
 	var/confirm = tgui_alert(user, "Make [dropee] drop everything?", "Message", list("Yes", "No"))
 	if(confirm != "Yes")
 		return
@@ -17,7 +18,8 @@ ADMIN_VERB(drop_everything, R_ADMIN, "Drop Everything", ADMIN_VERB_NO_DESCRIPTIO
 	message_admins(msg)
 	feedback_add_details("admin_verb","DEVR") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
-ADMIN_VERB(cmd_admin_prison, R_ADMIN|R_MOD, "Prison", "Send target to prison.", ADMIN_CATEGORY_GAME, mob/target_mob in GLOB.mob_list)
+ADMIN_VERB(cmd_admin_prison, R_ADMIN|R_MOD, "Prison", "Send target to prison.", ADMIN_CATEGORY_GAME)
+	VERB_ARG_TYPED(target_mob, VERB_ARG_TYPE_MOB, VERB_ARG_SOURCE_WORLD, /mob)
 	if(!length(GLOB.prisonwarp))
 		return
 	if(ismob(target_mob))
@@ -74,25 +76,98 @@ ADMIN_VERB(cmd_check_new_players, R_HOLDER, "Check new Players", "Check the acco
 		return
 	to_chat(user, "No matches for that age range found.")
 
-ADMIN_VERB_ONLY_CONTEXT_MENU(cmd_admin_subtle_message, R_HOLDER, "Subtle Message", mob/targat_mob in get_mob_with_client_list())
-	var/msg = tgui_input_text(user, "Message:", text("Subtle PM to [targat_mob.key]"), encode = FALSE)
+ADMIN_VERB_ONLY_CONTEXT_MENU(cmd_admin_subtle_message, R_HOLDER, "Subtle Message", /mob)
+	VERB_ARG_TYPED(target_mob, VERB_ARG_TYPE_MOB, VERB_ARG_SOURCE_WORLD, /mob)
+	var/source = tgui_input_list(user, "Select the message source:", "Subtle Message for [target_mob.key]", list("Subtle Message", "CentCom", "Syndicate", "Talon HQ", "SolGov", "Custom"))
+	if(!source)
+		return
 
-	if (!msg)
+	if(source == "CentCom")
+		if(!isliving(target_mob))
+			to_chat(user, span_warning("CentCom messages can only be sent to living mobs."))
+			return
+		var/mob/living/L = target_mob
+		if(!L.CanObtainCentcommMessage())
+			to_chat(user, span_warning("The person you are trying to contact is not wearing a headset."))
+			return
+
+	if(source == "Syndicate")
+		if(!isliving(target_mob))
+			to_chat(user, span_warning("Syndicate messages can only be sent to living mobs."))
+			return
+		var/mob/living/L = target_mob
+		if(!L.CanObtainCentcommMessage())
+			to_chat(user, span_warning("The person you are trying to contact is not wearing a headset."))
+			return
+
+	if(source == "Talon HQ")
+		if(!isliving(target_mob))
+			to_chat(user, span_warning("Talon HQ messages can only be sent to living mobs."))
+			return
+		var/mob/living/L = target_mob
+		if(!L.CanObtainCentcommMessage())
+			to_chat(user, span_warning("The person you are trying to contact is not wearing a headset."))
+			return
+
+	if(source == "SolGov")
+		if(!isliving(target_mob))
+			to_chat(user, span_warning("SolGov messages can only be sent to living mobs."))
+			return
+		var/mob/living/L = target_mob
+		if(!L.CanObtainCentcommMessage())
+			to_chat(user, span_warning("The person you are trying to contact is not wearing a headset."))
+			return
+
+	var/custom_sender = ""
+	if(source == "Custom")
+		var/col_choice = tgui_input_list(user, "Choose a name color:", "Color", list("Green", "Blue", "Honk", "Grey"))
+		if(!col_choice)
+			return
+
+		custom_sender = tgui_input_text(user, "Enter the sender's name:", "Sender for [target_mob.key]")
+		if(!custom_sender)
+			return
+		custom_sender = span_bold(custom_sender)
+		switch(col_choice)
+			if("Green")
+				custom_sender = span_green(custom_sender)
+			if("Blue")
+				custom_sender = span_blue(custom_sender)
+			if("HONK")
+				custom_sender = span_pink(custom_sender)
+			if("Gray")
+				custom_sender = span_gray(custom_sender)
+
+	var/msg = tgui_input_text(user, "Message:", "Subtle PM to [target_mob.key]")
+
+	if(!msg)
 		return
 
 	if(!(msg[1] == "<" && msg[length(msg)] == ">")) //You can use HTML but only if the whole thing is HTML. Tries to prevent admin 'accidents'.
 		msg = sanitize(msg)
 
-	to_chat(targat_mob, span_bold("You hear a voice in your head...") + " " + span_italics("[msg]"))
+	switch(source)
+		if("Subtle Message")
+			to_chat(target_mob, span_infoplain(span_bold("You hear a voice in your head... " + span_italics(msg))))
+		if("CentCom")
+			to_chat(target_mob, span_infoplain("You hear a crackle in your headset, followed by a voice: \"" + span_bold(span_blue("Central Command")) + " is on touch. Stand by for important message: " + span_bold("\"[msg]\"") + " End of transmission.\""))
+		if("Syndicate")
+			to_chat(target_mob, span_infoplain("You hear a crackle in your headset, followed by a voice: \"Expect a message from " + span_bold(span_italics(span_red("Syndicate"))) + ". Listen carefully, Agent: " + span_bold("\"[msg]\"") + " End of transmission.\""))
+		if("Talon HQ")
+			to_chat(target_mob, span_infoplain("You hear a crackle in your headset, followed by a voice: \"" + span_bold(span_orange("Talon Headquarter")) + " is on touch. Stand by for important message: " + span_bold("\"[msg]\"") + " End of transmission.\""))
+		if("SolGov")
+			to_chat(target_mob, span_infoplain("You hear a crackle in your headset, followed by a voice: \"" + span_bold(span_yellow("Solar Government")) + " is on touch. Stand by for important message: " + span_bold("\"[msg]\"") + " End of transmission.\""))
+		if("Custom")
+			to_chat(target_mob, span_infoplain("You hear a crackle in your headset, followed by a voice: \"Expect a message from [custom_sender]. Message: " + span_bold("\"[msg]\"") + " End of transmission.\""))
 
-	log_admin("SubtlePM: [key_name(user)] -> [key_name(targat_mob)] : [msg]")
-	msg = span_admin_pm_notice(span_bold(" SubtleMessage: [key_name_admin(user)] -> [key_name_admin(targat_mob)] :") + " [msg]")
+	log_admin("SubtlePM([source]): [key_name(user)] -> [key_name(target_mob)] : [msg]")
+	msg = span_admin_pm_notice(span_bold(" SubtleMessage([source]): [key_name_admin(user)] -> [key_name_admin(target_mob)] :") + " [msg]")
 	message_admins(msg)
-	admin_ticket_log(targat_mob, msg)
+	admin_ticket_log(target_mob, msg)
 	feedback_add_details("admin_verb","SMS") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 ADMIN_VERB(cmd_admin_world_narrate, R_FUN|R_EVENT, "Global Narrate", "Globally narrate.", ADMIN_CATEGORY_FUN_NARRATE) // Allows administrators to fluff events a little easier -- TLE
-	var/msg = tgui_input_text(user, "Message:", text("Enter the text you wish to appear to everyone:"), encode = FALSE)
+	var/msg = tgui_input_text(user, "Message:", "Enter the text you wish to appear to everyone:", encode = FALSE)
 
 	if (!msg)
 		return
@@ -123,7 +198,8 @@ ADMIN_VERB(cmd_admin_local_narrate, R_FUN|R_EVENT, "Local Narrate", "Locally nar
 	feedback_add_details("admin_verb","LNR") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 
-ADMIN_VERB_AND_CONTEXT_MENU(cmd_admin_direct_narrate, R_FUN|R_EVENT, "Direct Narrate", "Directly narrate the target.", ADMIN_CATEGORY_FUN_NARRATE, mob/target_mob in GLOB.mob_list)
+ADMIN_VERB_AND_CONTEXT_MENU(cmd_admin_direct_narrate, R_FUN|R_EVENT, "Direct Narrate", "Directly narrate the target.", ADMIN_CATEGORY_FUN_NARRATE, /mob)
+	VERB_ARG_TYPED(target_mob, VERB_ARG_TYPE_MOB, VERB_ARG_SOURCE_WORLD, /mob)
 	if(!target_mob)
 		target_mob = tgui_input_list(user, "Direct narrate to who?", "Active Players", get_mob_with_client_list())
 
@@ -144,7 +220,8 @@ ADMIN_VERB_AND_CONTEXT_MENU(cmd_admin_direct_narrate, R_FUN|R_EVENT, "Direct Nar
 	admin_ticket_log(target_mob, msg)
 	feedback_add_details("admin_verb","DIRN") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
-ADMIN_VERB_AND_CONTEXT_MENU(cmd_admin_godmode, R_HOLDER, "Toggle Godmode", "Toggle godmode on the target.", ADMIN_CATEGORY_GAME, mob/target_mob in GLOB.mob_list)
+ADMIN_VERB_AND_CONTEXT_MENU(cmd_admin_godmode, R_HOLDER, "Toggle Godmode", "Toggle godmode on the target.", ADMIN_CATEGORY_GAME, /mob)
+	VERB_ARG_TYPED(target_mob, VERB_ARG_TYPE_MOB, VERB_ARG_SOURCE_WORLD, /mob)
 	if(target_mob.status_flags & GODMODE)
 		target_mob.RemoveElement(/datum/element/godmode)
 
@@ -607,7 +684,8 @@ ADMIN_VERB(cmd_admin_add_freeform_ai_law, R_FUN, "Add Custom AI law", "Adds a cu
 		GLOB.command_announcement.Announce("Ion storm detected near the [station_name()]. Please check all AI-controlled equipment for errors.", "Anomaly Alert", new_sound = ANNOUNCER_MSG_IONSTORM)
 	feedback_add_details("admin_verb","IONC") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
-ADMIN_VERB_AND_CONTEXT_MENU(cmd_admin_rejuvenate, R_ADMIN|R_FUN|R_MOD, "Rejuvenate", "Fully restores the target mob.", ADMIN_CATEGORY_GAME, mob/living/target_mob in GLOB.mob_list)
+ADMIN_VERB_AND_CONTEXT_MENU(cmd_admin_rejuvenate, R_ADMIN|R_FUN|R_MOD, "Rejuvenate", "Fully restores the target mob.", ADMIN_CATEGORY_GAME, /mob/living)
+	VERB_ARG_TYPED(target_mob, VERB_ARG_TYPE_MOB, VERB_ARG_SOURCE_WORLD, /mob/living)
 	if(!target_mob)
 		return
 	if(!istype(target_mob))
@@ -648,8 +726,9 @@ ADMIN_VERB(cmd_admin_create_centcom_report, R_ADMIN|R_SERVER|R_FUN, "Create Comm
 	message_admins("[key_name_admin(user)] has created a command report")
 	feedback_add_details("admin_verb","CCR") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
-ADMIN_VERB_AND_CONTEXT_MENU(cmd_admin_delete, R_FUN|R_ADMIN, "Delete", "Delete the selected atom.", ADMIN_CATEGORY_GAME, atom/atom_target as obj|mob|turf in _validate_atom(atom_target)) // I don't understand precisely how this fixes the string matching against a substring, but it does - Ater
-	user.admin_delete(atom_target)
+ADMIN_VERB_AND_CONTEXT_MENU(cmd_admin_delete, R_FUN|R_ADMIN, "Delete", "Delete the selected atom.", ADMIN_CATEGORY_GAME, /atom)
+	VERB_ARG_TYPED(target, VERB_ARG_TYPE_OBJ | VERB_ARG_TYPE_MOB | VERB_ARG_TYPE_TURF, VERB_ARG_SOURCE_WORLD, /atom)
+	user.admin_delete(target)
 
 ADMIN_VERB(cmd_admin_list_open_jobs, R_HOLDER, "List free slots", "Show available job slots.", ADMIN_CATEGORY_INVESTIGATE)
 	if(SSjob)
@@ -657,7 +736,8 @@ ADMIN_VERB(cmd_admin_list_open_jobs, R_HOLDER, "List free slots", "Show availabl
 			to_chat(user, "[job.title]: [job.total_positions]")
 	feedback_add_details("admin_verb","LFS") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
-ADMIN_VERB(cmd_admin_check_contents, R_HOLDER, "Check Contents", "Check the contents of the mob.", ADMIN_CATEGORY_INVESTIGATE, mob/living/living_target in GLOB.mob_list)
+ADMIN_VERB(cmd_admin_check_contents, R_HOLDER, "Check Contents", "Check the contents of the mob.", ADMIN_CATEGORY_INVESTIGATE)
+	VERB_ARG_TYPED(living_target, VERB_ARG_TYPE_MOB, VERB_ARG_SOURCE_WORLD, /mob/living)
 	var/list/content_list = living_target.get_contents()
 	for(var/target in content_list)
 		to_chat(user, "[target]")
@@ -760,7 +840,8 @@ ADMIN_VERB(toggle_random_events, R_SERVER, "Toggle random events on/off", "Toggl
 		message_admins("Admin [key_name_admin(user)] has disabled random events.")
 	feedback_add_details("admin_verb","TRE") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
-ADMIN_VERB(despawn_player, R_ADMIN|R_EVENT, "Cryo Player", "Removes a player from the round as if they'd cryo'd.", ADMIN_CATEGORY_GAME, mob/target_mob in GLOB.living_mob_list)
+ADMIN_VERB(despawn_player, R_ADMIN|R_EVENT, "Cryo Player", "Removes a player from the round as if they'd cryo'd.", ADMIN_CATEGORY_GAME)
+	VERB_ARG_TYPED(target_mob, VERB_ARG_TYPE_MOB, VERB_ARG_SOURCE_WORLD, /mob/living)
 	if(!target_mob)
 		return
 
@@ -814,7 +895,8 @@ ADMIN_VERB(despawn_player, R_ADMIN|R_EVENT, "Cryo Player", "Removes a player fro
 		target_mob.ghostize()
 		qdel(target_mob) //Bye
 
-ADMIN_VERB(cmd_admin_droppod_spawn, R_SPAWN, "Drop Pod Atom", "Spawn a new atom/movable in a drop pod where you are.", ADMIN_CATEGORY_FUN_DROP_POD, object as text)
+ADMIN_VERB(cmd_admin_droppod_spawn, R_SPAWN, "Drop Pod Atom", "Spawn a new atom/movable in a drop pod where you are.", ADMIN_CATEGORY_FUN_DROP_POD)
+	VERB_ARG(object, VERB_ARG_TYPE_TEXT, VERB_ARG_SOURCE_INPUT)
 	var/list/types = typesof(/atom/movable)
 	var/list/matches = new()
 
@@ -849,8 +931,8 @@ ADMIN_VERB(cmd_admin_droppod_spawn, R_SPAWN, "Drop Pod Atom", "Spawn a new atom/
 
 	feedback_add_details("admin_verb","DPA") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
-ADMIN_VERB(cmd_admin_droppod_deploy, R_SPAWN, "Drop Pod Deploy", "Drop an existing mob where you are in a drop pod.", ADMIN_CATEGORY_FUN_DROP_POD, object as text)
-	var/mob/living/living_target = tgui_input_list(user, "Select the mob to drop:", "Mob Picker", GLOB.living_mob_list)
+ADMIN_VERB(cmd_admin_droppod_deploy, R_SPAWN, "Drop Pod Deploy", "Drop an existing mob where you are in a drop pod.", ADMIN_CATEGORY_FUN_DROP_POD)
+	VERB_ARG_TYPED(living_target, VERB_ARG_TYPE_MOB, VERB_ARG_SOURCE_WORLD, /mob/living)
 	if(!living_target)
 		return
 

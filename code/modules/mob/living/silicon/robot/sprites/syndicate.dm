@@ -102,7 +102,7 @@
 
 /datum/robot_sprite/dogborg/tall/syndie/dullahanv3syndi
 	sprite_icon = 'icons/mob/robot/dullahan/v3/syndi.dmi'
-	sprite_icon_state = "dullahansyndi"
+	sprite_icon_state = "dullahan"
 	name = "Dullahan syndie v3"
 	has_eye_light_sprites = TRUE
 	has_custom_open_sprites = TRUE
@@ -113,6 +113,18 @@
 	rest_sprite_options = list("Default", "Sit")
 	hat_offset = DULLAHAN_HAT_OFFSET
 
+/datum/robot_sprite/dogborg/tall/syndie/wyvern
+	name = "Wyvern"
+	sprite_icon_state = "wyvern"
+	has_eye_light_sprites = TRUE
+	has_rest_eyes_sprites = TRUE
+	has_rest_lights_sprites = TRUE
+	has_rest_sprites = TRUE
+	sprite_icon = 'icons/mob/robot/wyvern/WyvernFrameSyndi.dmi'
+	rest_sprite_options = list("Default")
+	has_dead_sprite = FALSE
+	has_dead_sprite_overlay = FALSE
+	has_custom_open_sprites = TRUE
 
 // Protector
 
@@ -205,7 +217,7 @@
 
 /datum/robot_sprite/dogborg/tall/mechanist/dullahanv3mech
 	sprite_icon = 'icons/mob/robot/dullahan/v3/mechanist.dmi'
-	sprite_icon_state = "dullahanmechanist"
+	sprite_icon_state = "dullahan"
 	name = "Dullahan mechanist v3"
 	has_eye_light_sprites = TRUE
 	has_custom_open_sprites = TRUE
@@ -292,7 +304,7 @@
 /datum/robot_sprite/dogborg/tall/ninja/dullahan
 	name = "dullahan"
 	sprite_icon = 'icons/mob/robot/dullahan/v3/ninja.dmi'
-	sprite_icon_state = "dullahanninja"
+	sprite_icon_state = "dullahan"
 	has_eye_light_sprites = TRUE
 	has_vore_belly_sprites = TRUE
 	has_vore_belly_resting_sprites = TRUE

@@ -609,8 +609,11 @@
 
 	// Gather up our friends
 	if(mapload)
-		var/atom/movable/AM = locate() in loc
-		AM?.forceMove(src)
+		for(var/atom/movable/AM in loc)
+			if(AM == src)
+				continue
+			AM.forceMove(src)
+			break
 
 /obj/structure/prop/machine/nt_pod/Entered(atom/movable/mover)
 	abduct(mover)

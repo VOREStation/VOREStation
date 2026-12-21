@@ -76,9 +76,9 @@
 
 /obj/item/stack/proc/get_examine_string()
 	if(!uses_charge)
-		return "There [src.amount == 1 ? "is" : "are"] [src.amount] [src.singular_name]\s in the stack."
+		return span_notice("There [src.amount == 1 ? "is" : "are"] [src.amount] [src.singular_name]\s in the stack.")
 	else
-		return "There is enough charge for [get_amount()]."
+		return span_notice("There is enough charge for [get_amount()].")
 
 /obj/item/stack/examine(mob/user)
 	. = ..()
@@ -438,7 +438,7 @@
 	return
 
 /obj/item/stack/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/gripper))
+	if(isgripper(W))
 		var/obj/item/gripper/G = W
 		G.consolidate_stacks(src, user)
 		if(QDELETED(src))

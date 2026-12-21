@@ -50,7 +50,7 @@
 
 /turf/simulated/wall/solidrock/proc/get_cached_border(cache_id, direction, icon_file, icon_state, offset = 32)
 	if(!GLOB.mining_overlay_cache["[cache_id]_[direction]"])
-		var/image/new_cached_image = image(icon_state, dir = direction, layer = ABOVE_TURF_LAYER)
+		var/image/new_cached_image = image(icon_file, icon_state = icon_state, dir = direction, layer = ABOVE_TURF_LAYER)
 		switch(direction)
 			if(NORTH)
 				new_cached_image.pixel_y = offset

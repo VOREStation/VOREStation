@@ -66,7 +66,7 @@
 
 	if(cam_screen)
 		QDEL_NULL(cam_screen)
-	QDEL_LIST_NULL(cam_plane_masters)
+	QDEL_LIST(cam_plane_masters)
 	if(cam_background)
 		QDEL_NULL(cam_background)
 
@@ -105,6 +105,7 @@
 	return dat
 
 /obj/effect/overmap/Crossed(obj/effect/overmap/visitable/other)
+	. = ..()
 	if(istype(other))
 		for(var/obj/effect/overmap/visitable/O in loc)
 			SSskybox.rebuild_skyboxes(O.map_z)

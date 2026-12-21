@@ -1,6 +1,9 @@
+/// Shared template for lighting underlays
+GLOBAL_DATUM_INIT(lighting_underlay_template, /mutable_appearance, mutable_appearance(LIGHTING_ICON, "transparent", 0, PLANE_LIGHTING, 255, RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM))
+
 /datum/lighting_object
-	///the underlay we are currently applying to our turf to apply light
-	var/mutable_appearance/current_underlay
+	///the appearance currently applied to our turf as an underlay
+	var/current_underlay
 
 	///whether we are already in the SSlighting.objects_queue list
 	var/needs_update = FALSE
@@ -20,7 +23,11 @@
 		return
 	. = ..()
 
-	current_underlay = mutable_appearance(LIGHTING_ICON, "transparent", source.z, PLANE_LIGHTING, 255, RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM)
+	var/mutable_appearance/template = GLOB.lighting_underlay_template
+	template.layer = source.z
+	template.icon_state = "transparent"
+	template.color = null
+	current_underlay = template.appearance
 
 	affected_turf = source
 	if (affected_turf.lighting_object)
@@ -50,7 +57,8 @@
 
 /datum/lighting_object/proc/update()
 
-	if(sunlight_only) return
+	if(sunlight_only)
+		return
 	// To the future coder who sees this and thinks
 	// "Why didn't he just use a loop?"
 	// Well my man, it's because the loop performed like shit.
@@ -77,21 +85,22 @@
 	var/set_luminosity = max > 1e-6
 	#endif
 
-	var/mutable_appearance/current_underlay = src.current_underlay
 	affected_turf.underlays -= current_underlay
+	var/mutable_appearance/template = GLOB.lighting_underlay_template
+	template.layer = affected_turf.z
 	if(red_corner.cache_r & green_corner.cache_r & blue_corner.cache_r & alpha_corner.cache_r && \
 		(red_corner.cache_g + green_corner.cache_g + blue_corner.cache_g + alpha_corner.cache_g + \
 		red_corner.cache_b + green_corner.cache_b + blue_corner.cache_b + alpha_corner.cache_b == 8))
 		//anything that passes the first case is very likely to pass the second, and addition is a little faster in this case
-		current_underlay.icon_state = "transparent"
-		current_underlay.color = null
+		template.icon_state = "transparent"
+		template.color = null
 	else if(!set_luminosity)
-		current_underlay.icon_state = "dark"
-		current_underlay.color = null
+		template.icon_state = "dark"
+		template.color = null
 	else
-		current_underlay.icon_state = "gradient"
-		current_underlay.color = null
-		current_underlay.color = list(
+		template.icon_state = "gradient"
+		template.color = null
+		template.color = list(
 			red_corner.cache_r, red_corner.cache_g, red_corner.cache_b, 00,
 			green_corner.cache_r, green_corner.cache_g, green_corner.cache_b, 00,
 			blue_corner.cache_r, blue_corner.cache_g, blue_corner.cache_b, 00,
@@ -101,6 +110,7 @@
 
 	// Of note. Most of the cost in this proc is here, I think because color matrix'd underlays DO NOT cache well, which is what adding to underlays does
 	// We use underlays because objects on each tile would fuck with maptick. if that ever changes, use an object for this instead
+	current_underlay = template.appearance
 	affected_turf.underlays += current_underlay
 	affected_turf.set_luminosity(set_luminosity)
 

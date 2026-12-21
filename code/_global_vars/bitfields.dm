@@ -44,6 +44,7 @@ DEFINE_BITFIELD(admin_flags, list(
 	"STEALTH" = R_STEALTH,
 	"VAREDIT" = R_VAREDIT,
 	"MENTOR" = R_MENTOR,
+	"BUGHUNT" = R_BUGHUNT,
 ))
 
 DEFINE_BITFIELD(datum_flags, list(

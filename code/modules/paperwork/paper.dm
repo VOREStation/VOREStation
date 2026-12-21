@@ -196,7 +196,7 @@
 		icon_state = "scrap"
 		return
 	user.examinate(src)
-	if(rigged && (GLOB.Holiday == "April Fool's Day"))
+	if(rigged && check_holidays(HOLIDAY_APRILFOOLS))
 		if(spam_flag == 0)
 			spam_flag = 1
 			playsound(src, 'sound/items/bikehorn.ogg', 50, 1)
@@ -439,7 +439,7 @@
 			return
 
 		var/obj/item/i = usr.get_active_hand() // Check to see if he still got that darn pen, also check if he's using a crayon or pen.
-		if(istype(i, /obj/item/gripper))
+		if(isgripper(i))
 			var/obj/item/gripper/our_gripper = i
 			i = our_gripper.get_wrapped_item()
 
@@ -448,7 +448,7 @@
 			tgui_alert(usr, "You aren't holding a pen anymore! If you want to keep your work, grab one.", "No Pen!") // Should remain tgui_alert() (blocking)
 			i = usr.get_active_hand()
 
-		if(istype(i, /obj/item/gripper))
+		if(isgripper(i))
 			var/obj/item/gripper/our_gripper = i
 			i = our_gripper.get_wrapped_item()
 

@@ -25,6 +25,9 @@
 			/obj/item/reagent_containers/chem_disp_cartridge/calcium
 		)
 
+/obj/machinery/chemical_dispenser/unanchored
+	anchored = FALSE
+
 /obj/machinery/chemical_dispenser/ert
 	name = "medicine dispenser"
 	spawn_cartridges = list(
@@ -60,7 +63,7 @@
 
 /obj/machinery/chemical_dispenser/bar_soft
 	name = "soft drink dispenser"
-	desc = "A soda machine."
+	desc = "A decadent machine, offering all kinds of sodas, and a few others, on tap."
 	icon_state = "soda_dispenser"
 	ui_title = "Soda Dispenser"
 	accept_drinking = TRUE
@@ -89,6 +92,9 @@
 			/obj/item/reagent_containers/chem_disp_cartridge/grapesoda,
 			/obj/item/reagent_containers/chem_disp_cartridge/pineapple
 		)
+
+/obj/machinery/chemical_dispenser/bar_soft/unanchored
+	anchored = FALSE
 
 /obj/machinery/chemical_dispenser/bar_alc
 	name = "booze dispenser"
@@ -123,6 +129,9 @@
 			/obj/item/reagent_containers/chem_disp_cartridge/bitters
 		)
 
+/obj/machinery/chemical_dispenser/bar_alc/unanchored
+	anchored = FALSE
+
 /obj/machinery/chemical_dispenser/bar_coffee
 	name = "coffee dispenser"
 	desc = "Driving crack dealers out of employment since 2280."
@@ -156,6 +165,9 @@
 			/obj/item/reagent_containers/chem_disp_cartridge/decafchai
 		)
 
+/obj/machinery/chemical_dispenser/bar_coffee/unanchored
+	anchored = FALSE
+
 /obj/machinery/chemical_dispenser/bar_syrup
 	name = "syrup dispenser"
 	desc = "Allow your customers to test your patience to the extremes."
@@ -186,3 +198,6 @@
 			/obj/item/reagent_containers/chem_disp_cartridge/syrup_peppermint,
 			/obj/item/reagent_containers/chem_disp_cartridge/syrup_birthday
 		)
+
+/obj/machinery/chemical_dispenser/bar_syrup/unanchored
+	anchored = FALSE

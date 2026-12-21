@@ -35,10 +35,12 @@
 		active = FALSE
 		update_icon()
 		// soundloop.stop()
+		balloon_alert_visible("turned off")
 	else if(HasFuel())
 		active = TRUE
 		update_icon()
 		// soundloop.start()
+		balloon_alert_visible("turned on")
 
 /obj/machinery/power/port_gen/process()
 	if(active && HasFuel() && !IsBroken() && anchored && powernet)
@@ -58,7 +60,7 @@
 /obj/machinery/power/powered()
 	return TRUE //doesn't require an external power source
 
-/obj/machinery/power/port_gen/attack_hand(mob/user as mob)
+/obj/machinery/power/port_gen/attack_hand(mob/user)
 	if(..())
 		return
 	if(!anchored)
@@ -82,15 +84,22 @@
 	switch(severity)
 		if(EMP_HEAVY)
 			stat &= BROKEN
-			if(prob(75)) explode()
+			if(prob(75))
+				explode()
+				return
 		if(EMP_MEDIUM)
-			if(prob(50)) stat &= BROKEN
-			if(prob(10)) explode()
+			if(prob(50))
+				stat &= BROKEN
+			if(prob(10))
+				explode()
+				return
 		if(EMP_LIGHT)
-			if(prob(25)) stat &= BROKEN
+			if(prob(25))
+				stat &= BROKEN
 			base_duration = 3 MINUTES
 		if(EMP_HARMLESS)
-			if(prob(10)) stat &= BROKEN
+			if(prob(10))
+				stat &= BROKEN
 			base_duration = 3 MINUTES
 
 	stat |= EMPED
@@ -164,12 +173,13 @@
 
 /obj/machinery/power/port_gen/pacman/examine(mob/user)
 	. = ..()
-	. += "It appears to be producing [power_gen*power_output] W."
-	. += "There [sheets == 1 ? "is" : "are"] [sheets] sheet\s left in the hopper."
-	if(IsBroken())
-		. += span_warning("It seems to have broken down.")
-	if(overheating)
-		. += span_danger("It is overheating!")
+	if(Adjacent(user))
+		. += span_notice("It appears to be producing [power_gen*power_output] W.")
+		. += span_notice("There [sheets == 1 ? "is" : "are"] [sheets] sheet\s left in the hopper.")
+		if(IsBroken())
+			. += span_warning("It seems to have broken down.")
+		if(overheating)
+			. += span_danger("It is overheating!")
 
 /obj/machinery/power/port_gen/pacman/HasFuel()
 	var/needed_sheets = power_output / time_per_sheet

@@ -191,6 +191,7 @@
 /obj/machinery/cryopod
 	name = "cryogenic freezer"
 	desc = "A man-sized pod for entering suspended animation."
+	description_info = "Allows you to exit the round. Your character will be de-spawned, and all your items removed. It's announced on the radio, too."
 	icon = 'icons/obj/Cryogenic2.dmi'
 	icon_state = "cryopod_0"
 	density = TRUE
@@ -222,7 +223,8 @@
 
 /obj/machinery/cryopod/robot
 	name = "robotic storage unit"
-	desc = "A storage unit for robots."
+	desc = "A storage unit for robots. It's bigger than it looks."
+	description_info = "This is cryo for cyborgs and drones!"
 	icon = 'icons/obj/robot_storage.dmi'
 	icon_state = "pod_0"
 	base_icon_state = "pod_0"
@@ -539,6 +541,9 @@
 		if(istype(to_despawn, /mob/living/dominated_brain))
 			depart_announce = FALSE
 
+		if(to_despawn.absorbed)
+			depart_announce = FALSE
+
 		if(depart_announce)
 			announce.autosay("[to_despawn.real_name][departing_job ? ", [departing_job], " : " "][on_store_message]", "[on_store_name]", announce_channel, using_map.get_map_levels(z, TRUE, om_range = DEFAULT_OVERMAP_RANGE))
 			visible_message(span_notice("\The [initial(name)] [on_store_visible_message_1] [to_despawn.real_name] [on_store_visible_message_2]"), 3)
@@ -734,8 +739,7 @@
 
 		// Book keeping!
 		var/turf/location = get_turf(src)
-		log_admin("[key_name_admin(M)] has entered a stasis pod. (<A href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[location.x];Y=[location.y];Z=[location.z]'>JMP</a>)")
-		message_admins(span_notice("[key_name_admin(M)] has entered a stasis pod."))
+		log_and_message_admins("has entered a stasis pod at [ADMIN_VERBOSEJMP(location)]", M)
 
 		//Despawning occurs when process() is called with an occupant without a client.
 		add_fingerprint(M)

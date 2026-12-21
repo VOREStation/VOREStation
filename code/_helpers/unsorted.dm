@@ -1134,7 +1134,7 @@ GLOBAL_DATUM(dview_mob, /mob/dview)
 /proc/dview(range = world.view, center, invis_flags = 0)
 	if(!center)
 		return
-	if(!GLOB.dview_mob) //VOREStation Add: Debugging
+	if(!GLOB.dview_mob)
 		GLOB.dview_mob = new
 
 	GLOB.dview_mob.loc = center
@@ -1320,90 +1320,6 @@ GLOBAL_DATUM(dview_mob, /mob/dview)
 		if(337.5)
 			return "North-Northwest"
 
-/proc/pick_closest_path(value, list/matches = get_fancy_list_of_atom_types())
-	if (value == FALSE) //nothing should be calling us with a number, so this is safe
-		value = tgui_input_text(usr, "Enter type to find (blank for all, cancel to cancel)", "Search for type")
-		if (isnull(value))
-			return
-	value = trim(value)
-	if(!isnull(value) && value != "")
-		matches = filter_fancy_list(matches, value)
-
-	if(matches.len==0)
-		return
-
-	var/chosen
-	if(matches.len==1)
-		chosen = matches[1]
-	else
-		chosen = tgui_input_list(usr, "Select a type", "Pick Type", matches)
-		if(!chosen)
-			return
-	chosen = matches[chosen]
-	return chosen
-
-/proc/get_fancy_list_of_atom_types()
-	var/static/list/pre_generated_list
-	if (!pre_generated_list) //init
-		pre_generated_list = make_types_fancy(typesof(/atom))
-	return pre_generated_list
-
-/proc/get_fancy_list_of_datum_types()
-	var/static/list/pre_generated_list
-	if (!pre_generated_list) //init
-		pre_generated_list = make_types_fancy(sortList(typesof(/datum) - typesof(/atom)))
-	return pre_generated_list
-
-/proc/filter_fancy_list(list/L, filter as text)
-	var/list/matches = list()
-	for(var/key in L)
-		var/value = L[key]
-		if(findtext("[key]", filter) || findtext("[value]", filter))
-			matches[key] = value
-	return matches
-
-/proc/make_types_fancy(list/types)
-	if (ispath(types))
-		types = list(types)
-	. = list()
-	for(var/type in types)
-		var/typename = "[type]"
-		var/static/list/TYPES_SHORTCUTS = list(
-			/obj/effect/decal/cleanable = "CLEANABLE",
-			/obj/item/radio/headset = "HEADSET",
-			/obj/item/clothing/head/helmet/space = "SPESSHELMET",
-			/obj/item/book/manual = "MANUAL",
-			/obj/item/reagent_containers/food/drinks = "DRINK",
-			/obj/item/reagent_containers/food = "FOOD",
-			/obj/item/reagent_containers = "REAGENT_CONTAINERS",
-			/obj/machinery/atmospherics = "ATMOS_MECH",
-			/obj/machinery/portable_atmospherics = "PORT_ATMOS",
-			/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack = "MECHA_MISSILE_RACK",
-			/obj/item/mecha_parts/mecha_equipment = "MECHA_EQUIP",
-			/obj/item/organ = "ORGAN",
-			/obj/item = "ITEM",
-			/obj/machinery = "MACHINERY",
-			/obj/effect = "EFFECT",
-			/obj = "O",
-			/datum = "D",
-			/turf/simulated/wall = "S-WALL",
-			/turf/simulated/floor = "S-FLOOR",
-			/turf/simulated = "SIMULATED",
-			/turf/unsimulated/wall = "US-WALL",
-			/turf/unsimulated/floor = "US-FLOOR",
-			/turf/unsimulated = "UNSIMULATED",
-			/turf = "T",
-			/mob/living/carbon = "CARBON",
-			/mob/living/simple_mob = "SIMPLE",
-			/mob/living = "LIVING",
-			/mob = "M"
-		)
-		for (var/tn in TYPES_SHORTCUTS)
-			if (copytext(typename,1, length("[tn]/")+1)=="[tn]/" /*findtextEx(typename,"[tn]/",1,2)*/ )
-				typename = TYPES_SHORTCUTS[tn]+copytext(typename,length("[tn]/"))
-				break
-		.[typename] = type
-
 /proc/IsValidSrc(datum/D)
 	if(istype(D))
 		return !QDELETED(D)
@@ -1412,20 +1328,6 @@ GLOBAL_DATUM(dview_mob, /mob/dview)
 /// No op
 /proc/pass(...)
 	return
-
-// \ref behaviour got changed in 512 so this is necesary to replicate old behaviour.
-// If it ever becomes necesary to get a more performant REF(), this lies here in wait
-// #define REF(thing) (thing && istype(thing, /datum) && (thing:datum_flags & DF_USE_TAG) && thing:tag ? "[thing:tag]" : "\ref[thing]")
-/proc/REF(input)
-	if(istype(input, /datum))
-		var/datum/thing = input
-		if(thing.datum_flags & DF_USE_TAG)
-			if(!thing.tag)
-				thing.datum_flags &= ~DF_USE_TAG
-				stack_trace("A ref was requested of an object with DF_USE_TAG set but no tag: [thing]")
-			else
-				return "\[[url_encode(thing.tag)]\]"
-	return "\ref[input]"
 
 // Painlessly creates an <a href=...> element.
 // First argument is where to send the Topic call to when clicked. Should be a reference to an object. This is generally src, but not always.
@@ -1472,7 +1374,7 @@ GLOBAL_DATUM(dview_mob, /mob/dview)
 	. += new /atom/movable/screen/plane_master/main{plane = MOB_PLANE}
 	. += new /atom/movable/screen/plane_master/cloaked								//Cloaked atoms!
 
-	//VOREStation Add - Random other plane masters
+	// Random other plane masters
 	. += new /atom/movable/screen/plane_master{plane = PLANE_CH_STATUS_R}			//Right-side status icon
 	. += new /atom/movable/screen/plane_master{plane = PLANE_CH_HEALTH_VR}			//Health bar but transparent at 100
 	. += new /atom/movable/screen/plane_master{plane = PLANE_CH_BACKUP}				//Backup implant status
@@ -1480,7 +1382,8 @@ GLOBAL_DATUM(dview_mob, /mob/dview)
 	. += new /atom/movable/screen/plane_master{plane = PLANE_CH_STOMACH}				//Stomachs
 	. += new /atom/movable/screen/plane_master{plane = PLANE_AUGMENTED}				//Augmented reality
 	. += new /atom/movable/screen/plane_master{plane = PLANE_SOULCATCHER}			//Soulcatcher
-	//VOREStation Add End
+	. += new /atom/movable/screen/plane_master{plane = PLANE_INVIS_EVENT}			//Things only specific players can see at any time.
+
 /proc/CallAsync(datum/source, proctype, list/arguments)
 	set waitfor = FALSE
 	return call(source, proctype)(arglist(arguments))
@@ -1648,3 +1551,76 @@ GLOBAL_DATUM(dview_mob, /mob/dview)
 		c_dist++
 
 	return atom_list
+
+/// Orders cameras by their `c_tag` ascending
+/proc/cmp_camera_ctag_asc(obj/machinery/camera/a, obj/machinery/camera/b)
+	return sorttext(b.c_tag, a.c_tag)
+
+/*
+	get_holder_at_turf_level(): Similar to get_turf(), will return the "highest up" holder of this atom, excluding the turf.
+	Example: A fork inside a box inside a locker will return the locker. Essentially, get_just_before_turf().
+*/ //Credit to /vg/
+/proc/get_holder_at_turf_level(const/atom/movable/O)
+	if(!istype(O)) //atom/movable does not include areas
+		return
+	var/atom/A
+	for(A=O, A && !isturf(A.loc), A=A.loc);  // semicolon is for the empty statement
+	return A
+
+/proc/get_safe_ventcrawl_target(obj/machinery/atmospherics/unary/vent_pump/start_vent)
+	if(!start_vent.network || !start_vent.network.normal_members.len)
+		return
+	var/list/vent_list = list()
+	for(var/obj/machinery/atmospherics/unary/vent_pump/vent in start_vent.network.normal_members)
+		if(vent == start_vent)
+			continue
+		if(vent.welded)
+			continue
+		var/area/A = get_area(vent)
+		if(A.flag_check(AREA_FORBID_EVENTS))
+			continue
+		vent_list += vent
+	if(!vent_list.len)
+		return
+	return pick(vent_list)
+
+/proc/split_into_3(total)
+	if(!total || !isnum(total))
+		return
+
+	var/part1 = rand(0,total)
+	var/part2 = rand(0,total)
+	var/part3 = total-(part1+part2)
+
+	if(part3<0)
+		part1 = total-part1
+		part2 = total-part2
+		part3 = -part3
+
+	return list(part1, part2, part3)
+
+//Sender is optional
+/proc/admin_chat_message(message = "Debug Message", color = "#FFFFFF", sender)
+	if (!CONFIG_GET(string/chat_webhook_url) || !message)
+		return
+	spawn(0)
+		var/query_string = "type=adminalert"
+		query_string += "&key=[url_encode(CONFIG_GET(string/chat_webhook_key))]"
+		query_string += "&msg=[url_encode(message)]"
+		query_string += "&color=[url_encode(color)]"
+		if(sender)
+			query_string += "&from=[url_encode(sender)]"
+		world.Export("[CONFIG_GET(string/chat_webhook_url)]?[query_string]")
+
+/proc/admin_action_message(admin = "INVALID", user = "INVALID", action = "INVALID", reason = "INVALID", time = "INVALID")
+	if (!CONFIG_GET(string/chat_webhook_url) || !action)
+		return
+	spawn(0)
+		var/query_string = "type=adminaction"
+		query_string += "&key=[url_encode(CONFIG_GET(string/chat_webhook_key))]"
+		query_string += "&admin=[url_encode(admin)]"
+		query_string += "&user=[url_encode(user)]"
+		query_string += "&action=[url_encode(action)]"
+		query_string += "&reason=[url_encode(reason)]"
+		query_string += "&time=[url_encode(time)]"
+		world.Export("[CONFIG_GET(string/chat_webhook_url)]?[query_string]")

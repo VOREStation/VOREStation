@@ -29,7 +29,7 @@
 			on_summon(L)
 			to_chat(user, span_notice("You've successfully teleported \a [L] to you!"))
 			visible_message(span_warning("\A [L] appears from no-where!"))
-			log_and_message_admins("has summoned \a [L] at [T.x],[T.y],[T.z].")
+			log_and_message_admins("has summoned \a [L] at [AREACOORD(T)].")
 			user.adjust_instability(instability_cost)
 
 /obj/item/spell/summon/on_use_cast(mob/living/user)

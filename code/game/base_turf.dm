@@ -27,5 +27,4 @@
 	if(!new_base_path)
 		new_base_path = /turf/space
 	using_map.base_turf_by_z["[choice]"] = new_base_path
-	message_admins("[key_name_admin(usr)] has set the base turf for z-level [choice] to [get_base_turf(choice)].")
-	log_admin("[key_name(usr)] has set the base turf for z-level [choice] to [get_base_turf(choice)].")
+	log_and_message_admins("has set the base turf for z-level [choice] to [get_base_turf(choice)].", usr)

@@ -1,6 +1,6 @@
 import { useBackend } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
-
+import { Stack } from 'tgui-core/components';
 import { AtmoControlFuel } from './FuelControls';
 import { AtmoControlSensors } from './Sensors';
 import { AtmoControlTankCore } from './TankControls';
@@ -26,9 +26,21 @@ export const GeneralAtmoControl = (props) => {
   return (
     <Window width={600} height={600}>
       <Window.Content>
-        <AtmoControlSensors sensors={sensors} />
-        {(core || tanks) && <AtmoControlTankCore />}
-        {fuel && <AtmoControlFuel />}
+        <Stack fill vertical>
+          <Stack.Item grow>
+            <AtmoControlSensors sensors={sensors} />
+          </Stack.Item>
+          {(core || tanks) && (
+            <Stack.Item>
+              <AtmoControlTankCore />
+            </Stack.Item>
+          )}
+          {fuel && (
+            <Stack.Item>
+              <AtmoControlFuel />
+            </Stack.Item>
+          )}
+        </Stack>
       </Window.Content>
     </Window>
   );
