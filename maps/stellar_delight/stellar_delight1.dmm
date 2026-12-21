@@ -10638,7 +10638,7 @@
 	},
 /obj/machinery/button/remote/blast_door{
 	id = "GatewayShutter";
-	name = "EVA Shutter";
+	name = "Gateway Shutter";
 	pixel_y = 24
 	},
 /turf/simulated/floor/tiled/eris/white/gray_platform,
