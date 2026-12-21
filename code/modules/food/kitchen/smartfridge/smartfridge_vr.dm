@@ -52,10 +52,6 @@
 		return 1
 	return 0
 
-/obj/machinery/smartfridge/chemistry/chemvator/down/Destroy()
-	attached = null
-	return ..()
-
 /obj/machinery/smartfridge/chemistry/chemvator/down
 	name = "\improper Smart Chemavator - Lower"
 	circuit = /obj/item/circuitboard/smartfridge/chemvator/down
@@ -64,8 +60,46 @@
 	. = ..()
 	var/obj/machinery/smartfridge/chemistry/chemvator/above = locate(/obj/machinery/smartfridge/chemistry/chemvator,get_zstep(src,UP))
 	if(istype(above))
-		above.attached = src
-		attached = above
-		item_records = attached.item_records
-	else
-		to_chat(world,span_danger("[src] at [AREACOORD(loc)] cannot find the unit above it!"))
+		if(mapload)
+			to_chat(world,span_danger("[src] at [AREACOORD(loc)] cannot find the unit above it!"))
+		return
+	above.attached = src
+	attached = above
+	item_records = attached.item_records
+
+/obj/machinery/smartfridge/chemistry/chemvator/down/Destroy()
+	if(attached)
+		attached.attached = null
+	attached = null
+	. = ..()
+
+
+/*
+ * Hydroponics 'plantavator' (multi-z plant storage)
+ */
+/obj/machinery/smartfridge/produce/plantvator
+	name = "\improper Smart Plantavator - Upper"
+	desc = "A refrigerated storage unit for Food and plant storage. With a nice set of hydraulic racks to move items up and down."
+	var/obj/machinery/smartfridge/produce/plantvator/attached
+	circuit = /obj/item/circuitboard/smartfridge/plantavator
+
+/obj/machinery/smartfridge/produce/plantvator/down
+	name = "\improper Smart Plantavator - Lower"
+	circuit = /obj/item/circuitboard/smartfridge/plantavator/down
+
+/obj/machinery/smartfridge/produce/plantvator/down/Initialize(mapload)
+	. = ..()
+	var/obj/machinery/smartfridge/produce/plantvator/above = locate(/obj/machinery/smartfridge/produce/plantvator,get_zstep(src,UP))
+	if(!istype(above))
+		if(mapload)
+			to_chat(world, span_danger("[src] at [x],[y],[z] cannot find the unit above it!"))
+		return
+	above.attached = src
+	attached = above
+	item_records = attached.item_records
+
+/obj/machinery/smartfridge/produce/plantvator/down/Destroy()
+	if(attached)
+		attached.attached = null
+	attached = null
+	. = ..()
