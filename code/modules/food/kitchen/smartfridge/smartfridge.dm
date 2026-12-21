@@ -1,5 +1,3 @@
-#define SELF_COMPONENTS 4 //Parts inside
-
 /obj/machinery/smartfridge
 	name = "\improper SmartFridge"
 	desc = "For storing all sorts of things! This one doesn't accept any of them!"
@@ -47,8 +45,7 @@
 
 /obj/machinery/smartfridge/Destroy()
 	qdel(wires)
-	for(var/A in item_records)	//Get rid of item records.
-		qdel(A)
+	QDEL_LIST(item_records) //Get rid of item records.
 	wires = null
 	if(persistent)
 		SSpersistence.forget_value(src, persistent)
@@ -83,6 +80,9 @@
 			soundloop.start()
 			playing_sound = TRUE
 
+/obj/machinery/smartfridge/proc/stored_count()
+	return length(contents) - SMARTFRIDGE_BASE_COMPONENT_COUNT
+
 /obj/machinery/smartfridge/update_icon()
 	cut_overlays()
 	if(panel_open)
@@ -94,7 +94,7 @@
 
 	if(stat & (NOPOWER))
 		icon_state = "[icon_base]-off"
-		switch(contents.len - SELF_COMPONENTS)
+		switch(stored_count())
 			if(0)
 				add_overlay("[icon_base]-0-off")
 			if(1 to 3)
@@ -105,7 +105,7 @@
 				add_overlay("[icon_base]-[icon_contents]3-off")
 	else
 		icon_state = icon_base
-		switch(contents.len - SELF_COMPONENTS)
+		switch(stored_count())
 			if(-INFINITY to 0)
 				add_overlay("[icon_base]-0")
 			if(1 to 3)
@@ -305,5 +305,3 @@
 			to_chat(ui.user, span_warning("Access denied."))
 			return TRUE
 	return ..()
-
-#undef SELF_COMPONENTS
