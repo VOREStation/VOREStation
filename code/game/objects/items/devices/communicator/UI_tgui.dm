@@ -114,10 +114,10 @@
 	return GLOB.tgui_inventory_state
 
 /obj/item/communicator/tgui_close(mob/user)
-	user.client.register_map_obj(cam_screen)
+	user.client?.register_map_obj(cam_screen)
 	for(var/plane in cam_plane_masters)
-		user.client.register_map_obj(plane)
-	user.client.register_map_obj(cam_background)
+		user.client?.register_map_obj(plane)
+	user.client?.register_map_obj(cam_background)
 	. = ..()
 
 // Proc: tgui_interact()
