@@ -49,6 +49,7 @@
 	qdel(wires)
 	for(var/A in item_records)	//Get rid of item records.
 		qdel(A)
+	item_records.Cut()
 	wires = null
 	if(persistent)
 		SSpersistence.forget_value(src, persistent)

@@ -47,6 +47,13 @@
 	var/obj/machinery/smartfridge/chemistry/chemvator/attached
 	circuit = /obj/item/circuitboard/smartfridge/chemvator
 
+/obj/machinery/smartfridge/chemistry/chemvator/Destroy()
+	if(attached)
+		item_records = list() // Give the destroy parent an empty list. We don't want to destroy the lower/upper machine and have the other drain its storage.
+		attached.attached = null
+	attached = null
+	. = ..()
+
 /obj/machinery/smartfridge/chemistry/chemvator/accept_check(obj/item/O as obj)
 	if(istype(O,/obj/item/storage/pill_bottle) || istype(O,/obj/item/reagent_containers) || istype(O,/obj/item/reagent_containers/glass/))
 		return 1
@@ -67,12 +74,6 @@
 	attached = above
 	item_records = attached.item_records
 
-/obj/machinery/smartfridge/chemistry/chemvator/down/Destroy()
-	if(attached)
-		attached.attached = null
-	attached = null
-	. = ..()
-
 
 /*
  * Hydroponics 'plantavator' (multi-z plant storage)
@@ -82,6 +83,13 @@
 	desc = "A refrigerated storage unit for Food and plant storage. With a nice set of hydraulic racks to move items up and down."
 	var/obj/machinery/smartfridge/produce/plantvator/attached
 	circuit = /obj/item/circuitboard/smartfridge/plantavator
+
+/obj/machinery/smartfridge/produce/plantvator/Destroy()
+	if(attached)
+		item_records = list() // Give the destroy parent an empty list. We don't want to destroy the lower/upper machine and have the other drain its storage.
+		attached.attached = null
+	attached = null
+	. = ..()
 
 /obj/machinery/smartfridge/produce/plantvator/down
 	name = "\improper Smart Plantavator - Lower"
@@ -97,9 +105,3 @@
 	above.attached = src
 	attached = above
 	item_records = attached.item_records
-
-/obj/machinery/smartfridge/produce/plantvator/down/Destroy()
-	if(attached)
-		attached.attached = null
-	attached = null
-	. = ..()
