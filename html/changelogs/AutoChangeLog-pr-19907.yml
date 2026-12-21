@@ -1,4 +1,0 @@
-author: "Poojawa"
-delete-after: True
-changes:
-  - admin: "add BugHunter rank which is only given +DEBUG flag and nothing else, for provisional non-staff to be able to assist in runtime resolutions."

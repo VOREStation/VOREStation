@@ -132,3 +132,25 @@
   Guti:
   - bugfix: Fixes blood being donated through the medical stand not counting towards
       the round goal
+2026-12-21:
+  ItsSelis, Kashargul:
+  - rscadd: Added GAME_VERB macros for regular client verbs
+  - rscadd: Added admin verb panel
+  - rscadd: Added handlers for verb stuff in tgui-panel
+  - rscadd: Added new housekeeping section "Admins with empty permissions" in the
+      permissions panel
+  Kashargul:
+  - bugfix: missing ears 3 color
+  - bugfix: ammo UI duplicating on hand swap
+  - bugfix: some runtimes
+  Poojawa:
+  - admin: add BugHunter rank which is only given +DEBUG flag and nothing else, for
+      provisional non-staff to be able to assist in runtime resolutions.
+  Sharkmare:
+  - server: Improve Lighting underlay handling.
+  - rscadd: Add a lighting test map.
+  lbnesquik:
+  - balance: absorbed peeps don't get announced on the radio when departing
+  - qol: Doubled the amount of oitment and bruise packs (2->4)
+  - qol: Added dylovene autoinjectors. Weak ones.
+  - qol: Renamed the empty injector as it isn't actually empty
