@@ -1,5 +1,3 @@
-#define SELF_COMPONENTS 4 //Parts inside
-
 /obj/machinery/smartfridge
 	name = "\improper SmartFridge"
 	desc = "For storing all sorts of things! This one doesn't accept any of them!"
@@ -83,7 +81,7 @@
 			playing_sound = TRUE
 
 /obj/machinery/smartfridge/proc/stored_count()
-	return length(contents) - SELF_COMPONENTS
+	return length(contents) - SMARTFRIDGE_BASE_COMPONENT_COUNT
 
 /obj/machinery/smartfridge/update_icon()
 	cut_overlays()
@@ -307,5 +305,3 @@
 			to_chat(ui.user, span_warning("Access denied."))
 			return TRUE
 	return ..()
-
-#undef SELF_COMPONENTS

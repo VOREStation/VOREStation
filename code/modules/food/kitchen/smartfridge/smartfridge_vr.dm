@@ -37,6 +37,7 @@
 		else if(prob(20))
 			stock(source)
 
+
 /*
  * Chemistry 'chemavator' (multi-z chem storage)
  */
@@ -55,7 +56,7 @@
 	. = ..()
 
 /obj/machinery/smartfridge/chemistry/chemvator/stored_count()
-	return max(length(contents), length(attached?.contents)) - SELF_COMPONENTS
+	return max(length(contents), length(attached?.contents)) - SMARTFRIDGE_BASE_COMPONENT_COUNT
 
 /obj/machinery/smartfridge/chemistry/chemvator/accept_check(obj/item/O as obj)
 	if(istype(O,/obj/item/storage/pill_bottle) || istype(O,/obj/item/reagent_containers) || istype(O,/obj/item/reagent_containers/glass/))
@@ -96,7 +97,7 @@
 	. = ..()
 
 /obj/machinery/smartfridge/produce/plantvator/stored_count()
-	return max(length(contents), length(attached?.contents)) - SELF_COMPONENTS
+	return max(length(contents), length(attached?.contents)) - SMARTFRIDGE_BASE_COMPONENT_COUNT
 
 /obj/machinery/smartfridge/produce/plantvator/down
 	name = "\improper Smart Plantavator - Lower"
