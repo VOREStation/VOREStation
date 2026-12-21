@@ -192,6 +192,8 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 		U.power_down()
 	if(!L)
 		return
+	if(L.buckled)
+		L.buckled.unbuckle_mob(L)
 	if(LAZYLEN(L.buckled_mobs))
 		var/datum/riding/R = L.riding_datum
 		for(var/rider in L.buckled_mobs)
