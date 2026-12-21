@@ -111,7 +111,7 @@ You can also set the stat of a NIF to NIF_TEMPFAIL without any issues to disable
 	if(human)
 		unregister_human()
 		human = null
-	QDEL_LIST_NULL(nifsofts)
+	QDEL_LIST(nifsofts)
 	QDEL_NULL(comm)
 	nifsofts_life.Cut()
 	return ..()
@@ -172,7 +172,7 @@ You can also set the stat of a NIF to NIF_TEMPFAIL without any issues to disable
 /obj/item/nif/proc/unimplant(mob/living/carbon/human/H)
 	var/datum/nifsoft/soulcatcher/SC = imp_check(NIF_SOULCATCHER)
 	if(SC) //Clean up stored people, this is dirty but the easiest way.
-		QDEL_LIST_NULL(SC.brainmobs)
+		QDEL_LIST(SC.brainmobs)
 		SC.brainmobs = list()
 	stat = NIF_PREINSTALL
 	vis_update()

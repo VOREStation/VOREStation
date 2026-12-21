@@ -138,7 +138,7 @@
 /obj/item/rig_module/Destroy()
 	holder?.installed_modules -= src
 	holder = null
-	QDEL_NULL_LIST(stat_modules)
+	QDEL_LIST(stat_modules)
 	. = ..()
 
 
