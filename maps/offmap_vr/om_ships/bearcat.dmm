@@ -518,7 +518,9 @@
 	pixel_y = 24
 	},
 /obj/effect/map_helper/airlock/sensor/ext_sensor,
-/obj/machinery/door/airlock/glass_external/public,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/bearcat/dock_port)
 "bp" = (
@@ -557,7 +559,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
 	},
-/obj/machinery/door/airlock/glass_external/public,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/bearcat/dock_port)
 "bt" = (
@@ -628,7 +632,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
 	},
-/obj/machinery/door/airlock/glass_external/public,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/bearcat/dock_starboard)
 "bD" = (
@@ -674,7 +680,9 @@
 	pixel_x = 6;
 	pixel_y = 24
 	},
-/obj/machinery/door/airlock/glass_external/public,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/bearcat/dock_starboard)
 "bI" = (
@@ -3394,11 +3402,13 @@
 /area/shuttle/bearcat/crew_medbay)
 "GS" = (
 /obj/machinery/door/airlock/maintenance_hatch{
-	name = "Hatch"
+	name = "Hatch";
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/bearcat/crew_kitchen)
 "Hu" = (
@@ -3438,11 +3448,13 @@
 /area/shuttle/bearcat/crew_kitchen)
 "KF" = (
 /obj/machinery/door/airlock/maintenance_hatch{
-	name = "Hatch"
+	name = "Hatch";
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/plating,
 /area/shuttle/bearcat/maintenance_engine_pod_starboard)
 "Mz" = (
@@ -3472,11 +3484,13 @@
 /area/shuttle/bearcat/maintenance_enginecontrol)
 "Td" = (
 /obj/machinery/door/airlock/maintenance_hatch{
-	name = "Hatch"
+	name = "Hatch";
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/bearcat/crew_medbay)
 "Tl" = (
@@ -3490,11 +3504,13 @@
 /area/shuttle/bearcat/command)
 "Tt" = (
 /obj/machinery/door/airlock/maintenance_hatch{
-	name = "Hatch"
+	name = "Hatch";
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/plating,
 /area/shuttle/bearcat/maintenance_engine_pod_port)
 "UZ" = (

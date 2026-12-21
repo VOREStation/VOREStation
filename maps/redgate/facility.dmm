@@ -297,10 +297,9 @@
 /area/redgate/facility/ne)
 "axR" = (
 /obj/machinery/door/airlock/angled_tgmc/security{
-	name = "red door";
-	req_access = list(801);
-	req_one_access = list(801)
+	name = "red door"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/event/redgate/facility/security,
 /turf/simulated/floor/tiled/milspec,
 /area/redgate/facility/ne)
 "ayj" = (
@@ -2923,10 +2922,9 @@
 "eid" = (
 /obj/machinery/door/airlock/angled_tgmc/command{
 	dir = 4;
-	name = "blue door";
-	req_access = list(802);
-	req_one_access = list(802)
+	name = "blue door"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/event/redgate/facility/command,
 /turf/simulated/floor/tiled/white,
 /area/redgate/facility/ne)
 "eiO" = (
@@ -3507,8 +3505,10 @@
 /obj/structure/table/reinforced,
 /obj/machinery/door/window/northright{
 	dir = 2;
-	name = "Cargo Ordering";
-	req_access = list(50)
+	name = "Cargo Ordering"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/supply/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/white,
 /area/redgate/facility/nw)
@@ -4937,10 +4937,9 @@
 /area/redgate/facility/lab2)
 "gSw" = (
 /obj/machinery/door/airlock/angled_tgmc/prep{
-	name = "green door";
-	req_access = list(803);
-	req_one_access = list(803)
+	name = "green door"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/event/redgate/facility/prep,
 /turf/simulated/floor/tiled/white,
 /area/redgate/facility/ne)
 "gSI" = (
@@ -12404,9 +12403,15 @@
 /turf/simulated/floor/tiled/white,
 /area/redgate/facility/medbay)
 "rBH" = (
-/obj/machinery/door/window/brigdoor/eastleft,
 /obj/machinery/door/window/brigdoor/eastleft{
-	dir = 8
+	req_access = null
+	},
+/obj/machinery/door/window/brigdoor/eastleft{
+	dir = 8;
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/redgate/facility/lab5)

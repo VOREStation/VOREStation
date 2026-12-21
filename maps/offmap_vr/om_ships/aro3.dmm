@@ -3359,10 +3359,10 @@
 "vx" = (
 /obj/machinery/door/airlock/angled_tgmc/wide/generic_steel{
 	dir = 4;
-	name = "ship systems";
-	req_one_access = list(777)
+	name = "ship systems"
 	},
 /obj/effect/floor_decal/milspec/monotile,
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/milspec,
 /area/aro3/surfluid)
 "vD" = (
@@ -6303,10 +6303,10 @@
 	},
 /obj/machinery/door/airlock/angled_tgmc/wide/generic_steel{
 	dir = 4;
-	name = "ship systems";
-	req_one_access = list(777)
+	name = "ship systems"
 	},
 /obj/effect/floor_decal/milspec/monotile,
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/milspec,
 /area/aro3/surfluid)
 "Pa" = (
@@ -6941,10 +6941,10 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/angled_tgmc/wide/command{
-	dir = 4;
-	req_one_access = list(777)
+	dir = 4
 	},
 /obj/effect/floor_decal/milspec/monotile,
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/milspec,
 /area/aro3/cockpit)
 "Uj" = (

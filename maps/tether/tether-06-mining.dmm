@@ -1159,12 +1159,15 @@
 /turf/simulated/floor/tiled/steel_grid,
 /area/outpost/mining_main/break_room)
 "cB" = (
-/obj/machinery/door/airlock/glass_mining,
+/obj/machinery/door/airlock/glass_mining{
+	req_one_access = null
+	},
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/mapping_helpers/airlock/access/any/supply/mining,
 /turf/simulated/floor/tiled/steel_grid,
 /area/outpost/mining_main/hangar)
 "cC" = (
@@ -1468,12 +1471,15 @@
 /turf/simulated/floor/tiled,
 /area/outpost/mining_main/secondary_gear_storage)
 "db" = (
-/obj/machinery/door/airlock/glass_mining,
+/obj/machinery/door/airlock/glass_mining{
+	req_one_access = null
+	},
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/mapping_helpers/airlock/access/any/supply/mining,
 /turf/simulated/floor/tiled/steel_grid,
 /area/outpost/mining_main/secondary_gear_storage)
 "dc" = (
@@ -1506,10 +1512,10 @@
 	},
 /obj/machinery/door/airlock/glass_external/public{
 	frequency = 1379;
-	icon_state = "door_locked";
 	id_tag = "mining_outpost_airlock_outer";
-	locked = 1
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/steel_grid,
 /area/outpost/mining_main/airlock)
 "ef" = (
@@ -1529,10 +1535,11 @@
 	},
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1379;
-	icon_state = "door_locked";
 	id_tag = "mining_outpost_airlock_inner";
-	locked = 1
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/steel_grid,
 /area/outpost/mining_main/airlock)
 "hw" = (
@@ -1668,8 +1675,10 @@
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/mining{
-	name = "Utility Room"
+	name = "Utility Room";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/supply/mining,
 /turf/simulated/floor/tiled,
 /area/outpost/mining_main/maintenance)
 "DX" = (
@@ -1782,7 +1791,8 @@
 /area/outpost/mining_main/drill_equipment)
 "Ma" = (
 /obj/machinery/door/airlock/mining{
-	name = "Quarters"
+	name = "Quarters";
+	req_one_access = null
 	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -1794,6 +1804,7 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/supply/mining,
 /turf/simulated/floor/wood,
 /area/outpost/mining_main/dorms)
 "Nh" = (

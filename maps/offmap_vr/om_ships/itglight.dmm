@@ -13,9 +13,9 @@
 /obj/machinery/door/airlock/angled_bay/standard{
 	dir = 4;
 	door_color = "#a39342";
-	req_one_access = list(777);
 	stripe_color = "#785134"
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/itglight/captain)
 "ab" = (
@@ -712,9 +712,9 @@
 	},
 /obj/machinery/door/airlock/angled_bay/standard{
 	door_color = "#a39342";
-	req_one_access = list(777);
 	stripe_color = "#785134"
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/itglight/cockpit)
 "em" = (
@@ -1352,9 +1352,9 @@
 /obj/machinery/door/airlock/angled_bay/standard{
 	dir = 4;
 	door_color = "#a39342";
-	req_one_access = list(777);
 	stripe_color = "#785134"
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/itglight/starboardengi)
 "ir" = (
@@ -1429,9 +1429,9 @@
 /obj/machinery/door/airlock/angled_bay/standard{
 	dir = 4;
 	door_color = "#a39342";
-	req_one_access = list(777);
 	stripe_color = "#785134"
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/itglight/readyroom)
 "iR" = (
@@ -1757,9 +1757,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/airlock/angled_bay/standard{
 	door_color = "#a39342";
-	req_one_access = list(777);
 	stripe_color = "#785134"
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/itglight/cockpit)
 "lv" = (
@@ -2047,9 +2047,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/airlock/angled_bay/standard{
 	door_color = "#a39342";
-	req_one_access = list(777);
 	stripe_color = "#785134"
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/itglight/forehall)
 "nx" = (
@@ -3204,9 +3204,9 @@
 /obj/machinery/door/airlock/angled_bay/standard{
 	dir = 4;
 	door_color = "#a39342";
-	req_one_access = list(777);
 	stripe_color = "#785134"
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/itglight/starboardhighsec)
 "wL" = (
@@ -3218,9 +3218,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/airlock/angled_bay/standard{
 	door_color = "#a39342";
-	req_one_access = list(777);
 	stripe_color = "#785134"
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/itglight/common)
 "wM" = (
@@ -3533,9 +3533,9 @@
 /obj/machinery/door/airlock/angled_bay/standard{
 	dir = 4;
 	door_color = "#a39342";
-	req_one_access = list(777);
 	stripe_color = "#785134"
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/itglight/porthighsec)
 "yK" = (
@@ -4311,9 +4311,9 @@
 /obj/machinery/door/airlock/angled_bay/standard{
 	dir = 4;
 	door_color = "#a39342";
-	req_one_access = list(777);
 	stripe_color = "#785134"
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/itglight/portcargo)
 "DH" = (
@@ -4386,9 +4386,9 @@
 /obj/machinery/door/airlock/angled_bay/standard{
 	dir = 4;
 	door_color = "#a39342";
-	req_one_access = list(777);
 	stripe_color = "#785134"
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/itglight/starboardcargo)
 "DZ" = (
@@ -7713,9 +7713,9 @@
 /obj/machinery/door/airlock/angled_bay/standard{
 	dir = 4;
 	door_color = "#a39342";
-	req_one_access = list(777);
 	stripe_color = "#785134"
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/itglight/portengi)
 "Zm" = (

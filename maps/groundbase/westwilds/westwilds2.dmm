@@ -333,10 +333,13 @@
 	dir = 1
 	},
 /obj/structure/window/reinforced,
-/obj/machinery/door/window/brigdoor/westleft{
-	req_access = list()
-	},
 /obj/machinery/portable_atmospherics/canister/empty,
+/obj/effect/mapping_helpers/airlock/access/any/science/research{
+	apply_to_windoors = 1
+	},
+/obj/machinery/door/window/brigdoor/westleft{
+	req_access = null
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_storage)
 "cI" = (
@@ -411,13 +414,15 @@
 "do" = (
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/airlock/maintenance/rnd{
-	name = "Anomaly Storage"
+	name = "Anomaly Storage";
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/anomaly_storage)
 "dq" = (
@@ -432,8 +437,7 @@
 	},
 /obj/machinery/door/airlock/multi_tile/metal{
 	dir = 2;
-	name = "Axolotl Engineering Bay";
-	req_one_access = list(11,19,67)
+	name = "Axolotl Engineering Bay"
 	},
 /obj/machinery/door/firedoor/multi_tile{
 	dir = 1
@@ -441,6 +445,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment,
+/obj/effect/mapping_helpers/airlock/access/any/command/general,
+/obj/effect/mapping_helpers/airlock/access/any/service/pilot,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl_engineering)
 "dx" = (
@@ -468,7 +475,8 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/airlock/glass_science{
-	name = "Anomaly Testing"
+	name = "Anomaly Testing";
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
@@ -476,6 +484,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/anomaly_lab)
 "dI" = (
@@ -1134,7 +1143,7 @@
 "jn" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
@@ -1215,9 +1224,11 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/airlock/maintenance/rnd{
-	name = "Science Outpost Atmospherics";
-	req_one_access = list(10,47)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/atmos)
 "jL" = (
@@ -1255,10 +1266,12 @@
 "jU" = (
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/airlock/glass_science{
-	name = "Science Outpost"
+	name = "Science Outpost";
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost)
 "jV" = (
@@ -1478,8 +1491,10 @@
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_hallway)
 "lz" = (
-/obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
 "lE" = (
@@ -1527,11 +1542,13 @@
 /turf/simulated/floor/tiled/white,
 /area/groundbase/science/outpost/toxing_gasworks)
 "lX" = (
-/obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel,
 /obj/structure/cable{
 	icon_state = "1-2"
+	},
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
@@ -1780,12 +1797,14 @@
 	},
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/airlock/maintenance/engi{
-	name = "Science Outpost Substation";
-	req_one_access = list(10,47)
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/substation)
 "oE" = (
@@ -2309,8 +2328,10 @@
 "sr" = (
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/airlock/maintenance/rnd{
-	name = "Anomaly Storage"
+	name = "Anomaly Storage";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/anomaly_storage)
 "su" = (
@@ -2674,8 +2695,7 @@
 "uD" = (
 /obj/machinery/door/airlock/multi_tile/glass{
 	dir = 2;
-	name = "Bridge";
-	req_one_access = list(19,67)
+	name = "Bridge"
 	},
 /obj/machinery/door/firedoor/multi_tile{
 	dir = 1
@@ -2686,6 +2706,8 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/any/command/general,
+/obj/effect/mapping_helpers/airlock/access/any/service/pilot,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl_cockpit)
 "uE" = (
@@ -2842,10 +2864,12 @@
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_storage)
 "vP" = (
-/obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/structure/cable{
 	icon_state = "1-2"
+	},
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
@@ -2892,7 +2916,8 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/airlock/glass_science{
-	name = "General Gasworks"
+	name = "General Gasworks";
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -2900,6 +2925,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/toxing_gasworks)
 "wh" = (
@@ -3248,8 +3274,10 @@
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
 "yI" = (
-/obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
 "yL" = (
@@ -3293,10 +3321,13 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/machinery/door/window/brigdoor/westleft{
-	req_access = list()
-	},
 /obj/machinery/portable_atmospherics/canister/nitrous_oxide,
+/obj/effect/mapping_helpers/airlock/access/any/science/research{
+	apply_to_windoors = 1
+	},
+/obj/machinery/door/window/brigdoor/westleft{
+	req_access = null
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_storage)
 "yZ" = (
@@ -3391,10 +3422,12 @@
 	},
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/airlock/glass_science{
-	name = "Toxins Storage"
+	name = "Toxins Storage";
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/toxins_storage)
 "zS" = (
@@ -3414,10 +3447,13 @@
 	dir = 1
 	},
 /obj/structure/window/reinforced,
-/obj/machinery/door/window/brigdoor/westleft{
-	req_access = list()
-	},
 /obj/machinery/portable_atmospherics/canister/phoron,
+/obj/effect/mapping_helpers/airlock/access/any/science/research{
+	apply_to_windoors = 1
+	},
+/obj/machinery/door/window/brigdoor/westleft{
+	req_access = null
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_storage)
 "zY" = (
@@ -3487,8 +3523,10 @@
 	},
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/airlock/glass_science{
-	name = "Toxins Mixing"
+	name = "Toxins Mixing";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/toxins_mixing)
 "Av" = (
@@ -3659,7 +3697,8 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/airlock/science{
-	name = "Toxins Workroom"
+	name = "Toxins Workroom";
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
@@ -3667,6 +3706,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/toxins_lab)
 "BJ" = (
@@ -3921,7 +3961,7 @@
 /area/groundbase/science/outpost/atmos)
 "DM" = (
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /turf/simulated/floor/tiled/techmaint,
@@ -3949,11 +3989,13 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/airlock/science{
-	name = "Anomalous Materials"
+	name = "Anomalous Materials";
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost)
 "DX" = (
@@ -4216,10 +4258,12 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/glass_science{
-	name = "Toxins Storage"
+	name = "Toxins Storage";
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/toxins_lab)
 "Gd" = (
@@ -4526,10 +4570,13 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/machinery/door/window/brigdoor/westleft{
-	req_access = list()
-	},
 /obj/machinery/portable_atmospherics/canister/carbon_dioxide,
+/obj/effect/mapping_helpers/airlock/access/any/science/research{
+	apply_to_windoors = 1
+	},
+/obj/machinery/door/window/brigdoor/westleft{
+	req_access = null
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_storage)
 "Ip" = (
@@ -4612,10 +4659,13 @@
 	dir = 1
 	},
 /obj/structure/window/reinforced,
-/obj/machinery/door/window/brigdoor/westleft{
-	req_access = list()
-	},
 /obj/machinery/portable_atmospherics/canister/nitrogen,
+/obj/effect/mapping_helpers/airlock/access/any/science/research{
+	apply_to_windoors = 1
+	},
+/obj/machinery/door/window/brigdoor/westleft{
+	req_access = null
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_storage)
 "IQ" = (
@@ -4848,7 +4898,6 @@
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/anomaly_lab)
 "Ln" = (
-/obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/effect/map_helper/airlock/sensor/ext_sensor,
 /obj/machinery/airlock_sensor/airlock_exterior/shuttle{
@@ -4858,6 +4907,9 @@
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
+	},
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
@@ -5200,12 +5252,14 @@
 /turf/simulated/floor/tiled/white,
 /area/groundbase/science/outpost/toxins_mixing)
 "Ov" = (
-/obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/effect/map_helper/airlock/sensor/ext_sensor,
 /obj/machinery/airlock_sensor/airlock_exterior/shuttle{
 	pixel_x = 24;
 	pixel_y = -11
+	},
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
@@ -5433,10 +5487,13 @@
 	dir = 1
 	},
 /obj/structure/window/reinforced,
-/obj/machinery/door/window/brigdoor/westleft{
-	req_access = list()
-	},
 /obj/machinery/portable_atmospherics/canister/oxygen,
+/obj/effect/mapping_helpers/airlock/access/any/science/research{
+	apply_to_windoors = 1
+	},
+/obj/machinery/door/window/brigdoor/westleft{
+	req_access = null
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_storage)
 "QI" = (
@@ -5784,11 +5841,13 @@
 /turf/simulated/floor/tiled/white,
 /area/groundbase/science/outpost/toxing_gasworks)
 "Vd" = (
-/obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel,
 /obj/structure/cable{
 	icon_state = "1-2"
+	},
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
@@ -6223,8 +6282,10 @@
 "YT" = (
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/airlock/glass_science{
-	name = "General Gasworks"
+	name = "General Gasworks";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/toxing_gasworks)
 "YW" = (
