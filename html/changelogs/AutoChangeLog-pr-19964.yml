@@ -1,0 +1,5 @@
+author: "Sharkmare"
+delete-after: True
+changes:
+  - server: "Improve Lighting underlay handling."
+  - rscadd: "Add a lighting test map."
