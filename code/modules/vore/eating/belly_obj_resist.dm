@@ -260,7 +260,6 @@
 	if((vore_sprite_flags & DM_FLAG_VORESPRITE_BELLY) && (owner.vore_capacity_ex[belly_sprite_to_affect] >= 1) && (resist_triggers_animation & SQUIRM_ABSORB) && affects_vore_sprites)
 		owner.vs_animate(belly_sprite_to_affect)
 
-
 	//absorb resists
 	if(escapable || owner.stat) //If the stomach has escapable enabled or the owner is dead/unconscious
 		if(absorbed_resist_check_escapechance(living_prey))
