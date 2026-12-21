@@ -195,12 +195,13 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 	if(!Adjacent(M))	//Since we may be offering them some dialogue before the action we need to worry about this now.
 		return
 
-	if(L.buckled)
-		L.buckled.unbuckle_mob(L)
-	if(LAZYLEN(L.buckled_mobs))
-		var/datum/riding/R = L.riding_datum
-		for(var/rider in L.buckled_mobs)
-			R.force_dismount(rider)
+	if(L)
+		if(L.buckled)
+			L.buckled.unbuckle_mob(L)
+		if(LAZYLEN(L.buckled_mobs))
+			var/datum/riding/R = L.riding_datum
+			for(var/rider in L.buckled_mobs)
+				R.force_dismount(rider)
 
 	use_power(5000)		//Okay teleporting happens now wahoo!
 	M << 'sound/effects/phasein.ogg'
