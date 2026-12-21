@@ -24,6 +24,33 @@ import type { SerializedMessage, StoredChatSettings } from './types';
 // List of blacklisted tags
 const FORBID_TAGS = ['a', 'iframe', 'link', 'video'];
 
+function showStorageProblem(message: string): void {
+  const title = document.createElement('span');
+  title.className = 'alertwarning';
+  title.textContent = 'Chat storage problem';
+
+  const box = document.createElement('div');
+  box.className = 'boxed_message red_box';
+  box.append(title, document.createElement('br'), message);
+
+  chatRenderer.processBatch(
+    [
+      createMessage({
+        type: 'internal/storage',
+        html: box.outerHTML,
+      }),
+    ],
+    // { suppressHighlightSound: true },
+    {},
+  );
+}
+
+storage.subscribe((diagnostic) => {
+  if (diagnostic.level !== 'info') {
+    showStorageProblem(diagnostic.message);
+  }
+});
+
 /**
  * Custom hook that initializes chat from local storage and periodically saves
  * it back

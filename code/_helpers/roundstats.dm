@@ -80,7 +80,7 @@ GLOBAL_LIST_EMPTY(refined_chems_sold)
 			dronecount++
 			continue
 
-		if (!robo.connected_ai)
+		if (!robo.connected_ai && robo.mind)
 			var/list/robot_stat_display = list()
 			if (robo.stat != 2)
 				robot_stat_display += span_filter_system(span_bold("[robo.name] survived as an AI-less stationbound synthetic! Its laws were:"))
@@ -177,7 +177,7 @@ GLOBAL_LIST_EMPTY(refined_chems_sold)
 		valid_stats_list.Add("[gws] gigawatt[gws > 1 ? "s" : ""] of power were sold! For a total of: [points] points, or [end_dols] [end_dols > 1 ? "thalers" : "thaler"]!")
 
 	if(SSnerdle)
-		var/word_export = "This shift's nerdle Was: [SSnerdle.target_word]! <br>"
+		var/word_export = "This shift's nerdle was: [SSnerdle.target_word]! <br>"
 		word_export += "There were [SSnerdle.total_players] players this shift!<br>"
 		var/list/splashes = list("We know what you are!", "That's how we do!", "Basically free!", "Hear them roar!", "The streak is alive!","Don't fall for them tricks!")
 		for(var/i in 1 to SSnerdle.player_attempts.len)
@@ -194,3 +194,5 @@ GLOBAL_LIST_EMPTY(refined_chems_sold)
 
 		for(var/body in valid_stats_list)
 			to_chat(world, span_filter_system("[body]"))
+
+		to_chat(world, span_world("Thanks for playing!"))

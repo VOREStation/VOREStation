@@ -109,7 +109,8 @@
 		/obj/item/radio/headset,
 		/obj/item/paicard,
 		/obj/item/reagent_containers/hypospray/autoinjector/biginjector/glucose,
-		/obj/item/reagent_containers/syringe/old
+		/obj/item/reagent_containers/syringe/old,
+		/obj/item/reagent_containers/pill/maintenance
 	)
 
 	uncommon_loot = list(
@@ -195,22 +196,24 @@
 		/obj/item/reagent_containers/food/snacks/old/hotdog,
 		/obj/item/pizzabox/old,
 		/obj/item/ammo_casing/spent,
-		/obj/item/stack/rods{amount = 5},
-		/obj/item/stack/material/steel{amount = 5},
-		/obj/item/stack/material/cardboard{amount = 5},
+		/obj/item/stack/rods/five,
+		/obj/item/stack/material/steel/five,
+		/obj/item/stack/material/cardboard/five,
 		/obj/item/poster,
 		/obj/item/poster/custom,
 		/obj/item/newspaper,
 		/obj/item/paper/crumpled,
 		/obj/item/paper/crumpled/bloody,
-		/obj/item/reagent_containers/syringe/old
+		/obj/item/reagent_containers/syringe/old,
+		/obj/item/reagent_containers/pill/maintenance
 	)
 
 	uncommon_loot = list(
 		/obj/item/reagent_containers/syringe/steroid,
 		/obj/item/storage/pill_bottle/zoom,
 		/obj/item/storage/pill_bottle/happy,
-		/obj/item/storage/pill_bottle/paracetamol
+		/obj/item/storage/pill_bottle/paracetamol,
+		/obj/item/storage/pill_bottle/maintenance
 	)
 
 

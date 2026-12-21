@@ -266,7 +266,7 @@
 /datum/robot_sprite/dogborg/tall/security/dullahanv3
 	name = "Dullahan security v3"
 	sprite_icon = 'icons/mob/robot/dullahan/v3/security.dmi'
-	sprite_icon_state = "dullahansecurity"
+	sprite_icon_state = "dullahan"
 	has_eye_light_sprites = TRUE
 	has_rest_sprites = TRUE
 	has_vore_belly_sprites = TRUE
@@ -277,6 +277,19 @@
 	icon_x = 64
 	pixel_x = -16
 	hat_offset = DULLAHAN_HAT_OFFSET
+
+/datum/robot_sprite/dogborg/tall/security/wyvern
+	name = "Wyvern"
+	sprite_icon_state = "wyvern"
+	has_eye_light_sprites = TRUE
+	has_rest_eyes_sprites = TRUE
+	has_rest_lights_sprites = TRUE
+	has_rest_sprites = TRUE
+	sprite_icon = 'icons/mob/robot/wyvern/WyvernFrameSec.dmi'
+	rest_sprite_options = list("Default")
+	has_dead_sprite = FALSE
+	has_dead_sprite_overlay = FALSE
+	has_custom_open_sprites = TRUE
 
 
 /datum/robot_sprite/dogborg/security/vale2

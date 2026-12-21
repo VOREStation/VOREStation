@@ -17,6 +17,7 @@
 
 	var/lights_on = FALSE // Is our integrated light on?
 	var/grabbable = FALSE //disables/enables pick-up mechanics.
+	var/sit_effect_enabled = TRUE
 	var/robot_light_col = "#FFFFFF"
 	var/used_power_this_tick = 0
 	var/sight_mode = 0
@@ -253,6 +254,14 @@
 	..()
 	update_icon()
 
+//We only call a camera static update if we have successfully moved and the camera is present and working
+/mob/living/silicon/robot/Moved(atom/oldloc, direct, forced, movetime)
+	. = ..()
+	if(!camera?.can_use())
+		return
+	// Delay's a bit faster then standard cameras to "avoid running out of the camera's fov" whatever that means
+	SScameras.camera_moved(camera, get_turf(oldloc), get_turf(camera), 0.5 SECONDS)
+
 /mob/living/silicon/robot/proc/init()
 	aiCamera = new/obj/item/camera/siliconcam/robot_camera(src)
 	laws = new using_map.default_law_type //use map's default
@@ -380,10 +389,12 @@
 	return ..()
 
 /mob/living/silicon/robot/drop_from_inventory(obj/item/W, atom/target = null)
-	if(module_active && istype(module_active,/obj/item/gripper))
+	if(module_active && isgripper(module_active))
 		var/obj/item/gripper/robot_gripper = module_active
 		robot_gripper.drop_item_nm(target)
-	return FALSE //Dropping things from robots break everything.
+	if(W in contents)
+		return FALSE //Dropping things from robots break everything.
+	return ..()
 
 // CONTINUE CODING HERE
 /*
@@ -553,6 +564,18 @@
 	grabbable = !grabbable
 	to_chat(src, span_filter_notice("You feel [grabbable ? "more" : "less"] grabbable."))
 
+/mob/living/silicon/robot/verb/ToggleSitEffect()
+	set category = "Abilities.Settings"
+	set name = "Toggle Sit Effect"
+	if(!sprite_datum?.has_sit_effect)
+		to_chat(src, span_filter_notice("Your current shell does not have a sit effect."))
+		return
+	sit_effect_enabled = !sit_effect_enabled
+	if(sit_effect_enabled)
+		to_chat(src, span_filter_notice("Your thighs feel more heavy."))
+		return
+	to_chat(src, span_filter_notice("Your thighs feel less heavy."))
+
 // this function displays jetpack pressure in the stat panel
 /mob/living/silicon/robot/proc/show_jetpack_pressure()
 	. = list()
@@ -609,9 +632,6 @@
 	return 2
 
 /mob/living/silicon/robot/attackby(obj/item/W, mob/user)
-	if (istype(W, /obj/item/handcuffs)) // fuck i don't even know why isrobot() in handcuff code isn't working so this will have to do
-		return
-
 	if(opened) // Are they trying to insert something?
 		for(var/V in components)
 			var/datum/robot_component/C = components[V]
@@ -818,21 +838,21 @@
 			else
 				to_chat(user, span_filter_notice("[span_red("Access denied.")]"))
 
-	else if(istype(W, /obj/item/borg/upgrade/))
-		var/obj/item/borg/upgrade/U = W
+	else if(istype(W, /obj/item/borg/upgrade))
+		var/obj/item/borg/upgrade/upgrade = W
 		if(!opened)
 			to_chat(user, span_filter_notice("You must access the borgs internals!"))
-		else if(!module && U.require_module)
+		else if(!module && upgrade.require_module)
 			to_chat(user, span_filter_notice("The borg must choose a module before it can be upgraded!"))
 		else if(user == src && istype(W,/obj/item/borg/upgrade/utility/reset))
 			to_chat(user, span_warning("You are restricted from reseting your own module."))
-		else if(U.locked)
+		else if(upgrade.locked)
 			to_chat(user, span_filter_notice("The upgrade is locked and cannot be used yet!"))
 		else
-			if(U.action(user, src))
+			if(upgrade.action(user, src))
 				to_chat(user, span_filter_notice("You apply the upgrade to [src]!"))
 				user.drop_item()
-				U.loc = src
+				upgrade.forceMove(src)
 				hud_used.update_robot_modules_display()
 			else
 				to_chat(user, span_filter_notice("Upgrade error!"))
@@ -1382,7 +1402,7 @@
 
 
 /mob/living/silicon/robot/drop_item(atom/Target)
-	if(module_active && istype(module_active,/obj/item/gripper))
+	if(module_active && isgripper(module_active))
 		var/obj/item/gripper/robot_gripper = module_active
 		robot_gripper.drop_item_nm()
 
@@ -1408,6 +1428,14 @@
 /mob/living/silicon/robot/lay_down()
 	. = ..()
 	update_icon()
+	if(resting && stat == CONSCIOUS && sprite_datum?.has_sit_effect&& sit_effect_enabled)
+		var/turf/T = get_turf(src)
+		if(sprite_datum.has_sit_effect== ROBOT_SIT_EFFECT_LARGE)
+			new /obj/effect/temp_visual/borg_sit/large(T, src)
+		else
+			new /obj/effect/temp_visual/borg_sit(T, src)
+		playsound(src, 'sound/effects/robot_sit.ogg', 25)
+		//if(sprite_datum.module_type == "clown") for specific chassis types
 
 /mob/living/silicon/robot/verb/rest_style()
 	set name = "Switch Rest Style"
@@ -1536,7 +1564,7 @@
 
 /mob/living/silicon/robot/onTransitZ(old_z, new_z)
 	if(shell)
-		if(deployed && using_map.ai_shell_restricted && !(new_z in using_map.ai_shell_allowed_levels))
+		if(deployed && !shell_z_valid(new_z))
 			to_chat(src, span_warning("Your connection with the shell is suddenly interrupted!"))
 			undeploy()
 	..()
@@ -1747,3 +1775,9 @@
 	hat = null
 	update_icon()
 	balloon_alert(user, "dropped hat")
+
+/mob/living/silicon/robot/resize(new_size, animate, uncapped, ignore_prefs, aura_animation, allow_stripping)
+	var/max_size = new_size
+	if(!uncapped && sprite_datum?.size_limit && max_size > sprite_datum.size_limit)
+		max_size = sprite_datum.size_limit
+	. = ..(max_size, animate, uncapped, ignore_prefs, aura_animation, allow_stripping)

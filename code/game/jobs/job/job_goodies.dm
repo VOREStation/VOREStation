@@ -71,8 +71,8 @@
 		/obj/item/wrapping_paper = 200,
 		/obj/item/form_printer = 200,
 		/obj/item/poster/custom = 200,
-		/obj/item/stack/material/wood{amount = 10} = 100,
-		/obj/item/stack/material/steel{amount = 10} = 100,
+		/obj/item/stack/material/wood/ten = 100,
+		/obj/item/stack/material/steel/ten = 100,
 		/obj/item/pickaxe = 100,
 		/obj/item/stack/marker_beacon = 100,
 	)
@@ -107,15 +107,15 @@
 
 /datum/job/qm
 	mail_goodies = list(
-		/obj/item/stack/material/plasteel{amount = 10} = 125,
-		/obj/item/stack/material/marble{amount = 10} = 125,
-		/obj/item/stack/material/wood{amount = 10} = 125,
-		/obj/item/stack/material/steel{amount = 10} = 125,
-		/obj/item/stack/material/glass{amount = 10} = 125,
+		/obj/item/stack/material/plasteel/ten = 125,
+		/obj/item/stack/material/marble/ten = 125,
+		/obj/item/stack/material/wood/ten = 125,
+		/obj/item/stack/material/steel/ten = 125,
+		/obj/item/stack/material/glass/ten = 125,
 		/obj/item/coin/silver = 100,
 		/obj/item/pen/fountain8 = 100,
-		/obj/item/stack/material/durasteel{amount = 5} = 75,
-		/obj/item/stack/material/diamond{amount = 3} = 75,
+		/obj/item/stack/material/durasteel/five = 75,
+		/obj/item/stack/material/diamond/three = 75,
 		/obj/item/toy/plushie/borgplushie/drake/mine = 25,
 	)
 	mail_color = COMMS_COLOR_SUPPLY
@@ -124,9 +124,9 @@
 	mail_goodies = list(
 		/obj/item/pizzavoucher = 375,
 		/obj/item/poster/custom = 200,
-		/obj/item/stack/material/steel{amount = 10} = 150,
-		/obj/item/stack/material/glass{amount = 10} = 150,
-		/obj/item/stack/material/wood{amount = 10} = 150,
+		/obj/item/stack/material/steel/ten = 150,
+		/obj/item/stack/material/glass/ten = 150,
+		/obj/item/stack/material/wood/ten = 150,
 		/obj/item/coin/silver = 50
 	)
 	mail_color = COMMS_COLOR_SUPPLY
@@ -357,12 +357,12 @@
 
 /datum/job/chief_engineer
 	mail_goodies = list(
-		/obj/item/stack/material/steel{amount = 15} = 225,
-		/obj/item/stack/material/lead{amount = 10} = 175,
-		/obj/item/stack/material/glass/reinforced{amount = 10} = 150,
+		/obj/item/stack/material/steel/fifteen = 225,
+		/obj/item/stack/material/lead/ten = 175,
+		/obj/item/stack/material/glass/reinforced/ten = 150,
 		/obj/item/rcd_ammo = 150,
-		/obj/item/stack/material/plasteel{amount = 10} = 125,
-		/obj/item/stack/material/phoron{amount = 5} = 100,
+		/obj/item/stack/material/plasteel/ten = 125,
+		/obj/item/stack/material/phoron/five = 100,
 		/obj/item/pen/fountain6 = 50,
 		/obj/item/toy/plushie/borgplushie/drake/eng = 25,
 	)
@@ -370,11 +370,11 @@
 
 /datum/job/engineer
 	mail_goodies = list(
-		/obj/item/stack/material/steel{amount = 10} = 235,
-		/obj/item/stack/material/lead{amount = 10} = 235,
-		/obj/item/stack/material/glass/reinforced{amount = 10} = 235,
+		/obj/item/stack/material/steel/ten = 235,
+		/obj/item/stack/material/lead/ten = 235,
+		/obj/item/stack/material/glass/reinforced/ten = 235,
 		/obj/item/rcd_ammo = 165,
-		/obj/item/stack/material/plasteel{amount = 10} = 100,
+		/obj/item/stack/material/plasteel/ten = 100,
 		/obj/item/tool/transforming/jawsoflife = 10,
 		/obj/item/tool/transforming/powerdrill = 10,
 		/obj/item/weldingtool/experimental = 10,
@@ -394,7 +394,7 @@
 
 /datum/job/atmos
 	mail_goodies = list(
-		/obj/item/stack/material/steel{amount = 10} = 330,
+		/obj/item/stack/material/steel/ten = 330,
 		/obj/item/analyzer = 300,
 		/obj/item/holosign_creator/combifan = 230,
 		/obj/item/pipe_dispenser = 130,
@@ -524,7 +524,7 @@
 		/obj/item/reagent_containers/glass/beaker/large = 210,
 		/obj/item/reagent_containers/pill/hyronalin = 210,
 		/obj/item/reagent_containers/pill/carthatoline = 210,
-		/obj/item/stack/material/phoron{amount = 5} = 120,
+		/obj/item/stack/material/phoron/five = 120,
 		/obj/item/reagent_containers/pill/healing_nanites = 15
 	)
 	mail_color = COMMS_COLOR_MEDICAL
@@ -572,8 +572,8 @@
 
 /datum/job/rd
 	mail_goodies = list(
-		/obj/item/stack/material/steel{amount = 15} = 300,
-		/obj/item/stack/material/plasteel{amount = 10} = 250,
+		/obj/item/stack/material/steel/fifteen = 300,
+		/obj/item/stack/material/plasteel/ten = 250,
 		/obj/item/cell/super = 155,
 		/obj/item/cell/hyper = 125,
 		/obj/item/pen/fountain6 = 75,
@@ -588,11 +588,11 @@
 
 /datum/job/scientist
 	mail_goodies = list(
-		/obj/item/stack/material/steel{amount = 10} = 250,
-		/obj/item/stack/material/glass{amount = 10} = 200,
+		/obj/item/stack/material/steel/ten = 250,
+		/obj/item/stack/material/glass/ten = 200,
 		/obj/item/cell/super = 100,
 		/obj/item/cell/hyper = 100,
-		/obj/item/stack/material/plasteel{amount = 10} = 70,
+		/obj/item/stack/material/plasteel/ten = 70,
 		/obj/item/stock_parts/matter_bin/adv = 45,
 		/obj/item/stock_parts/manipulator/nano = 45,
 		/obj/item/stock_parts/capacitor/adv = 45,
@@ -619,7 +619,7 @@
 /datum/job/roboticist
 	mail_goodies = list(
 		/obj/item/trash/rkibble = 200,
-		/obj/item/stack/material/steel{amount = 10} = 150,
+		/obj/item/stack/material/steel/ten = 150,
 		/obj/item/robotanalyzer = 125,
 		/obj/item/stack/nanopaste/advanced = 85,
 		/obj/item/kit/paint/ripley = 55,

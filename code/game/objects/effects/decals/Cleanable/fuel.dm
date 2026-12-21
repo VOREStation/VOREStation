@@ -13,8 +13,8 @@
 	if(!isturf(loc))
 		return INITIALIZE_HINT_QDEL
 	if(!nologs)
-		message_admins("Liquid fuel has spilled in [loc.loc.name] ([loc.x],[loc.y],[loc.z]) (<A href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[loc.x];Y=[loc.y];Z=[loc.z]'>JMP</a>)")
-		log_game("Liquid fuel has spilled in [loc.loc.name] ([loc.x],[loc.y],[loc.z])")
+		message_admins("Liquid fuel has spilled in [ADMIN_VERBOSEJMP(loc)]")
+		log_game("Liquid fuel has spilled in [COORD(loc)]")
 	src.amount = amt
 
 	var/has_spread = 0

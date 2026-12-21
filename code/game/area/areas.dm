@@ -1,7 +1,3 @@
-// Areas.dm
-
-GLOBAL_LIST_EMPTY(areas_by_type)
-
 /area
 	var/fire = null
 	var/atmos = 1
@@ -54,11 +50,26 @@ GLOBAL_LIST_EMPTY(areas_by_type)
 	var/turf/base_turf //The base turf type of the area, which can be used to override the z-level's base turf
 	VAR_PROTECTED/color_grading = null // Color blending for clients that enter this area
 
+/area
+	ambience = AMBIENCE_GENERIC
+
+/**
+ * Called when an area loads
+ *
+ *  Adds the item to the GLOB.areas_by_type list based on area type
+ */
 /area/New()
-	// Used by the maploader, this must be done in New, not init
+	// This interacts with the map loader, so it needs to be set immediately
+	// rather than waiting for atoms to initialize.
 	GLOB.areas_by_type[type] = src
+	GLOB.areas += src
 	return ..()
 
+/*
+ * Initialize this area
+ *
+ * returns INITIALIZE_HINT_LATELOAD
+ */
 /area/Initialize(mapload)
 	. = ..()
 	luminosity = !(dynamic_lighting)
@@ -587,3 +598,15 @@ GLOBAL_DATUM(spoiler_obfuscation_image, /image)
 /area/proc/get_color_tint()
 	SHOULD_CALL_PARENT(TRUE)
 	return color_grading
+
+/area/Destroy()
+	if(GLOB.areas_by_type[type] == src)
+		GLOB.areas_by_type[type] = null
+	//this is not initialized until get_sorted_areas() is called so we have to do a null check
+	if(!isnull(GLOB.sortedAreas))
+		GLOB.sortedAreas -= src
+	//just for sanity sake cause why not
+	if(!isnull(GLOB.areas))
+		GLOB.areas -= src
+	//parent cleanup
+	return ..()

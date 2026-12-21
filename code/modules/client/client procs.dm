@@ -432,21 +432,11 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 
 // Returns null if no DB connection can be established, or -1 if the requested key was not found in the database
 
-/proc/get_player_age(key)
-	if(!SSdbcore.IsConnected())
-		return null
-
-	var/sql_ckey = sql_sanitize_text(ckey(key))
-
-	var/datum/db_query/query = SSdbcore.NewQuery("SELECT datediff(Now(),firstseen) as age FROM erro_player WHERE ckey = '[sql_ckey]'")
-	query.Execute()
-
-	var/player_age = -1
-	if(query.NextRow())
-		player_age = text2num(query.item[1])
-
-	qdel(query)
-	return player_age
+/proc/get_player_age(ckey)
+	var/client/player = GLOB.directory[ckey]
+	if(isnum(player.player_age))
+		return player.player_age
+	return null
 
 /client/proc/log_client_to_db()
 

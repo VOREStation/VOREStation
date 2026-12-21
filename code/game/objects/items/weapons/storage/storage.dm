@@ -7,6 +7,7 @@
 
 /obj/item/storage
 	name = "storage"
+	description_info = "You can use alt-click to open it."
 	icon = 'icons/obj/storage.dmi'
 	item_icons = list(
 		slot_l_hand_str = 'icons/mob/items/lefthand_storage.dmi',
@@ -15,7 +16,7 @@
 	w_class = ITEMSIZE_NORMAL
 	show_messages = 1
 
-	/// List of objects which this item can store (if set, it can't store anything else)
+	/// List of objects which this item can store (if set, it can't store anything else). Becomes linked to a global list after init. See: update_storage_filters()
 	var/list/can_hold
 	/// List of objects which this item can't store (in effect only if can_hold isn't set)
 	var/list/cant_hold
@@ -108,6 +109,8 @@
 		update_icon()
 
 	calibrate_size()
+
+	can_hold = update_storage_filters(src, can_hold)
 
 /obj/item/storage/Destroy()
 	close_all()
@@ -282,7 +285,7 @@
 	if(box_catchers)
 		for(var/mob/M in is_seeing)
 			M.client?.screen -= box_catchers
-		QDEL_LIST_NULL(box_catchers)
+		QDEL_LAZYLIST(box_catchers)
 
 //This proc draws out the inventory and places the items on it. tx and ty are the upper left tile and mx, my are the bottm right.
 //The numbers are calculated from the bottom-left The bottom-left slot being 1,1.
@@ -357,7 +360,7 @@
 	var/stored_cap_width = 4 //length of sprite for start and end of the box representing the stored item
 	var/storage_width = min( round( 224 * max_storage_space/baseline_max_storage_space ,1) ,274) //length of sprite for the box representing total storage space
 
-	QDEL_LIST_NULL(storage_start.vis_contents)
+	QDEL_LAZYLIST(storage_start.vis_contents)
 
 	var/matrix/M = matrix()
 	M.Scale((storage_width-storage_cap_width*2+3)/32,1)

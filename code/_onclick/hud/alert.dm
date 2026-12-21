@@ -452,8 +452,12 @@ so as to remain in compliance with the most up-to-date laws."
 	icon_state = "nt_logo"
 
 /atom/movable/screen/alert/open_ticket/Click()
-	if(!usr || !usr.client) return
+	if(!usr || !usr.client)
+		return
 
+	if(!usr.client.current_ticket)
+		usr.client.mob?.clear_alert("open ticket")
+		return
 	// Open a new chat with the user
 	var/datum/ticket_chat/TC = new()
 	TC.T = usr.client.current_ticket

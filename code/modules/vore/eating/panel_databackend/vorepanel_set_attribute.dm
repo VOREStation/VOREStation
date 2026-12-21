@@ -13,6 +13,9 @@
 			// else if(whatever) //Next test here.
 			else
 				for(var/obj/belly/B as anything in host.vore_organs)
+					// Allow us to lowercase rename
+					if(B == host.vore_selected)
+						continue
 					if(lowertext(new_name) == lowertext(B.name))
 						failure_msg = "No duplicate belly names, please."
 						break
@@ -45,6 +48,12 @@
 
 			host.vore_selected.digest_mode = new_mode
 			host.vore_selected.updateVRPanels()
+			. = TRUE
+		if("b_types")
+			var/toggle_type = params["val"]
+			if(!(toggle_type in GLOB.vore_pref_types))
+				return FALSE
+			host.vore_selected.vore_pref_type_flags ^= GLOB.vore_pref_types[toggle_type]
 			. = TRUE
 		if("b_addons")
 			var/toggle_addon = params["val"]
@@ -583,7 +592,7 @@
 			if(!isnum(new_temp))
 				return FALSE
 			new_temp = new_temp + T0C
-			host.vore_selected.bellytemperature = CLAMP(new_temp, T0C, 473.15)
+			host.vore_selected.bellytemperature = CLAMP(new_temp, T0C - 100, T0C + 200)
 			. = TRUE
 		if("b_temperature_damage")
 			host.vore_selected.temperature_damage = !host.vore_selected.temperature_damage
@@ -810,6 +819,12 @@
 			. = TRUE
 		if("b_disable_hud")
 			host.vore_selected.disable_hud = !host.vore_selected.disable_hud
+			if(host.vore_selected.disable_hud)
+				for(var/mob/living/living_prey in host.vore_selected.contents)
+					host.vore_selected.check_hud_disable(living_prey)
+			else
+				for(var/mob/living/living_prey in host.vore_selected.contents)
+					host.vore_selected.check_hud_enable(living_prey)
 			. = TRUE
 		if("b_colorization_enabled") //ALLOWS COLORIZATION.
 			host.vore_selected.colorization_enabled = !host.vore_selected.colorization_enabled
@@ -817,10 +832,10 @@
 			. = TRUE
 		if("b_preview_belly")
 			host.vore_selected.vore_preview(host) //Gives them the stomach overlay. It fades away after ~2 seconds as human/life.dm removes the overlay if not in a gut.
-			. = TRUE
+			. = FALSE
 		if("b_clear_preview")
 			host.vore_selected.clear_preview(host) //Clears the stomach overlay. This is a failsafe but shouldn't occur.
-			. = TRUE
+			. = FALSE
 		if("b_fullscreen_color")
 			var/newcolor = sanitize_hexcolor(lowertext(params["val"]))
 			if(newcolor)

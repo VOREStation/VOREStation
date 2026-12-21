@@ -16,12 +16,14 @@
 	/// This is who currently owns the action, and most often, this is who is using the action if it is triggered
 	/// This can be the same as "target" but is not ALWAYS the same - this is set and unset with Grant() and Remove()
 	var/mob/owner
+	/// If False, the owner of this action does not get a hud and cannot activate it on their own
+	var/owner_has_control = TRUE
 	/// Flags that will determine of the owner / user of the action can... use the action
 	var/check_flags = NONE
 	/// Whether the button becomes transparent when it can't be used or just reddened
 	var/transparent_when_unavailable = TRUE
 	/// List of all mobs that are viewing our action button -> A unique movable for them to view.
-	var/list/viewers = list()
+	var/list/viewers
 	/// If TRUE, this action button will be shown to observers / other mobs who view from this action's owner's eyes.
 	/// Used in [/mob/proc/show_other_mob_action_buttons]
 	/// (Not really, this behavior is unimplemented)
@@ -45,6 +47,9 @@
 	var/overlay_icon = 'icons/mob/actions/backgrounds.dmi'
 	/// This is the icon state for any FOREGROUND overlay icons on the button (such as borders)
 	var/overlay_icon_state
+
+	/// Toggles whether this action is usable or not
+	var/action_disabled = FALSE
 
 /datum/action/New(Target)
 	link_to(Target)
@@ -92,7 +97,8 @@
 	owner = grant_to
 	RegisterSignal(owner, COMSIG_QDELETING, PROC_REF(clear_ref), override = TRUE)
 
-	GiveAction(grant_to)
+	if(owner_has_control)
+		GiveAction(grant_to)
 
 /// Remove the passed mob from being owner of our action
 /datum/action/proc/Remove(mob/remove_from)
@@ -103,7 +109,7 @@
 			continue
 		HideFrom(hud.mymob)
 	LAZYREMOVE(remove_from.actions, src) // We aren't always properly inserted into the viewers list, gotta make sure that action's cleared
-	viewers = list()
+	LAZYNULL(viewers)
 
 	if(owner)
 		SEND_SIGNAL(src, COMSIG_ACTION_REMOVED, owner)
@@ -127,6 +133,8 @@
 /// Whether our action is currently available to use or not
 /datum/action/proc/IsAvailable()
 	if(!owner)
+		return FALSE
+	if(action_disabled)
 		return FALSE
 	if(check_flags & AB_CHECK_RESTRAINED)
 		if(owner.restrained())
@@ -268,7 +276,7 @@
 /// Puts our action in their actions list and shows them the button.
 /datum/action/proc/GiveAction(mob/viewer)
 	var/datum/hud/our_hud = viewer.hud_used
-	if(viewers[our_hud]) // Already have a copy of us? go away
+	if(LAZYACCESS(viewers, our_hud)) // Already have a copy of us? go away
 		return
 
 	LAZYOR(viewer.actions, src) // Move this in
@@ -277,14 +285,14 @@
 /// Adds our action button to the screen of the passed viewer.
 /datum/action/proc/ShowTo(mob/viewer)
 	var/datum/hud/our_hud = viewer.hud_used
-	if(!our_hud || viewers[our_hud]) // There's no point in this if you have no hud in the first place
+	if(!our_hud || LAZYACCESS(viewers, our_hud)) // There's no point in this if you have no hud in the first place
 		return
 
 	var/atom/movable/screen/movable/action_button/button = create_button()
 	SetId(button, viewer)
 
 	button.our_hud = our_hud
-	viewers[our_hud] = button
+	LAZYSET(viewers, our_hud, button)
 	if(viewer.client)
 		viewer.client.screen += button
 
@@ -294,7 +302,7 @@
 /// Removes our action from the passed viewer.
 /datum/action/proc/HideFrom(mob/viewer)
 	var/datum/hud/our_hud = viewer.hud_used
-	var/atom/movable/screen/movable/action_button/button = viewers[our_hud]
+	var/atom/movable/screen/movable/action_button/button = LAZYACCESS(viewers, our_hud)
 	LAZYREMOVE(viewer.actions, src)
 	if(button)
 		qdel(button)
@@ -312,7 +320,7 @@
 	for(var/datum/action/action in owner.actions)
 		if(action == src) // This could be us, which is dumb
 			continue
-		var/atom/movable/screen/movable/action_button/button = action.viewers[owner.hud_used]
+		var/atom/movable/screen/movable/action_button/button = LAZYACCESS(action.viewers, owner.hud_used)
 		if(action.name == name && button.id)
 			bitfield |= button.id
 

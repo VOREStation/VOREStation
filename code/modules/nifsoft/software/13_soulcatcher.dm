@@ -17,7 +17,7 @@
 	load_settings()
 
 /datum/nifsoft/soulcatcher/Destroy()
-	QDEL_LIST_NULL(brainmobs)
+	QDEL_LIST(brainmobs)
 	return ..()
 
 /datum/nifsoft/soulcatcher/activate()
@@ -41,7 +41,7 @@
 			add_verb(nif.human, /mob/proc/nme)
 
 /datum/nifsoft/soulcatcher/uninstall()
-	QDEL_LIST_NULL(brainmobs)
+	QDEL_LIST(brainmobs)
 	if((. = ..()) && nif?.human) //Sometimes NIFs are deleted outside of a human
 		remove_verb(nif.human, /mob/proc/nsay)
 		remove_verb(nif.human, /mob/proc/nme)
@@ -537,6 +537,12 @@
 	src.nsay_act(message)
 
 /mob/proc/nsay_act(message as text)
+	if(soulgem)
+		if(soulgem.brainmobs.len)
+			//They probably meant to do this then...
+			var/sane_message = sanitize(message)
+			soulgem.use_speech(sane_message, src)
+			return
 	to_chat(src, span_warning("You must be a humanoid with a NIF implanted to use that."))
 
 /mob/living/carbon/human/nsay_act(message as text)
@@ -544,6 +550,12 @@
 		to_chat(src,span_warning("You can't use NSay while unconscious."))
 		return
 	if(!nif)
+		if(soulgem)
+			if(soulgem.brainmobs.len)
+				//They probably meant to do this then...
+				var/sane_message = sanitize(message)
+				soulgem.use_speech(sane_message, src)
+				return
 		to_chat(src,span_warning("You can't use NSay without a NIF."))
 		return
 	var/datum/nifsoft/soulcatcher/SC = nif.imp_check(NIF_SOULCATCHER)
@@ -567,6 +579,12 @@
 	src.nme_act(message)
 
 /mob/proc/nme_act(message as message)
+	if(soulgem)
+		if(soulgem.brainmobs.len)
+			//They probably meant to do this then...
+			var/sane_message = sanitize(message)
+			soulgem.use_emote(sane_message, src)
+			return
 	to_chat(src, span_warning("You must be a humanoid with a NIF implanted to use that."))
 
 /mob/living/carbon/human/nme_act(message as message)
@@ -574,6 +592,12 @@
 		to_chat(src,span_warning("You can't use NMe while unconscious."))
 		return
 	if(!nif)
+		if(soulgem)
+			if(soulgem.brainmobs.len)
+				//They probably meant to do this then...
+				var/sane_message = sanitize(message)
+				soulgem.use_emote(sane_message, src)
+				return
 		to_chat(src,span_warning("You can't use NMe without a NIF."))
 		return
 	var/datum/nifsoft/soulcatcher/SC = nif.imp_check(NIF_SOULCATCHER)

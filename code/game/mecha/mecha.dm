@@ -1,9 +1,3 @@
-#define MECHA_OPERATING     0
-#define MECHA_BOLTS_SECURED 1
-#define MECHA_PANEL_LOOSE   2
-#define MECHA_CELL_OPEN     3
-#define MECHA_CELL_OUT      4
-
 /obj/mecha
 	name = "Mecha"
 	desc = "Exosuit"
@@ -45,6 +39,7 @@
 	var/lights = 0
 	var/lights_power = 6
 	var/force = 0
+	var/trample_damage = 15
 	var/damage_type = BRUTE
 
 	var/mech_faction = null
@@ -919,7 +914,7 @@
 
 /obj/mecha/Bump(atom/obstacle)
 //	src.inertia_dir = null
-	if(istype(obstacle, /mob))//First we check if it is a mob. Mechs mostly shouln't go through them, even while phasing.
+	if(ismob(obstacle))//First we check if it is a mob. Mechs mostly shouln't go through them, even while phasing.
 		var/mob/M = obstacle
 		M.Move(get_step(obstacle,src.dir))
 	else if(phasing && get_charge()>=phasing_energy_drain)//Phazon check. This could use an improvement elsewhere.
@@ -927,13 +922,10 @@
 		phase()
 		. = ..(obstacle)
 		return
-	else if(istype(obstacle, /obj))//Then we check for regular obstacles.
+	else if(isobj(obstacle))//Then we check for regular obstacles.
 		var/obj/O = obstacle
 		if(istype(O, /obj/effect/portal))	//derpfix
-			src.anchored = 0				// Portals can only move unanchored objects.
 			O.Crossed(src)
-			spawn(0)//countering portal teleport spawn(0), hurr
-				src.anchored = 1
 		if(O.anchored)
 			obstacle.Bumped(src)
 		else
@@ -942,6 +934,36 @@
 	else//No idea when this triggers, so i won't touch it.
 		. = ..(obstacle)
 	return
+
+/obj/mecha/proc/trample(mob/living/M)
+	if(!CONFIG_GET(flag/allow_mech_trample))
+		return
+	if(!isliving(M))
+		return
+	if(occupant.a_intent != I_HURT)
+		return // Only while on harm intent.
+	if(trample_damage == 0)
+		return // No damage
+	if(ishuman(M))
+		var/mob/living/carbon/human/unfortunateLad = M
+		if(!unfortunateLad.lying)
+			return
+		src.visible_message(span_danger("\The [src] stomps \the [unfortunateLad]!"))
+		unfortunateLad.apply_damage(trample_damage, BRUTE)
+		add_attack_logs(occupant, unfortunateLad, "was trampled by [src] for [trample_damage]")
+		playsound(src, 'sound/weapons/heavysmash.ogg', 50, 1)
+		return
+
+	else if(isanimal(M))
+		var/mob/living/simple_mob/L = M
+		src.visible_message(span_danger("\The [src] stomps over \the [L]!"))
+		if(issmall(L) && (L.stat == DEAD))
+			L.gib()
+			playsound(src, 'sound/weapons/heavysmash.ogg', 50, 1)
+			return TRUE
+		L.apply_damage(trample_damage, BRUTE)
+		playsound(src, 'sound/weapons/heavysmash.ogg', 50, 1)
+		return TRUE
 
 /obj/mecha/proc/phase()	// Force the mecha to move forward by phasing.
 	set waitfor = FALSE
@@ -1426,12 +1448,22 @@
 	if(istype(W, /obj/item/mecha_parts/mecha_equipment))
 		var/obj/item/mecha_parts/mecha_equipment/E = W
 		spawn()
-			if(E.can_attach(src))
-				user.drop_item()
-				E.attach(src)
-				user.visible_message("[user] attaches [W] to [src]", "You attach [W] to [src]")
-			else
-				to_chat(user, "You were unable to attach [W] to [src]")
+			// See Mecha defines
+			switch(E.can_attach(src))
+				if(EQUIP_SUCCESS)
+					user.drop_item()
+					E.attach(src)
+					user.visible_message("[user] attaches \the [W] to [src].", "You attach [W] to [src].", "clunk", runemessage="clunk")
+				if(EQUIP_FAIL_GENERIC)
+					to_chat(user, "You were unable to attach \the [W] to [src].")
+				if(EQUIP_FAIL_DUPLICATE)
+					to_chat(user, "You can only attach one of \the [W] to [src].")
+				if(EQUIP_FAIL_SPACE)
+					to_chat(user, "[src] lacks equipment slots for \the [W].")
+				if(EQUIP_FAIL_TYPE)
+					to_chat(user, "[src] isn't compatible with \the [W].")
+				else //Not supposed to happen.
+					to_chat(user, "You were somewhow unable to attach \the [W] to [src].")
 		return
 
 	if(istype(W, /obj/item/mecha_parts/component) && state == MECHA_CELL_OUT)
@@ -1465,18 +1497,18 @@
 	else if(W.has_tool_quality(TOOL_WRENCH))
 		if(state==MECHA_BOLTS_SECURED)
 			state = MECHA_PANEL_LOOSE
-			to_chat(user, "You undo the securing bolts.")
+			to_chat(user, span_infoplain("You undo the securing bolts."))
 		else if(state==MECHA_PANEL_LOOSE)
 			state = MECHA_BOLTS_SECURED
-			to_chat(user, "You tighten the securing bolts.")
+			to_chat(user, span_infoplain("You tighten the securing bolts."))
 		return
 	else if(W.has_tool_quality(TOOL_CROWBAR))
 		if(state==MECHA_PANEL_LOOSE)
 			state = MECHA_CELL_OPEN
-			to_chat(user, "You open the hatch to the power unit")
+			to_chat(user, span_infoplain("You open the hatch to the power unit."))
 		else if(state==MECHA_CELL_OPEN)
 			state=MECHA_PANEL_LOOSE
-			to_chat(user, "You close the hatch to the power unit")
+			to_chat(user, span_infoplain("You close the hatch to the power unit."))
 		else if(state==MECHA_CELL_OUT)
 			var/list/removable_components = list()
 			for(var/slot in internal_components)
@@ -1499,23 +1531,23 @@
 			var/obj/item/stack/cable_coil/CC = W
 			if(CC.use(2))
 				clearInternalDamage(MECHA_INT_SHORT_CIRCUIT)
-				to_chat(user, "You replace the fused wires.")
+				to_chat(user, span_infoplain("You replace the fused wires."))
 			else
-				to_chat(user, "There's not enough wire to finish the task.")
+				to_chat(user, span_infoplain("There's not enough wire to finish the task."))
 		return
 	else if(W.has_tool_quality(TOOL_SCREWDRIVER))
 		if(hasInternalDamage(MECHA_INT_TEMP_CONTROL))
 			clearInternalDamage(MECHA_INT_TEMP_CONTROL)
-			to_chat(user, "You repair the damaged temperature controller.")
+			to_chat(user, span_infoplain("You repair the damaged temperature controller."))
 		else if(state==MECHA_CELL_OPEN && src.cell)
 			src.cell.forceMove(src.loc)
 			src.cell = null
 			state = MECHA_CELL_OUT
-			to_chat(user, "You unscrew and pry out the powercell.")
+			to_chat(user, span_infoplain("You unscrew and pry out the powercell."))
 			src.mecha_log_message("Powercell removed")
 		else if(state==MECHA_CELL_OUT && src.cell)
 			state=MECHA_CELL_OPEN
-			to_chat(user, "You screw the cell in place")
+			to_chat(user, span_infoplain("You screw the cell in place."))
 		return
 
 	else if(istype(W, /obj/item/multitool))
@@ -1533,13 +1565,13 @@
 	else if(istype(W, /obj/item/cell))
 		if(state==MECHA_CELL_OUT)
 			if(!src.cell)
-				to_chat(user, "You install the powercell")
+				to_chat(user, span_infoplain("You install the powercell."))
 				user.drop_item()
 				W.forceMove(src)
 				src.cell = W
 				src.mecha_log_message("Powercell installed")
 			else
-				to_chat(user, "There's already a powercell installed.")
+				to_chat(user, span_infoplain("There's already a powercell installed."))
 		return
 
 	else if(W.has_tool_quality(TOOL_WELDER) && user.a_intent != I_HURT)
@@ -1974,16 +2006,16 @@
 		if(ishuman(occupant))
 			GrantActions(occupant, 1)
 	else
-		visible_message(span_infoplain(span_bold("\The [user]") + " starts to climb into [src.name]"))
+		visible_message(span_infoplain(span_bold("\The [user]") + " starts to climb into [src.name]."))
 		if(enter_after(40, user))
 			if(!src.occupant)
 				moved_inside(user)
 				if(ishuman(occupant)) //Aeiou
 					GrantActions(occupant, 1)
 			else if(src.occupant != user)
-				to_chat(usr, "[src.occupant] was faster. Try better next time, loser.")
+				to_chat(usr, span_infoplain("[src.occupant] was faster. Try better next time, loser."))
 		else
-			to_chat(user, "You stop entering the exosuit.")
+			to_chat(user, span_infoplain("You stop entering the exosuit."))
 	return
 
 /obj/mecha/proc/moved_inside(mob/living/carbon/human/H)
@@ -2917,9 +2949,3 @@
 	playsound(src, 'sound/effects/attackblob.ogg', 50, 1)
 
 	return ..()
-
-#undef MECHA_OPERATING
-#undef MECHA_BOLTS_SECURED
-#undef MECHA_PANEL_LOOSE
-#undef MECHA_CELL_OPEN
-#undef MECHA_CELL_OUT
