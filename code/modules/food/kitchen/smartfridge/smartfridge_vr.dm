@@ -55,6 +55,14 @@
 	attached = null
 	. = ..()
 
+/obj/machinery/smartfridge/chemistry/chemvator/stock(obj/item/O)
+	. = ..()
+	attached?.update_icon()
+
+/obj/machinery/smartfridge/chemistry/chemvator/vend(datum/stored_item/I, count)
+	. = ..()
+	attached?.update_icon()
+
 /obj/machinery/smartfridge/chemistry/chemvator/stored_count()
 	return max(length(contents), length(attached?.contents)) - SMARTFRIDGE_BASE_COMPONENT_COUNT
 
@@ -86,6 +94,7 @@
 /obj/machinery/smartfridge/produce/plantvator
 	name = "\improper Smart Plantavator - Upper"
 	desc = "A refrigerated storage unit for Food and plant storage. With a nice set of hydraulic racks to move items up and down."
+	expert_job = JOB_BOTANIST
 	var/obj/machinery/smartfridge/produce/plantvator/attached
 	circuit = /obj/item/circuitboard/smartfridge/plantavator
 
@@ -95,6 +104,14 @@
 		attached.attached = null
 	attached = null
 	. = ..()
+
+/obj/machinery/smartfridge/produce/plantvator/stock(obj/item/O)
+	. = ..()
+	attached?.update_icon()
+
+/obj/machinery/smartfridge/produce/plantvator/vend(datum/stored_item/I, count)
+	. = ..()
+	attached?.update_icon()
 
 /obj/machinery/smartfridge/produce/plantvator/stored_count()
 	return max(length(contents), length(attached?.contents)) - SMARTFRIDGE_BASE_COMPONENT_COUNT
