@@ -1,0 +1,6 @@
+author: "Very-Soft"
+delete-after: True
+changes:
+  - rscadd: "Added warnings to the gateway if it is not calibrated, or the atmosphere is unsafe"
+  - qol: "Removed access restrictions from EVA and the gateway."
+  - maptweak: "Adjusted the buttons in Stellar Delight's EVA"
