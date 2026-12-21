@@ -37,7 +37,6 @@
 		else if(prob(20))
 			stock(source)
 
-
 /*
  * Chemistry 'chemavator' (multi-z chem storage)
  */
@@ -85,8 +84,6 @@
 	above.attached = src
 	attached = above
 	item_records = attached.item_records
-
-
 
 /*
  * Hydroponics 'plantavator' (multi-z plant storage)
