@@ -667,7 +667,10 @@
 /turf/unsimulated/mineral,
 /area/gateway/arynthilake)
 "mX" = (
-/obj/machinery/door/airlock/engineering,
+/obj/machinery/door/airlock/engineering{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/gateway/arynthilake/engine)
 "nd" = (
@@ -2197,9 +2200,9 @@
 /area/gateway/arynthilake/dome)
 "UU" = (
 /obj/machinery/door/airlock/freezer{
-	name = "Automatic Door";
-	req_one_access = list(10)
+	name = "Automatic Door"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/gateway/arynthilake/engine)
 "UY" = (

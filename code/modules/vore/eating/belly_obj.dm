@@ -1,4 +1,4 @@
-#define MAX_ENTRY_MESSAAGES 20
+#define MAX_ENTRY_MESSAGES 20
 #define ENTRY_MESSAGE_INTERVAL 1 SECOND
 
 //
@@ -91,7 +91,8 @@
 	var/count_items_for_sprite = FALSE
 	var/item_multiplier = 1
 	var/health_impacts_size = TRUE
-	var/resist_triggers_animation = TRUE
+	var/resist_triggers_animation = SQUIRM_NORMAL
+	var/tmp/static/list/resist_modes = list(SQUIRM_NONE,SQUIRM_NORMAL,SQUIRM_ABSORB,SQUIRM_BOTH)
 	var/size_factor_for_sprite = 1
 	var/belly_sprite_to_affect = "stomach"
 	var/datum/sprite_accessory/tail/tail_to_change_to = FALSE
@@ -562,7 +563,7 @@
 			if(world.time >= next_transfer_log)
 				to_chat(owner,span_vnotice("[thing] slides into your [lowertext(get_belly_name())]."))
 				entrance_log_count++
-				if(entrance_log_count >= MAX_ENTRY_MESSAAGES)
+				if(entrance_log_count >= MAX_ENTRY_MESSAGES)
 					next_transfer_log = world.time + ENTRY_MESSAGE_INTERVAL
 					last_transfer_log = world.time
 
@@ -896,8 +897,7 @@
 		M.tf_mob_holder.enabled = TRUE
 		M.tf_mob_holder.loc = M.loc
 		M.tf_mob_holder.forceMove(M.loc)
-		QDEL_LIST_NULL(M.tf_mob_holder.vore_organs)
-		M.tf_mob_holder.vore_organs = list()
+		QDEL_LIST(M.tf_mob_holder.vore_organs)
 		M.tf_mob_holder.mob_belly_transfer(M)
 
 	if(M.tf_mob_holder)
@@ -1894,5 +1894,5 @@
 /obj/belly/proc/toggle_displayed_message_flags(flags_to_set)
 	displayed_message_flags ^= flags_to_set
 
-#undef MAX_ENTRY_MESSAAGES
+#undef MAX_ENTRY_MESSAGES
 #undef ENTRY_MESSAGE_INTERVAL

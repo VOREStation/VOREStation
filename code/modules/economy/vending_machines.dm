@@ -504,11 +504,12 @@
 	icon_state = "wallmed"
 	layer = ABOVE_WINDOW_LAYER
 	density = FALSE //It is wall-mounted, and thus, not dense. --Superxpdude
-	products = list(/obj/item/stack/medical/bruise_pack = 2,
-				/obj/item/stack/medical/ointment = 2,
+	products = list(/obj/item/stack/medical/bruise_pack = 4,
+				/obj/item/stack/medical/ointment = 4,
 				/obj/item/reagent_containers/hypospray/autoinjector = 4,
 				/obj/item/healthanalyzer = 1,
-				/obj/item/bodybag/cryobag = 2)
+				/obj/item/bodybag/cryobag = 2,
+				/obj/item/reagent_containers/hypospray/autoinjector/detox = 2)
 	contraband = list(/obj/item/reagent_containers/syringe/antitoxin = 4,
 				/obj/item/reagent_containers/syringe/antiviral = 4,
 				/obj/item/reagent_containers/pill/tox = 1)

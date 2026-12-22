@@ -17,6 +17,7 @@
 	belly_capacity_list = list("sleeper" = 3, "throat" = 2)
 	hat_offset = CENTIBORG_HAT_OFFSET
 	size_limit = 1.75
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /datum/robot_sprite/dogborg/tall/mining/centiborg/miner
 	name = "Centiborg - Miner"
@@ -46,6 +47,7 @@
 	belly_capacity_list = list("sleeper" = 3, "throat" = 2)
 	hat_offset = CENTIBORG_HAT_OFFSET
 	size_limit = 1.75
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 
 /// Janitor
@@ -65,6 +67,7 @@
 	belly_capacity_list = list("sleeper" = 3, "throat" = 2)
 	hat_offset = CENTIBORG_HAT_OFFSET
 	size_limit = 1.75
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /// Medical
 /datum/robot_sprite/dogborg/tall/crisis/centiborg
@@ -84,6 +87,7 @@
 	module_type = list("Crisis", "Surgeon")
 	hat_offset = CENTIBORG_HAT_OFFSET
 	size_limit = 1.75
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /// Science
 /datum/robot_sprite/dogborg/tall/science/centiborg
@@ -102,6 +106,7 @@
 	belly_capacity_list = list("sleeper" = 3, "throat" = 2)
 	hat_offset = CENTIBORG_HAT_OFFSET
 	size_limit = 1.75
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /// Security
 /datum/robot_sprite/dogborg/tall/security/centiborg
@@ -121,6 +126,7 @@
 	sprite_flags = ROBOT_HAS_SHIELD_SPRITE | ROBOT_HAS_GUN_SPRITE | ROBOT_HAS_BATON_SPRITE
 	hat_offset = CENTIBORG_HAT_OFFSET
 	size_limit = 1.75
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /// Service
 /datum/robot_sprite/dogborg/tall/service/centiborg
@@ -140,6 +146,7 @@
 	module_type = list("Service", "Clerical")
 	hat_offset = CENTIBORG_HAT_OFFSET
 	size_limit = 1.75
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /// CLOWN
 /datum/robot_sprite/dogborg/tall/clown/centiborg
@@ -158,6 +165,7 @@
 	belly_capacity_list = list("sleeper" = 3, "throat" = 2)
 	hat_offset = CENTIBORG_HAT_OFFSET
 	size_limit = 1.75
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /// COMMAND
 /datum/robot_sprite/dogborg/tall/command/centiborg
@@ -177,6 +185,7 @@
 	sprite_flags = ROBOT_HAS_SHIELD_SPRITE | ROBOT_HAS_BLADE_SPRITE | ROBOT_HAS_DAGGER_SPRITE | ROBOT_HAS_BATON_SPRITE | ROBOT_HAS_GUN_SPRITE | ROBOT_HAS_DRILL_SPRITE | ROBOT_HAS_PKA_SPRITE
 	hat_offset = CENTIBORG_HAT_OFFSET
 	size_limit = 1.75
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /// EXPLORATION
 /datum/robot_sprite/dogborg/tall/explorer/centiborg
@@ -196,6 +205,7 @@
 	sprite_flags = ROBOT_HAS_SHIELD_SPRITE | ROBOT_HAS_MELEE_SPRITE | ROBOT_HAS_GUN_SPRITE | ROBOT_HAS_DRILL_SPRITE | ROBOT_HAS_PKA_SPRITE
 	hat_offset = CENTIBORG_HAT_OFFSET
 	size_limit = 1.75
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /// STANDARD
 /datum/robot_sprite/dogborg/tall/standard/centiborg
@@ -215,6 +225,7 @@
 	sprite_flags = ROBOT_HAS_SHIELD_SPRITE | ROBOT_HAS_MELEE_SPRITE | ROBOT_HAS_GUN_SPRITE | ROBOT_HAS_DRILL_SPRITE | ROBOT_HAS_PKA_SPRITE
 	hat_offset = CENTIBORG_HAT_OFFSET
 	size_limit = 1.75
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 /datum/robot_sprite/dogborg/tall/ninja/centiborg
 	name = "Centiborg"
@@ -232,6 +243,7 @@
 	sprite_flags = ROBOT_HAS_SHIELD_SPRITE | ROBOT_HAS_BLADE_SPRITE //esword
 	hat_offset = CENTIBORG_HAT_OFFSET
 	size_limit = 1.75
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE
 
 //Syndicate
 /datum/robot_sprite/dogborg/tall/combat_medic/centiborg
@@ -251,3 +263,4 @@
 	module_type = list("Combat Medic", "Mechanist", "Protector") //You get all three modules.
 	hat_offset = CENTIBORG_HAT_OFFSET
 	size_limit = 1.75
+	has_sit_effect= ROBOT_SIT_EFFECT_LARGE

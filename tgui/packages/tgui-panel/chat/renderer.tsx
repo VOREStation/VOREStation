@@ -6,6 +6,7 @@
 
 import { createRoot } from 'react-dom/client';
 import { createLogger } from 'tgui/logging';
+import { reportUncaughtError } from 'tgui/stack';
 import { Tooltip } from 'tgui-core/components';
 import { EventEmitter } from 'tgui-core/events';
 import { classes } from 'tgui-core/react';
@@ -639,7 +640,9 @@ class ChatRenderer {
             childNode.removeChild(childNode.firstChild);
           }
 
-          const reactRoot = createRoot(childNode);
+          const reactRoot = createRoot(childNode, {
+            onUncaughtError: reportUncaughtError,
+          });
 
           reactRoot.render(
             <Element {...outputProps}>

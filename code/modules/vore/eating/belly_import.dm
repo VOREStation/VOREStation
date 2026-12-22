@@ -413,18 +413,18 @@
 
 		// Options
 		if(isnum(belly_data["can_taste"]))
-			var/new_can_taste = belly_data["can_taste"]
-			if(new_can_taste == 0)
-				new_belly.can_taste = FALSE
-			if(new_can_taste == 1)
-				new_belly.can_taste = TRUE
+			switch(belly_data["can_taste"])
+				if(0)
+					new_belly.can_taste = FALSE
+				if(1)
+					new_belly.can_taste = TRUE
 
 		if(isnum(belly_data["is_feedable"]))
-			var/new_is_feedable = belly_data["is_feedable"]
-			if(new_is_feedable == 0)
-				new_belly.is_feedable = FALSE
-			if(new_is_feedable == 1)
-				new_belly.is_feedable = TRUE
+			switch(belly_data["is_feedable"])
+				if(0)
+					new_belly.is_feedable = FALSE
+				if(1)
+					new_belly.is_feedable = TRUE
 
 		if(isnum(belly_data["contaminates"]))
 			var/new_contaminates = belly_data["contaminates"]
@@ -457,25 +457,25 @@
 				new_belly.bulge_size = CLAMP(new_bulge_size,0.25,2)
 
 		if(isnum(belly_data["display_absorbed_examine"]))
-			var/new_display_absorbed_examine = belly_data["display_absorbed_examine"]
-			if(new_display_absorbed_examine == 0)
-				new_belly.display_absorbed_examine = FALSE
-			if(new_display_absorbed_examine == 1)
-				new_belly.display_absorbed_examine = TRUE
+			switch(belly_data["display_absorbed_examine"])
+				if(0)
+					new_belly.display_absorbed_examine = FALSE
+				if(1)
+					new_belly.display_absorbed_examine = TRUE
 
 		if(isnum(belly_data["save_digest_mode"]))
-			var/new_save_digest_mode = belly_data["save_digest_mode"]
-			if(new_save_digest_mode == 0)
-				new_belly.save_digest_mode = FALSE
-			if(new_save_digest_mode == 1)
-				new_belly.save_digest_mode = TRUE
+			switch(belly_data["save_digest_mode"])
+				if(0)
+					new_belly.save_digest_mode = FALSE
+				if(1)
+					new_belly.save_digest_mode = TRUE
 
 		if(isnum(belly_data["emote_active"]))
-			var/new_emote_active = belly_data["emote_active"]
-			if(new_emote_active == 0)
-				new_belly.emote_active = FALSE
-			if(new_emote_active == 1)
-				new_belly.emote_active = TRUE
+			switch(belly_data["emote_active"])
+				if(0)
+					new_belly.emote_active = FALSE
+				if(1)
+					new_belly.emote_active = TRUE
 
 		if(isnum(belly_data["emote_time"]))
 			var/new_emote_time = belly_data["emote_time"]
@@ -512,11 +512,11 @@
 			new_belly.shrink_grow_size = CLAMP(new_shrink_grow_size, 0.25, 2)
 
 		if(isnum(belly_data["vorespawn_blacklist"]))
-			var/new_vorespawn_blacklist = belly_data["vorespawn_blacklist"]
-			if(new_vorespawn_blacklist == 0)
-				new_belly.vorespawn_blacklist = FALSE
-			if(new_vorespawn_blacklist == 1)
-				new_belly.vorespawn_blacklist = TRUE
+			switch(belly_data["vorespawn_blacklist"])
+				if(0)
+					new_belly.vorespawn_blacklist = FALSE
+				if(1)
+					new_belly.vorespawn_blacklist = TRUE
 
 		if(islist(belly_data["vorespawn_whitelist"]))
 			var/new_vorespawn_whitelist = splittext(sanitize(lowertext(jointext(belly_data["vorespawn_whitelist"],"\n")),MAX_MESSAGE_LEN,0,0,0),"\n")
@@ -553,60 +553,60 @@
 				new_belly.egg_size = CLAMP(new_egg_size,0.25,2)
 
 		if(isnum(belly_data["recycling"]))
-			var/new_recycling = belly_data["recycling"]
-			if(new_recycling == 0)
-				new_belly.recycling = FALSE
-			if(new_recycling == 1)
-				new_belly.recycling = TRUE
+			switch(belly_data["recycling"])
+				if(0)
+					new_belly.recycling = FALSE
+				if(1)
+					new_belly.recycling = TRUE
 
 		if(isnum(belly_data["temperature_damage"]))
-			var/new_temp_damage = belly_data["temperature_damage"]
-			if(new_temp_damage == 0)
-				new_belly.temperature_damage = FALSE
-			if(new_temp_damage == 1)
-				new_belly.temperature_damage = TRUE
+			switch(belly_data["temperature_damage"])
+				if(0)
+					new_belly.temperature_damage = FALSE
+				if(1)
+					new_belly.temperature_damage = TRUE
 
 		if(isnum(belly_data["storing_nutrition"]))
-			var/new_storing_nutrition = belly_data["storing_nutrition"]
-			if(new_storing_nutrition == 0)
-				new_belly.storing_nutrition = FALSE
-			if(new_storing_nutrition == 1)
-				new_belly.storing_nutrition = TRUE
+			switch(belly_data["storing_nutrition"])
+				if(0)
+					new_belly.storing_nutrition = FALSE
+				if(1)
+					new_belly.storing_nutrition = TRUE
 
 		if(isnum(belly_data["entrance_logs"]))
-			var/new_entrance_logs = belly_data["entrance_logs"]
-			if(new_entrance_logs == 0)
-				new_belly.entrance_logs = FALSE
-			if(new_entrance_logs == 1)
-				new_belly.entrance_logs = TRUE
+			switch(belly_data["entrance_logs"])
+				if(0)
+					new_belly.entrance_logs = FALSE
+				if(1)
+					new_belly.entrance_logs = TRUE
 
 		if(isnum(belly_data["item_digest_logs"]))
-			var/new_item_digest_logs = belly_data["item_digest_logs"]
-			if(new_item_digest_logs == 0)
-				new_belly.item_digest_logs = FALSE
-			if(new_item_digest_logs == 1)
-				new_belly.item_digest_logs = TRUE
+			switch(belly_data["item_digest_logs"])
+				if(0)
+					new_belly.item_digest_logs = FALSE
+				if(1)
+					new_belly.item_digest_logs = TRUE
 
 		if(istext(belly_data["selective_preference"]))
-			var/new_selective_preference = belly_data["selective_preference"]
-			if(new_selective_preference == "Digest")
-				new_belly.selective_preference = DM_DIGEST
-			if(new_selective_preference == "Absorb")
-				new_belly.selective_preference = DM_ABSORB
+			switch(belly_data["selective_preference"])
+				if("Digest")
+					new_belly.selective_preference = DM_DIGEST
+				if("Absorb")
+					new_belly.selective_preference = DM_ABSORB
 
 		if(isnum(belly_data["private_struggle"]))
-			var/new_private_struggle = belly_data["private_struggle"]
-			if(new_private_struggle == 0)
-				new_belly.private_struggle = FALSE
-			if(new_private_struggle == 1)
-				new_belly.private_struggle = TRUE
+			switch(belly_data["private_struggle"])
+				if(0)
+					new_belly.private_struggle = FALSE
+				if(1)
+					new_belly.private_struggle = TRUE
 
 		if(isnum(belly_data["absorbedrename_enabled"]))
-			var/new_absorbedrename_enabled = belly_data["absorbedrename_enabled"]
-			if(new_absorbedrename_enabled == 0)
-				new_belly.absorbedrename_enabled = FALSE
-			if(new_absorbedrename_enabled == 1)
-				new_belly.absorbedrename_enabled = TRUE
+			switch(belly_data["absorbedrename_enabled"])
+				if(0)
+					new_belly.absorbedrename_enabled = FALSE
+				if(1)
+					new_belly.absorbedrename_enabled = TRUE
 
 		if(istext(belly_data["absorbedrename_name"]))
 			var/new_absorbedrename_name = sanitize(belly_data["absorbedrename_name"],MAX_MESSAGE_LEN,0,0,0)
@@ -620,25 +620,25 @@
 
 		// Sounds
 		if(isnum(belly_data["is_wet"]))
-			var/new_is_wet = belly_data["is_wet"]
-			if(new_is_wet == 0)
-				new_belly.is_wet = FALSE
-			if(new_is_wet == 1)
-				new_belly.is_wet = TRUE
+			switch(belly_data["is_wet"])
+				if(0)
+					new_belly.is_wet = FALSE
+				if(1)
+					new_belly.is_wet = TRUE
 
 		if(isnum(belly_data["wet_loop"]))
-			var/new_wet_loop = belly_data["wet_loop"]
-			if(new_wet_loop == 0)
-				new_belly.wet_loop = FALSE
-			if(new_wet_loop == 1)
-				new_belly.wet_loop = TRUE
+			switch(belly_data["wet_loop"])
+				if(0)
+					new_belly.wet_loop = FALSE
+				if(1)
+					new_belly.wet_loop = TRUE
 
 		if(isnum(belly_data["fancy_vore"]))
-			var/new_fancy_vore = belly_data["fancy_vore"]
-			if(new_fancy_vore == 0)
-				new_belly.fancy_vore = FALSE
-			if(new_fancy_vore == 1)
-				new_belly.fancy_vore = TRUE
+			switch(belly_data["fancy_vore"])
+				if(0)
+					new_belly.fancy_vore = FALSE
+				if(1)
+					new_belly.fancy_vore = TRUE
 
 		if(new_belly.fancy_vore)
 			if(!(new_belly.vore_sound in GLOB.fancy_vore_sounds))
@@ -677,11 +677,11 @@
 
 		// Visuals
 		if(isnum(belly_data["affects_vore_sprites"]))
-			var/new_affects_vore_sprites = belly_data["affects_vore_sprites"]
-			if(new_affects_vore_sprites == 0)
-				new_belly.affects_vore_sprites = FALSE
-			if(new_affects_vore_sprites == 1)
-				new_belly.affects_vore_sprites = TRUE
+			switch(belly_data["affects_vore_sprites"])
+				if(0)
+					new_belly.affects_vore_sprites = FALSE
+				if(1)
+					new_belly.affects_vore_sprites = TRUE
 
 		if(islist(belly_data["vore_sprite_flags"]))
 			new_belly.vore_sprite_flags = 0
@@ -689,51 +689,55 @@
 				new_belly.vore_sprite_flags += new_belly.vore_sprite_flag_list[sprite_flag]
 
 		if(isnum(belly_data["count_absorbed_prey_for_sprite"]))
-			var/new_count_absorbed_prey_for_sprite = belly_data["count_absorbed_prey_for_sprite"]
-			if(new_count_absorbed_prey_for_sprite == 0)
-				new_belly.count_absorbed_prey_for_sprite = FALSE
-			if(new_count_absorbed_prey_for_sprite == 1)
-				new_belly.count_absorbed_prey_for_sprite = TRUE
+			switch(belly_data["count_absorbed_prey_for_sprite"])
+				if(0)
+					new_belly.count_absorbed_prey_for_sprite = FALSE
+				if(1)
+					new_belly.count_absorbed_prey_for_sprite = TRUE
 
 		if(isnum(belly_data["absorbed_multiplier"]))
 			var/new_absorbed_multiplier = belly_data["absorbed_multiplier"]
 			new_belly.absorbed_multiplier = CLAMP(new_absorbed_multiplier, 0.1, 3)
 
 		if(isnum(belly_data["count_liquid_for_sprite"]))
-			var/new_count_liquid_for_sprite = belly_data["count_liquid_for_sprite"]
-			if(new_count_liquid_for_sprite == 0)
-				new_belly.count_liquid_for_sprite = FALSE
-			if(new_count_liquid_for_sprite == 1)
-				new_belly.count_liquid_for_sprite = TRUE
+			switch(belly_data["count_liquid_for_sprite"])
+				if(0)
+					new_belly.count_liquid_for_sprite = FALSE
+				if(1)
+					new_belly.count_liquid_for_sprite = TRUE
 
 		if(isnum(belly_data["liquid_multiplier"]))
 			var/new_liquid_multiplier = belly_data["liquid_multiplier"]
 			new_belly.liquid_multiplier = CLAMP(new_liquid_multiplier, 0.1, 10)
 
 		if(isnum(belly_data["count_items_for_sprite"]))
-			var/new_count_items_for_sprite = belly_data["count_items_for_sprite"]
-			if(new_count_items_for_sprite == 0)
-				new_belly.count_items_for_sprite = FALSE
-			if(new_count_items_for_sprite == 1)
-				new_belly.count_items_for_sprite = TRUE
+			switch(belly_data["count_items_for_sprite"])
+				if(0)
+					new_belly.count_items_for_sprite = FALSE
+				if(1)
+					new_belly.count_items_for_sprite = TRUE
 
 		if(isnum(belly_data["item_multiplier"]))
 			var/new_item_multiplier = belly_data["item_multiplier"]
 			new_belly.item_multiplier = CLAMP(new_item_multiplier, 0.1, 10)
 
 		if(isnum(belly_data["health_impacts_size"]))
-			var/new_health_impacts_size = belly_data["health_impacts_size"]
-			if(new_health_impacts_size == 0)
-				new_belly.health_impacts_size = FALSE
-			if(new_health_impacts_size == 1)
-				new_belly.health_impacts_size = TRUE
+			switch(belly_data["health_impacts_size"])
+				if(0)
+					new_belly.health_impacts_size = FALSE
+				if(1)
+					new_belly.health_impacts_size = TRUE
 
 		if(isnum(belly_data["resist_triggers_animation"]))
-			var/new_resist_triggers_animation = belly_data["resist_triggers_animation"]
-			if(new_resist_triggers_animation == 0)
-				new_belly.resist_triggers_animation = FALSE
-			if(new_resist_triggers_animation == 1)
-				new_belly.resist_triggers_animation = TRUE
+			switch(belly_data["resist_triggers_animation"])
+				if(0)
+					new_belly.resist_triggers_animation = SQUIRM_NONE
+				if(1)
+					new_belly.resist_triggers_animation = SQUIRM_NORMAL
+				if(2)
+					new_belly.resist_triggers_animation = SQUIRM_ABSORB
+				if(3)
+					new_belly.resist_triggers_animation = SQUIRM_BOTH
 
 		if(isnum(belly_data["size_factor_for_sprite"]))
 			var/new_size_factor_for_sprite = belly_data["size_factor_for_sprite"]
@@ -819,18 +823,18 @@
 			new_belly.belly_fullscreen_alpha = new_belly_fullscreen_alpha
 
 		if(isnum(belly_data["colorization_enabled"]))
-			var/new_colorization_enabled = belly_data["colorization_enabled"]
-			if(new_colorization_enabled == 0)
-				new_belly.colorization_enabled = FALSE
-			if(new_colorization_enabled == 1)
-				new_belly.colorization_enabled = TRUE
+			switch(belly_data["colorization_enabled"])
+				if(0)
+					new_belly.colorization_enabled = FALSE
+				if(1)
+					new_belly.colorization_enabled = TRUE
 
 		if(isnum(belly_data["disable_hud"]))
-			var/new_disable_hud = belly_data["disable_hud"]
-			if(new_disable_hud == 0)
-				new_belly.disable_hud = FALSE
-			if(new_disable_hud == 1)
-				new_belly.disable_hud = TRUE
+			switch(belly_data["disable_hud"])
+				if(0)
+					new_belly.disable_hud = FALSE
+				if(1)
+					new_belly.disable_hud = TRUE
 
 		var/possible_fullscreens = icon_states_fast('icons/mob/vore_fullscreens/ui_lists/screen_full_vore_list_base.dmi')
 		if(!new_belly.colorization_enabled)
@@ -846,13 +850,13 @@
 
 		// Interactions
 		if(isnum(belly_data["escapable"]))
-			var/new_escapable = belly_data["escapable"]
-			if(new_escapable == 0)
-				new_belly.escapable = B_ESCAPABLE_NONE
-			if(new_escapable == 1)
-				new_belly.escapable = B_ESCAPABLE_DEFAULT
-			if(new_escapable == 2)
-				new_belly.escapable = B_ESCAPABLE_INTENT
+			switch(belly_data["escapable"])
+				if(0)
+					new_belly.escapable = B_ESCAPABLE_NONE
+				if(1)
+					new_belly.escapable = B_ESCAPABLE_DEFAULT
+				if(2)
+					new_belly.escapable = B_ESCAPABLE_INTENT
 
 		if(isnum(belly_data["escapechance"]))
 			var/new_escapechance = belly_data["escapechance"]
@@ -948,11 +952,11 @@
 			new_belly.digestchance = sanitize_integer(new_digestchance, 0, 100, initial(new_belly.digestchance))
 
 		if(isnum(belly_data["autotransfer_enabled"]))
-			var/new_autotransfer_enabled = belly_data["autotransfer_enabled"]
-			if(new_autotransfer_enabled == 0)
-				new_belly.autotransfer_enabled = FALSE
-			if(new_autotransfer_enabled == 1)
-				new_belly.autotransfer_enabled = TRUE
+			switch(belly_data["autotransfer_enabled"])
+				if(0)
+					new_belly.autotransfer_enabled = FALSE
+				if(1)
+					new_belly.autotransfer_enabled = TRUE
 
 		if(isnum(belly_data["autotransferwait"]))
 			var/new_autotransferwait = belly_data["autotransferwait"]
@@ -1021,22 +1025,22 @@
 
 		// Liquid Options
 		if(isnum(belly_data["show_liquids"]))
-			var/new_show_liquids = belly_data["show_liquids"]
-			if(new_show_liquids == 0)
-				new_belly.show_liquids = FALSE
-			if(new_show_liquids == 1)
-				new_belly.show_liquids = TRUE
+			switch(belly_data["show_liquids"])
+				if(0)
+					new_belly.show_liquids = FALSE
+				if(1)
+					new_belly.show_liquids = TRUE
 
 		if(isnum(belly_data["reagent_gen_cost_limit"]))
 			var/new_reagent_gen_cost_limit = belly_data["reagent_gen_cost_limit"]
 			new_belly.reagent_gen_cost_limit = sanitize_integer(new_reagent_gen_cost_limit, 0, 100, initial(new_belly.reagent_gen_cost_limit))
 
 		if(isnum(belly_data["reagentbellymode"]))
-			var/new_reagentbellymode = belly_data["reagentbellymode"]
-			if(new_reagentbellymode == 0)
-				new_belly.reagentbellymode = FALSE
-			if(new_reagentbellymode == 1)
-				new_belly.reagentbellymode = TRUE
+			switch(belly_data["reagentbellymode"])
+				if(0)
+					new_belly.reagentbellymode = FALSE
+				if(1)
+					new_belly.reagentbellymode = TRUE
 
 		if(istext(belly_data["reagent_chosen"]))
 			var/new_reagent_chosen = sanitize(belly_data["reagent_chosen"],MAX_MESSAGE_LEN,0,0,0)
@@ -1085,11 +1089,11 @@
 			new_belly.custom_max_volume = CLAMP(new_custom_max_volume, 10, 300)
 
 		if(isnum(belly_data["vorefootsteps_sounds"]))
-			var/new_vorefootsteps_sounds = belly_data["vorefootsteps_sounds"]
-			if(new_vorefootsteps_sounds == 0)
-				new_belly.vorefootsteps_sounds = FALSE
-			if(new_vorefootsteps_sounds == 1)
-				new_belly.vorefootsteps_sounds = TRUE
+			switch(belly_data["vorefootsteps_sounds"])
+				if(0)
+					new_belly.vorefootsteps_sounds = FALSE
+				if(1)
+					new_belly.vorefootsteps_sounds = TRUE
 
 		if(islist(belly_data["reagent_mode_flag_list"]))
 			new_belly.reagent_mode_flags = 0
@@ -1121,72 +1125,72 @@
 			new_belly.item_mush_val = CLAMP(item_mush_val, 0, 1000)
 
 		if(isnum(belly_data["liquid_overlay"]))
-			var/new_liquid_overlay = belly_data["liquid_overlay"]
-			if(new_liquid_overlay == 0)
-				new_belly.liquid_overlay = FALSE
-			if(new_liquid_overlay == 1)
-				new_belly.liquid_overlay = TRUE
+			switch(belly_data["liquid_overlay"])
+				if(0)
+					new_belly.liquid_overlay = FALSE
+				if(1)
+					new_belly.liquid_overlay = TRUE
 
 		if(isnum(belly_data["max_liquid_level"]))
 			var/max_liquid_level = belly_data["max_liquid_level"]
 			new_belly.max_liquid_level = CLAMP(max_liquid_level, 0, 100)
 
 		if(isnum(belly_data["reagent_touches"]))
-			var/new_reagent_touches = belly_data["reagent_touches"]
-			if(new_reagent_touches == 0)
-				new_belly.reagent_touches = FALSE
-			if(new_reagent_touches == 1)
-				new_belly.reagent_touches = TRUE
+			switch(belly_data["reagent_touches"])
+				if(0)
+					new_belly.reagent_touches = FALSE
+				if(1)
+					new_belly.reagent_touches = TRUE
 
 		if(isnum(belly_data["mush_overlay"]))
-			var/new_mush_overlay = belly_data["mush_overlay"]
-			if(new_mush_overlay == 0)
-				new_belly.mush_overlay = FALSE
-			if(new_mush_overlay == 1)
-				new_belly.mush_overlay = TRUE
+			switch(belly_data["mush_overlay"])
+				if(0)
+					new_belly.mush_overlay = FALSE
+				if(1)
+					new_belly.mush_overlay = TRUE
 
 		// Liquid Messages
 		if(isnum(belly_data["show_fullness_messages"]))
-			var/new_show_fullness_messages = belly_data["show_fullness_messages"]
-			if(new_show_fullness_messages == 0)
-				new_belly.show_fullness_messages = FALSE
-			if(new_show_fullness_messages == 1)
-				new_belly.show_fullness_messages = TRUE
+			switch(belly_data["show_fullness_messages"])
+				if(0)
+					new_belly.show_fullness_messages = FALSE
+				if(1)
+					new_belly.show_fullness_messages = TRUE
 
 		if(isnum(belly_data["liquid_fullness1_messages"]))
-			var/new_liquid_fullness1_messages = belly_data["liquid_fullness1_messages"]
-			if(new_liquid_fullness1_messages == 0)
-				new_belly.liquid_fullness1_messages = FALSE
-			if(new_liquid_fullness1_messages == 1)
-				new_belly.liquid_fullness1_messages = TRUE
+			switch(belly_data["liquid_fullness1_messages"])
+				if(0)
+					new_belly.liquid_fullness1_messages = FALSE
+				if(1)
+					new_belly.liquid_fullness1_messages = TRUE
 
 		if(isnum(belly_data["liquid_fullness2_messages"]))
-			var/new_liquid_fullness2_messages = belly_data["liquid_fullness2_messages"]
-			if(new_liquid_fullness2_messages == 0)
-				new_belly.liquid_fullness2_messages = FALSE
-			if(new_liquid_fullness2_messages == 1)
-				new_belly.liquid_fullness2_messages = TRUE
+			switch(belly_data["liquid_fullness2_messages"])
+				if(0)
+					new_belly.liquid_fullness2_messages = FALSE
+				if(1)
+					new_belly.liquid_fullness2_messages = TRUE
 
 		if(isnum(belly_data["liquid_fullness3_messages"]))
-			var/new_liquid_fullness3_messages = belly_data["liquid_fullness3_messages"]
-			if(new_liquid_fullness3_messages == 0)
-				new_belly.liquid_fullness3_messages = FALSE
-			if(new_liquid_fullness3_messages == 1)
-				new_belly.liquid_fullness3_messages = TRUE
+			switch(belly_data["liquid_fullness3_messages"])
+				if(0)
+					new_belly.liquid_fullness3_messages = FALSE
+				if(1)
+					new_belly.liquid_fullness3_messages = TRUE
 
 		if(isnum(belly_data["liquid_fullness4_messages"]))
-			var/new_liquid_fullness4_messages = belly_data["liquid_fullness4_messages"]
-			if(new_liquid_fullness4_messages == 0)
-				new_belly.liquid_fullness4_messages = FALSE
-			if(new_liquid_fullness4_messages == 1)
-				new_belly.liquid_fullness4_messages = TRUE
+			switch(belly_data["liquid_fullness4_messages"])
+				if(0)
+					new_belly.liquid_fullness4_messages = FALSE
+				if(1)
+					new_belly.liquid_fullness4_messages = TRUE
 
 		if(isnum(belly_data["liquid_fullness5_messages"]))
-			var/new_liquid_fullness5_messages = belly_data["liquid_fullness5_messages"]
-			if(new_liquid_fullness5_messages == 0)
-				new_belly.liquid_fullness5_messages = FALSE
-			if(new_liquid_fullness5_messages == 1)
-				new_belly.liquid_fullness5_messages = TRUE
+			switch(belly_data["liquid_fullness5_messages"])
+				if(0)
+					new_belly.liquid_fullness5_messages = FALSE
+				if(1)
+					new_belly.liquid_fullness5_messages = TRUE
 
 		if(islist(belly_data["fullness1_messages"]))
 			var/new_fullness1_messages = sanitize(jointext(belly_data["fullness1_messages"],"\n\n"),BELLIES_MESSAGE_COMBINED,0,0,0)

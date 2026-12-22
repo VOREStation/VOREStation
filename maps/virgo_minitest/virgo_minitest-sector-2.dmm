@@ -269,11 +269,17 @@
 /turf/simulated/floor/tiled/dark,
 /area/awaymission)
 "aS" = (
-/obj/machinery/door/airlock/maintenance_hatch,
+/obj/machinery/door/airlock/maintenance_hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/plating,
 /area/awaymission)
 "aT" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/plating,
 /area/awaymission)
 "aU" = (
@@ -334,7 +340,10 @@
 /turf/simulated/floor/tiled/dark,
 /area/awaymission)
 "bf" = (
-/obj/machinery/door/airlock/maintenance_hatch,
+/obj/machinery/door/airlock/maintenance_hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission)
 "bg" = (
@@ -375,7 +384,10 @@
 /turf/simulated/floor/tiled/dark,
 /area/awaymission)
 "bk" = (
-/obj/machinery/door/airlock/mining,
+/obj/machinery/door/airlock/mining{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/supply/mining,
 /turf/simulated/floor/tiled,
 /area/awaymission)
 "bl" = (
@@ -559,13 +571,11 @@
 "bM" = (
 /obj/machinery/door/airlock/external{
 	frequency = 1375;
-	icon_state = "door_locked";
 	id_tag = "carp_inner";
-	locked = 1;
-	name = "External Access";
-	req_access = newlist()
+	name = "External Access"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/plating,
 /area/awaymission)
 "bN" = (
@@ -660,12 +670,10 @@
 "bX" = (
 /obj/machinery/door/airlock/external{
 	frequency = 1375;
-	icon_state = "door_locked";
 	id_tag = "carp_outer";
-	locked = 1;
-	name = "External Access";
-	req_access = newlist()
+	name = "External Access"
 	},
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/plating,
 /area/awaymission)
 "bY" = (

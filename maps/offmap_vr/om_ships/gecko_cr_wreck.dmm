@@ -66,7 +66,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/gecko_cr_cockpit_wreck)
@@ -463,8 +463,10 @@
 /obj/machinery/door/airlock/hatch{
 	density = 0;
 	icon_state = "door_open";
-	opacity = 0
+	opacity = 0;
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/airless,
 /area/shuttle/gecko_cr_cockpit_wreck)
 "kn" = (
@@ -827,7 +829,7 @@
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/gecko_cr_wreck)
@@ -1217,7 +1219,9 @@
 /turf/simulated/floor/airless,
 /area/shuttle/gecko_cr_engineering_wreck)
 "yE" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/sensor/ext_sensor,
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/machinery/airlock_sensor/airlock_exterior/shuttle{
@@ -1229,6 +1233,7 @@
 	id = "gecko_wreck_cr_blast";
 	name = "Blast Shields"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/gecko_cr_cockpit_wreck)
 "yR" = (
@@ -1243,9 +1248,12 @@
 /turf/simulated/floor/airless,
 /area/shuttle/gecko_cr_engineering_wreck)
 "zx" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/manifold/hidden,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/gecko_cr_cockpit_wreck)
 "zE" = (
@@ -1347,7 +1355,7 @@
 "Br" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/gecko_cr_cockpit_wreck)
@@ -1894,7 +1902,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/gecko_cr_cockpit_wreck)
@@ -2045,7 +2053,7 @@
 	},
 /obj/structure/catwalk,
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /turf/simulated/floor/airless,
 /area/shuttle/gecko_cr_engineering_wreck)
@@ -2231,7 +2239,7 @@
 	name = "Blast Shields"
 	},
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/gecko_cr_wreck)
@@ -2264,8 +2272,11 @@
 /area/shuttle/gecko_cr_engineering_wreck)
 "PD" = (
 /obj/machinery/atmospherics/pipe/manifold4w/hidden,
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/gecko_cr_cockpit_wreck)
 "PI" = (
@@ -2408,7 +2419,7 @@
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techfloor{
 	nitrogen = 0;
@@ -2771,7 +2782,7 @@
 "Xs" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techfloor{
 	nitrogen = 0;
@@ -2927,7 +2938,7 @@
 /obj/machinery/door/firedoor/glass,
 /obj/structure/catwalk,
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /turf/simulated/floor/airless,
 /area/shuttle/gecko_cr_engineering_wreck)

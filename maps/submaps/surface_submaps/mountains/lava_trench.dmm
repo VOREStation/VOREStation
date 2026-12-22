@@ -229,9 +229,11 @@
 "aN" = (
 /obj/machinery/door/airlock/hatch{
 	normalspeed = 0;
-	safe = 0
+	safe = 0;
+	req_one_access = null
 	},
 /obj/effect/map_effect/interval/effect_emitter/sparks,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/old_tile,
 /area/submap/lava_trench/outpost)
 "aO" = (

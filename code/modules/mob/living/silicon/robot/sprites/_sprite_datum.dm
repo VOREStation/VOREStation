@@ -12,6 +12,7 @@
 
 	var/has_eye_sprites = TRUE
 	var/has_eye_light_sprites = FALSE
+	var/has_sit_effect= HAS_SIT_EFFECT_NONE
 	var/has_custom_open_sprites = FALSE
 	var/has_vore_belly_sprites = FALSE
 	var/has_vore_belly_resting_sprites = FALSE
@@ -255,6 +256,7 @@
 	has_dead_sprite = TRUE
 	has_dead_sprite_overlay = TRUE
 	has_custom_equipment_sprites = TRUE
+	has_sit_effect= HAS_SIT_EFFECT_DEFAULT
 	pixel_x = -16
 	icon_x = 64
 	icon_y = 32

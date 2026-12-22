@@ -185,7 +185,7 @@
 	name = "Dullahan medical v3"
 	sprite_decals = list("decals")
 	sprite_icon = 'icons/mob/robot/dullahan/v3/medical.dmi'
-	sprite_icon_state = "dullahanmedical"
+	sprite_icon_state = "dullahan"
 	has_eye_light_sprites = TRUE
 	has_rest_sprites = TRUE
 	has_vore_belly_sprites = TRUE

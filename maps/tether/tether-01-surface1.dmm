@@ -127,10 +127,10 @@
 	},
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1379;
-	icon_state = "door_locked";
 	id_tag = "northciv_airlock_outer";
-	locked = 1
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_grid,
 /area/tether/surfacebase/lowernortheva)
 "aat" = (
@@ -142,10 +142,10 @@
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1379;
-	icon_state = "door_locked";
 	id_tag = "northciv_airlock_outer";
-	locked = 1
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_grid,
 /area/tether/surfacebase/lowernortheva)
 "aau" = (
@@ -1069,15 +1069,18 @@
 "abX" = (
 /obj/machinery/door/window{
 	dir = 8;
-	name = "Birdcage";
-	req_one_access = list(64)
+	name = "Birdcage"
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/medical/psychology{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/carpet/blue,
 /area/tether/surfacebase/medical/mentalhealth)
 "abY" = (
 /obj/machinery/door/airlock/medical{
-	name = "EMT Bay"
+	name = "EMT Bay";
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -1089,6 +1092,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/medical/general,
 /turf/simulated/floor/tiled/white,
 /area/tether/surfacebase/medical/paramed)
 "abZ" = (
@@ -1294,8 +1298,7 @@
 "acr" = (
 /obj/structure/table/marble,
 /obj/machinery/door/window{
-	dir = 8;
-	req_one_access = list(25)
+	dir = 8
 	},
 /obj/machinery/door/blast/shutters{
 	dir = 8;
@@ -1304,6 +1307,9 @@
 	name = "Cafe Shutters"
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/service/bar{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled,
 /area/crew_quarters/visitor_dining)
 "acs" = (
@@ -2198,7 +2204,7 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_medical{
 	name = "Mental Health";
-	req_one_access = list()
+	req_one_access = null
 	},
 /obj/structure/cable/green{
 	icon_state = "1-2"
@@ -2278,7 +2284,8 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_medical{
 	id_tag = "Psych";
-	name = "Mental Health"
+	name = "Mental Health";
+	req_one_access = null
 	},
 /obj/machinery/door/blast/shutters{
 	closed_layer = 10;
@@ -2296,6 +2303,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/medical/general,
 /turf/simulated/floor/tiled/white,
 /area/tether/surfacebase/medical/lowerhall)
 "adZ" = (
@@ -2326,7 +2334,8 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/maintenance/engi{
-	name = "Atmospherics Substation"
+	name = "Atmospherics Substation";
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/blast/regular{
@@ -2339,6 +2348,7 @@
 	opacity = 0;
 	open_layer = 1
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/plating,
 /area/maintenance/substation/surface_atmos)
 "aec" = (
@@ -2347,7 +2357,7 @@
 /obj/structure/catwalk,
 /obj/machinery/door/airlock/maintenance/engi{
 	name = "Atmospherics";
-	req_access = list(24)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/blast/regular{
@@ -2360,6 +2370,7 @@
 	opacity = 0;
 	open_layer = 1
 	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/atmos,
 /turf/simulated/floor/plating,
 /area/engineering/atmos)
 "aed" = (
@@ -2439,7 +2450,7 @@
 "aej" = (
 /obj/machinery/door/airlock/maintenance/engi{
 	name = "Atmospherics";
-	req_access = list(24)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -2454,6 +2465,7 @@
 	opacity = 0;
 	open_layer = 1
 	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/atmos,
 /turf/simulated/floor/plating,
 /area/engineering/atmos/processing)
 "aek" = (
@@ -2508,7 +2520,7 @@
 "aer" = (
 /obj/machinery/door/airlock/maintenance/engi{
 	name = "Atmospherics";
-	req_access = list(24)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor,
 /obj/machinery/door/blast/regular{
@@ -2521,6 +2533,7 @@
 	opacity = 0;
 	open_layer = 1
 	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/atmos,
 /turf/simulated/floor/plating,
 /area/engineering/atmos)
 "aes" = (
@@ -2569,7 +2582,7 @@
 "aeu" = (
 /obj/machinery/door/airlock/maintenance/engi{
 	name = "Atmospherics";
-	req_access = list(24)
+	req_one_access = null
 	},
 /obj/machinery/door/blast/regular{
 	density = 0;
@@ -2581,12 +2594,14 @@
 	open_layer = 1
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/atmos,
 /turf/simulated/floor/plating,
 /area/engineering/atmos/processing)
 "aev" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/medical{
-	name = "EMT Bay"
+	name = "EMT Bay";
+	req_one_access = null
 	},
 /obj/machinery/door/blast/shutters{
 	closed_layer = 10;
@@ -2601,6 +2616,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/mapping_helpers/airlock/access/any/medical/general,
 /turf/simulated/floor/tiled/dark,
 /area/tether/surfacebase/medical/paramed)
 "aew" = (
@@ -2875,11 +2891,11 @@
 "aeO" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock{
-	name = "Secondary Janitorial Closet";
-	req_access = list(26)
+	name = "Secondary Janitorial Closet"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/mapping_helpers/airlock/access/all/service/janitor,
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/north_stairs_one)
 "aeP" = (
@@ -2995,7 +3011,7 @@
 /obj/machinery/door/airlock/medical{
 	id_tag = "mentaldoor";
 	name = "Mental Health";
-	req_access = list(64)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/structure/cable/green{
@@ -3003,6 +3019,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/mapping_helpers/airlock/access/all/medical/psychology,
 /turf/simulated/floor/tiled/white,
 /area/tether/surfacebase/medical/mentalhealth)
 "aeZ" = (
@@ -3562,7 +3579,7 @@
 "afX" = (
 /obj/machinery/door/airlock/maintenance/rnd{
 	name = "Research Maintenance Access";
-	req_access = list(55)
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -3574,6 +3591,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/research,
 /turf/simulated/floor/tiled/steel_dirty,
 /area/rnd/hardstorage)
 "afY" = (
@@ -3819,9 +3837,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_research{
-	name = "Xenoarch Storage";
-	req_access = list(65)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/xenoarch,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_grid,
 /area/rnd/xenoarch_storage)
 "agD" = (
@@ -3838,14 +3857,14 @@
 "agE" = (
 /obj/structure/disposalpipe/segment,
 /obj/machinery/door/airlock/research{
-	id_tag = "researchdoor";
-	name = "Research Hard Storage";
-	req_access = list(47)
+	id_tag = "researchdoor"
 	},
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/mapping_helpers/airlock/access/all/science/research,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled,
 /area/rnd/hardstorage)
 "agF" = (
@@ -4095,12 +4114,8 @@
 /turf/simulated/floor/tiled/techmaint,
 /area/tether/surfacebase/surface_one_hall)
 "ahd" = (
-/obj/machinery/door/window/northleft{
-	req_access = list(47)
-	},
-/obj/machinery/door/window/southleft{
-	req_access = list(47)
-	},
+/obj/machinery/door/window/northleft,
+/obj/machinery/door/window/southleft,
 /obj/machinery/atmospherics/pipe/simple/hidden,
 /obj/machinery/door/blast/regular{
 	density = 0;
@@ -4108,6 +4123,9 @@
 	icon_state = "pdoor0";
 	id = "gogogo";
 	opacity = 0
+	},
+/obj/effect/mapping_helpers/airlock/access/all/science/research{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled,
 /area/rnd/testingroom)
@@ -4270,8 +4288,10 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/airlock/glass_research{
-	name = "Chemical Research"
+	name = "Chemical Research";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/white,
 /area/rnd/chemistry_lab)
 "ahu" = (
@@ -5226,9 +5246,7 @@
 /obj/machinery/atmospherics/pipe/simple/visible/supply{
 	dir = 8
 	},
-/obj/machinery/door/airlock/maintenance/common{
-	req_one_access = newlist()
-	},
+/obj/machinery/door/airlock/maintenance/common,
 /turf/simulated/floor/plating,
 /area/maintenance/lower/mining_eva)
 "ajd" = (
@@ -6174,13 +6192,14 @@
 /area/tether/surfacebase/public_garden_one)
 "akR" = (
 /obj/machinery/door/airlock/engineering{
-	name = "Civilian West Substation";
-	req_one_access = list(11)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/plating,
 /area/maintenance/substation/civ_west)
 "akS" = (
@@ -6903,9 +6922,9 @@
 	},
 /obj/machinery/door/airlock/research{
 	id_tag = "researchdoor";
-	name = "Testing Room";
-	req_access = list(47)
+	name = "Testing Room"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/research,
 /turf/simulated/floor/tiled/steel_grid,
 /area/rnd/testingroom)
 "alU" = (
@@ -6925,9 +6944,9 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/research{
-	name = "Toxins Storage";
-	req_access = list(8)
+	name = "Toxins Storage"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/toxins,
 /turf/simulated/floor/tiled/steel_grid,
 /area/rnd/tankstorage)
 "alW" = (
@@ -7918,7 +7937,7 @@
 /area/maintenance/lowmedbaymaint)
 "anG" = (
 /obj/machinery/door/airlock/maintenance/rnd{
-	req_one_access = list(47,24)
+	req_one_access = null
 	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -7930,6 +7949,8 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
 /turf/simulated/floor/plating,
 /area/rnd/hallway)
 "anH" = (
@@ -8642,14 +8663,14 @@
 "aoW" = (
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1379;
-	icon_state = "door_locked";
 	id_tag = "civ_airlock_outer";
-	locked = 1
+	req_one_access = null
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_grid,
 /area/storage/surface_eva/external)
 "aoX" = (
@@ -8684,9 +8705,8 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1379;
-	icon_state = "door_locked";
 	id_tag = "civ_airlock_inner";
-	locked = 1
+	req_one_access = null
 	},
 /obj/machinery/access_button/airlock_interior{
 	master_tag = "civ_airlock";
@@ -8700,6 +8720,7 @@
 	icon_state = "4-8"
 	},
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_grid,
 /area/storage/surface_eva/external)
 "apa" = (
@@ -9063,11 +9084,11 @@
 	},
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1379;
-	icon_state = "door_locked";
 	id_tag = "civ_airlock_outer";
-	locked = 1
+	req_one_access = null
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_grid,
 /area/storage/surface_eva/external)
 "apI" = (
@@ -9097,11 +9118,11 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1379;
-	icon_state = "door_locked";
 	id_tag = "civ_airlock_inner";
-	locked = 1
+	req_one_access = null
 	},
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_grid,
 /area/storage/surface_eva/external)
 "apL" = (
@@ -9135,7 +9156,7 @@
 "apN" = (
 /obj/machinery/door/airlock/glass_medical{
 	name = "Virology Laboratory";
-	req_access = list(39)
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -9150,6 +9171,7 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/medical/virology,
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
 "apO" = (
@@ -10164,7 +10186,7 @@
 "arH" = (
 /obj/machinery/door/airlock/glass_medical{
 	name = "First-Aid Station";
-	req_one_access = newlist()
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -12004,13 +12026,13 @@
 "ava" = (
 /obj/machinery/door/airlock/research{
 	id_tag = "researchdoor";
-	name = "Research Division Access";
-	req_access = list(47)
+	name = "Research Division Access"
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/research,
 /turf/simulated/floor/tiled/steel_grid,
 /area/hallway/lower/first_west)
 "avb" = (
@@ -12100,8 +12122,10 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/maintenance/engi{
 	id_tag = "elevescaper";
-	name = "Elevator Maintenance"
+	name = "Elevator Maintenance";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/plating,
 /area/maintenance/lower/xenoflora)
 "avj" = (
@@ -12212,11 +12236,12 @@
 /obj/machinery/door/airlock/glass_security{
 	layer = 2.8;
 	name = "Security Checkpoint";
-	req_access = list(1)
+	req_one_access = null
 	},
 /obj/structure/cable/orange{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/security/general,
 /turf/simulated/floor/tiled,
 /area/security/checkpoint)
 "avq" = (
@@ -13162,8 +13187,13 @@
 /area/security/checkpoint)
 "awM" = (
 /obj/machinery/door/firedoor/glass,
-/obj/machinery/door/window/brigdoor/northright,
+/obj/machinery/door/window/brigdoor/northright{
+	req_access = null
+	},
 /obj/structure/table/steel_reinforced,
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/monotile,
 /area/security/checkpoint)
 "awN" = (
@@ -13337,11 +13367,9 @@
 /obj/machinery/door/airlock/medical{
 	autoclose = 0;
 	frequency = 1379;
-	icon_state = "door_locked";
 	id_tag = "virology_airlock_exterior";
-	locked = 1;
 	name = "Virology Exterior Airlock";
-	req_access = list(39)
+	req_one_access = null
 	},
 /obj/machinery/door/blast/regular{
 	density = 0;
@@ -13363,6 +13391,8 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/virology,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/white,
 /area/medical/virologyaccess)
 "awY" = (
@@ -13418,11 +13448,9 @@
 /obj/machinery/door/airlock/medical{
 	autoclose = 0;
 	frequency = 1379;
-	icon_state = "door_locked";
 	id_tag = "virology_airlock_interior";
-	locked = 1;
 	name = "Virology Interior Airlock";
-	req_access = list(39)
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -13439,6 +13467,8 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/virology,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/white,
 /area/medical/virologyaccess)
 "axc" = (
@@ -13500,7 +13530,8 @@
 /area/medical/virology)
 "axe" = (
 /obj/machinery/door/airlock/maintenance/engi{
-	name = "Elevator Maintenance"
+	name = "Elevator Maintenance";
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/visible/supply{
 	dir = 4
@@ -13515,6 +13546,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/plating,
 /area/maintenance/lower/xenoflora)
 "axf" = (
@@ -13770,9 +13802,10 @@
 "axz" = (
 /obj/machinery/door/airlock/medical{
 	name = "Auto Resleeving";
-	req_access = list(5)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/medical/general,
 /turf/simulated/floor/tiled/white,
 /area/tether/surfacebase/medical/autoresleeving)
 "axA" = (
@@ -13829,8 +13862,7 @@
 "axD" = (
 /obj/machinery/door/window/eastright{
 	dir = 1;
-	name = "Virology Isolation Room One";
-	req_one_access = list(39)
+	name = "Virology Isolation Room One"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/yellow,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -13841,6 +13873,9 @@
 	dir = 6
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/medical/virology{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
 "axE" = (
@@ -14385,8 +14420,7 @@
 "ayw" = (
 /obj/machinery/door/window/eastright{
 	dir = 1;
-	name = "Virology Isolation Room Two";
-	req_one_access = list(39)
+	name = "Virology Isolation Room Two"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/yellow,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -14397,6 +14431,9 @@
 	dir = 6
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/medical/virology{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
 "ayx" = (
@@ -14925,7 +14962,9 @@
 /area/tether/surfacebase/surface_one_hall)
 "azm" = (
 /obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/glass_external/public,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/steel_grid,
 /area/tether/surfacebase/tram)
 "azn" = (
@@ -15179,7 +15218,7 @@
 /obj/machinery/door/airlock/maintenance/medical{
 	id_tag = "autor";
 	name = "Auto-Resleeving";
-	req_access = list(5)
+	req_one_access = null
 	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -15191,6 +15230,7 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/medical/general,
 /turf/simulated/floor/tiled/white,
 /area/tether/surfacebase/medical/autoresleeving)
 "azI" = (
@@ -15565,7 +15605,7 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/maintenance/medical{
 	name = "Medical Maintenance Access";
-	req_access = list(5)
+	req_one_access = null
 	},
 /obj/machinery/door/blast/shutters{
 	closed_layer = 10;
@@ -15579,14 +15619,17 @@
 	open_layer = 1
 	},
 /obj/structure/disposalpipe/segment,
+/obj/effect/mapping_helpers/airlock/access/all/medical/general,
 /turf/simulated/floor/tiled/white,
 /area/tether/surfacebase/medical/centralstairwell)
 "aAj" = (
 /obj/machinery/door/airlock/maintenance/rnd{
-	name = "Science Maintenance"
+	name = "Science Maintenance";
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/structure/catwalk,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/plating,
 /area/maintenance/lower/solars)
 "aAk" = (
@@ -15929,7 +15972,8 @@
 /obj/machinery/door/firedoor/glass,
 /obj/structure/catwalk,
 /obj/machinery/door/airlock/glass_external/public{
-	name = "Evacuation Route"
+	name = "Evacuation Route";
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techfloor,
 /area/tether/surfacebase/surface_one_hall)
@@ -17010,9 +17054,12 @@
 /area/maintenance/asmaint2)
 "aCL" = (
 /obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/mining,
+/obj/machinery/door/airlock/mining{
+	req_one_access = null
+	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/mapping_helpers/airlock/access/any/supply/mining,
 /turf/simulated/floor/tiled/steel_grid,
 /area/tether/surfacebase/cargostore/warehouse)
 "aCM" = (
@@ -17620,8 +17667,10 @@
 /area/crew_quarters/visitor_dining)
 "aDY" = (
 /obj/machinery/door/window{
-	dir = 8;
-	req_one_access = list(25)
+	dir = 8
+	},
+/obj/effect/mapping_helpers/airlock/access/any/service/bar{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled,
 /area/crew_quarters/visitor_dining)
@@ -18162,8 +18211,7 @@
 "aFc" = (
 /obj/machinery/door/firedoor/multi_tile,
 /obj/machinery/door/airlock/multi_tile/metal{
-	name = "Shop Warehouse";
-	req_one_access = list(48)
+	name = "Shop Warehouse"
 	},
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -18171,6 +18219,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/supply/mining,
 /turf/simulated/floor/tiled/steel_grid,
 /area/tether/surfacebase/cargostore/warehouse)
 "aFd" = (
@@ -18344,9 +18393,11 @@
 /area/vacant/vacant_site/east)
 "aFt" = (
 /obj/machinery/door/airlock/glass_mining{
-	name = "Warehouse"
+	name = "Warehouse";
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/supply/mining,
 /turf/simulated/floor/tiled/steel_grid,
 /area/tether/surfacebase/cargostore/warehouse)
 "aFu" = (
@@ -19255,8 +19306,7 @@
 /obj/machinery/door/airlock/glass_mining{
 	id_tag = "cargodoor";
 	name = "Cargo Office";
-	req_access = list(31);
-	req_one_access = list()
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -19268,6 +19318,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/supply/general,
 /turf/simulated/floor/tiled/steel_grid,
 /area/tether/surfacebase/cargostore/office)
 "aGR" = (
@@ -19471,9 +19522,7 @@
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/lowernorthhall)
 "aHj" = (
-/obj/machinery/door/window/southright{
-	req_access = list(5)
-	},
+/obj/machinery/door/window/southright,
 /turf/simulated/floor/plating,
 /area/maintenance/lower/atmos)
 "aHk" = (
@@ -19581,8 +19630,10 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/maintenance/rnd{
-	name = "Science Maintenance"
+	name = "Science Maintenance";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/simulated/floor/tiled/steel_grid,
 /area/rnd/hallway)
 "aHu" = (
@@ -19699,8 +19750,9 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/machinery/door/window/westleft{
-	req_access = list(31)
+/obj/machinery/door/window/westleft,
+/obj/effect/mapping_helpers/airlock/access/all/supply/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/cargostore)
@@ -20554,8 +20606,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/machinery/door/window/westleft{
-	req_access = list(31)
+/obj/machinery/door/window/westleft,
+/obj/effect/mapping_helpers/airlock/access/all/supply/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/cargostore)
@@ -20824,9 +20877,10 @@
 	},
 /obj/machinery/door/airlock/atmos{
 	name = "Atmospherics Substation";
-	req_access = list(24)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/atmos,
 /turf/simulated/floor/plating,
 /area/engineering/atmos)
 "aJH" = (
@@ -21375,8 +21429,7 @@
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/window/northright{
 	dir = 4;
-	name = "Mailing Room";
-	req_access = list(50)
+	name = "Mailing Room"
 	},
 /obj/structure/noticeboard{
 	pixel_y = 28
@@ -21386,6 +21439,9 @@
 	id = "surfcargooffice";
 	layer = 3.3;
 	name = "Cargo Office Shutters"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/supply/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/cargostore/office)
@@ -21444,11 +21500,11 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1379;
-	icon_state = "door_locked";
 	id_tag = "rnd_s_airlock_inner";
-	locked = 1
+	req_one_access = null
 	},
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_grid,
 /area/rnd/external)
 "aKN" = (
@@ -21460,12 +21516,12 @@
 	},
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1379;
-	icon_state = "door_locked";
 	id_tag = "rnd_s_airlock_inner";
-	locked = 1
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden,
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_grid,
 /area/rnd/external)
 "aKO" = (
@@ -22190,7 +22246,7 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_atmos{
 	name = "Canister Storage";
-	req_access = list(24)
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -22198,6 +22254,7 @@
 /obj/structure/cable/cyan{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/atmos,
 /turf/simulated/floor/tiled/techmaint,
 /area/engineering/atmos/gas_storage)
 "aMk" = (
@@ -22447,11 +22504,11 @@
 "aMJ" = (
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1379;
-	icon_state = "door_locked";
 	id_tag = "rnd_s_airlock_outer";
-	locked = 1
+	req_one_access = null
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_grid,
 /area/rnd/external)
 "aMK" = (
@@ -22463,11 +22520,11 @@
 	},
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1379;
-	icon_state = "door_locked";
 	id_tag = "rnd_s_airlock_outer";
-	locked = 1
+	req_one_access = null
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_grid,
 /area/rnd/external)
 "aML" = (
@@ -22510,11 +22567,12 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_atmos{
 	name = "Canister Storage";
-	req_access = list(24)
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/atmos,
 /turf/simulated/floor/tiled/techmaint,
 /area/engineering/atmos/gas_storage)
 "aMR" = (
@@ -28292,7 +28350,7 @@
 "aXK" = (
 /obj/machinery/door/airlock/security{
 	name = "The Hole";
-	req_access = list(2)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor,
 /obj/machinery/button/remote/airlock{
@@ -28302,6 +28360,7 @@
 	req_access = list(63);
 	specialfunctions = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/all/security/brig,
 /turf/simulated/floor/tiled/dark,
 /area/tether/surfacebase/security/lowerhall)
 "aXL" = (
@@ -29217,12 +29276,15 @@
 "bbi" = (
 /obj/machinery/door/airlock/engineering{
 	name = "Surface Services Substation";
-	req_one_access = list(11,24,50)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
+/obj/effect/mapping_helpers/airlock/access/any/supply/general,
 /turf/simulated/floor,
 /area/maintenance/substation/surfaceservicesubstation)
 "bbj" = (
@@ -29379,8 +29441,11 @@
 	},
 /obj/machinery/door/airlock/engineering{
 	name = "Medbay Substation";
-	req_one_access = list(11,24,5)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
+/obj/effect/mapping_helpers/airlock/access/any/medical/general,
 /turf/simulated/floor,
 /area/maintenance/substation/SurfMedsubstation)
 "bbs" = (
@@ -29480,8 +29545,11 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/engineering{
 	name = "Medbay Substation";
-	req_one_access = list(11,24,5)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
+/obj/effect/mapping_helpers/airlock/access/any/medical/general,
 /turf/simulated/floor,
 /area/maintenance/substation/SurfMedsubstation)
 "bbC" = (
@@ -29530,8 +29598,11 @@
 	},
 /obj/machinery/door/airlock/engineering{
 	name = "Surface Services Substation";
-	req_one_access = list(11,24,50)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
+/obj/effect/mapping_helpers/airlock/access/any/supply/general,
 /turf/simulated/floor,
 /area/maintenance/substation/surfaceservicesubstation)
 "bbG" = (
@@ -29901,9 +29972,11 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/maintenance/engi{
 	id_tag = "elevescapel";
-	name = "Elevator Maintenance"
+	name = "Elevator Maintenance";
+	req_one_access = null
 	},
 /obj/structure/catwalk,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/plating,
 /area/maintenance/lower/xenoflora)
 "bcr" = (
@@ -30116,13 +30189,16 @@
 	},
 /obj/structure/table/reinforced,
 /obj/machinery/door/window/brigdoor/westleft{
-	req_access = list(2)
+	req_access = null
 	},
 /obj/machinery/door/window/brigdoor/eastright{
-	req_access = list(2)
+	req_access = null
 	},
 /obj/machinery/light/small{
 	dir = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/all/security/brig{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/security/brig)
@@ -30697,7 +30773,9 @@
 /turf/simulated/floor,
 /area/tether/surfacebase/security/gasstorage)
 "bMs" = (
-/obj/machinery/door/airlock/glass_external/public,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
@@ -31370,14 +31448,13 @@
 /turf/simulated/floor/tiled/steel_dirty,
 /area/maintenance/lowmedbaymaint)
 "dNP" = (
-/obj/machinery/door/airlock/silver{
-	name = "Clown's Office";
-	req_one_access = list(136)
-	},
+/obj/machinery/door/airlock/silver,
 /obj/machinery/door/firedoor/glass,
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/service/clown,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/plating,
 /area/tether/surfacebase/funny/clownoffice)
 "dPC" = (
@@ -31459,10 +31536,13 @@
 	dir = 8;
 	id = "Cell 2";
 	name = "Cell 2";
-	req_access = list(2)
+	req_access = null
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/security/brig{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/tether/surfacebase/security/brig)
 "eeo" = (
@@ -31747,13 +31827,14 @@
 /area/tether/surfacebase/funny/mimeoffice)
 "fiP" = (
 /obj/machinery/door/airlock/engineering{
-	name = "Civilian West Substation";
-	req_one_access = list(11)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/plating,
 /area/maintenance/substation/civ_west)
 "fkx" = (
@@ -31791,8 +31872,7 @@
 /area/crew_quarters/locker/laundry_arrival)
 "fAv" = (
 /obj/machinery/door/airlock/silver{
-	name = "Tomfoolery Closet";
-	req_one_access = list(137)
+	name = "Tomfoolery Closet"
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -31804,6 +31884,7 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/service/tomfoolery,
 /turf/simulated/floor/plating,
 /area/tether/surfacebase/funny/hideyhole)
 "fAW" = (
@@ -31837,7 +31918,7 @@
 "fDx" = (
 /obj/machinery/door/airlock/maintenance/sec{
 	name = "Riot Control";
-	req_one_access = list(63)
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/green{
 	dir = 4
@@ -31855,6 +31936,7 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/all/security/general,
 /turf/simulated/floor,
 /area/tether/surfacebase/security/gasstorage)
 "fDO" = (
@@ -32139,8 +32221,7 @@
 /obj/machinery/door/airlock/glass_security{
 	id_tag = "briginner";
 	name = "Brig";
-	req_access = list(2);
-	req_one_access = newlist()
+	req_one_access = null
 	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -32158,6 +32239,7 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/security/brig,
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/security/brig)
 "goJ" = (
@@ -32528,15 +32610,15 @@
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1379;
-	icon_state = "door_locked";
 	id_tag = "northciv_airlock_inner";
-	locked = 1
+	req_one_access = null
 	},
 /obj/machinery/access_button/airlock_interior{
 	master_tag = "northciv_airlock";
 	pixel_x = 25;
 	pixel_y = -8
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_grid,
 /area/tether/surfacebase/lowernortheva)
 "huE" = (
@@ -32602,7 +32684,7 @@
 "hDd" = (
 /obj/machinery/door/airlock/glass_security{
 	name = "Firing Range";
-	req_access = list(1)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/structure/disposalpipe/segment{
@@ -32617,6 +32699,7 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/security/general,
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/security/weaponsrange)
 "hDQ" = (
@@ -32849,10 +32932,10 @@
 	},
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1379;
-	icon_state = "door_locked";
 	id_tag = "northciv_airlock_inner";
-	locked = 1
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_grid,
 /area/tether/surfacebase/lowernortheva)
 "iaI" = (
@@ -33127,7 +33210,8 @@
 	frequency = 1379;
 	icon_state = "door_locked";
 	id_tag = "atmos_airlock_outer";
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/machinery/door/blast/regular{
@@ -33139,6 +33223,7 @@
 	opacity = 0;
 	open_layer = 1
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_dirty,
 /area/maintenance/engineering/atmos/airlock)
 "iTb" = (
@@ -33147,9 +33232,11 @@
 	frequency = 1379;
 	icon_state = "door_locked";
 	id_tag = "atmos_airlock_inner";
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/cyan,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_dirty,
 /area/maintenance/engineering/atmos/airlock)
 "iUF" = (
@@ -33345,10 +33432,10 @@
 /obj/machinery/door/airlock/glass_security{
 	id_tag = "briginner";
 	name = "Brig";
-	req_access = list(2);
-	req_one_access = newlist()
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/security/brig,
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/security/brig)
 "jDg" = (
@@ -34085,10 +34172,10 @@
 /obj/machinery/door/airlock/glass_security{
 	id_tag = "brigouter";
 	name = "Brig";
-	req_access = list(2);
-	req_one_access = newlist()
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/security/brig,
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/security/lowerhall)
 "lwN" = (
@@ -34789,9 +34876,12 @@
 "nbj" = (
 /obj/machinery/door/airlock/engineering{
 	name = "Medbay Substation";
-	req_one_access = list(11,24,5)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
+/obj/effect/mapping_helpers/airlock/access/any/medical/general,
 /turf/simulated/floor/plating,
 /area/maintenance/substation/SurfMedsubstation)
 "ncw" = (
@@ -34881,16 +34971,15 @@
 /turf/simulated/floor/plating,
 /area/maintenance/lower/vacant_site)
 "nlO" = (
-/obj/machinery/door/airlock/silver{
-	name = "Clown's Office";
-	req_one_access = list(136)
-	},
+/obj/machinery/door/airlock/silver,
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/service/clown,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/plating,
 /area/tether/surfacebase/funny/clownoffice)
 "nlT" = (
@@ -34901,13 +34990,12 @@
 /turf/simulated/floor/carpet/bcarpet,
 /area/tether/surfacebase/funny/mimeoffice)
 "nmA" = (
-/obj/machinery/door/airlock/silver{
-	name = "Mime's Office";
-	req_one_access = list(138)
-	},
+/obj/machinery/door/airlock/silver,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/mapping_helpers/airlock/autoname,
+/obj/effect/mapping_helpers/airlock/access/any/service/mime,
 /turf/simulated/floor/plating,
 /area/tether/surfacebase/funny/mimeoffice)
 "nmD" = (
@@ -35242,10 +35330,11 @@
 /area/tether/surfacebase/funny/clownoffice)
 "okO" = (
 /obj/machinery/door/airlock{
-	name = "Visitation";
-	req_one_access = list(38,63)
+	name = "Visitation"
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/service/lawyer,
+/obj/effect/mapping_helpers/airlock/access/any/security/general,
 /turf/simulated/floor/tiled/dark,
 /area/tether/surfacebase/security/brig)
 "okP" = (
@@ -36203,7 +36292,7 @@
 "qYs" = (
 /obj/machinery/door/airlock/maintenance/sec{
 	name = "Riot Control";
-	req_one_access = list(63,24)
+	req_one_access = null
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -36218,6 +36307,8 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/security/general,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
 /turf/simulated/floor,
 /area/tether/surfacebase/security/gasstorage)
 "qYH" = (
@@ -36292,14 +36383,13 @@
 /turf/simulated/floor/tiled/steel_dirty,
 /area/maintenance/lowmedbaymaint)
 "ruj" = (
-/obj/machinery/door/airlock/silver{
-	name = "Mime's Office";
-	req_one_access = list(138)
-	},
+/obj/machinery/door/airlock/silver,
 /obj/machinery/door/firedoor/glass,
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/autoname,
+/obj/effect/mapping_helpers/airlock/access/any/service/mime,
 /turf/simulated/floor/plating,
 /area/tether/surfacebase/funny/mimeoffice)
 "rwD" = (
@@ -36983,7 +37073,7 @@
 	},
 /obj/machinery/door/airlock/maintenance/engi{
 	name = "Atmospherics";
-	req_access = list(24)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor,
 /obj/machinery/door/blast/regular{
@@ -36998,6 +37088,7 @@
 /obj/structure/cable/cyan{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/atmos,
 /turf/simulated/floor/plating,
 /area/maintenance/engineering/atmos/airlock/gas)
 "tLx" = (
@@ -37191,7 +37282,7 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_security{
 	name = "Solitary Confinement";
-	req_access = list(2)
+	req_one_access = null
 	},
 /obj/machinery/computer/cryopod{
 	pixel_y = 32
@@ -37202,6 +37293,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/all/security/brig,
 /turf/simulated/floor/tiled/dark,
 /area/tether/surfacebase/security/lowerhall)
 "udU" = (
@@ -37258,8 +37350,10 @@
 	frequency = 1379;
 	icon_state = "door_locked";
 	id_tag = "atmos_airlock_inner";
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_dirty,
 /area/maintenance/engineering/atmos/airlock)
 "uqH" = (
@@ -37317,7 +37411,10 @@
 /area/crew_quarters/locker)
 "uxT" = (
 /obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/atmos,
+/obj/machinery/door/airlock/atmos{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/atmos,
 /turf/simulated/floor/plating,
 /area/engineering/atmos/processing)
 "uyf" = (
@@ -37408,7 +37505,7 @@
 "uFS" = (
 /obj/machinery/door/airlock/security{
 	name = "Brig Recreation Storage";
-	req_one_access = list(63)
+	req_one_access = null
 	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -37420,6 +37517,7 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/all/security/general,
 /turf/simulated/floor/tiled/dark,
 /area/tether/surfacebase/security/brig/storage)
 "uHq" = (
@@ -37772,7 +37870,8 @@
 	frequency = 1379;
 	icon_state = "door_locked";
 	id_tag = "atmos_airlock_outer";
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
 /obj/machinery/access_button/airlock_exterior{
 	dir = 8;
@@ -37780,6 +37879,7 @@
 	pixel_x = -8;
 	pixel_y = -25
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/steel_dirty,
 /area/maintenance/engineering/atmos/airlock)
 "wjq" = (
@@ -37795,8 +37895,7 @@
 /obj/machinery/door/airlock/glass_security{
 	id_tag = "brigouter";
 	name = "Brig";
-	req_access = list(2);
-	req_one_access = newlist()
+	req_one_access = null
 	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -37814,6 +37913,7 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/security/brig,
 /turf/simulated/floor/tiled,
 /area/tether/surfacebase/security/lowerhall)
 "wtD" = (
@@ -37869,10 +37969,10 @@
 "wwo" = (
 /obj/machinery/door/airlock{
 	id_tag = "visitdoor";
-	name = "Visitation Area";
-	req_access = list(1)
+	name = "Visitation Area"
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/all/security/general,
 /turf/simulated/floor/tiled/dark,
 /area/tether/surfacebase/security/brig)
 "wxa" = (
@@ -38024,10 +38124,13 @@
 	dir = 8;
 	id = "Cell 1";
 	name = "Cell 1";
-	req_access = list(2)
+	req_access = null
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/security/brig{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/tether/surfacebase/security/brig)
 "wVI" = (

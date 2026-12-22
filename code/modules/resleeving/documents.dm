@@ -2,7 +2,6 @@
 	name = "Resleeving, the New Cloning?"
 	icon_state = "stasis"
 	author = "Dnar Koshi"
-	title = "Resleeving, the New Cloning?"
 	dat = {"<html>
 				<head>
 				<style>

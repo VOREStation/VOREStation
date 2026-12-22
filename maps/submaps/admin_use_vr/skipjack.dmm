@@ -67,8 +67,9 @@
 /area/skipjack_station)
 "am" = (
 /obj/machinery/door/airlock/hatch{
-	req_access = list(150)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/unsimulated/floor{
 	icon_state = "steel"
 	},
@@ -246,8 +247,9 @@
 /area/skipjack_station)
 "aF" = (
 /obj/machinery/door/airlock/hatch{
-	req_access = list(150)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/unsimulated/floor{
 	icon_state = "white"
 	},
@@ -487,8 +489,9 @@
 /area/skipjack_station)
 "bk" = (
 /obj/machinery/door/airlock/hatch{
-	req_access = list(150)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/unsimulated/floor{
 	icon_state = "steel_dirty"
 	},
@@ -537,8 +540,9 @@
 /area/skipjack_station)
 "bq" = (
 /obj/machinery/door/airlock/hatch{
-	req_access = list(150)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/unsimulated/floor{
 	icon_state = "plating";
 	name = "plating"
@@ -606,8 +610,9 @@
 /area/skipjack_station)
 "bA" = (
 /obj/machinery/door/airlock/hatch{
-	req_access = list(150)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/unsimulated/floor{
 	name = "plating";
 	icon_state = "cult"
@@ -767,9 +772,8 @@
 /turf/template_noop,
 /area/template_noop)
 "bW" = (
-/obj/machinery/door/airlock/external{
-	req_access = list(150)
-	},
+/obj/machinery/door/airlock/external,
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/unsimulated/floor{
 	icon_state = "steel"
 	},
@@ -815,8 +819,9 @@
 	icon_state = "door_closed";
 	id_tag = "vox_northwest_lock";
 	locked = 0;
-	req_access = list(150)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/simulated/shuttle/plating,
 /area/shuttle/skipjack)
 "cd" = (
@@ -825,8 +830,9 @@
 	icon_state = "door_closed";
 	id_tag = "vox_northeast_lock";
 	locked = 0;
-	req_access = list(150)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/simulated/shuttle/plating,
 /area/shuttle/skipjack)
 "ce" = (
@@ -996,9 +1002,10 @@
 	icon_state = "door_closed";
 	id_tag = "vox_southwest_lock";
 	locked = 0;
-	req_access = list(150)
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/visible,
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/simulated/shuttle/plating,
 /area/shuttle/skipjack)
 "cv" = (
@@ -1039,9 +1046,10 @@
 	icon_state = "door_closed";
 	id_tag = "vox_southeast_lock";
 	locked = 0;
-	req_access = list(150)
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/visible,
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/simulated/shuttle/plating,
 /area/shuttle/skipjack)
 "cA" = (
@@ -1209,8 +1217,9 @@
 /area/shuttle/skipjack)
 "cS" = (
 /obj/machinery/door/airlock/hatch{
-	req_access = list(150)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/simulated/shuttle/floor/darkred,
 /area/shuttle/skipjack)
 "cT" = (
@@ -1340,8 +1349,9 @@
 /area/shuttle/skipjack)
 "di" = (
 /obj/machinery/door/airlock/hatch{
-	req_access = list(150)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/skipjack)
 "dj" = (
@@ -1370,8 +1380,9 @@
 /area/shuttle/skipjack)
 "dm" = (
 /obj/machinery/door/airlock/hatch{
-	req_access = list(150)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/simulated/shuttle/floor/white,
 /area/shuttle/skipjack)
 "dn" = (
@@ -1571,8 +1582,9 @@
 /area/shuttle/skipjack)
 "dP" = (
 /obj/machinery/door/airlock/hatch{
-	req_access = list(150)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/simulated/shuttle/floor/red,
 /area/shuttle/skipjack)
 "dQ" = (

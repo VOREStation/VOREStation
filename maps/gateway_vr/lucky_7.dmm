@@ -1407,7 +1407,8 @@
 "gi" = (
 /obj/structure/table/reinforced,
 /obj/machinery/door/window/brigdoor/eastleft{
-	dir = 2
+	dir = 2;
+	req_access = null
 	},
 /obj/item/pen,
 /obj/machinery/door/firedoor/glass,
@@ -1417,6 +1418,9 @@
 	icon_state = "pdoor0";
 	id = "casino_check";
 	opacity = 0
+	},
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled,
 /area/awaymission/lucky7/security)
@@ -1891,8 +1895,11 @@
 /turf/simulated/floor/tiled,
 /area/awaymission/lucky7/entry)
 "jt" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/dock2)
 "jv" = (
@@ -2299,9 +2306,12 @@
 /turf/simulated/floor/carpet/green,
 /area/awaymission/lucky7/privategameroom/two)
 "mb" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/simple/hidden,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/dock2)
 "md" = (
@@ -2388,8 +2398,11 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/awaymission/lucky7/gateway)
 "mE" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/dock1)
 "mH" = (
@@ -2630,8 +2643,11 @@
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
 	},
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/dock2)
 "nM" = (
@@ -2890,8 +2906,11 @@
 	pixel_y = -26;
 	req_one_access = list(13)
 	},
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/dock2)
 "ps" = (
@@ -3835,10 +3854,13 @@
 	dir = 8;
 	id = "L7 Cell 1";
 	name = "Cell 1";
-	req_access = list(2)
+	req_access = null
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/security/brig{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/security)
 "uL" = (
@@ -4001,8 +4023,11 @@
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/breakroom)
 "wc" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/dock1)
 "wd" = (
@@ -5410,7 +5435,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
 	},
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/dock1)
 "Et" = (
@@ -5432,7 +5460,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
 	},
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/dock2)
 "Ez" = (
@@ -5962,8 +5993,11 @@
 	pixel_y = -26;
 	req_one_access = list(13)
 	},
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/dock1)
 "Hx" = (
@@ -6688,8 +6722,11 @@
 	pixel_y = -6;
 	req_access = list(13)
 	},
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/dock1)
 "Ll" = (
@@ -7004,8 +7041,11 @@
 	pixel_y = -26;
 	req_one_access = list(13)
 	},
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/dock1)
 "Mm" = (
@@ -7972,11 +8012,11 @@
 /area/awaymission/lucky7/dock1)
 "Qr" = (
 /obj/machinery/door/airlock/highsecurity{
-	locked = 1;
 	name = "Safe";
 	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/techfloor,
 /area/awaymission/lucky7/security)
 "Qs" = (
@@ -8489,10 +8529,13 @@
 	dir = 8;
 	id = "L7 Cell 2";
 	name = "Cell 2";
-	req_access = list(2)
+	req_access = null
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/security/brig{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/security)
 "Tj" = (
@@ -8519,7 +8562,8 @@
 "Tn" = (
 /obj/structure/table/reinforced,
 /obj/machinery/door/window/brigdoor/eastright{
-	dir = 2
+	dir = 2;
+	req_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/blast/regular{
@@ -8528,6 +8572,9 @@
 	icon_state = "pdoor0";
 	id = "casino_check";
 	opacity = 0
+	},
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled,
 /area/awaymission/lucky7/security)
@@ -8789,8 +8836,11 @@
 	pixel_y = -6;
 	req_access = list(13)
 	},
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/dock2)
 "Ut" = (
@@ -8939,8 +8989,11 @@
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
 	},
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/dock1)
 "Vp" = (
@@ -8997,8 +9050,11 @@
 	pixel_y = -26;
 	req_one_access = list(13)
 	},
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/dock2)
 "Vz" = (
@@ -9191,8 +9247,11 @@
 /turf/simulated/floor/wood,
 /area/awaymission/lucky7/privateroom)
 "Wz" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/dock2)
 "WA" = (
@@ -9224,9 +9283,12 @@
 /turf/simulated/floor/plating,
 /area/awaymission/lucky7/maint1)
 "WJ" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/simple/hidden,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/lucky7/dock1)
 "WK" = (

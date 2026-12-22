@@ -215,7 +215,7 @@
 
 // These have a 15u capacity, somewhat higher tech level, and generally more useful chems, but are otherwise the same as the regular autoinjectors.
 /obj/item/reagent_containers/hypospray/autoinjector/biginjector
-	name = "empty hypo"
+	name = "expanded autoinjector"
 	desc = "A refined version of the standard autoinjector, allowing greater capacity."
 	icon_state = "autoinjector"
 	amount_per_transfer_from_this = 15

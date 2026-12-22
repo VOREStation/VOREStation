@@ -153,7 +153,7 @@
 			return TRUE
 		if("give_feedback")
 			if(!SSsqlite.can_submit_feedback(persistent_client.client))
-				return
+				return FALSE
 
 			if(client.feedback_form)
 				client.feedback_form.display() // In case they closed the form early.
@@ -165,7 +165,7 @@
 			return TRUE
 		if("open_changelog")
 			write_preference_directly(/datum/preference/text/lastchangelog, GLOB.changelog_hash)
-			client.changes()
+			client.changelog()
 			return TRUE
 		if("keyboard")
 			if(!SSsounds.initialized)
@@ -179,4 +179,5 @@
 
 			SSticker.start_immediately = TRUE
 			if(SSticker.current_state == GAME_STATE_STARTUP)
-				to_chat(usr, span_admin("The server is still setting up, but the round will be started as soon as possible."))
+				to_chat(ui.user, span_admin("The server is still setting up, but the round will be started as soon as possible."))
+			return TRUE
