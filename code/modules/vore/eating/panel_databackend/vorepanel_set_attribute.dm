@@ -975,7 +975,10 @@
 			host.handle_belly_update()
 			. = TRUE
 		if("b_resist_animation")
-			host.vore_selected.resist_triggers_animation = !host.vore_selected.resist_triggers_animation
+			var/resist_mode = text2num(params["val"])
+			if(!(resist_mode in host.vore_selected.resist_modes))
+				return FALSE
+			host.vore_selected.resist_triggers_animation = resist_mode
 			. = TRUE
 		if("b_size_factor_sprites")
 			var/size_factor_input = text2num(params["val"])
