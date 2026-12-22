@@ -28,7 +28,7 @@
 	desc = "A shiny " + MAT_GOLD + " coin. Just like in the old movies with pirates!"
 	icon_state = "coin_gold"
 	matter = list(MAT_GOLD = MATERIAL_COST(0.125))
-
+	material = MAT_GOLD
 
 /obj/item/coin/silver
 	name = MAT_SILVER + " coin"

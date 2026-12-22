@@ -48,7 +48,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/mackerel_sh)
@@ -228,7 +228,9 @@
 /turf/simulated/floor/plating,
 /area/shuttle/mackerel_sh)
 "pZ" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/effect/map_helper/airlock/sensor/ext_sensor,
 /obj/machinery/airlock_sensor/airlock_exterior/shuttle{
@@ -236,6 +238,7 @@
 	pixel_x = -8;
 	pixel_y = 26
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/mackerel_sh)
 "rc" = (
@@ -330,7 +333,7 @@
 /area/shuttle/mackerel_sh)
 "ug" = (
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /turf/simulated/floor/tiled/techmaint,
@@ -521,7 +524,9 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/mackerel_sh)
 "FL" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/effect/map_helper/airlock/sensor/ext_sensor,
 /obj/machinery/airlock_sensor/airlock_exterior/shuttle{
@@ -529,6 +534,7 @@
 	pixel_x = 7;
 	pixel_y = 26
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/mackerel_sh)
 "FN" = (
@@ -686,9 +692,12 @@
 	},
 /area/shuttle/mackerel_sh)
 "PL" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
 /obj/machinery/door/firedoor/glass,
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/mackerel_sh)
 "Qu" = (

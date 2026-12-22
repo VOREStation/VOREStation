@@ -55,7 +55,7 @@
 	var/datum/gas_mixture/environment = T.return_air()
 	var/efficiency = 1 - H.get_pressure_weakness(environment.return_pressure())	// You need to have a good seal for effective cooling
 	var/temp_adj = 0										// How much the unit cools you. Adjusted later on.
-	var/env_temp = get_environment_temperature()			// This won't save you from a fire
+	var/env_temp = get_environment_temperature(T)			// This won't save you from a fire
 	var/thermal_protection = H.get_heat_protection(env_temp)	// ... unless you've got a good suit.
 
 	if(thermal_protection < 0.99)		//For some reason, < 1 returns false if the value is 1.
@@ -75,7 +75,7 @@
 	if(cell.charge <= 0)
 		turn_off(1)
 
-/obj/item/suit_cooling_unit/proc/get_environment_temperature()
+/obj/item/suit_cooling_unit/proc/get_environment_temperature(turf/T)
 	if (ishuman(loc))
 		var/mob/living/carbon/human/H = loc
 		if(istype(H.loc, /obj/mecha))
@@ -85,8 +85,7 @@
 			var/obj/machinery/atmospherics/unary/cryo_cell/cc = H.loc
 			return cc.air_contents.temperature
 
-	var/turf/T = get_turf(src)
-	if(istype(T, /turf/space))
+	if(isspace(T))
 		return 0	//space has no temperature, this just makes sure the cooling unit works in space
 
 	var/datum/gas_mixture/environment = T.return_air()

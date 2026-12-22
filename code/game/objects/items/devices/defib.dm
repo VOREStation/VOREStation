@@ -407,7 +407,7 @@
 
 	make_alive(H)
 
-	log_and_message_admins("used \a [src] to revive [key_name(H)].")
+	log_and_message_admins("used \a [src] to revive [key_name(H)] at [AREACOORD(H.loc)].")
 
 
 /obj/item/shockpaddles/proc/do_electrocute(mob/living/carbon/human/H, mob/user, target_zone)

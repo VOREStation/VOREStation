@@ -241,7 +241,7 @@
 
 	var/obj/item/ToCook = I
 
-	if(istype(I, /obj/item/gripper))
+	if(isgripper(I))
 		var/obj/item/gripper/GR = I
 		var/obj/item/wrap = GR.get_wrapped_item()
 		if(wrap)

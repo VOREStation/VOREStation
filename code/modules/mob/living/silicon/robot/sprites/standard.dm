@@ -169,7 +169,7 @@
 /datum/robot_sprite/dogborg/tall/standard/dullahanv3/standarddully
 	name = "Dullahan standard v3"
 	sprite_icon = 'icons/mob/robot/dullahan/v3/standard.dmi'
-	sprite_icon_state = "dullahanstandard"
+	sprite_icon_state = "dullahan"
 	has_vore_belly_sprites = TRUE
 	has_vore_belly_resting_sprites = TRUE
 	belly_capacity_list = list("sleeper" = 3)

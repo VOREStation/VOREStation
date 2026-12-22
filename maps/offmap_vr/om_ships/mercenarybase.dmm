@@ -196,6 +196,45 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/hall)
+"ax" = (
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
+/turf/simulated/floor/plating,
+/area/mercbase/airlock)
+"ay" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
+/obj/machinery/door/airlock/engineering{
+	name = "Modified Engineering Airlock";
+	req_one_access = null
+	},
+/turf/simulated/floor/tiled/dark,
+/area/mercbase/hall)
+"az" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
+/obj/machinery/door/airlock/medical{
+	name = "Modified Medical Airlock";
+	req_one_access = null
+	},
+/turf/simulated/floor/tiled/dark,
+/area/mercbase/medical)
 "aH" = (
 /obj/structure/cable{
 	icon_state = "0-4"
@@ -640,9 +679,10 @@
 "hd" = (
 /obj/machinery/door/airlock/glass_security{
 	name = "Modified Security Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/command)
 "he" = (
@@ -745,11 +785,12 @@
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/barracks)
 "hp" = (
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /obj/machinery/door/airlock/glass_security{
 	name = "Modified Security Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
-/obj/machinery/door/firedoor,
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/dock)
 "hq" = (
@@ -1095,8 +1136,9 @@
 	},
 /obj/machinery/door/airlock/atmos{
 	name = "Modified Atmospherics Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/airlock)
 "ig" = (
@@ -1246,14 +1288,15 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/machinery/door/airlock/glass_security{
-	name = "Modified Security Airlock";
-	req_one_access = list(150)
-	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
+/obj/machinery/door/airlock/glass_security{
+	name = "Modified Security Airlock";
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/command)
 "iB" = (
@@ -1321,14 +1364,15 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/machinery/door/airlock/glass_security{
-	name = "Modified Security Airlock";
-	req_one_access = list(150)
-	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
+/obj/machinery/door/airlock/glass_security{
+	name = "Modified Security Airlock";
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/dock)
 "iL" = (
@@ -1470,11 +1514,12 @@
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/medicalstorage)
 "ji" = (
-/obj/machinery/door/airlock/security{
-	name = "Modified Security Airlock";
-	req_one_access = list(150)
-	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
+/obj/machinery/door/airlock/glass_security{
+	name = "Modified Security Airlock";
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/hall)
 "jj" = (
@@ -1769,14 +1814,15 @@
 "jP" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/door/airlock/security{
-	name = "Modified Security Airlock";
-	req_one_access = list(150)
-	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
+/obj/machinery/door/airlock/glass_security{
+	name = "Modified Security Airlock";
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/hall)
 "jQ" = (
@@ -1795,29 +1841,44 @@
 /turf/simulated/floor,
 /area/mercbase/fuel)
 "jT" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /turf/simulated/floor,
 /area/mercbase/airlock)
 "jU" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /turf/simulated/floor/plating,
 /area/mercbase/hall)
 "jV" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /turf/simulated/floor/plating,
 /area/mercbase/airlock)
 "jW" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 8
 	},
-/obj/machinery/door/airlock/glass_external,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /turf/simulated/floor,
 /area/mercbase/airlock)
 "jX" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 8
 	},
-/obj/machinery/door/airlock/glass_external,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /turf/simulated/floor/plating,
 /area/mercbase/hall)
 "jY" = (
@@ -2025,14 +2086,15 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
-/obj/machinery/door/airlock/security{
-	name = "Modified Security Airlock";
-	req_one_access = list(150)
-	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
+/obj/machinery/door/airlock/glass_security{
+	name = "Modified Security Airlock";
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/barracks)
 "kx" = (
@@ -2082,9 +2144,10 @@
 	},
 /obj/machinery/door/airlock/medical{
 	name = "Modified Medical Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/medical)
 "kC" = (
@@ -2655,11 +2718,12 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /obj/machinery/door/airlock/medical{
 	name = "Modified Medical Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
-/obj/machinery/door/firedoor,
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/medicalstorage)
 "mC" = (
@@ -2856,9 +2920,10 @@
 	},
 /obj/machinery/door/airlock/engineering{
 	name = "Modified Engineering Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/engineering)
 "na" = (
@@ -2867,11 +2932,12 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /obj/machinery/door/airlock/engineering{
 	name = "Modified Engineering Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
-/obj/machinery/door/firedoor,
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/engineering)
 "nb" = (
@@ -2881,14 +2947,15 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
-/obj/machinery/door/airlock/security{
-	name = "Modified Security Airlock";
-	req_one_access = list(150)
-	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
+/obj/machinery/door/airlock/glass_security{
+	name = "Modified Security Airlock";
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/eqroom)
 "nc" = (
@@ -3039,11 +3106,12 @@
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/roid)
 "ny" = (
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /obj/machinery/door/airlock/medical{
 	name = "Modified Medical Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
-/obj/machinery/door/firedoor,
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/medical)
 "nz" = (
@@ -3054,9 +3122,10 @@
 	},
 /obj/machinery/door/airlock/engineering{
 	name = "Modified Engineering Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/hall)
 "nA" = (
@@ -3067,9 +3136,10 @@
 	},
 /obj/machinery/door/airlock/atmos{
 	name = "Modified Atmospherics Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/hall)
 "nB" = (
@@ -3167,13 +3237,13 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/airlock/glass{
-	name = "Secure Glass Airlock";
-	req_one_access = list(150)
+	name = "Secure Glass Airlock"
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/hall)
 "nV" = (
@@ -3405,9 +3475,10 @@
 	},
 /obj/machinery/door/airlock/atmos{
 	name = "Modified Atmospherics Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/mercbase/hall)
 "wF" = (
@@ -13143,7 +13214,7 @@ gd
 gd
 gd
 gd
-kB
+az
 hI
 lB
 ow
@@ -13718,7 +13789,7 @@ jC
 jC
 jC
 jK
-nz
+ay
 ke
 kf
 gc
@@ -15565,7 +15636,7 @@ mc
 mc
 fO
 ga
-jV
+ax
 jV
 ga
 ga

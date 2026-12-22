@@ -1,7 +1,7 @@
 SUBSYSTEM_DEF(planets)
 	name = "Planets"
 	priority = FIRE_PRIORITY_PLANETS
-	wait = 2 SECONDS
+	wait = 5 SECONDS
 	flags = SS_BACKGROUND
 	runlevels = RUNLEVEL_GAME | RUNLEVEL_POSTGAME
 	dependencies = list(
@@ -120,12 +120,3 @@ SUBSYSTEM_DEF(planets)
 	for(var/turf/unsimulated/wall/planetary/wall as anything in P.planet_walls)
 		wall.set_temperature(P.weather_holder.temperature)
 		CHECK_TICK
-
-/datum/controller/subsystem/planets/proc/weatherDisco()
-	var/count = 100000
-	while(count > 0)
-		count--
-		for(var/datum/planet/P as anything in planets)
-			if(P.weather_holder)
-				P.weather_holder.change_weather(pick(P.weather_holder.allowed_weather_types))
-		sleep(3)

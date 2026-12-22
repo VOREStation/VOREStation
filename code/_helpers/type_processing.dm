@@ -7,6 +7,11 @@ GLOBAL_LIST_INIT(fancy_type_replacements, list(
 	/turf = "TURF",
 	/turf/simulated = "SIMULATED",
 	/turf/simulated/open = "OPEN",
+	/turf/simulated/wall = "S-WALL",
+	/turf/simulated/floor = "S-FLOOR",
+	/turf/unsimulated/wall = "US-WALL",
+	/turf/unsimulated/floor = "US-FLOOR",
+	/turf/unsimulated = "UNSIMULATED",
 
 	/mob = "MOB",
 	/mob/living = "LIVING",
@@ -78,6 +83,8 @@ GLOBAL_LIST_INIT(fancy_type_replacements, list(
 	/obj/machinery = "MACHINERY",
 	/obj/machinery/atmospherics = "ATMOS_MECH",
 	/obj/machinery/portable_atmospherics = "PORT_ATMOS",
+	/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack = "MECHA_MISSILE_RACK",
+	/obj/item/mecha_parts/mecha_equipment = "MECHA_EQUIP",
 	/obj/machinery/door = "DOOR",
 	/obj/machinery/door/airlock = "AIRLOCK",
 	/obj/machinery/rnd/production = "RND_FABRICATOR",
@@ -88,3 +95,72 @@ GLOBAL_LIST_INIT(fancy_type_replacements, list(
 	/obj/effect = "EFFECT",
 	/obj/item/projectile = "PROJECTILE",
 ))
+
+/proc/make_types_fancy(list/types)
+	if (ispath(types))
+		types = list(types)
+	var/static/list/types_to_replacement
+	var/static/list/replacement_to_text
+	if(!types_to_replacement)
+		// ignore_root_path so we can draw the root normally
+		var/list/fancy_type_cache = GLOB.fancy_type_replacements
+		var/list/local_replacements = zebra_typecacheof(fancy_type_cache, ignore_root_path = TRUE)
+		var/list/local_texts = list()
+		for(var/key in fancy_type_cache)
+			local_texts[fancy_type_cache[key]] = "[key]"
+		types_to_replacement = local_replacements
+		replacement_to_text = local_texts
+
+	. = list()
+	var/list/local_replacements = types_to_replacement
+	var/list/local_texts = replacement_to_text
+	for(var/type in types)
+		var/replace_with = local_replacements[type]
+		if(!replace_with)
+			.["[type]"] = type
+			continue
+		var/cut_out = local_texts[replace_with]
+		// + 1 to account for /
+		.[replace_with + copytext("[type]", length(cut_out) + 1)] = type
+
+/proc/get_fancy_list_of_atom_types()
+	var/static/list/pre_generated_list
+	if (!pre_generated_list) //init
+		pre_generated_list = make_types_fancy(typesof(/atom))
+	return pre_generated_list
+
+/proc/get_fancy_list_of_datum_types()
+	var/static/list/pre_generated_list
+	if (!pre_generated_list) //init
+		pre_generated_list = make_types_fancy(sortList(typesof(/datum) - typesof(/atom)))
+	return pre_generated_list
+
+/proc/filter_fancy_list(list/L, filter as text)
+	var/list/matches = list()
+	for(var/key in L)
+		var/value = L[key]
+		if(findtext("[key]", filter) || findtext("[value]", filter))
+			matches[key] = value
+	return matches
+
+/proc/pick_closest_path(value, list/matches = get_fancy_list_of_atom_types())
+	if (value == FALSE) //nothing should be calling us with a number, so this is safe
+		value = tgui_input_text(usr, "Enter type to find (blank for all, cancel to cancel)", "Search for type")
+		if (isnull(value))
+			return
+	value = trim(value)
+	if(!isnull(value) && value != "")
+		matches = filter_fancy_list(matches, value)
+
+	if(matches.len==0)
+		return
+
+	var/chosen
+	if(matches.len==1)
+		chosen = matches[1]
+	else
+		chosen = tgui_input_list(usr, "Select a type", "Pick Type", matches)
+		if(!chosen)
+			return
+	chosen = matches[chosen]
+	return chosen

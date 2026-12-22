@@ -262,11 +262,17 @@
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/carpfarm/base)
 "aW" = (
-/obj/machinery/door/airlock/maintenance_hatch,
+/obj/machinery/door/airlock/maintenance_hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/supply/maintenance,
 /turf/simulated/floor/plating,
 /area/awaymission/carpfarm/base)
 "aX" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/supply/maintenance,
 /turf/simulated/floor/plating,
 /area/awaymission/carpfarm/base)
 "aY" = (
@@ -327,7 +333,10 @@
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/carpfarm/base)
 "bj" = (
-/obj/machinery/door/airlock/maintenance_hatch,
+/obj/machinery/door/airlock/maintenance_hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/supply/maintenance,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/carpfarm/base)
 "bk" = (
@@ -368,7 +377,10 @@
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/carpfarm/base)
 "bo" = (
-/obj/machinery/door/airlock/mining,
+/obj/machinery/door/airlock/mining{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/supply/mining,
 /turf/simulated/floor/tiled,
 /area/awaymission/carpfarm/base)
 "bp" = (
@@ -548,13 +560,11 @@
 "bQ" = (
 /obj/machinery/door/airlock/external{
 	frequency = 1375;
-	icon_state = "door_locked";
 	id_tag = "carp_inner";
-	locked = 1;
-	name = "External Access";
-	req_access = newlist()
+	name = "External Access"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/plating,
 /area/awaymission/carpfarm/base)
 "bR" = (
@@ -646,12 +656,10 @@
 "cb" = (
 /obj/machinery/door/airlock/external{
 	frequency = 1375;
-	icon_state = "door_locked";
 	id_tag = "carp_outer";
-	locked = 1;
-	name = "External Access";
-	req_access = newlist()
+	name = "External Access"
 	},
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/plating,
 /area/awaymission/carpfarm/base)
 "cc" = (

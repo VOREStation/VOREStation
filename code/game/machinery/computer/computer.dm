@@ -91,12 +91,13 @@
 		. += icon_keyboard
 
 	// This whole block lets screens ignore lighting and be visible even in the darkest room
-	var/overlay_state = icon_screen
-	if(stat & BROKEN)
-		overlay_state = "[icon_state]_broken"
+	if(icon_screen)
+		var/overlay_state = icon_screen
+		if(stat & BROKEN)
+			overlay_state = "[icon_state]_broken"
 
-	. += mutable_appearance(icon, overlay_state)
-	. += emissive_appearance(icon, overlay_state)
+		. += mutable_appearance(icon, overlay_state)
+		. += emissive_appearance(icon, overlay_state)
 	playsound(src, 'sound/machines/terminal_on.ogg', 50, 1)
 
 	add_overlay(.)
@@ -122,7 +123,7 @@
 	if(computer_deconstruction_screwdriver(user, W))
 		return
 	else
-		if(istype(W,/obj/item/gripper)) //Behold, Grippers and their horribleness. If ..() is called by any computers' attackby() now or in the future, this should let grippers work with them appropriately.
+		if(isgripper(W)) //Behold, Grippers and their horribleness. If ..() is called by any computers' attackby() now or in the future, this should let grippers work with them appropriately.
 			var/obj/item/gripper/B = W	//B, for Borg.
 			var/obj/item/wrapped = B.get_wrapped_item()
 			if(!wrapped)

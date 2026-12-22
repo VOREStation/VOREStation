@@ -9,6 +9,11 @@
 		var/obj/item/robotic_multibelt/belt = module_active
 		if(belt.selected_item)
 			return belt.selected_item
+	else if(isgripper(module_active))
+		var/obj/item/gripper/gripper = module_active
+		var/obj/held_item = gripper.WR?.resolve()
+		if(held_item)
+			return held_item
 	return module_active
 
 /*-------TODOOOOOOOOOO--------*/

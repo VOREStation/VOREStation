@@ -137,9 +137,9 @@
 /area/syndicate_mothership/trader)
 "ax" = (
 /obj/machinery/door/airlock/multi_tile/glass{
-	dir = 4;
-	req_access = list(160)
+	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/all/event/trader,
 /turf/simulated/shuttle/floor/white,
 /area/syndicate_mothership/trader)
 "ay" = (
@@ -190,10 +190,11 @@
 "aE" = (
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1381;
-	icon_state = "door_locked";
 	id_tag = "trade_shuttle_bay_door";
-	locked = 1
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/unsimulated/floor{
 	icon_state = "steel"
 	},
@@ -204,11 +205,12 @@
 "aG" = (
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1381;
-	icon_state = "door_locked";
 	id_tag = "trade_shuttle_hatch";
-	locked = 1;
-	name = "Shuttle Hatch"
+	name = "Shuttle Hatch";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
 "aH" = (
@@ -335,10 +337,9 @@
 "aW" = (
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1381;
-	icon_state = "door_locked";
 	id_tag = "trade_shuttle_hatch";
-	locked = 1;
-	name = "Shuttle Hatch"
+	name = "Shuttle Hatch";
+	req_one_access = null
 	},
 /obj/machinery/embedded_controller/radio/simple_docking_controller{
 	frequency = 1381;
@@ -348,6 +349,8 @@
 	req_one_access = list(160);
 	tag_door = "trade_shuttle_hatch"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
 "aX" = (
@@ -611,9 +614,9 @@
 "bB" = (
 /obj/machinery/door/airlock/glass_medical{
 	name = "Medical Bay";
-	req_access = list(160);
-	req_one_access = newlist()
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/event/trader,
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
 "bC" = (
@@ -708,13 +711,6 @@
 	},
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
-"bP" = (
-/obj/machinery/door/airlock/multi_tile/glass{
-	dir = 4;
-	req_access = list(160)
-	},
-/turf/simulated/shuttle/floor/black,
-/area/shuttle/trade)
 "bQ" = (
 /obj/structure/table/steel_reinforced,
 /obj/random/medical,
@@ -726,8 +722,10 @@
 /area/shuttle/trade)
 "bR" = (
 /obj/machinery/door/window/southleft{
-	name = "Cargo Hold";
-	req_access = list(160)
+	name = "Cargo Hold"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/event/trader{
+	apply_to_windoors = 1
 	},
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
@@ -745,8 +743,10 @@
 /area/shuttle/trade)
 "bT" = (
 /obj/machinery/door/window/southright{
-	name = "Cargo Hold";
-	req_access = list(160)
+	name = "Cargo Hold"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/event/trader{
+	apply_to_windoors = 1
 	},
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
@@ -1063,8 +1063,7 @@
 /area/shuttle/trade)
 "cB" = (
 /obj/machinery/door/window/westright{
-	name = "Storefront";
-	req_access = list(160)
+	name = "Storefront"
 	},
 /obj/structure/table/marble,
 /obj/machinery/door/blast/shutters{
@@ -1074,6 +1073,9 @@
 	id = "trade";
 	name = "Shop Shutters";
 	opacity = 0
+	},
+/obj/effect/mapping_helpers/airlock/access/all/event/trader{
+	apply_to_windoors = 1
 	},
 /turf/simulated/shuttle/floor/darkred,
 /area/shuttle/trade)
@@ -1117,9 +1119,9 @@
 "cG" = (
 /obj/machinery/door/airlock/command{
 	name = "Bridge";
-	req_access = list(160);
-	req_one_access = newlist()
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/event/trader,
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
 "cH" = (
@@ -1174,8 +1176,7 @@
 /area/shuttle/trade)
 "cP" = (
 /obj/machinery/door/window/westleft{
-	name = "Storefront";
-	req_access = list(160)
+	name = "Storefront"
 	},
 /obj/structure/window/reinforced,
 /obj/machinery/door/blast/shutters{
@@ -1187,6 +1188,9 @@
 	opacity = 0
 	},
 /obj/structure/table/marble,
+/obj/effect/mapping_helpers/airlock/access/all/event/trader{
+	apply_to_windoors = 1
+	},
 /turf/simulated/shuttle/floor/darkred,
 /area/shuttle/trade)
 "cQ" = (
@@ -1246,15 +1250,16 @@
 /area/shuttle/trade)
 "cX" = (
 /obj/machinery/door/airlock/multi_tile/glass{
-	dir = 2;
-	req_access = newlist()
+	dir = 2
 	},
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
 "cY" = (
 /obj/machinery/door/window/westleft{
-	name = "Storefront";
-	req_access = list(160)
+	name = "Storefront"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/event/trader{
+	apply_to_windoors = 1
 	},
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
@@ -1335,8 +1340,10 @@
 /area/shuttle/trade)
 "dg" = (
 /obj/machinery/door/window/northleft{
-	name = "Cargo Hold";
-	req_access = list(160)
+	name = "Cargo Hold"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/event/trader{
+	apply_to_windoors = 1
 	},
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
@@ -1354,8 +1361,10 @@
 /area/shuttle/trade)
 "di" = (
 /obj/machinery/door/window/northright{
-	name = "Cargo Hold";
-	req_access = list(160)
+	name = "Cargo Hold"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/event/trader{
+	apply_to_windoors = 1
 	},
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
@@ -1457,11 +1466,6 @@
 /obj/item/clothing/head/pin/flower/blue,
 /obj/item/clothing/head/pin/flower/orange,
 /obj/item/clothing/head/pin/flower/pink,
-/obj/item/clothing/head/justice,
-/obj/item/clothing/head/justice/blue,
-/obj/item/clothing/head/justice/green,
-/obj/item/clothing/head/justice/pink,
-/obj/item/clothing/head/justice/yellow,
 /obj/item/clothing/head/philosopher_wig,
 /obj/item/clothing/head/plaguedoctorhat,
 /obj/item/clothing/head/xenos,
@@ -1476,9 +1480,9 @@
 "du" = (
 /obj/machinery/door/airlock/glass_engineering{
 	name = "Engineering";
-	req_access = list(160);
-	req_one_access = newlist()
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/event/trader,
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
 "dv" = (
@@ -1648,9 +1652,9 @@
 "dI" = (
 /obj/machinery/door/airlock/command{
 	name = "Captain's Quarters";
-	req_access = list(160);
-	req_one_access = newlist()
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/event/trader,
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
 "dJ" = (
@@ -1833,22 +1837,24 @@
 /obj/machinery/atmospherics/pipe/simple/visible,
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1331;
-	icon_state = "door_locked";
 	id_tag = "trade2_shuttle_inner";
-	locked = 1;
-	name = "Ship Hatch"
+	name = "Ship Hatch";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
 "ec" = (
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1331;
-	icon_state = "door_locked";
 	id_tag = "trade2_shuttle_inner";
-	locked = 1;
-	name = "Ship Hatch"
+	name = "Ship Hatch";
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/visible,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
 "ed" = (
@@ -1906,11 +1912,12 @@
 "eh" = (
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1331;
-	icon_state = "door_locked";
 	id_tag = "trade2_shuttle_outer";
-	locked = 1;
-	name = "Ship Hatch"
+	name = "Ship Hatch";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
 "ei" = (
@@ -1923,17 +1930,17 @@
 	},
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1331;
-	icon_state = "door_locked";
 	id_tag = "trade2_shuttle_outer";
-	locked = 1;
-	name = "Ship Hatch"
+	name = "Ship Hatch";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
 "jo" = (
 /obj/machinery/door/airlock/multi_tile/glass{
-	dir = 4;
-	req_access = newlist()
+	dir = 4
 	},
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/trade)
@@ -2591,7 +2598,7 @@ aT
 be
 br
 bc
-bP
+jo
 bc
 bc
 bA

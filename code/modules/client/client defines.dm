@@ -184,3 +184,5 @@
 
 	/// Loot panel for the client
 	var/datum/lootpanel/loot_panel
+
+	var/datum/admin_verb_panel/admin_verb_panel

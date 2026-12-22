@@ -3934,7 +3934,7 @@
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/hatch{
 	name = "Telecomms Access";
-	req_one_access = list()
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/redgate/eggnogtown/telecomms)

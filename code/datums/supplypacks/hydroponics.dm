@@ -193,7 +193,7 @@
 	cost = 50
 	containertype = /obj/structure/closet/crate/aether
 	containername = "Hydroponics tray crate"
-	contains = list(/obj/machinery/portable_atmospherics/hydroponics{anchored = FALSE} = 3)
+	contains = list(/obj/machinery/portable_atmospherics/hydroponics/unanchored = 3)
 	access = ACCESS_HYDROPONICS
 
 /datum/supply_pack/hydro/birds

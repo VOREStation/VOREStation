@@ -80,7 +80,7 @@
 
 /mob/living/carbon/human/Destroy()
 	GLOB.human_mob_list -= src
-	QDEL_NULL_LIST(organs)
+	QDEL_LIST(organs)
 	if(nif)
 		QDEL_NULL(nif)
 	GLOB.alt_farmanimals -= src

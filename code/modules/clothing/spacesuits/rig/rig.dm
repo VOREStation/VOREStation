@@ -451,7 +451,7 @@
 		to_chat(user, span_notice("You switch \the [src]'s cooling system off."))
 	cooling_on = 0
 
-/obj/item/rig/proc/get_environment_temperature()
+/obj/item/rig/proc/get_environment_temperature(turf/T)
 	if (ishuman(loc))
 		var/mob/living/carbon/human/H = loc
 		if(istype(H.loc, /obj/mecha))
@@ -461,8 +461,7 @@
 			var/obj/machinery/atmospherics/unary/cryo_cell/cryo = H.loc
 			return cryo.air_contents.temperature
 
-	var/turf/T = get_turf(src)
-	if(istype(T, /turf/space))
+	if(isspace(T))
 		return 0	//space has no temperature, this just makes sure the cooling unit works in space
 
 	var/datum/gas_mixture/environment = T.return_air()
@@ -503,7 +502,7 @@
 
 	var/datum/gas_mixture/environment = T.return_air()
 	var/efficiency = 1 - H.get_pressure_weakness(environment.return_pressure())	// You need to have a good seal for effective cooling
-	var/env_temp = get_environment_temperature()						//wont save you from a fire
+	var/env_temp = get_environment_temperature(T)						//wont save you from a fire
 	var/temp_adj = min(H.bodytemperature - max(thermostat, env_temp), max_cooling)
 	var/thermal_protection = H.get_heat_protection(env_temp)	// ... unless you've got a good suit.
 

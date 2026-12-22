@@ -8,11 +8,13 @@
 /area/offmap/aerostat/surface/outpost/hallway)
 "ac" = (
 /obj/machinery/door/airlock/maintenance/engi{
-	locked = 1;
-	name = "Buffer Tanks"
+	name = "Buffer Tanks";
+	req_one_access = null;
+	locked = 1
 	},
 /obj/effect/floor_decal/industrial/danger/full,
 /obj/machinery/atmospherics/pipe/simple/hidden/red,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/tiled/techfloor/virgo2,
 /area/offmap/aerostat/surface/outpost/airlock)
 "au" = (
@@ -23,12 +25,15 @@
 /turf/simulated/floor/tiled/eris/bcircuit,
 /area/offmap/aerostat/surface/outpost/backroom)
 "aA" = (
-/obj/machinery/door/airlock/security,
+/obj/machinery/door/airlock/security{
+	req_one_access = null
+	},
 /obj/structure/cable/cyan{
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/mapping_helpers/airlock/access/any/security/general,
 /turf/simulated/floor/tiled/eris/steel,
 /area/offmap/aerostat/surface/outpost/hallway)
 "aD" = (
@@ -77,13 +82,16 @@
 /turf/simulated/floor/tiled/eris/bcircuit,
 /area/offmap/aerostat/surface/outpost/hallway)
 "bt" = (
-/obj/machinery/door/airlock/security,
+/obj/machinery/door/airlock/security{
+	req_one_access = null
+	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general,
 /turf/simulated/floor/tiled/eris/dark/orangecorner,
 /area/offmap/aerostat/surface/outpost/guardpost)
 "bT" = (
@@ -389,12 +397,10 @@
 /turf/simulated/floor/tiled/eris/dark/orangecorner,
 /area/offmap/aerostat/surface/outpost/guardpost)
 "ld" = (
-/obj/machinery/door/airlock/multi_tile/metal{
-	icon_state = "door_locked";
-	locked = 1
-	},
+/obj/machinery/door/airlock/multi_tile/metal,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/eris/white/techfloor_grid,
 /area/offmap/aerostat/surface/outpost/backroom)
 "lI" = (
@@ -555,9 +561,10 @@
 /area/offmap/aerostat/surface/shuttleconsole)
 "qs" = (
 /obj/machinery/door/airlock/command{
-	icon_state = "door_locked";
-	locked = 1
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/command/general,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/eris/dark,
 /area/offmap/aerostat/surface/outpost/officerone)
 "qJ" = (
@@ -790,7 +797,10 @@
 /obj/structure/cable/cyan{
 	icon_state = "1-2"
 	},
-/obj/machinery/door/airlock/maintenance/engi,
+/obj/machinery/door/airlock/maintenance/engi{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/plating/eris/under,
 /area/offmap/aerostat/surface/outpost/powerroom)
 "uQ" = (
@@ -871,7 +881,12 @@
 /area/offmap/aerostat/surface/outpost/barracks)
 "wi" = (
 /obj/structure/table/marble,
-/obj/machinery/door/window/brigdoor/southright,
+/obj/effect/mapping_helpers/airlock/access/any/security/general{
+	apply_to_windoors = 1
+	},
+/obj/machinery/door/window/brigdoor/southright{
+	req_access = null
+	},
 /turf/simulated/floor/plating/eris/under,
 /area/offmap/aerostat/surface/outpost/hallway)
 "wN" = (
@@ -1700,10 +1715,13 @@
 /area/offmap/aerostat/surface/outpost/backroom)
 "Tc" = (
 /obj/effect/map_helper/airlock/door/ext_door,
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/plating/eris/under,
 /area/offmap/aerostat/surface/outpost/airlock)
 "TM" = (
@@ -1876,10 +1894,13 @@
 /area/offmap/aerostat/surface/outpost/airlock)
 "WX" = (
 /obj/effect/map_helper/airlock/door/ext_door,
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/machinery/atmospherics/pipe/simple/hidden/red{
 	dir = 10
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/plating/eris/under,
 /area/offmap/aerostat/surface/outpost/airlock)
 "Xh" = (
@@ -1925,9 +1946,9 @@
 	dir = 8
 	},
 /obj/machinery/door/airlock/multi_tile/metal{
-	dir = 2;
-	req_one_access = list(777)
+	dir = 2
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/eris/dark/orangecorner,
 /area/offmap/aerostat/surface/outpost/hallway)
 "Zt" = (

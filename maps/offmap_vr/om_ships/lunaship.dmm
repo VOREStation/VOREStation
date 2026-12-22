@@ -2024,12 +2024,12 @@
 "Bd" = (
 /obj/structure/fans/hardlight,
 /obj/machinery/door/airlock/angled_tgmc/wide/generic_steel{
-	name = "External Access";
-	req_access = list(777)
+	name = "External Access"
 	},
 /obj/structure/cable/cyan{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/eris/steel/panels,
 /area/lunaship/hallway_port)
 "Bg" = (
@@ -2151,9 +2151,9 @@
 "DJ" = (
 /obj/machinery/door/airlock/angled_tgmc{
 	id_tag = "luna_private_bed";
-	name = "Bedroom";
-	req_access = list(777)
+	name = "Bedroom"
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/wood,
 /area/lunaship/office)
 "DP" = (
@@ -3381,9 +3381,9 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/airlock/angled_tgmc/wide/generic_steel{
-	name = "External Access";
-	req_access = list(777)
+	name = "External Access"
 	},
+/obj/effect/mapping_helpers/airlock/inaccessible,
 /turf/simulated/floor/tiled/eris/steel/panels,
 /area/lunaship/hallway_starboard)
 "VY" = (

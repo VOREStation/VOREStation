@@ -596,8 +596,11 @@
 	},
 /area/shuttle/generic_shuttle/gen)
 "bo" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/plating,
 /area/shuttle/generic_shuttle/gen)
 "bp" = (
@@ -633,7 +636,9 @@
 /turf/simulated/floor/plating,
 /area/shuttle/generic_shuttle/gen)
 "br" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
@@ -647,6 +652,7 @@
 	pixel_y = -26;
 	req_one_access = list(101)
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/plating,
 /area/shuttle/generic_shuttle/gen)
 "bs" = (

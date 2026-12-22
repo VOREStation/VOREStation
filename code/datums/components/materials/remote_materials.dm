@@ -171,7 +171,7 @@ handles linking back and forth.
 	if(istype(target, /obj/item/storage/bag/sheetsnatcher))
 		return mat_container.OnSheetSnatcher(source, user, target)
 
-	if(istype(target, /obj/item/gripper))
+	if(isgripper(target))
 		return mat_container.OnGripper(source, user, target)
 
 	return attempt_insert(user, target)

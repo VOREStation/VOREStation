@@ -93,6 +93,7 @@
 #include "component_tests.dm"
 #include "construction_tests.dm"
 #include "cosmetic_tests.dm"
+#include "book_tests.dm"
 #include "dcs_check_list_arguments.dm"
 #include "dcs_get_id_from_elements.dm"
 #include "decl_tests.dm"

@@ -122,7 +122,7 @@
 
 	if(worth <= 0)
 		return
-	var/amount = tgui_input_number(user, "How much credits worth of chips do you want to take? (0 to [src.worth])", "Take chips", 20, src.worth)
+	var/amount = tgui_input_number(user, "How much credits worth of chips do you want to take? (0 to [src.worth])", "Take chips", min(src.worth, 20), src.worth)
 	if(QDELETED(src))
 		return
 	amount = round(CLAMP(amount, 0, src.worth))
@@ -309,7 +309,7 @@
 
 	if(worth <= 0)
 		return
-	var/amount = tgui_input_number(user, "How much credits worth of chips do you want to take? (0 to [src.worth])", "Take chips", 20, src.worth)
+	var/amount = tgui_input_number(user, "How much credits worth of chips do you want to take? (0 to [src.worth])", "Take chips", min(src.worth, 20), src.worth)
 	if(QDELETED(src))
 		return
 	amount = round(CLAMP(amount, 0, src.worth))
