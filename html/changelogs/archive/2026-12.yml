@@ -154,3 +154,31 @@
   - qol: Doubled the amount of oitment and bruise packs (2->4)
   - qol: Added dylovene autoinjectors. Weak ones.
   - qol: Renamed the empty injector as it isn't actually empty
+2026-12-22:
+  Cerami:
+  - rscadd: Toggle Helping People Up for whether you shake resting people up to their
+      feet
+  Cerami and RadiantAurora:
+  - rscadd: 'New tail: expie, with two color regions.'
+  - rscadd: Back spots markings, both big and small variants.
+  - rscadd: Steampunk goggles, has an alternate state, and is a loadout item
+  ItsSelis:
+  - maptweak: Replaces hardcoded req_access and req_one_access with access mapping_helpers
+  ReoDaProtovali:
+  - qol: Reagent Refinery Grinders can now be loaded by just bumping them with suitable
+      objects, or by throwing them at it.
+  Very-Soft:
+  - rscadd: Added warnings to the gateway if it is not calibrated, or the atmosphere
+      is unsafe
+  - qol: Removed access restrictions from EVA and the gateway.
+  - maptweak: Adjusted the buttons in Stellar Delight's EVA
+  Will:
+  - bugfix: fakedeath status flag respected by crew monitor
+  - rscadd: Plantavator for multi-z hydroponics storage
+  - bugfix: Smartfridge harddels
+  - bugfix: Chemavator and plantavator show contents overlays on both upper and lower
+      level
+  - qol: dorms are protected from cryogenic plant controller
+  - bugfix: fixed snowy plating icon paths and edge states
+  lbnesquik:
+  - rscadd: Allow squirming from absorbed prey
