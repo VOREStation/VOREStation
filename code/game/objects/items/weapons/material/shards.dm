@@ -51,6 +51,9 @@
 		var/obj/item/weldingtool/WT = W.get_welder()
 		if(WT.remove_fuel(0, user))
 			material.place_sheet(get_turf(src), 1)
+			if(istype(loc,/obj/item/storage))
+				var/obj/item/storage/S = loc
+				S.remove_from_storage(src)
 			qdel(src)
 			return
 	return ..()
