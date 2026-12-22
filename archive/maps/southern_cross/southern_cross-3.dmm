@@ -13771,7 +13771,10 @@
 /area/surface/outpost/mining_main/exterior)
 "Ep" = (
 /obj/effect/overlay/snow/floor,
-/obj/machinery/power/power_transmitter/preset/mining,
+/obj/structure/cable/ender{
+	icon_state = "1-2";
+	id = "surface_cave"
+	},
 /turf/simulated/floor/tiled/steel/sif/planetuse,
 /area/surface/outside/path/plains)
 "Eq" = (

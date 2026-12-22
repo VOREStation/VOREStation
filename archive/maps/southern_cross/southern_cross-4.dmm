@@ -4004,7 +4004,10 @@
 /turf/simulated/wall,
 /area/surface/cave/explored/normal)
 "iD" = (
-/obj/machinery/power/power_transmitter/preset/mining,
+/obj/structure/cable/ender{
+	icon_state = "1-2";
+	id = "surface_cave"
+	},
 /turf/simulated/floor/plating{
 	icon_state = "asteroidplating2"
 	},
