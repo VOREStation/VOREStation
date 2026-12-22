@@ -19,7 +19,7 @@ Contains :
 - Mechs
 - GUNZ (The Z is important)
 - Xenomobs.
- -Fuel Tanks
+- Fuel Tanks
 - Coins
 
 */
