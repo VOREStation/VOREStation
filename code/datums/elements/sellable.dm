@@ -576,5 +576,4 @@ Contains :
 	var/datum/material/mat = coin.get_material()
 	if(!mat || !mat.supply_conversion_value)
 		return 0
-	// return mat.supply_conversion_value / 5
-	return mat.supply_conversion_value
+	return mat.supply_conversion_value / 5
