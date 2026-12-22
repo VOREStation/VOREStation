@@ -654,7 +654,7 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 
 	else
 		return ..()
-
+/* //fix after powerdeck merge
 /obj/item/stack/cable_coil/attack_self(mob/living/user)
 	. = ..()
 
@@ -703,7 +703,7 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 	if(user.incapacitated() || !user.Adjacent(src))
 		return FALSE
 	return TRUE
-
+*/
 /obj/item/stack/cable_coil/update_icon()
 	if(!color)
 		var/colorpick = pick(GLOB.possible_cable_coil_colours)
