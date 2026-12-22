@@ -80,15 +80,19 @@
 	for(var/i = 1 to 2)
 		new /obj/item/gun/energy/locked/frontier/holdout(src)
 
+// case_type
 #define GUN_SIDEARM 0
 #define GUN_LONGARM 1
 #define GUN_HEAVY   2
+#define EQUIP_ARMOR	3
 
+// magic number resistant defaults
 #define DEFAULT_RACK_SLOTS 4
 #define DEFAULT_MAX_ROWS 1
 #define GUNCABINET_SPACER_X 3
 #define GUNCABINET_SPACER_Y 3
 
+//locker door state
 #define CABINET_NORMAL 0
 #define CABINET_REPAIR 1
 #define CABINET_BROKEN 2
@@ -226,6 +230,11 @@
 				to_chat(ui.user, span_warning("\the [src] is locked."))
 				return FALSE
 			opened = !opened
+			//was silent otherwise if you used the button
+			if(opened)
+				playsound(src, open_sound, 50, 1, -3)
+			else
+				playsound(src, close_sound, 50, 1, -3)
 			update_icon()
 			return TRUE
 
@@ -248,6 +257,7 @@
 			if(G && eject_weapon(G, ui.user))
 				if(target_slot && target_slot <= length(slots))
 					slots[target_slot] = null
+				update_icon()
 				return TRUE
 
 	return FALSE
@@ -306,13 +316,11 @@
 			to_chat(user, span_notice("You place \the [held_gun.name] into [src]."))
 			update_icon()
 			return TRUE
-	else
-		to_chat(user, span_warning("You are not holding a valid weapon!"))
-
 	return FALSE
 
 /obj/structure/closet/secure_closet/guncabinet/fancy/proc/check_weapon(obj/item/gun/G, mob/user)
 	if(!istype(G))
+		to_chat(user, span_warning("You are not holding a valid weapon!"))
 		return FALSE
 	if(G.locker_class != case_type)
 		to_chat(user, span_warning("[G] doesn't fit into this type of rack!"))
@@ -566,6 +574,7 @@
 #undef GUN_SIDEARM
 #undef GUN_LONGARM
 #undef GUN_HEAVY
+#undef EQUIP_ARMOR
 #undef GUNCABINET_SPACER_X
 #undef GUNCABINET_SPACER_Y
 #undef CABINET_NORMAL
