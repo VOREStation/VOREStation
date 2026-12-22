@@ -21,17 +21,14 @@
 	AddElement(/datum/element/sellable/coins)
 
 /obj/item/coin/get_material()
-	var/composition = get_material_composition(matter)
-	visible_message(span_notice("[matter]"))
-	visible_message(span_notice("[composition]"))
-	return get_material_by_name(MAT_STEEL)
+	return get_material_by_name(MAT_GOLD)
 
 /obj/item/coin/gold
 	name = MAT_GOLD + " coin"
 	desc = "A shiny " + MAT_GOLD + " coin. Just like in the old movies with pirates!"
 	icon_state = "coin_gold"
 	matter = list(MAT_GOLD = MATERIAL_COST(0.125))
-	material = get_material_by_name(new_material)
+	material = MAT_GOLD
 
 /obj/item/coin/silver
 	name = MAT_SILVER + " coin"
@@ -142,7 +139,7 @@
 	desc = "A shiny " + MAT_PLATINUM + " coin. Truth is, the game was rigged from the start."
 	icon_state = "coin_platinum"
 	matter = list(MAT_GOLD = MATERIAL_COST(0.125))
-	material = MAT_gold
+
 
 	// if(!new_material)
 	// 	new_material = MAT_STEEL
