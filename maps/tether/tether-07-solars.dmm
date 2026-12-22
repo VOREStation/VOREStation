@@ -1298,9 +1298,9 @@
 /turf/simulated/floor/tiled,
 /area/rnd/outpost/airlock)
 "dd" = (
-/obj/machinery/power/power_transmitter/preset/solar,
-/obj/structure/cable/heavyduty{
-	icon_state = "0-8"
+/obj/structure/cable/ender{
+	icon_state = "4-8";
+	id = "surface-solars"
 	},
 /turf/simulated/floor/virgo3b,
 /area/mine/explored)
@@ -5889,6 +5889,7 @@
 /obj/machinery/airlock_sensor/phoron{
 	frequency = 1453;
 	id_tag = "anomaly_chamber_airlock_sensor";
+	master_tag = null;
 	pixel_x = -25;
 	pixel_y = -10
 	},
@@ -6336,6 +6337,7 @@
 	dir = 1
 	},
 /obj/structure/sink/kitchen{
+	pixel_x = 0;
 	pixel_y = 17
 	},
 /turf/simulated/floor/tiled/monotile,

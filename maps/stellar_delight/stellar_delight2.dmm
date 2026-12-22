@@ -188,11 +188,13 @@
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
+/obj/structure/cable{
+	icon_state = "16-0"
+	},
 /obj/structure/disposalpipe/up{
 	dir = 4
 	},
 /obj/machinery/door/firedoor/glass,
-/obj/machinery/power/deck_relay,
 /turf/simulated/floor,
 /area/maintenance/stellardelight/deck2/starboardfore)
 "au" = (
@@ -814,12 +816,11 @@
 /turf/simulated/wall/bay/r_wall/orange,
 /area/engineering/atmos/storage)
 "bG" = (
+/obj/structure/cable/yellow{
+	icon_state = "32-8"
+	},
 /obj/structure/sign/department/miner_dock{
 	pixel_y = 32
-	},
-/obj/machinery/power/deck_relay,
-/obj/structure/cable/yellow{
-	icon_state = "0-8"
 	},
 /turf/simulated/floor/tiled/monotile,
 /area/quartermaster/storage)
@@ -2848,8 +2849,10 @@
 /area/stellardelight/deck2/triage)
 "fQ" = (
 /obj/structure/lattice,
+/obj/structure/cable/orange{
+	icon_state = "32-2"
+	},
 /obj/machinery/door/firedoor/glass,
-/obj/machinery/power/deck_relay,
 /turf/simulated/open,
 /area/maintenance/stellardelight/deck2/atmos)
 "fR" = (
@@ -3169,6 +3172,9 @@
 /area/medical/cmostore)
 "gv" = (
 /obj/structure/lattice,
+/obj/structure/cable{
+	icon_state = "32-2"
+	},
 /obj/machinery/door/firedoor/glass,
 /turf/simulated/open,
 /area/maintenance/stellardelight/deck2/starboardfore)
@@ -7469,6 +7475,12 @@
 /area/stellardelight/deck2/barbackroom)
 "pS" = (
 /obj/structure/cable/green{
+	icon_state = "1-4"
+	},
+/obj/structure/cable/green{
+	icon_state = "1-8"
+	},
+/obj/structure/cable/green{
 	icon_state = "4-8"
 	},
 /obj/structure/disposalpipe/segment{
@@ -8517,6 +8529,9 @@
 /area/hydroponics)
 "si" = (
 /obj/structure/lattice,
+/obj/structure/cable/green{
+	icon_state = "32-2"
+	},
 /obj/structure/disposalpipe/down{
 	dir = 4
 	},
@@ -16237,14 +16252,16 @@
 /area/stellardelight/deck2/starboard)
 "JH" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/structure/cable/green{
+	icon_state = "0-2"
+	},
+/obj/structure/cable/green{
+	icon_state = "16-0"
+	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
 /obj/machinery/door/firedoor/glass,
-/obj/structure/cable/green{
-	icon_state = "0-2"
-	},
-/obj/machinery/power/deck_relay,
 /turf/simulated/floor,
 /area/maintenance/stellardelight/deck2/portfore)
 "JI" = (
@@ -20487,13 +20504,15 @@
 /obj/structure/cable/blue{
 	icon_state = "0-8"
 	},
+/obj/structure/cable/blue{
+	icon_state = "16-0"
+	},
 /obj/structure/disposalpipe/up{
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/zpipe/up/scrubbers,
 /obj/machinery/atmospherics/pipe/zpipe/up/supply,
 /obj/machinery/door/firedoor/glass,
-/obj/machinery/power/deck_relay,
 /turf/simulated/floor,
 /area/maintenance/stellardelight/deck2/starboardfore)
 "Th" = (
@@ -21176,6 +21195,9 @@
 /turf/simulated/wall/bay/r_wall/steel,
 /area/stellardelight/deck2/combustionworkshop)
 "UJ" = (
+/obj/structure/cable{
+	icon_state = "1-8"
+	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
