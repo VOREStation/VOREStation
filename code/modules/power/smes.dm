@@ -354,7 +354,7 @@ GLOBAL_LIST_EMPTY(smeses)
 	if (!panel_open)
 		//because I know people will get upset if they can't customize it back. They always do.
 		if(W.has_tool_quality(TOOL_MULTITOOL) && !snowflaked)
-			var/confirmation = tgui_alert(src, "Change the appearance of this SMES unit?", "Confirmation", list("Yes", "No"))
+			var/confirmation = tgui_alert(user, "Change the appearance of this SMES unit?", "Confirmation", list("Yes", "No"))
 			if(confirmation == "Yes")
 				legacy = !legacy
 				visible_message(\
