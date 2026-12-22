@@ -21,11 +21,6 @@
 	},
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/axolotl_cockpit)
-"ac" = (
-/turf/unsimulated/wall/planetary{
-	icon_state = "riveted"
-	},
-/area/submap/groundbase/wilderness/west)
 "af" = (
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
@@ -445,6 +440,11 @@
 /obj/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/plating,
 /area/shuttle/axolotl_engineering)
+"dX" = (
+/turf/unsimulated/wall/planetary{
+	icon_state = "riveted"
+	},
+/area/submap/groundbase/wilderness/west)
 "ea" = (
 /obj/structure/bed/pod,
 /obj/item/bedsheet/blue,
@@ -25718,7 +25718,7 @@ aQ
 aQ
 aQ
 aQ
-ac
+dX
 yn
 yn
 yn
@@ -25860,7 +25860,7 @@ vw
 vw
 ue
 lO
-ac
+dX
 lO
 lO
 lO
