@@ -355,11 +355,11 @@ GLOBAL_LIST_EMPTY(smeses)
 		//because I know people will get upset if they can't customize it back. They always do.
 		if(W.has_tool_quality(TOOL_MULTITOOL) && !snowflaked)
 			var/confirmation = tgui_alert(src, "Change the appearance of this SMES unit?", "Confirmation", list("Yes", "No"))
-			if(confirmation != "No")
+			if(confirmation == "Yes")
 				legacy = !legacy
 				visible_message(\
 				span_filter_notice(span_notice("[user.name] shifts the [src] to the [legacy ? "legacy" : "modern"] look.")),\
-				span_filter_notice(span_notice("You change the look of the the [src]."))
+				span_filter_notice(span_notice("You change the look of the [src]."))
 				)
 				update_icon()
 			return FALSE
@@ -548,7 +548,7 @@ GLOBAL_LIST_EMPTY(smeses)
 /// we'll bang, ok?
 /obj/machinery/power/smes/proc/charge_explode()
 	var/blast = Percentage() / 100
-	explosion(get_turf(src), round(blast), round(2 * blast), min(1, round(4 * blast)), round(8 * blast))
+	explosion(get_turf(src), round(blast), round(2 * blast), max(1, round(4 * blast)), round(8 * blast))
 	/*		  D/H/L/F
 	76-100% = 1/2/4/8
 	41-75%	= 1/2/3/6
