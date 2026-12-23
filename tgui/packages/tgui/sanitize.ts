@@ -3,6 +3,7 @@
  */
 
 import DOMPurify from 'dompurify';
+import createDOMPurify from 'dompurify';
 
 // Default values
 const defTag = [
@@ -72,11 +73,33 @@ export function sanitizeText(
   // though dangerouslySetInnerHTML and even though
   // the default DOMPurify kills javascript, it doesn't
   // kill href links or such
-  if (advHtml) {
-    tags = tags.concat(advTags);
-  }
+  const allowedTags = advHtml ? [...tags, ...advTags] : tags;
+
   return DOMPurify.sanitize(input, {
-    ALLOWED_TAGS: tags,
+    ALLOWED_TAGS: allowedTags,
     FORBID_ATTR: forbidAttr,
+  });
+}
+
+const chatPurify = createDOMPurify(window);
+
+const defChatAttr = ['background'];
+const defChatExtra = ['a', 'details', 'summary'];
+
+chatPurify.addHook('uponSanitizeAttribute', (node, data) => {
+  if (
+    node.tagName === 'A' &&
+    data.attrName === 'href' &&
+    /^byond:\/\//i.test(data.attrValue)
+  ) {
+    data.forceKeepAttr = true;
+  }
+});
+
+export function sanitizeChat(input: string) {
+  return chatPurify.sanitize(input, {
+    ALLOWED_TAGS: [...defTag, ...advTag, ...defChatExtra],
+    FORBID_ATTR: defChatAttr,
+    ADD_ATTR: ['href'],
   });
 }

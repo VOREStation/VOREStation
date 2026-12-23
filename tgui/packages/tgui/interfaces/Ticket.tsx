@@ -1,5 +1,6 @@
 import { type RefObject, useEffect, useRef, useState } from 'react';
 import { useBackend } from 'tgui/backend';
+import { SafeHTML } from 'tgui/components';
 import { Window } from 'tgui/layouts';
 import {
   Box,
@@ -123,8 +124,7 @@ export const Ticket = (props) => {
                   <Stack>
                     <Stack.Item>#{id}:</Stack.Item>
                     <Stack.Item>
-                      {/** biome-ignore lint/security/noDangerouslySetInnerHtml: Ticket data */}
-                      <div dangerouslySetInnerHTML={{ __html: name }} />
+                      <SafeHTML html={name} />
                     </Stack.Item>
                   </Stack>
                 </LabeledList.Item>
@@ -156,8 +156,7 @@ export const Ticket = (props) => {
                   </LabeledList.Item>
                 )}
                 <LabeledList.Item label="Actions">
-                  {/** biome-ignore lint/security/noDangerouslySetInnerHtml: Ticket data */}
-                  <div dangerouslySetInnerHTML={{ __html: actions }} />
+                  <SafeHTML html={actions} />
                 </LabeledList.Item>
               </LabeledList>
             </Section>
@@ -170,11 +169,7 @@ export const Ticket = (props) => {
                   {Object.keys(log)
                     .slice(0)
                     .map((L, i) => (
-                      <div
-                        key={i}
-                        // biome-ignore lint/security/noDangerouslySetInnerHtml: Ticket data
-                        dangerouslySetInnerHTML={{ __html: log[L] }}
-                      />
+                      <SafeHTML html={log[L]} key={i} />
                     ))}
                 </Stack.Item>
               </Stack>

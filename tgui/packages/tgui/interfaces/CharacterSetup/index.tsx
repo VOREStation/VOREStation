@@ -1,5 +1,6 @@
 /* eslint-disable react/no-danger */
 import { useBackend } from 'tgui/backend';
+import { SafeHTML } from 'tgui/components';
 import { Window } from 'tgui/layouts';
 
 type Data = {
@@ -13,10 +14,8 @@ export const CharacterSetup = (props) => {
   return (
     <Window width={800} height={800}>
       <Window.Content>
-        {/** biome-ignore lint/security/noDangerouslySetInnerHtml: Char Setup */}
-        <div dangerouslySetInnerHTML={{ __html: data.header }} />
-        {/** biome-ignore lint/security/noDangerouslySetInnerHtml: Char Setup */}
-        <div dangerouslySetInnerHTML={{ __html: data.content }} />
+        <SafeHTML html={data.header} />
+        <SafeHTML html={data.content} />
       </Window.Content>
     </Window>
   );
