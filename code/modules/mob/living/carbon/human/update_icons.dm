@@ -1199,11 +1199,12 @@ GLOBAL_LIST_EMPTY(damage_icon_parts) //see UpdateDamageIcon()
 	var/icon/water = water_turf.get_submerged_icon()
 	if(!water)
 		return
+
 	var/image/I = new()
 	I.layer = BODY_LAYER+MOB_WATER_LAYER
 	I.color = water_turf.color
-	for(var/offset in list(-32, 0, 32))
-		var/image/piece = image(icon = water, layer = BODY_LAYER+MOB_WATER_LAYER)
+	for(var/offset in list(-32, 0, 32))			//--> We apply this overlay in 3 tiles, left, right and center, this way taurs are completely covered too
+		var/image/piece = image(icon = water, layer = BODY_LAYER+MOB_WATER_LAYER)	//--> Only draws over the body's pixels, so the water follows its outline
 		piece.pixel_x = offset
 		piece.blend_mode = BLEND_INSET_OVERLAY
 		I.overlays += piece
