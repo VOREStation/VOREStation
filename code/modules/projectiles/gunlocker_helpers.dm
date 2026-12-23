@@ -345,14 +345,22 @@
 /obj/item/clothing/head/helmet/space
 	locker_class = null
 
+// we'll override individually if needed
+/obj/item/clothing/suit/armor
+	var/locker_class = EQUIP_CHEST
+	var/overlay_type = "armor_light"
+
+/obj/item/clothing/suit/armor/material
+	locker_class = null
+
 //armor vests
-/obj/item/clothing/suit/armor/vest
+/obj/item/clothing/suit/storage/vest
 	var/locker_class = EQUIP_CHEST
 	var/overlay_type = "vestblack"
 
 //modular chests, defaulting to
 /obj/item/clothing/accessory/armor
-	var/locker_class = null
+	var/locker_class = EQUIP_CHEST
 	var/overlay_type = null
 
 /obj/item/clothing/suit/armor/pcarrier
@@ -533,21 +541,28 @@
 	overlay_type = "ertarmor_med"
 
 //laser tag
+/obj/item/clothing/suit/lasertag
+	var/locker_class = EQUIP_CHEST
+	var/overlay_type = "pcarrier"
+
 /obj/item/clothing/head/redtag
-	overlay_type = "helmet_redtag"
+	var/locker_class = EQUIP_CHEST
+	var/overlay_type = "helmet_redtag"
 
 /obj/item/clothing/suit/lasertag/redtag
 	overlay_type = "redtagarmor"
 
 /obj/item/clothing/head/bluetag
-	overlay_type = "helmet_bluetag"
+	var/locker_class = EQUIP_CHEST
+	var/overlay_type = "helmet_bluetag"
 
 /obj/item/clothing/suit/lasertag/bluetag
 	overlay_type = "bluetagarmor"
 
 //mag boots
 /obj/item/clothing/shoes/magboots
-	overlay_type = "magboots"
+	var/locker_class = EQUIP_LEGS
+	var/overlay_type = "magboots"
 
 /obj/item/clothing/shoes/magboots/adv
 	overlay_type = "advmag"
