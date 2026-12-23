@@ -56,6 +56,11 @@
 
 	tgui_interact(user)
 
+/obj/machinery/ai_slipper/tgui_status(mob/user)
+	if(stat & (NOPOWER|BROKEN))
+		return STATUS_CLOSE
+	return ..()
+
 /obj/machinery/ai_slipper/tgui_interact(mob/user, datum/tgui/ui, datum/tgui/parent_ui, custom_state)
 	. = ..()
 	ui = SStgui.try_update_ui(user, src, ui)

@@ -86,6 +86,11 @@
 
 	tgui_interact(user)
 
+/obj/machinery/keycard_auth/tgui_status(mob/user)
+	if(stat & (BROKEN|NOPOWER))
+		return STATUS_CLOSE
+	return ..()
+
 /obj/machinery/keycard_auth/tgui_interact(mob/user, datum/tgui/ui, datum/tgui/parent_ui, custom_state)
 	. = ..()
 	ui = SStgui.try_update_ui(user, src, ui)
