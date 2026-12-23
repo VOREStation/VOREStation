@@ -209,7 +209,7 @@
 				"name" = capitalize(equipitem.name),
 				"charge" = current_charge,
 				"maxCharge" = max_charge,
-				"depleted" = (current_charge <= 0),
+				"depleted" = (max_charge && current_charge <= 0),
 			))
 			continue
 
@@ -257,7 +257,7 @@
 
 		if("insert_slot")
 			var/target_slot = text2num(params["slot_index"])
-			var/obj/item/gun/held_equipment = ui.user.get_active_held_item()
+			var/obj/item/held_equipment = ui.user.get_active_held_item()
 			insert_gear(held_equipment, target_slot, ui.user)
 			return TRUE
 
@@ -404,7 +404,7 @@
 		return
 
 	//silicon check here so borgs don't depost their onboard guns as a sanity check.
-	if(opened && ((istype(I, /obj/item/gun) || istype(I, /obj/item/clothing))) && !(issilicon(user)))
+	if(opened && istype(I, stored_type) && !(issilicon(user)))
 		tgui_interact(user)
 		return
 
@@ -583,6 +583,8 @@
 /obj/structure/closet/secure_closet/guncabinet/fancy/pistol/wood
 	icon_state = "fancypistol"
 
+/* Fancy Armor locker, for storing the sets of riot armor piles I guess! */
+
 /obj/structure/closet/secure_closet/guncabinet/fancy/armor
 	name = "Armor Locker"
 	icon_state = "armorcase"
@@ -628,6 +630,18 @@
 			break
 
 	update_icon()
+
+//need to typecheck our clothing, duh.
+/obj/structure/closet/secure_closet/guncabinet/fancy/armor/check_gear(obj/item/equipitem, mob/user, slot_index)
+	if(!slot_index || !istype(equipitem, stored_type) || !("locker_class" in equipitem.vars))
+		to_chat(user, span_warning("[src] only holds armor pieces!"))
+		return FALSE
+
+	var/row = min(ceil(slot_index / slots_per_row), length(row_classes))
+	if(equipitem.vars["locker_class"] != row_classes[row])
+		to_chat(user, span_warning("[equipitem] doesn't fit into this part of the rack!"))
+		return FALSE
+	return TRUE
 
 #undef DEFAULT_RACK_SLOTS
 #undef DEFAULT_MAX_ROWS
