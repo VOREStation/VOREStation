@@ -331,30 +331,44 @@
 #undef GUN_HEAVY
 
 // Armor locker specific helper. Might as well utilize this file instead of making another
-#define EQUIP_ARMOR	3
+#define EQUIP_HEAD	3
+#define EQUIP_CHEST	4
+#define EQUIP_ARMS	5
+#define EQUIP_LEGS	6
 
 //Helmets
 /obj/item/clothing/head/helmet
-	var/locker_class = EQUIP_ARMOR
+	var/locker_class = EQUIP_HEAD
 	var/overlay_type = "helmet"
+
+// hardsuit and voidsuit helmets are not for the armor locker. except for the ones that can be stuff in.
+/obj/item/clothing/head/helmet/space
+	locker_class = null
 
 //chest pieces
 /obj/item/clothing/suit/armor/vest
-	var/locker_class = EQUIP_ARMOR
+	var/locker_class = EQUIP_CHEST
 	var/overlay_type = "vestgrey"
 
 /obj/item/clothing/accessory/armor/armorplate
-	var/locker_class = EQUIP_ARMOR
+	var/locker_class = EQUIP_CHEST
 	var/overlay_type = "pcarrier"
 
 // arm guards
 /obj/item/clothing/accessory/armor/armguards
-	var/locker_class = EQUIP_ARMOR
+	var/locker_class = EQUIP_ARMS
 	var/overlay_type = "armguards"
 
 // leg guards
 /obj/item/clothing/accessory/armor/legguards
-	var/locker_class = EQUIP_ARMOR
+	var/locker_class = EQUIP_LEGS
 	var/overlay_type = "jackboots"
 
-#under EQUIP_ARMOR
+/obj/item/clothing/shoes/boots/jackboots
+	var/locker_class = EQUIP_LEGS
+	var/overlay_type = "jackboots"
+
+#undef EQUIP_HEAD
+#undef EQUIP_CHEST
+#undef EQUIP_ARMS
+#undef EQUIP_LEGS

@@ -84,7 +84,11 @@
 #define GUN_SIDEARM 0
 #define GUN_LONGARM 1
 #define GUN_HEAVY   2
-#define EQUIP_ARMOR	3
+//Armor locker classes, one per row of the armor locker
+#define EQUIP_HEAD	3
+#define EQUIP_CHEST	4
+#define EQUIP_ARMS	5
+#define EQUIP_LEGS	6
 
 // magic number resistant defaults
 #define DEFAULT_RACK_SLOTS 4
@@ -112,26 +116,30 @@
 	var/repair_material = /obj/item/stack/material/plasteel
 	var/doorstatus = CABINET_NORMAL
 	/// Future proofing, default one row, four slots, four per row.
-	var/max_gun_rows = DEFAULT_MAX_ROWS
-	var/max_gun_slots = DEFAULT_RACK_SLOTS
+	var/max_gear_rows = DEFAULT_MAX_ROWS
+	var/max_gear_slots = DEFAULT_RACK_SLOTS
 	var/slots_per_row = DEFAULT_RACK_SLOTS
 	/// Use these offsets if you add a new type of gunlocker that has a different point for guns to be overlayed onto
-	var/gun_sprite_offsetx = 0
-	var/gun_sprite_offsety = 0
+	var/gear_sprite_offsetx = 0
+	var/gear_sprite_offsety = 0
 	/// Use these if you're adjusting how close or wide the slots are, default 3 pixels.
-	var/gun_sprite_spacingx = GUNCABINET_SPACER_X
-	var/gun_sprite_spacingy = GUNCABINET_SPACER_Y
+	var/gear_sprite_spacingx = GUNCABINET_SPACER_X
+	var/gear_sprite_spacingy = GUNCABINET_SPACER_Y
 	/// Slot array storing references to placed weapons, needed so people can put it whereever instead of defaulting to slot 0
 	var/list/slots
+	/// What this cabinet stores. Don't mix guns with armor in one cabinet. easier like this!
+	var/stored_type = /obj/item/gun
+	/// Optional, a heading for each row in the UI, same order as row_classes
+	var/list/row_labels
 
 /obj/structure/closet/secure_closet/guncabinet/fancy/Initialize(mapload)
 	. = ..()
 
-	if(max_gun_rows > 0)
-		slots_per_row = ceil(max_gun_slots / max_gun_rows)
+	if(max_gear_rows > 0)
+		slots_per_row = ceil(max_gear_slots / max_gear_rows)
 
 	if(!slots)
-		slots = new /list(max_gun_slots)
+		slots = new /list(max_gear_slots)
 
 	return INITIALIZE_HINT_LATELOAD
 
@@ -139,18 +147,19 @@
 /obj/structure/closet/secure_closet/guncabinet/fancy/LateInitialize()
 	. = ..()
 	//check first if we've already been stuffed with guns
-	for(var/obj/item/gun/G in src)
-		if(G in slots)
+	for(var/obj/item/gun/mugglewand in src)
+		if(mugglewand in slots)
 			continue
 
 		var/empty_slot = slots.Find(null)
 		if(!empty_slot)
 			break // Cabinet is full
-		slots[empty_slot] = G
+		slots[empty_slot] = mugglewand
 
 	//Then scoop up any guns from the floor and place them into racks
-	for(var/obj/item/gun/G in loc)
-		if(G.density || G.anchored || (case_type && G.locker_class != case_type))
+	for(var/obj/item/gun/mugglewand in loc)
+		//don't let pistol lockers pick up rifles, etc.
+		if(mugglewand.density || mugglewand.anchored || mugglewand.locker_class != case_type)
 			continue
 
 		var/empty_slot = slots.Find(null)
@@ -158,8 +167,8 @@
 		if(!empty_slot)
 			break
 
-		G.forceMove(src)
-		slots[empty_slot] = G
+		mugglewand.forceMove(src)
+		slots[empty_slot] = mugglewand
 
 	update_icon()
 
@@ -184,20 +193,20 @@
 	)
 	var/list/slots_data = list()
 
-	for(var/i in 1 to max_gun_slots)
-		var/obj/item/gun/G = slots[i]
+	for(var/i in 1 to max_gear_slots)
+		var/obj/item/equipitem = slots[i]
 
-		if(G)
-			G.update_icon()
-			var/current_charge = get_gun_ammo(G)
-			var/max_charge = get_max_gun_ammo(G)
+		if(equipitem)
+			equipitem.update_icon()
+			var/current_charge = get_gun_ammo(equipitem)
+			var/max_charge = get_max_gun_ammo(equipitem)
 
 			UNTYPED_LIST_ADD(slots_data, list(
 				"index" = i,
-				"ref" = REF(G),
-				"icon" = G.icon,
-				"state" = G.icon_state,
-				"name" = capitalize(G.name),
+				"ref" = REF(equipitem),
+				"icon" = equipitem.icon,
+				"state" = equipitem.icon_state,
+				"name" = capitalize(equipitem.name),
 				"charge" = current_charge,
 				"maxCharge" = max_charge,
 				"depleted" = (current_charge <= 0),
@@ -214,7 +223,11 @@
 			"maxCharge" = 0,
 			"depleted" = TRUE,
 		))
-
+	// multirow tracking
+	data["slots_per_row"] = slots_per_row
+	// fluff
+	data["row_labels"] = row_labels
+	// our tracked slots
 	data["slots"] = slots_data
 	return data
 
@@ -244,17 +257,17 @@
 
 		if("insert_slot")
 			var/target_slot = text2num(params["slot_index"])
-			var/obj/item/gun/held_gun = ui.user.get_active_held_item()
-			insert_weapon(held_gun, target_slot, ui.user)
+			var/obj/item/gun/held_equipment = ui.user.get_active_held_item()
+			insert_gear(held_equipment, target_slot, ui.user)
 			return TRUE
 
 		if("eject_slot")
 			var/target_slot = text2num(params["slot_index"])
-			var/obj/item/gun/G = locate(params["ref"]) in src
-			if(!G && target_slot && target_slot <= length(slots))
-				G = slots[target_slot]
+			var/obj/item/equipitem = locate(params["ref"]) in src
+			if(!equipitem && target_slot && target_slot <= length(slots))
+				equipitem = slots[target_slot]
 
-			if(G && eject_weapon(G, ui.user))
+			if(equipitem && eject_gear(equipitem, ui.user))
 				if(target_slot && target_slot <= length(slots))
 					slots[target_slot] = null
 				update_icon()
@@ -285,70 +298,71 @@
 	else
 		to_chat(user, span_notice("Access Denied"))
 
-/obj/structure/closet/secure_closet/guncabinet/fancy/proc/eject_weapon(obj/item/gun/G, mob/user)
+/obj/structure/closet/secure_closet/guncabinet/fancy/proc/eject_gear(obj/item/equipitem, mob/user)
 	if(issilicon(user) || isalien(user) || isanimal(user) || !Adjacent(user))
 		return FALSE
 
-	if(G.loc != src)
+	if(equipitem.loc != src)
 		return FALSE
 
-	user.put_in_hands(G)
-	to_chat(user, span_notice("You take \the [G.name] from [src]."))
+	user.put_in_hands(equipitem)
+	to_chat(user, span_notice("You take \the [equipitem.name] from [src]."))
 	update_icon()
 	return TRUE
 
-/obj/structure/closet/secure_closet/guncabinet/fancy/proc/insert_weapon(obj/item/gun/G, slot_index, mob/user)
+/obj/structure/closet/secure_closet/guncabinet/fancy/proc/insert_gear(obj/item/equipitem, slot_index, mob/user)
 	if(issilicon(user) || isalien(user) || isanimal(user) || !Adjacent(user))
 		return FALSE
 
-	if(!slot_index || slot_index < 1 || slot_index > max_gun_slots)
+	if(!slot_index || slot_index < 1 || slot_index > max_gear_slots)
 		return FALSE
 
 	if(slots[slot_index])
 		to_chat(user, span_warning("That slot is already occupied!"))
 		return FALSE
 
-	var/obj/item/gun/held_gun = G || user.get_active_held_item()
-	if(istype(held_gun) && check_weapon(held_gun, user))
-		if(user.unEquip(held_gun))
-			held_gun.forceMove(src)
-			slots[slot_index] = held_gun
-			to_chat(user, span_notice("You place \the [held_gun.name] into [src]."))
+	var/obj/item/held_equipment = equipitem || user.get_active_held_item()
+	if(istype(held_equipment) && check_gear(held_equipment, user, slot_index))
+		if(user.unEquip(held_equipment))
+			held_equipment.forceMove(src)
+			slots[slot_index] = held_equipment
+			to_chat(user, span_notice("You place \the [held_equipment.name] into [src]."))
 			update_icon()
 			return TRUE
 	return FALSE
 
-/obj/structure/closet/secure_closet/guncabinet/fancy/proc/check_weapon(obj/item/gun/G, mob/user)
-	if(!istype(G))
-		to_chat(user, span_warning("You are not holding a valid weapon!"))
+//it's fine for this to remain a gun-only check, armor gets its own check
+/obj/structure/closet/secure_closet/guncabinet/fancy/proc/check_gear(obj/item/gun/mugglewand, mob/user, slot_index)
+	if(!istype(mugglewand))
+		to_chat(user, span_warning("You are not holding valid equipment!"))
 		return FALSE
-	if(G.locker_class != case_type)
-		to_chat(user, span_warning("[G] doesn't fit into this type of rack!"))
+	if(mugglewand.locker_class != case_type)
+		to_chat(user, span_warning("[mugglewand] doesn't fit into this type of rack!"))
 		return FALSE
 	return TRUE
 
-/obj/structure/closet/secure_closet/guncabinet/fancy/proc/get_gun_ammo(obj/item/gun/G)
-	if(!G)
+/obj/structure/closet/secure_closet/guncabinet/fancy/proc/get_gun_ammo(obj/item/gun/mugglewand)
+	if(!mugglewand)
 		return 0
-	if(istype(G, /obj/item/gun/projectile))
-		var/obj/item/gun/projectile/proj = G
+	if(istype(mugglewand, /obj/item/gun/projectile))
+		var/obj/item/gun/projectile/proj = mugglewand
 		if(proj.ammo_magazine)
 			return proj.ammo_magazine.stored_ammo.len
-	else if(istype(G, /obj/item/gun/energy))
-		var/obj/item/gun/energy/egun = G
+	else if(istype(mugglewand, /obj/item/gun/energy))
+		var/obj/item/gun/energy/egun = mugglewand
 		if(egun.power_supply)
 			return FLOOR(egun.power_supply.charge / max(egun.charge_cost, 1), 1)
 	return 0
 
-/obj/structure/closet/secure_closet/guncabinet/fancy/proc/get_max_gun_ammo(obj/item/gun/G)
-	if(!G)
+/obj/structure/closet/secure_closet/guncabinet/fancy/proc/get_max_gun_ammo(obj/item/gun/mugglewand)
+	if(!mugglewand)
 		return 0
-	if(istype(G, /obj/item/gun/projectile))
-		var/obj/item/gun/projectile/proj = G
+	if(istype(mugglewand, /obj/item/gun/projectile))
+		var/obj/item/gun/projectile/proj = mugglewand
 		if(proj.ammo_magazine)
 			return proj.ammo_magazine.max_ammo
-	else if(istype(G, /obj/item/gun/energy))
-		var/obj/item/gun/energy/egun = G
+	else if(istype(mugglewand, /obj/item/gun/energy))
+		var/obj/item/gun/energy/egun = mugglewand
 		if(egun.power_supply)
 			return FLOOR(egun.power_supply.maxcharge / max(egun.charge_cost, 1), 1)
 	return 0
@@ -390,7 +404,7 @@
 		return
 
 	//silicon check here so borgs don't depost their onboard guns as a sanity check.
-	if(opened && istype(I, /obj/item/gun) && !(issilicon(user)))
+	if(opened && ((istype(I, /obj/item/gun) || istype(I, /obj/item/clothing))) && !(issilicon(user)))
 		tgui_interact(user)
 		return
 
@@ -490,21 +504,21 @@
 	cut_overlays()
 
 	if(slots)
-		for(var/i in 1 to min(slots.len, max_gun_slots))
-			var/obj/item/gun/G = slots[i]
-			if(!G)
+		for(var/i in 1 to min(slots.len, max_gear_slots))
+			var/obj/item/equipitem = slots[i]
+			if(!equipitem)
 				continue
 
 			var/slot_idx = i - 1
 			var/col = slot_idx % slots_per_row
 			var/row = (slot_idx - col) / slots_per_row
-			if(row >= max_gun_rows)
+			if(row >= max_gear_rows)
 				break
 
 			// Gun overlays are in the locker file, update the overlay if you add more guns!
-			var/mutable_appearance/gun_overlay = mutable_appearance(icon, G.overlay_type)
-			gun_overlay.pixel_x = (col * gun_sprite_spacingx) + gun_sprite_offsetx
-			gun_overlay.pixel_y = gun_sprite_offsety - (row * gun_sprite_spacingy)
+			var/mutable_appearance/gun_overlay = mutable_appearance(icon, equipitem.vars["overlay_type"])
+			gun_overlay.pixel_x = (col * gear_sprite_spacingx) + gear_sprite_offsetx
+			gun_overlay.pixel_y = gear_sprite_offsety - (row * gear_sprite_spacingy)
 			add_overlay(gun_overlay)
 
 	// Add door and security overlays
@@ -573,19 +587,57 @@
 	name = "Armor Locker"
 	icon_state = "armorcase"
 	desc = "A strong cabinet used for storing armor sets."
-	case_type = EQUIP_ARMOR
+	stored_type = /obj/item/clothing
+	// so the gun handling in the base LateInitialize never matches anything
+	case_type = null
+	// 4 rows of 4 slots each, this just makes it acceptable
+	max_gear_slots = 16
+	// one row for each class
+	max_gear_rows = 4
+	row_labels = list("Helmets", "Body Armor", "Arm Guards", "Leg Guards & Boots")
+	// The locker_class each row accepts, top to bottom
+	var/list/row_classes = list(EQUIP_HEAD, EQUIP_CHEST, EQUIP_ARMS, EQUIP_LEGS)
 
 /obj/structure/closet/secure_closet/guncabinet/fancy/armor/security
 	name = "Security Armor Locker"
 	desc = "A strong cabinet used for storing armor sets. This one has regular security access"
 	req_one_access = list(ACCESS_SECURITY, ACCESS_ARMORY)
 
+/obj/structure/closet/secure_closet/guncabinet/fancy/armor/LateInitialize()
+	. = ..()
+	// gear already inside (starting contents) first
+	for(var/obj/item/clothing/gear in src)
+		if(gear in slots)
+			continue
+
+		for(var/i in 1 to max_gear_slots)
+			if(!slots[i] && check_gear(gear, null, i))
+				slots[i] = gear
+				break
+
+	// then floor scoop check
+	for(var/obj/item/clothing/gear in loc)
+		if(gear.density || gear.anchored)
+			continue
+
+		for(var/i in 1 to max_gear_slots)
+			if(slots[i] || !check_gear(gear, null, i))
+				continue
+			gear.forceMove(src)
+			slots[i] = gear
+			break
+
+	update_icon()
+
 #undef DEFAULT_RACK_SLOTS
 #undef DEFAULT_MAX_ROWS
 #undef GUN_SIDEARM
 #undef GUN_LONGARM
 #undef GUN_HEAVY
-#undef EQUIP_ARMOR
+#undef EQUIP_HEAD
+#undef EQUIP_CHEST
+#undef EQUIP_ARMS
+#undef EQUIP_LEGS
 #undef GUNCABINET_SPACER_X
 #undef GUNCABINET_SPACER_Y
 #undef CABINET_NORMAL

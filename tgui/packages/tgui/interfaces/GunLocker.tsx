@@ -27,11 +27,19 @@ type Data = {
   locked: BooleanLike;
   open: BooleanLike;
   slots: SlotData[];
+  slots_per_row: number;
+  row_labels: string[] | null;
 };
 
 export const GunLocker = (props) => {
   const { act, data } = useBackend<Data>();
-  const { welded, locked, open, slots = [] } = data;
+  const { welded, locked, open, slots = [], slots_per_row, row_labels } = data;
+
+  // Split the slots up into the rows the cabinet has
+  const rows: SlotData[][] = [];
+  for (let i = 0; i < slots.length; i += slots_per_row) {
+    rows.push(slots.slice(i, i + slots_per_row));
+  }
 
   return (
     <Window width={635} height={400}>
@@ -74,97 +82,107 @@ export const GunLocker = (props) => {
           </Stack.Item>
 
           <Stack.Item grow>
-            <Section title="Weapon Rack" fill>
-              <Stack fill g={5}>
-                {slots.map((slot) => {
-                  const hasWeapon = slot.icon;
-
-                  return (
-                    <Stack.Item key={slot.index} maxWidth="21%">
-                      <Section fill title={`Slot ${slot.index}`}>
-                        <Stack g={1.5} vertical align="center">
-                          <Stack.Item>
-                            <Box
-                              width="128px"
-                              height="128px"
-                              backgroundColor="rgba(0, 0, 0, 0.25)"
-                              style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                borderRadius: '4px',
-                                border: '1px solid rgba(255, 255, 255, 0.1)',
-                              }}
-                            >
-                              {hasWeapon && slot.icon && slot.state ? (
-                                <AppearanceDisplay
-                                  icon={slot.icon}
-                                  state={slot.state}
-                                />
-                              ) : (
-                                <Box color="label">—</Box>
-                              )}
-                            </Box>
+            <Section title="Equipment Cabinet" fill scrollable>
+              <Stack vertical fill>
+                {rows.map((row, rowIndex) => (
+                  <Stack.Item key={rowIndex} grow>
+                    {row_labels?.[rowIndex] && (
+                      <Box bold color="label" mb={1}>
+                        {row_labels[rowIndex]}
+                      </Box>
+                    )}
+                    <Stack fill g={5}>
+                      {row.map((slot) => {
+                        const hasWeapon = slot.icon;
+                        return (
+                          <Stack.Item key={slot.index} maxWidth="21%">
+                            <Section fill title={`Slot ${slot.index}`}>
+                              <Stack g={1.5} vertical align="center">
+                                <Stack.Item>
+                                  <Box
+                                    width="128px"
+                                    height="128px"
+                                    backgroundColor="rgba(0, 0, 0, 0.25)"
+                                    style={{
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      justifyContent: 'center',
+                                      borderRadius: '4px',
+                                      border: '1px solid rgba(255, 255, 255, 0.1)',
+                                    }}
+                                  >
+                                    {hasWeapon && slot.icon && slot.state ? (
+                                      <AppearanceDisplay
+                                        icon={slot.icon}
+                                        state={slot.state}
+                                      />
+                                    ) : (
+                                      <Box color="label">—</Box>
+                                    )}
+                                  </Box>
+                                </Stack.Item>
+                                <Stack.Item maxWidth="100%">
+                                  <Box
+                                    bold
+                                    nowrap
+                                    textAlign="center"
+                                    color={hasWeapon ? 'default' : 'label'}
+                                    overflow="hidden"
+                                    fontSize="11px"
+                                    style={{
+                                      textOverflow: 'ellipsis',
+                                    }}
+                                  >
+                                    {slot.name}
+                                  </Box>
+                                </Stack.Item>
+                                {hasWeapon && slot.maxCharge > 0 && (
+                                  <Stack.Item mt={0.5}>
+                                    <ProgressBar
+                                      value={slot.charge}
+                                      maxValue={slot.maxCharge}
+                                      color={slot.depleted ? 'red' : 'blue'}
+                                    >
+                                      {slot.charge}/{slot.maxCharge}
+                                    </ProgressBar>
+                                  </Stack.Item>
+                                )}
+                                <Stack.Item>
+                                  {hasWeapon ? (
+                                    <Button
+                                      icon="eject"
+                                      color="red"
+                                      disabled={!open}
+                                      onClick={() =>
+                                        act('eject_slot', {
+                                          ref: slot.ref,
+                                          slot_index: slot.index})
+                                      }
+                                    >
+                                      Eject
+                                    </Button>
+                                  ) : (
+                                    <Button
+                                      icon="plus"
+                                      color="green"
+                                      disabled={!open}
+                                      onClick={() =>
+                                        act('insert_slot', {
+                                          slot_index: slot.index})
+                                      }
+                                    >
+                                      Insert
+                                    </Button>
+                                  )}
+                                </Stack.Item>
+                              </Stack>
+                            </Section>
                           </Stack.Item>
-                          <Stack.Item maxWidth="100%">
-                            <Box
-                              bold
-                              nowrap
-                              textAlign="center"
-                              color={hasWeapon ? 'default' : 'label'}
-                              overflow="hidden"
-                              fontSize="11px"
-                              style={{
-                                textOverflow: 'ellipsis',
-                              }}
-                            >
-                              {slot.name}
-                            </Box>
-                          </Stack.Item>
-                          {hasWeapon && slot.maxCharge > 0 && (
-                            <Stack.Item mt={0.5}>
-                              <ProgressBar
-                                value={slot.charge}
-                                maxValue={slot.maxCharge}
-                                color={slot.depleted ? 'red' : 'blue'}
-                              >
-                                {slot.charge}/{slot.maxCharge}
-                              </ProgressBar>
-                            </Stack.Item>
-                          )}
-                          <Stack.Item>
-                            {hasWeapon ? (
-                              <Button
-                                icon="eject"
-                                color="red"
-                                disabled={!open}
-                                onClick={() =>
-                                  act('eject_slot', {
-                                    ref: slot.ref,
-                                    slot_index: slot.index,
-                                  })
-                                }
-                              >
-                                Eject
-                              </Button>
-                            ) : (
-                              <Button
-                                icon="plus"
-                                color="green"
-                                disabled={!open}
-                                onClick={() =>
-                                  act('insert_slot', { slot_index: slot.index })
-                                }
-                              >
-                                Insert
-                              </Button>
-                            )}
-                          </Stack.Item>
-                        </Stack>
-                      </Section>
-                    </Stack.Item>
-                  );
-                })}
+                        );
+                      })}
+                    </Stack>
+                  </Stack.Item>
+                ))}
               </Stack>
             </Section>
           </Stack.Item>
