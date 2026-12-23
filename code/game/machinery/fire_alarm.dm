@@ -227,6 +227,10 @@ Just a object used in constructing fire alarms
 	idle_power_usage = 2
 	active_power_usage = 6
 
+/obj/machinery/partyalarm/Destroy()
+	STOP_PROCESSING(SSobj, src)
+	. = ..()
+
 /obj/machinery/partyalarm/process()//Note: this processing was mostly phased out due to other code, and only runs when needed
 	if(stat & (NOPOWER|BROKEN))
 		return
