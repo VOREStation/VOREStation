@@ -41,15 +41,22 @@ GLOBAL_LIST_EMPTY(submerged_icon_cache)		//--> Cropped water icons, shared by ev
 	//<--
 
 	var/WaterMemoryCache = "[water_icon]_[water_state]_[height]"
-	var/icon/water = GLOB.submerged_icon_cache[WaterMemoryCache]   				//--> Is there a coat for this entry?
-	if(!water)                                        							//--> No, so...
-		water = icon(water_icon, water_state)         							//--> ...make one (then crop it and add the line)
-		water.Crop(1, 1, 32, height)											//--> Let's crop the image at the right height
-		var/icon/waterline = icon(water)										//--> Copy the water, so the size and animation match
-		waterline.DrawBox(null, 1, 1, 32, height)								//--> Erase everything in the copy
-		waterline.DrawBox(rgb(255, 255, 255, 120), 1, height, 32, height)	   //--> Playing with the alpha to draw a see-through greyscale line at the top so every color matches the liquid
-		water.Blend(waterline, ICON_OVERLAY)									//--> Lay it over the water, mixing the colours
-		GLOB.submerged_icon_cache[WaterMemoryCache] = water        				//--> ...and store it under this ticket
+	// Is there a coat for this entry?
+	var/icon/water = GLOB.submerged_icon_cache[WaterMemoryCache]
+	// No, so...make one (then crop it and add the line)
+	if(!water) 
+		water = icon(water_icon, water_state) 
+		water.Crop(1, 1, 32, height)
+		// Copy the water, so the size and animation match
+		var/icon/waterline = icon(water)
+		// Erase everything in the copy
+		waterline.DrawBox(null, 1, 1, 32, height)
+		  // Playing with the alpha to draw a see-through greyscale line at the top so every color matches the liquid
+		waterline.DrawBox(rgb(255, 255, 255, 120), 1, height, 32, height)
+		// Lay it over the water, mixing the colours
+		water.Blend(waterline, ICON_OVERLAY)
+		// ...and store it under this ticket
+		GLOB.submerged_icon_cache[WaterMemoryCache] = water
 	return water
 
 
