@@ -21,7 +21,37 @@
 
 	var/reagent_type = REAGENT_ID_WATER
 
-	var/watercolor = null
+
+GLOBAL_LIST_EMPTY(submerged_icon_cache)		//--> Cropped water icons, shared by everyone; Filled in as each kind of water is first entered.
+
+/turf/simulated/floor/water/proc/get_submerged_icon()
+	var/height
+
+	//--> so... there are- from 0 to 10 water heights? but I think these two are the main ones? it's easy to add more anyways
+	if(depth == 1)
+		height = 12			//--> For shallow waters (arbitrary number chosesn by yours truly)
+	else if(depth == 2)
+		height = 20			//--> For deeper waters (again- arbitrary number... we can change them, though water reaches the chin with this one)
+	else
+		return null			//--> Shorelines (0) and the sea floor (10) have no surface to draw
+
+	//--> Since more than just one person may enter in any puddle of liquid...
+	// let's actually cache it somewhere in the current game, so that it'll get recycled again instead of recreating it
+	// from scratches... let's create a memory of it!
+	//<--
+
+	var/WaterMemoryCache = "[water_icon]_[water_state]_[height]"
+	var/icon/water = GLOB.submerged_icon_cache[WaterMemoryCache]   				//--> Is there a coat for this entry?
+	if(!water)                                        							//--> No, so...
+		water = icon(water_icon, water_state)         							//--> ...make one (then crop it and add the line)
+		water.Crop(1, 1, 32, height)											//--> Let's crop the image at the right height
+		var/icon/waterline = icon(water)										//--> Copy the water, so the size and animation match
+		waterline.DrawBox(null, 1, 1, 32, height)								//--> Erase everything in the copy
+		waterline.DrawBox(rgb(255, 255, 255, 120), 1, height, 32, height)	   //--> Playing with the alpha to draw a see-through greyscale line at the top so every color matches the liquid
+		water.Blend(waterline, ICON_OVERLAY)									//--> Lay it over the water, mixing the colours
+		GLOB.submerged_icon_cache[WaterMemoryCache] = water        				//--> ...and store it under this ticket
+	return water
+
 
 /turf/simulated/floor/water/proc/handle_water_icons()
 	icon_state = under_state // This isn't set at compile time in order for it to show as water in the map editor.

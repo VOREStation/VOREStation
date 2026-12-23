@@ -1193,13 +1193,20 @@ GLOBAL_LIST_EMPTY(damage_icon_parts) //see UpdateDamageIcon()
 	if(!depth || lying)
 		return
 
-	var/atom/A = loc // We'd better be swimming and on a turf
-	var/image/I = image(icon = 'icons/mob/submerged.dmi', icon_state = "human_swimming_[depth]", layer = BODY_LAYER+MOB_WATER_LAYER) //TODO: Improve
-	I.color = A.color
-	if(istype(A, /turf/simulated/floor/water))
-		var/turf/simulated/floor/water/underwater = A
-		if(underwater.watercolor)
-			I.color = underwater.watercolor
+	var/turf/simulated/floor/water/water_turf = loc
+	if(!istype(water_turf))
+		return
+	var/icon/water = water_turf.get_submerged_icon()
+	if(!water)
+		return
+	var/image/I = new()
+	I.layer = BODY_LAYER+MOB_WATER_LAYER
+	I.color = water_turf.color
+	for(var/offset in list(-32, 0, 32))
+		var/image/piece = image(icon = water, layer = BODY_LAYER+MOB_WATER_LAYER)
+		piece.pixel_x = offset
+		piece.blend_mode = BLEND_INSET_OVERLAY
+		I.overlays += piece
 	overlays_standing[MOB_WATER_LAYER] = I
 
 	apply_layer(MOB_WATER_LAYER)
