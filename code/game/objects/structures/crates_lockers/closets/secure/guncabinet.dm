@@ -94,7 +94,7 @@
 #define DEFAULT_RACK_SLOTS 4
 #define DEFAULT_MAX_ROWS 1
 #define GUNCABINET_SPACER_X 3
-#define GUNCABINET_SPACER_Y 3
+#define GUNCABINET_SPACER_Y 0
 
 //locker door state
 #define CABINET_NORMAL 0
