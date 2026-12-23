@@ -376,10 +376,18 @@
 	locker_class = EQUIP_ARMS
 	overlay_type = "armguards"
 
+/obj/item/clothing/gloves/arm_guard
+	var/locker_class = EQUIP_ARMS
+	var/overlay_type = "armguards"
+
 // leg guards
 /obj/item/clothing/accessory/armor/legguards
 	locker_class = EQUIP_LEGS
 	overlay_type = "legguards"
+
+/obj/item/clothing/shoes/leg_guard
+	var/locker_class = EQUIP_LEGS
+	var/overlay_type = "legguards"
 
 /obj/item/clothing/shoes/boots/jackboots
 	var/locker_class = EQUIP_LEGS
@@ -402,6 +410,12 @@
 /obj/item/clothing/accessory/armor/legguards/riot
 	overlay_type = "legguards_riot"
 
+/obj/item/clothing/gloves/arm_guard/riot
+	overlay_type = "armguards_riot"
+
+/obj/item/clothing/shoes/leg_guard/riot
+	overlay_type = "legguards_riot"
+
 //combat
 /obj/item/clothing/head/helmet/combat
 
@@ -412,6 +426,12 @@
 	overlay_type = "armguards_merc"
 
 /obj/item/clothing/accessory/armor/legguards/combat
+	overlay_type = "leg_guards_combat"
+
+/obj/item/clothing/gloves/arm_guard/combat
+	overlay_type = "armguards_merc"
+
+/obj/item/clothing/shoes/leg_guard/combat
 	overlay_type = "leg_guards_combat"
 
 //laser
@@ -430,6 +450,12 @@
 /obj/item/clothing/accessory/armor/legguards/laserproof
 	overlay_type = "legguards_laser"
 
+/obj/item/clothing/gloves/arm_guard/laserproof
+	overlay_type = "armguards_ablative"
+
+/obj/item/clothing/shoes/leg_guard/laserproof
+	overlay_type = "legguards_laser"
+
 //bulletproof
 /obj/item/clothing/head/helmet/bulletproof
 	overlay_type = "helmet_new"
@@ -444,6 +470,12 @@
 	overlay_type = "armguards_ballistic"
 
 /obj/item/clothing/accessory/armor/legguards/bulletproof
+	overlay_type = "legguards_ballistic"
+
+/obj/item/clothing/gloves/arm_guard/bulletproof
+	overlay_type = "armguards_ballistic"
+
+/obj/item/clothing/shoes/leg_guard/bulletproof
 	overlay_type = "legguards_ballistic"
 
 //sec white

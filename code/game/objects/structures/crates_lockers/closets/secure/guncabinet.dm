@@ -146,14 +146,22 @@
 //Legacy support for people just leaving guns on the map floor. If starting_contents becomes a thing, then we can yeet this.
 /obj/structure/closet/secure_closet/guncabinet/fancy/LateInitialize()
 	. = ..()
+
+	// The base closet just scooped up every loose item on the tile, put back what isn't ours to store
+	for(var/obj/item/loose in src)
+		if(!istype(loose, stored_type))
+			loose.forceMove(loc)
+
 	//check first if we've already been stuffed with guns
 	for(var/obj/item/gun/mugglewand in src)
 		if(mugglewand in slots)
 			continue
 
+		// wrong kind of rack (pistols in a rifle case, etc) or no room, back out it goes so it doesn't get deleted
 		var/empty_slot = slots.Find(null)
-		if(!empty_slot)
-			break // Cabinet is full
+		if(!empty_slot || mugglewand.locker_class != case_type)
+			mugglewand.forceMove(loc)
+			continue
 		slots[empty_slot] = mugglewand
 
 	//Then scoop up any guns from the floor and place them into racks
@@ -197,7 +205,9 @@
 		var/obj/item/equipitem = slots[i]
 
 		if(equipitem)
-			equipitem.update_icon()
+			if(istype(equipitem, /obj/item/gun))
+				//we only actually care about the gun icons. clothing tries to regen the mob
+				equipitem.update_icon()
 			var/current_charge = get_gun_ammo(equipitem)
 			var/max_charge = get_max_gun_ammo(equipitem)
 
@@ -607,15 +617,20 @@
 
 /obj/structure/closet/secure_closet/guncabinet/fancy/armor/LateInitialize()
 	. = ..()
-	// gear already inside (starting contents) first
 	for(var/obj/item/clothing/gear in src)
 		if(gear in slots)
 			continue
 
+		var/placed = FALSE
 		for(var/i in 1 to max_gear_slots)
 			if(!slots[i] && check_gear(gear, null, i))
 				slots[i] = gear
+				placed = TRUE
 				break
+
+		// no matching row, or the row is full, back out it goes
+		if(!placed)
+			gear.forceMove(loc)
 
 	// then floor scoop check
 	for(var/obj/item/clothing/gear in loc)
