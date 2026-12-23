@@ -50,10 +50,11 @@ GLOBAL_LIST(holidays)
 		holiday_blurbs.Add(merry.greet())
 	var/holidays_string = english_list(holidays, nothing_text = "nothing", and_text = " and ", comma_text = ", ", final_comma_text = "" )
 	to_chat(world, span_filter_system(span_blue("and...")))
-	to_chat(world, span_filter_system("<h4>Happy [holidays_string] Everybody!</h4>"))
+	var/holiday_message = span_filter_system("<div align='center'><h4>Happy [holidays_string] Everybody!</h4>")
 	for(var/blurb in holiday_blurbs)
-		to_chat(world, span_filter_system(span_blue("<div align='center'>[blurb]</div>")))
-	return
+		holiday_message += "<br>" + span_filter_system(span_blue("[blurb]"))
+	holiday_message += "</div>"
+	to_chat(world, examine_block(holiday_message))
 
 //Allows GA and GM to set the Holiday
 ADMIN_VERB(Set_Holiday, R_SERVER, "Set Holiday", "Force-set the Holiday to make the game think it's a certain day.", ADMIN_CATEGORY_FUN_EVENT_KIT)
