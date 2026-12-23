@@ -341,32 +341,216 @@
 	var/locker_class = EQUIP_HEAD
 	var/overlay_type = "helmet"
 
-// hardsuit and voidsuit helmets are not for the armor locker. except for the ones that can be stuff in.
+// hardsuit and voidsuit helmets are not normally for it
 /obj/item/clothing/head/helmet/space
 	locker_class = null
 
-//chest pieces
+//armor vests
 /obj/item/clothing/suit/armor/vest
 	var/locker_class = EQUIP_CHEST
-	var/overlay_type = "vestgrey"
+	var/overlay_type = "vestblack"
+
+//modular chests, defaulting to
+/obj/item/clothing/accessory/armor
+	var/locker_class = null
+	var/overlay_type = null
+
+/obj/item/clothing/suit/armor/pcarrier
+	locker_class = EQUIP_CHEST
+	overlay_type = "pcarrier"
 
 /obj/item/clothing/accessory/armor/armorplate
-	var/locker_class = EQUIP_CHEST
-	var/overlay_type = "pcarrier"
+	locker_class = EQUIP_CHEST
+	overlay_type = "armor_light"
 
 // arm guards
 /obj/item/clothing/accessory/armor/armguards
-	var/locker_class = EQUIP_ARMS
-	var/overlay_type = "armguards"
+	locker_class = EQUIP_ARMS
+	overlay_type = "armguards"
 
 // leg guards
 /obj/item/clothing/accessory/armor/legguards
-	var/locker_class = EQUIP_LEGS
-	var/overlay_type = "jackboots"
+	locker_class = EQUIP_LEGS
+	overlay_type = "legguards"
 
 /obj/item/clothing/shoes/boots/jackboots
 	var/locker_class = EQUIP_LEGS
 	var/overlay_type = "jackboots"
+
+// armor sets for readability
+//riot
+/obj/item/clothing/head/helmet/riot
+	overlay_type = "riot_helm"
+
+/obj/item/clothing/suit/armor/pcarrier/riot
+	overlay_type = "riot"
+
+/obj/item/clothing/accessory/armor/armorplate/riot
+	overlay_type = "armor_riot"
+
+/obj/item/clothing/accessory/armor/armguards/riot
+	overlay_type = "armguards_riot"
+
+/obj/item/clothing/accessory/armor/legguards/riot
+	overlay_type = "legguards_riot"
+
+//combat
+/obj/item/clothing/head/helmet/combat
+
+/obj/item/clothing/suit/armor/combat
+	overlay_type = "ertarmor_sec"
+
+/obj/item/clothing/accessory/armor/armguards/combat
+	overlay_type = "armguards_merc"
+
+/obj/item/clothing/accessory/armor/legguards/combat
+	overlay_type = "leg_guards_combat"
+
+//laser
+/obj/item/clothing/head/helmet/laserproof
+	overlay_type = "helmet_reflec"
+
+/obj/item/clothing/suit/armor/pcarrier/laserproof
+	overlay_type = "ablative"
+
+/obj/item/clothing/accessory/armor/armorplate/laserproof
+	overlay_type = "armor_ablative"
+
+/obj/item/clothing/accessory/armor/armguards/laserproof
+	overlay_type = "armguards_ablative"
+
+/obj/item/clothing/accessory/armor/legguards/laserproof
+	overlay_type = "legguards_laser"
+
+//bulletproof
+/obj/item/clothing/head/helmet/bulletproof
+	overlay_type = "helmet_new"
+
+/obj/item/clothing/suit/armor/pcarrier/laserproof
+	overlay_type = "ballistic"
+
+/obj/item/clothing/accessory/armor/armorplate/bulletproof
+	overlay_type = "armor_ballistic"
+
+/obj/item/clothing/accessory/armor/armguards/bulletproof
+	overlay_type = "armguards_ballistic"
+
+/obj/item/clothing/accessory/armor/legguards/bulletproof
+	overlay_type = "legguards_ballistic"
+
+//sec white
+/obj/item/clothing/accessory/armor/armguards/security/white
+	overlay_type = "armguards_sec_white"
+
+/obj/item/clothing/accessory/armor/legguards/security/white
+	overlay_type = "legguards_sec_white"
+
+//merc
+/obj/item/clothing/suit/armor/pcarrier/merc
+
+/obj/item/clothing/accessory/armor/armorplate/merc
+	overlay_type = "armor_medium"
+
+/obj/item/clothing/accessory/armor/armguards/merc
+	overlay_type = "armguards_merc"
+
+/obj/item/clothing/accessory/armor/legguards/merc
+	overlay_type = "legguards_merc"
+
+//modulars
+
+//black, defaults sooo... but just in case
+/obj/item/clothing/suit/armor/pcarrier
+/obj/item/clothing/accessory/armor/armguards
+/obj/item/clothing/accessory/armor/legguards
+
+//blue
+/obj/item/clothing/suit/armor/pcarrier/blue
+	overlay_type = "pcarrier_blue"
+
+/obj/item/clothing/accessory/armor/armguards/blue
+	overlay_type = "armguards_blue"
+
+/obj/item/clothing/accessory/armor/legguards/blue
+	overlay_type = "legguards_blue"
+
+//green
+/obj/item/clothing/suit/armor/pcarrier/green
+	overlay_type = "pcarrier_green"
+
+/obj/item/clothing/accessory/armor/armguards/green
+	overlay_type = "armguards_green"
+
+/obj/item/clothing/accessory/armor/legguards/green
+	overlay_type = "legguards_green"
+
+//navy
+/obj/item/clothing/suit/armor/pcarrier/navy
+	overlay_type = "pcarrier_navy"
+
+/obj/item/clothing/accessory/armor/armguards/navy
+	overlay_type = "armguards_navy"
+
+/obj/item/clothing/accessory/armor/legguards/navy
+	overlay_type = "legguards_navy"
+
+//tan
+/obj/item/clothing/suit/armor/pcarrier/tan
+	overlay_type = "pcarrier_tan"
+
+/obj/item/clothing/accessory/armor/armguards/tan
+	overlay_type = "armguards_tan"
+
+/obj/item/clothing/accessory/armor/legguards/tan
+	overlay_type = "legguards_tan"
+
+//press
+/obj/item/clothing/suit/armor/pcarrier/press
+	overlay_type = "pcarrier_press"
+
+//explorer
+/obj/item/clothing/suit/armor/pcarrier/explorer
+	overlay_type = "explorer"
+
+/obj/item/clothing/accessory/armor/armorplate/explorer
+	overlay_type = "explorer"
+
+//vests
+/obj/item/clothing/suit/storage/vest/detective
+	overlay_type = "vestolive"
+
+//ert vests
+/obj/item/clothing/suit/armor/vest/ert/command
+	overlay_type = "ertarmor_cmd"
+
+/obj/item/clothing/suit/armor/vest/ert/security
+	overlay_type = "ertarmor_sec"
+
+/obj/item/clothing/suit/armor/vest/ert/engineer
+	overlay_type = "ertarmor_eng"
+
+/obj/item/clothing/suit/armor/vest/ert/medical
+	overlay_type = "ertarmor_med"
+
+//laser tag
+/obj/item/clothing/head/redtag
+	overlay_type = "helmet_redtag"
+
+/obj/item/clothing/suit/lasertag/redtag
+	overlay_type = "redtagarmor"
+
+/obj/item/clothing/head/bluetag
+	overlay_type = "helmet_bluetag"
+
+/obj/item/clothing/suit/lasertag/bluetag
+	overlay_type = "bluetagarmor"
+
+//mag boots
+/obj/item/clothing/shoes/magboots
+	overlay_type = "magboots"
+
+/obj/item/clothing/shoes/magboots/adv
+	overlay_type = "advmag"
 
 #undef EQUIP_HEAD
 #undef EQUIP_CHEST
