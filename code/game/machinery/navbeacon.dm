@@ -97,7 +97,7 @@ GLOBAL_LIST_EMPTY(navbeacons) // no I don't like putting this in, but it will do
 /obj/machinery/navbeacon/tgui_data(mob/user, datum/tgui/ui, datum/tgui_state/state)
 
 	return list(
-		"siliconUser" = issilicon(user),
+		"siliconUser" = siliconaccess(user),
 		"locked" = locked,
 		"open" = open,
 		"location" = location,

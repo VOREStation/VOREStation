@@ -12,7 +12,7 @@ type Data = {
   show_counts: BooleanLike;
 };
 
-export const VotePanel = (props, context) => {
+export const VotePanel = (props) => {
   const { act, data } = useBackend<Data>();
   const { remaining, question, choices, user_vote, counts, show_counts } = data;
 
