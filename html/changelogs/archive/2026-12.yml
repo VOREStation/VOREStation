@@ -182,3 +182,7 @@
   - bugfix: fixed snowy plating icon paths and edge states
   lbnesquik:
   - rscadd: Allow squirming from absorbed prey
+2026-12-23:
+  Will:
+  - bugfix: Welding material shards back into sheets no longer places the sheet inside
+      the mob's body if done in hand
