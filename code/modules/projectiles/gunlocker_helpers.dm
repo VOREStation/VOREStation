@@ -329,3 +329,32 @@
 #undef GUN_SIDEARM
 #undef GUN_LONGARM
 #undef GUN_HEAVY
+
+// Armor locker specific helper. Might as well utilize this file instead of making another
+#define EQUIP_ARMOR	3
+
+//Helmets
+/obj/item/clothing/head/helmet
+	var/locker_class = EQUIP_ARMOR
+	var/overlay_type = "helmet"
+
+//chest pieces
+/obj/item/clothing/suit/armor/vest
+	var/locker_class = EQUIP_ARMOR
+	var/overlay_type = "vestgrey"
+
+/obj/item/clothing/accessory/armor/armorplate
+	var/locker_class = EQUIP_ARMOR
+	var/overlay_type = "pcarrier"
+
+// arm guards
+/obj/item/clothing/accessory/armor/armguards
+	var/locker_class = EQUIP_ARMOR
+	var/overlay_type = "armguards"
+
+// leg guards
+/obj/item/clothing/accessory/armor/legguards
+	var/locker_class = EQUIP_ARMOR
+	var/overlay_type = "jackboots"
+
+#under EQUIP_ARMOR

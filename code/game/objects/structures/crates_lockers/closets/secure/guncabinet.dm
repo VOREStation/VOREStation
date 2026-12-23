@@ -569,6 +569,17 @@
 /obj/structure/closet/secure_closet/guncabinet/fancy/pistol/wood
 	icon_state = "fancypistol"
 
+/obj/structure/closet/secure_closet/guncabinet/fancy/armor
+	name = "Armor Locker"
+	icon_state = "armorcase"
+	desc = "A strong cabinet used for storing armor sets."
+	case_type = EQUIP_ARMOR
+
+/obj/structure/closet/secure_closet/guncabinet/fancy/armor/security
+	name = "Security Armor Locker"
+	desc = "A strong cabinet used for storing armor sets. This one has regular security access"
+	req_one_access = list(ACCESS_SECURITY, ACCESS_ARMORY)
+
 #undef DEFAULT_RACK_SLOTS
 #undef DEFAULT_MAX_ROWS
 #undef GUN_SIDEARM
