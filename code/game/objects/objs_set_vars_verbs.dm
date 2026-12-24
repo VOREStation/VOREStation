@@ -39,7 +39,8 @@ GLOBAL_LIST_INIT(obj_vars_allowed_to_modify, list(
 	return TRUE
 
 /mob/living/verb/objs_edit_vars(obj/O as obj in view(1))
-	set name = "Edit Vars (Shift, Rotate, Layer) - Cosmetic Only"
+	set name = "Adjust Object"
+	set desc = "Shift, rotate or change the layer of the designed object. Cosmetic only."
 	set category = "Object"
 
 	if(!can_edit_obj_vars(O))
@@ -52,19 +53,20 @@ GLOBAL_LIST_INIT(obj_vars_allowed_to_modify, list(
 	var/max_tilt_shift_allowed 	= 180
 	var/max_layer_shift_allowed = 40
 
-	var/choice = input(src, "Choose the variable you would like to edit", "Edit Variables: [O]") as null|anything in GLOB.obj_vars_allowed_to_modify
+	var/choice = tgui_input_list(src, "Choose what you would like to edit", "Adjust [O]", GLOB.obj_vars_allowed_to_modify)
 	if(!choice)
 		return
 
 	switch(GLOB.obj_vars_allowed_to_modify[choice])
 		if(1)  //--> Edit pixel shift
-			choice = input(src, "Choose between coordinate X or Y", "Pixel Shift of: [O]") as null|anything in list("Edit X", "Edit Y", "Reset to initial")
+			choice = tgui_input_list(src, "Choose between coordinate X or Y", "Pixel Shift of: [O]", list("Edit X", "Edit Y", "Reset to initial"))
 			if(!choice)
 				return
 
 			var/new_offset
 			if(choice != "Reset to initial")
-				new_offset = input(src, "Insert new pixel offset (-[max_pixel_shift_allowed] to +[max_pixel_shift_allowed]) \nCurrent [choice == "Edit X" ? "X: [O.pixel_x]" : "Y: [O.pixel_y]"]", "[choice]:") as null|num
+				var/current_offset = clamp(choice == "Edit X" ? O.pixel_x : O.pixel_y, -max_pixel_shift_allowed, max_pixel_shift_allowed)
+				new_offset = tgui_input_number(src, "Insert new pixel offset", "[choice]:", current_offset, max_pixel_shift_allowed, -max_pixel_shift_allowed)
 				if(isnull(new_offset))
 					return
 				if(abs(new_offset) > max_pixel_shift_allowed)
@@ -90,7 +92,8 @@ GLOBAL_LIST_INIT(obj_vars_allowed_to_modify, list(
 					visible_message(span_notice("[src] pushes \the [O] to its original place!"))
 
 		if(2)  //--> Edit rotation
-			var/new_rotation = input(src, "What angle would you like to rotate \the [O] to? (-[max_tilt_shift_allowed] to +[max_tilt_shift_allowed]) \nCurrent rotation: [O.icon_rotation]", "Rotation of: [O]") as null|num
+			var/current_rotation = clamp(O.icon_rotation, -max_tilt_shift_allowed, max_tilt_shift_allowed)
+			var/new_rotation = tgui_input_number(src, "What angle would you like to rotate \the [O] to?", "Rotation of: [O]", current_rotation, max_tilt_shift_allowed, -max_tilt_shift_allowed)
 			if(isnull(new_rotation))
 				return
 			if(abs(new_rotation) > max_tilt_shift_allowed)
@@ -107,13 +110,14 @@ GLOBAL_LIST_INIT(obj_vars_allowed_to_modify, list(
 			visible_message(span_notice("[src] rotates \the [O] to [new_rotation] degrees."))
 
 		if(3)  //--> Edit Layer
-			choice = input(src, "Choose if you'd like to change layer value or reset:", "Layer of: [O]") as null|anything in list("Change Layer", "Reset to initial")
+			choice = tgui_input_list(src, "Choose if you'd like to change layer value or reset:", "Layer of: [O]", list("Change Layer", "Reset to initial"))
 			if(!choice)
 				return
 
 			var/layer_offset = 0
 			if(choice == "Change Layer")
-				layer_offset = input(src, "Insert new layer offset (-[max_layer_shift_allowed] to +[max_layer_shift_allowed]) \nCurrent offset: [O.layer - initial(O.layer)]", "[choice]:") as null|num
+				var/current_layer = clamp(O.layer - initial(O.layer), -max_layer_shift_allowed, max_layer_shift_allowed)
+				layer_offset = tgui_input_number(src, "Insert new layer offset", "[choice]:", current_layer, max_layer_shift_allowed, -max_layer_shift_allowed, round_value = FALSE)
 				if(isnull(layer_offset))
 					return
 				if(abs(layer_offset) > max_layer_shift_allowed)
