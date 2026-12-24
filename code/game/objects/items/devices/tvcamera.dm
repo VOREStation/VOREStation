@@ -55,7 +55,6 @@
 	add_fingerprint(user)
 	tgui_interact(user)
 	user.set_machine(src)
-	show_ui(user)
 
 /obj/item/tvcamera/tgui_interact(mob/user, datum/tgui/ui, datum/tgui/parent_ui, custom_state)
 	. = ..()
