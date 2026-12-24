@@ -289,6 +289,7 @@ SUBSYSTEM_DEF(ticker)
 // Returns 0 if failed to pick a mode, otherwise 1
 /datum/controller/subsystem/ticker/proc/setup_choose_gamemode()
 	//Create and announce mode
+	world.load_mode()
 	if(GLOB.master_mode == "secret")
 		src.hide_mode = TRUE
 
