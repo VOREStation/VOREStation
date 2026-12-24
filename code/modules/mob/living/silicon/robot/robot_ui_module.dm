@@ -115,6 +115,8 @@
 			var/new_module = params["value"]
 			if(!(new_module in GLOB.robot_modules))
 				return FALSE
+			if(LAZYLEN(R.restrict_modules_to) && !(new_module in R.restrict_modules_to))
+				return FALSE
 			if(!is_borg_whitelisted(R, new_module))
 				return FALSE
 			selected_module = new_module

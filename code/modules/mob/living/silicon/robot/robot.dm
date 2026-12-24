@@ -1063,17 +1063,19 @@
 		add_overlay(emissive_appearance(sprite_datum.sprite_icon, sprite_datum.get_glow_overlay(src)))
 
 	if(LAZYLEN(robotdecal_on) && LAZYLEN(sprite_datum.sprite_decals))
-		if(!shell || deployed) // Shell borgs that are not deployed will have no eyes.
+		if((!shell && !ProteanShell) || deployed) // Shell borgs that are not deployed will have no eyes.
 			for(var/enabled_decal in robotdecal_on)
 				var/robotdecal_overlay = sprite_datum.get_robotdecal_overlay(src, enabled_decal)
+
 				if(robotdecal_overlay)
 					add_overlay(robotdecal_overlay)
 
 	if(stat == CONSCIOUS)
 		update_fullness()
 		if(sprite_datum.has_eye_sprites)
-			if(!shell || deployed) // Shell borgs that are not deployed will have no eyes.
+			if((!shell && !ProteanShell) || deployed) // Shell borgs that are not deployed will have no eyes.
 				var/eyes_overlay = sprite_datum.get_eyes_overlay(src)
+
 				if(eyes_overlay)
 					add_overlay(eyes_overlay)
 
@@ -1116,8 +1118,9 @@
 			icon_state = sprite_datum.get_rest_sprite(src)
 
 		if(lights_on && sprite_datum.has_eye_light_sprites)
-			if(!shell || deployed) // Shell borgs that are not deployed will have no eyes.
+			if((!shell && !ProteanShell) || deployed) // Shell borgs that are not deployed will have no eyes.
 				var/eyes_overlay = sprite_datum.get_eye_light_overlay(src)
+
 				if(eyes_overlay)
 					add_overlay(eyes_overlay)
 

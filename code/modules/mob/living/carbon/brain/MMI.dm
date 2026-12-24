@@ -352,6 +352,19 @@
 // This type shouldn't care about brainmobs.
 /obj/item/mmi/inert
 
+/obj/item/mmi/inert/ProteanShellMMI
+	name = "Protean Integrated Latch Keystone"
+	desc = "A sophisticated board which allows a protean to pilot a synthetic chassis with their nanites."
+	icon = 'icons/obj/module.dmi'
+	icon_state = "proteanshell_board"
+
+/obj/item/mmi/inert/ProteanShellMMI/attackby(obj/item/O, mob/user)
+	if(istype(O, /obj/item/organ/internal/brain))
+		to_chat(user, span_warning("\The [src] has no place for a brain."))
+		return
+
+	return ..()
+
 // This is a 'fake' MMI that is used to let AIs control borg shells directly.
 // This doesn't inherit from /digital because all that does is add ghost pulling capabilities, which this thing won't need.
 /obj/item/mmi/inert/ai_remote
