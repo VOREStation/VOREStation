@@ -1,4 +1,3 @@
-// Elevators
 /area/cryogaia/outpost/elevator/medbasement
 	name = "Elevator shaft - Lower Medical"
 	flags = AREA_FLAG_IS_NOT_PERSISTENT
