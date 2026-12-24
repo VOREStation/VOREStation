@@ -1,12 +1,12 @@
 // which shell modules each department can pilot, ShellJobs() reads this
 GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
-	DEPARTMENT_COMMAND = list("Command"),
+	DEPARTMENT_COMMAND = list("Command", "Clerical"),
 	DEPARTMENT_SECURITY = list("Security"),
 	DEPARTMENT_ENGINEERING = list("Engineering"),
 	DEPARTMENT_MEDICAL = list("Surgeon", "Crisis"),
 	DEPARTMENT_RESEARCH = list("Research"),
 	DEPARTMENT_CARGO = list("Miner"),
-	DEPARTMENT_CIVILIAN = list("Standard", "Service", "Janitor", "Clown", "Clerical")
+	DEPARTMENT_CIVILIAN = list("Standard", "Service", "Janitor", "Clown")
 ))
 
 // lets the human this is on pilot a ProteanShell, proteans get it through species_component
