@@ -112,3 +112,7 @@
 	nitrogen = 31.3181
 	carbon_dioxide = 5.21968
 	temperature = 233.15
+
+//Unsimulated mine edges
+/turf/unsimulated/mineral/cryogaia
+	blocks_air = TRUE

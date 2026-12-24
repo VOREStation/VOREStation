@@ -49,9 +49,6 @@
 
 /obj/effect/step_trigger/teleporter/planetary_fall/virgo3b
 
-/obj/effect/step_trigger/teleporter/planetary_fall/borealis2/find_planet()
-	planet = GLOB.planet_borealis2
-
 /obj/effect/step_trigger/lost_in_space
 	icon = 'icons/obj/structures/stairs_64x64.dmi'
 	icon_state = ""
