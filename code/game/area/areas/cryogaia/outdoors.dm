@@ -58,7 +58,7 @@
 
 /area/borealis2/outdoors/grounds/upper
 	name = "outpost grounds"
-	base_turf = /turf/simulated/open/turfpack/cryogaia
+	base_turf = /turf/simulated/open
 	icon_state = "outside2"
 
 /area/borealis2/outdoors/grounds/upper/solars
