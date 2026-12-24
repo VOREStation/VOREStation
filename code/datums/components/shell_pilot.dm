@@ -84,19 +84,10 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 		return
 
 	var/list/UsableShells = list()
-	var/WrongModule = FALSE
 
 	for(var/mob/living/silicon/robot/ProteanShell/R as anything in GLOB.AvailableProteanShells)
-		if(!ShellUsableCheck(R))
-			continue
-		if(R.module && !(R.modtype in AllowedShellsFor(R)))
-			WrongModule = TRUE
-			continue
-		UsableShells += R
-
-	if(!length(UsableShells) && WrongModule)
-		to_chat(Owner, span_warning("That shell is set up for another job. It needs a module reset before you can pilot it."))
-		return
+		if(ShellUsableCheck(R))
+			UsableShells += R
 
 	if(!length(UsableShells))
 		to_chat(Owner, span_warning("No usable shell within reach."))
@@ -104,6 +95,10 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 
 	var/mob/living/silicon/robot/ProteanShell/R = tgui_input_list(Owner, "Which shell?", "Shell Choice", UsableShells)
 	if(!R || !Owner.Adjacent(R))
+		return
+
+	if(R.module && !(R.modtype in AllowedShellsFor(R)))
+		to_chat(Owner, span_warning("That shell is set up for another job. It needs a module reset before you can pilot it."))
 		return
 
 	if(!do_after(Owner, 3 SECONDS, target = R))
