@@ -1,7 +1,8 @@
 var/datum/map/using_map = new USING_MAP_DATUM
-GLOBAL_LIST_EMPTY(all_maps)
+GLOBAL_LIST_INIT_TYPED(all_maps, /datum/map, initialise_map_list())
 
-/hook/startup/proc/initialise_map_list()
+/proc/initialise_map_list()
+	var/list/all_maps = list()
 	for(var/type in subtypesof(/datum/map))
 		var/datum/map/M
 		if(type == using_map.type)
@@ -12,8 +13,8 @@ GLOBAL_LIST_EMPTY(all_maps)
 		if(!M.path)
 			log_mapping("Map '[M]' does not have a defined path, not adding to map list!")
 		else
-			GLOB.all_maps[M.path] = M
-	return 1
+			all_maps[M.path] = M
+	return all_maps
 
 
 /datum/map

@@ -25,17 +25,18 @@
  */
 
 // Cached runechat icon
-GLOBAL_LIST_EMPTY(runechat_image_cache)
+GLOBAL_LIST_INIT(runechat_image_cache, runechat_images())
 
 
-/hook/startup/proc/runechat_images()
+/proc/runechat_images()
+	var/list/runechat_image_cache = list()
 	var/image/radio_image = image('icons/UI_Icons/chat/chat_icons.dmi', icon_state = "radio")
-	GLOB.runechat_image_cache["radio"] = radio_image
+	runechat_image_cache["radio"] = radio_image
 
 	var/image/emote_image = image('icons/UI_Icons/chat/chat_icons.dmi', icon_state = "emote")
-	GLOB.runechat_image_cache["emote"] = emote_image
+	runechat_image_cache["emote"] = emote_image
 
-	return TRUE
+	return runechat_image_cache
 
 /datum/chatmessage
 	/// The visual element of the chat messsage
