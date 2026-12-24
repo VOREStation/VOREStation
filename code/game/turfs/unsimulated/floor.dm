@@ -57,3 +57,8 @@
 	icon = 'icons/turf/floors.dmi'
 	icon_state = "lava"
 	name = "hololava"
+
+/turf/simulated/floor/reinforced/cryogaia_hanger
+	name = "hangar hatch"
+	desc = "A heavily reinforced hangar access point. It doesn't look like it'll open easily."
+	outdoors = 1
