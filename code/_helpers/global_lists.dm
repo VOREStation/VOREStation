@@ -319,7 +319,9 @@ GLOBAL_LIST_EMPTY(mannequins)
 	// Create robolimbs for chargen.
 	populate_robolimb_list()
 
-	cache_no_ceiling_image()
+	populate_gear_list()
+
+	init_vore_datum_ref_lists()
 
 /// Inits the crafting recipe list, sorting crafting recipe requirements in the process.
 /proc/init_crafting_recipes(list/crafting_recipes)

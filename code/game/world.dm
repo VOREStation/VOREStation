@@ -154,7 +154,8 @@ GLOBAL_VAR(restart_counter)
 
 	GLOB.timezoneOffset = get_timezone_offset()
 
-	callHook("startup")
+	investigate_reset()
+	LoadBans()
 
 	// This should probably moved somewhere else
 	// Maybe even a comsig?

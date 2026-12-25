@@ -1,8 +1,10 @@
-GLOBAL_DATUM_INIT(no_ceiling_image, /image, new)
+GLOBAL_DATUM_INIT(no_ceiling_image, /image, cache_no_ceiling_image())
 
 /proc/cache_no_ceiling_image()
-	GLOB.no_ceiling_image = image(icon = 'icons/turf/open_space.dmi', icon_state = "no_ceiling")
-	GLOB.no_ceiling_image.plane = PLANE_MESONS
+	var/image/no_ceiling_image = new
+	no_ceiling_image = image(icon = 'icons/turf/open_space.dmi', icon_state = "no_ceiling")
+	no_ceiling_image.plane = PLANE_MESONS
+	return no_ceiling_image
 
 /turf/simulated/floor/update_icon(update_neighbors)
 	cut_overlays()
