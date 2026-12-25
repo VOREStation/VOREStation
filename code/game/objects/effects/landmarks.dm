@@ -37,6 +37,9 @@
 		if("JoinLateCyborg")
 			GLOB.latejoin_cyborg += loc
 			delete_me = TRUE
+		if("JoinLatePrison")
+			GLOB.latejoin_prison_gateway += loc
+			delete_me = TRUE
 		if("prisonwarp")
 			GLOB.prisonwarp += loc
 			delete_me = TRUE

@@ -1833,6 +1833,12 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/wood,
 /area/crew_quarters/bar)
+"ea" = (
+/obj/effect/landmark{
+	name = "JoinLatePrison"
+	},
+/turf/simulated/floor/tiled,
+/area/bridge)
 "eb" = (
 /obj/structure/cable{
 	icon_state = "1-4"
@@ -10229,7 +10235,7 @@ gf
 gf
 gf
 gf
-gf
+ea
 gA
 gf
 gf

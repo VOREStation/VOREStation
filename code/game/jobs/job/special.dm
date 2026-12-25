@@ -136,3 +136,34 @@
 	outfit_type = /datum/decl/hierarchy/outfit/maint_lurker
 	access = list(ACCESS_MAINT_TUNNELS)
 	minimal_access = list(ACCESS_MAINT_TUNNELS)
+
+
+/datum/job/prisoner
+	title = JOB_PRISONER
+	flag = PRISONER
+	departments = list(DEPARTMENT_CIVILIAN) //Should this be their own DEPARTMENT_OTHER?
+	department_flag = MISC
+	faction = FACTION_STATION
+	total_positions = 5
+	spawn_positions = 2
+	supervisors = "everyone from the security staff, and on occasion, other supervisors such as central staff."
+	selection_color = "#3f0000"
+	job_description = "A " + JOB_PRISONER + " is here to purge their sentence, wait until judgment, or pay back their debt to society, or corporate society!"
+	alt_titles = list(
+		JOB_ALT_CONVICT = /datum/alt_title/convict,
+		JOB_ALT_CORPORATE_INTERNEE = /datum/alt_title/corporate_internee,
+		JOB_ALT_INMATE = /datum/alt_title/inmate)
+	requestable = FALSE //Maybe it should be in, but I think it sounds weird.
+	outfit_type = /datum/decl/hierarchy/outfit/job/prisoner
+	pto_type = null
+	account_allowed = FALSE //No money for you. Sorry bozo.
+	disallow_jobhop = TRUE
+
+/datum/alt_title/convict
+	title = JOB_ALT_CONVICT
+
+/datum/alt_title/corporate_internee
+	title = JOB_ALT_CORPORATE_INTERNEE
+
+/datum/alt_title/inmate
+	title = JOB_ALT_INMATE
