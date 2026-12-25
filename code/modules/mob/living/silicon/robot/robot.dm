@@ -1755,9 +1755,8 @@
 	add_overlay(hat_overlay)
 
 /mob/living/silicon/robot/set_dir(newdir)
-	var/old_dir = dir
 	. = ..()
-	if(. != old_dir)
+	if(.)
 		update_worn_icons()
 
 /mob/living/silicon/robot/attack_robot(mob/user)
