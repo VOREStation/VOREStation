@@ -189,3 +189,9 @@
 2026-12-24:
   Kashargul:
   - bugfix: two missing vr pref sets in the vorepanel
+2026-12-25:
+  Kashargul:
+  - refactor: moves old byond UIs to tgui
+  - bugfix: double encode for pda notes
+  Will:
+  - code_imp: Upported many yawnwider files to virgo
