@@ -14,7 +14,7 @@ type Data = {
   status: BooleanLike;
   shown_name: string | null;
   broadcasting: BooleanLike;
-  frequency: number;
+  frequency: string;
   frequency_name: string;
 };
 

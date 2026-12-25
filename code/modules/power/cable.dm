@@ -1076,9 +1076,6 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 				user.put_in_hands(CC)
 				src.add_fingerprint(user)
 				CC.add_fingerprint(user)
-				spawn(0)
-					if (src && user.check_current_machine(src))
-						src.interact(user)
 		else
 			return
 	else

@@ -40,10 +40,21 @@
 	name = "snow"
 	icon_state = "gravsnow"
 
-/turf/snow/plating
-	name = "snowy playing"
+/turf/simulated/floor/plating/snow
+	name = "frozen plating"
 	icon_state = "snowyplating"
+	icon = 'icons/turf/snow.dmi'
+	edge_blending_priority = 0.1
+	initial_flooring = /datum/decl/flooring/snow/plating
 
-/turf/snow/drift
+/turf/simulated/floor/outdoors/snow/plating
+	name = "snowy plating"
+	icon = 'icons/turf/snow.dmi'
+	icon_state = "snowyplating"
+	edge_blending_priority = 0.1
+	initial_flooring = /datum/decl/flooring/snow/plating
+
+/turf/simulated/floor/outdoors/snow/plating/drift
 	name = "snowy plating"
 	icon_state = "snowyplayingdrift"
+	initial_flooring = /datum/decl/flooring/snow/plating/drift

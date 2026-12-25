@@ -53,49 +53,59 @@
 	if(.)
 		return TRUE
 	add_fingerprint(user)
-	user.set_machine(src)
-	show_ui(user)
+	tgui_interact(user)
 
-/obj/item/tvcamera/proc/show_ui(mob/user)
-	var/dat = list()
-	dat += "Channel name is: <a href='byond://?src=\ref[src];channel=1'>[channel ? channel : "unidentified broadcast"]</a><br>"
-	dat += "Video streaming is <a href='byond://?src=\ref[src];video=1'>[camera.status ? "on" : "off"]</a><br>"
-	if(camera.status && showing_name)
-		dat += "- You're showing [showing_name] to your viewers.<br>"
-	dat += "Mic is <a href='byond://?src=\ref[src];sound=1'>[radio.broadcasting ? "on" : "off"]</a><br>"
-	dat += "Sound is being broadcasted on frequency [format_frequency(radio.frequency)] ([get_frequency_name(radio.frequency)])<br>"
-	var/datum/browser/popup = new(user, "Hovercamera", "Eye Buddy", 300, 390, src)
-	popup.set_content(jointext(dat,null))
-	popup.open()
+/obj/item/tvcamera/tgui_interact(mob/user, datum/tgui/ui, datum/tgui/parent_ui, custom_state)
+	. = ..()
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "TvCamera", name)
+		ui.open()
 
-/obj/item/tvcamera/Topic(bred, href_list, state = GLOB.tgui_physical_state)
-	if(..())
-		return 1
-	if(href_list["channel"])
-		var/nc = tgui_input_text(usr, "Channel name", "Select new channel name", channel, MAX_NAME_LEN)
-		if(nc)
+/obj/item/tvcamera/tgui_data(mob/user, datum/tgui/ui, datum/tgui_state/state)
+	var/list/data = list(
+		"name" = channel ? channel : "unidentified broadcast",
+		"mic" = radio.broadcasting,
+		"feed" = camera.status,
+		"shown_name" = showing_name,
+		"freq" =  format_frequency(radio.frequency),
+		"chname" = get_frequency_name(radio.frequency)
+	)
+	return data
+
+/obj/item/tvcamera/tgui_act(action, list/params, datum/tgui/ui, datum/tgui_state/state)
+	. = ..()
+	if(.)
+		return
+
+	switch(action)
+		if("toggle_mic")
+			radio.ToggleBroadcast()
+			if(radio.broadcasting)
+				to_chat(ui.user, span_notice("Audio streaming activated. Broadcasting on frequency [format_frequency(radio.frequency)]."))
+			else
+				to_chat(ui.user, span_notice("Audio streaming deactivated."))
+			return TRUE
+		if("toggle_feed")
+			camera.set_status(!camera.status)
+			if(camera.status)
+				to_chat(ui.user, span_notice("Video streaming activated. Broadcasting on channel '[channel]'"))
+				show_tvs(loc)
+			else
+				to_chat(ui.user, span_notice("Video streaming deactivated."))
+				hide_tvs()
+				for(var/obj/machinery/computer/security/telescreen/entertainment/ES as anything in GLOB.entertainment_screens)
+					ES.stop_showing()
+			update_icon()
+			return TRUE
+		if("set_name")
+			var/nc = sanitize(params["val"], MAX_NAME_LEN)
+			if(!nc)
+				return FALSE
 			channel = nc
 			camera.c_tag = channel
-			to_chat(usr, span_notice("New channel name - '[channel]' is set"))
-	if(href_list["video"])
-		camera.set_status(!camera.status)
-		if(camera.status)
-			to_chat(usr,span_notice("Video streaming activated. Broadcasting on channel '[channel]'"))
-			show_tvs(loc)
-		else
-			to_chat(usr,span_notice("Video streaming deactivated."))
-			hide_tvs()
-			for(var/obj/machinery/computer/security/telescreen/entertainment/ES as anything in GLOB.entertainment_screens)
-				ES.stop_showing()
-		update_icon()
-	if(href_list["sound"])
-		radio.ToggleBroadcast()
-		if(radio.broadcasting)
-			to_chat(usr,span_notice("Audio streaming activated. Broadcasting on frequency [format_frequency(radio.frequency)]."))
-		else
-			to_chat(usr,span_notice("Audio streaming deactivated."))
-	if(!href_list["close"])
-		attack_self(usr)
+			to_chat(ui.user, span_notice("New channel name - '[channel]' is set"))
+			return TRUE
 
 /obj/item/tvcamera/proc/show_tvs(atom/thing)
 	if(showing)
@@ -127,8 +137,6 @@
 	if(camera.status && !isturf(target))
 		show_tvs(target)
 		user.visible_message(span_infoplain(span_bold("[user]") + " aims [src] at [target]."), span_info("You aim [src] at [target]."))
-		if(user.check_current_machine(src))
-			show_ui(user) // refresh the UI
 
 /obj/item/tvcamera/process()
 	if(!showing)
@@ -216,7 +224,6 @@
 	if(.)
 		return TRUE
 	add_fingerprint(user)
-	//user.set_machine(src)
 	tgui_interact(user)
 
 /obj/item/clothing/accessory/bodycam/tgui_interact(mob/user, datum/tgui/ui)
