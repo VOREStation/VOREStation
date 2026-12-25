@@ -9,7 +9,7 @@ GLOBAL_LIST_INIT(robot_custom_icons, load_robot_custom_sprites())
 	var/config_file = file2text("config/custom_sprites.txt")
 	var/list/lines = splittext(config_file, "\n")
 
-	robot_custom_icons = list()
+	var/list/robot_custom_icons = list()
 	for(var/line in lines)
 		//split entry into ckey and real_name
 		var/list/split_idx = splittext(line, "|") //this was set to a - before, even though a good 30% of the borgs I see have a - in their name, set it to | instead
