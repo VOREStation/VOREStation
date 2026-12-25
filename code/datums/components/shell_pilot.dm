@@ -1,4 +1,3 @@
-// which shell modules each department can pilot, ShellJobs() reads this
 GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 	DEPARTMENT_COMMAND = list("Command", "Clerical"),
 	DEPARTMENT_SECURITY = list("Security"),
@@ -9,28 +8,23 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 	DEPARTMENT_CIVILIAN = list("Standard", "Service", "Janitor", "Clown")
 ))
 
-// lets the human this is on pilot a ProteanShell, proteans get it through species_component
 /datum/component/ShellPilot
 	var/mob/living/carbon/human/Owner
 	var/mob/living/silicon/robot/ProteanShell/Shell
 	var/PilotVerb = /mob/living/carbon/human/proc/PilotBorgShell
 
-// only goes on humans, anything else gets refused and the component gets deleted
 /datum/component/ShellPilot/Initialize()
 	if(!ishuman(parent))
 		return COMPONENT_INCOMPATIBLE
 
 	Owner = parent
 
-// gives the owner the pilot verb
 /datum/component/ShellPilot/RegisterWithParent()
 	add_verb(parent, PilotVerb)
 
-// takes the pilot verb away
 /datum/component/ShellPilot/UnregisterFromParent()
 	remove_verb(parent, PilotVerb)
 
-// if the component goes away while piloting, like the owner getting deleted, it frees the shell and ghosts whoever is in it
 /datum/component/ShellPilot/Destroy(force)
 	if(Shell)
 		var/mob/living/silicon/robot/ProteanShell/OldShell = DetachShell()
@@ -39,7 +33,6 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 	Owner = null
 	return ..()
 
-// checks if the owner can start piloting, subtypes add their own checks on top
 /datum/component/ShellPilot/proc/CanPilot()
 	if(Owner.stat || Owner.incapacitated())
 		to_chat(Owner, span_warning("You must be awake and standing to perform this action!"))
@@ -55,11 +48,9 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 
 	return TRUE
 
-// TRUE if nobody is piloting the shell, its alive, not in a belly, next to the owner and the owner is an antag if its an antag shell
 /datum/component/ShellPilot/proc/ShellUsableCheck(mob/living/silicon/robot/ProteanShell/R)
 	return !R.CurrentPilot && R.stat != DEAD && !isbelly(R.loc) && Owner.Adjacent(R) && (!R.AntagShell || Owner.mind?.special_role)
 
-// shell modules the owners job allows, or just Standard if the job doesnt have any
 /datum/component/ShellPilot/proc/ShellJobs()
 	var/datum/job/J = SSjob.get_job(Owner.mind?.assigned_role)
 	var/list/JobShells = list()
@@ -74,11 +65,9 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 
 	return JobShells
 
-// shell modules the owner can use in this shell, the shells own list if it has one or what the owners job allows
 /datum/component/ShellPilot/proc/AllowedShellsFor(mob/living/silicon/robot/ProteanShell/R)
 	return R.ShellModules || ShellJobs()
 
-// where the verb starts, lists shells the owner can use, lets them pick one, waits 3 seconds, checks again and then pilots it
 /datum/component/ShellPilot/proc/ChooseShell()
 	if(!CanPilot())
 		return
@@ -113,8 +102,6 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 
 	PilotShell(R, AllowedShellsFor(R))
 
-// links the shell, listens to its signals, sets it up as the owner, then moves the pilot in and
-// parks the body in nullspace
 /datum/component/ShellPilot/proc/PilotShell(mob/living/silicon/robot/ProteanShell/R, list/AllowedShells)
 	log_and_message_admins("began piloting [R].", Owner)
 
@@ -168,7 +155,6 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 
 	return OldShell
 
-// ends piloting, frees the shell, puts the body back next to it or in the belly its in, then moves the pilot back
 /datum/component/ShellPilot/proc/ReleaseShell(PShellMessage)
 	var/mob/living/silicon/robot/ProteanShell/OldShell = DetachShell()
 
@@ -186,7 +172,6 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 
 	Owner.reset_perspective()
 
-// moves the pilot from one body to the other and works both ways, vore prefs, OOC notes, bellies, soulgem, dominated brains, languages and the mind last
 /datum/component/ShellPilot/proc/MovePilot(mob/living/From, mob/living/To)
 	From.copy_vore_prefs_to_mob(To)
 
@@ -214,7 +199,6 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 
 	From.mind?.transfer_to(To)
 
-// when a cryo pod despawns the shell the pilot goes back to their body and the pod despawns the body too, does nothing while the shell is prey controlled
 /datum/component/ShellPilot/proc/CryoPilot(obj/machinery/cryopod/Pod)
 	if(Shell.prey_controlled)
 		return
@@ -224,7 +208,6 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 	Owner.forceMove(Pod)
 	Pod.despawn_occupant(Owner)
 
-// kicks the pilot out of a dead shell, if the shell got digested the owner dies too
 /datum/component/ShellPilot/proc/ShellDied(ShellDigested)
 	if(!ShellDigested)
 		ReleaseShell("Your shell has been destroyed.")
@@ -234,7 +217,6 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 
 	Owner.death()
 
-// runs when the shell dies, does nothing while the shell is prey controlled
 /datum/component/ShellPilot/proc/OnShellDeath()
 	SIGNAL_HANDLER
 
@@ -243,7 +225,6 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 
 	INVOKE_ASYNC(src, PROC_REF(ShellDied), isbelly(Shell.loc))
 
-// if the pilot ghosts out the shell powers down, no eyes, resting and lights off
 /datum/component/ShellPilot/proc/OnShellGhostized()
 	SIGNAL_HANDLER
 
@@ -252,7 +233,6 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 	Shell.lights_on = FALSE
 	Shell.update_icon()
 
-// turns the shells eyes back on when the pilot logs back in
 /datum/component/ShellPilot/proc/OnShellLogin()
 	SIGNAL_HANDLER
 
@@ -262,7 +242,6 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 	Shell.deployed = TRUE
 	Shell.update_icon()
 
-// sends the pilot back to their body before the shells deleted, unless the shell is prey controlled
 /datum/component/ShellPilot/proc/OnShellDeleted()
 	SIGNAL_HANDLER
 
@@ -271,7 +250,6 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 
 	INVOKE_ASYNC(src, PROC_REF(ReleaseShell))
 
-// hands off to the ShellPilot component
 /mob/living/carbon/human/proc/PilotBorgShell()
 	set name = "Pilot Shell"
 	set desc = "Take control of an unoccupied shell within reach."
