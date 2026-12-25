@@ -71,10 +71,10 @@
 
 /obj/machinery/keycard_auth/power_change()
 	..()
-	if(stat &NOPOWER)
+	if(stat & NOPOWER)
 		icon_state = "auth_off"
 
-/obj/machinery/keycard_auth/attack_hand(mob/user as mob)
+/obj/machinery/keycard_auth/attack_hand(mob/user)
 	if(user.stat || stat & (NOPOWER|BROKEN))
 		to_chat(user, "This device is not powered.")
 		return
@@ -84,47 +84,60 @@
 		to_chat(user, "This device is busy.")
 		return
 
-	user.set_machine(src)
+	tgui_interact(user)
 
-	var/dat = "<h1>Keycard Authentication Device</h1>"
+/obj/machinery/keycard_auth/tgui_status(mob/user)
+	if(stat & (BROKEN|NOPOWER))
+		return STATUS_CLOSE
+	return ..()
 
-	dat += "This device is used to trigger some high security events. It requires the simultaneous swipe of two high-level ID cards."
-	dat += "<br><hr><br>"
+/obj/machinery/keycard_auth/tgui_interact(mob/user, datum/tgui/ui, datum/tgui/parent_ui, custom_state)
+	. = ..()
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "KeycardAuth", name)
+		ui.open()
 
-	if(screen == 1)
-		dat += "Select an event to trigger:<ul>"
-		dat += "<li><A href='byond://?src=\ref[src];triggerevent=Red alert'>Red alert</A></li>"
-		if(!CONFIG_GET(flag/ert_admin_call_only))
-			dat += "<li><A href='byond://?src=\ref[src];triggerevent=Emergency Response Team'>Emergency Response Team</A></li>"
+/obj/machinery/keycard_auth/tgui_data(mob/user, datum/tgui/ui, datum/tgui_state/state)
+	var/list/data = list(
+		"screen" = screen,
+		"event" = event
+	)
+	return data
 
-		dat += "<li><A href='byond://?src=\ref[src];triggerevent=Grant Emergency Maintenance Access'>Grant Emergency Maintenance Access</A></li>"
-		dat += "<li><A href='byond://?src=\ref[src];triggerevent=Revoke Emergency Maintenance Access'>Revoke Emergency Maintenance Access</A></li>"
-		dat += "</ul>"
-		user << browse("<html>[dat]</html>", "window=keycard_auth;size=500x250")
-	if(screen == 2)
-		dat += "Please swipe your card to authorize the following event: <b>[event]</b>"
-		dat += "<p><A href='byond://?src=\ref[src];reset=1'>Back</A>"
-		user << browse("<html>[dat]</html>", "window=keycard_auth;size=500x250")
-	return
+/obj/machinery/keycard_auth/tgui_act(action, list/params, datum/tgui/ui, datum/tgui_state/state)
+	. = ..()
+	if(.)
+		return
 
-
-/obj/machinery/keycard_auth/Topic(href, href_list)
-	..()
 	if(busy)
-		to_chat(usr, "This device is busy.")
+		to_chat(ui.user, "This device is busy.")
 		return
-	if(usr.stat || stat & (BROKEN|NOPOWER))
-		to_chat(usr, "This device is without power.")
+	if(stat & (BROKEN|NOPOWER))
+		to_chat(ui.user, "This device is without power.")
 		return
-	if(href_list["triggerevent"])
-		event = href_list["triggerevent"]
-		screen = 2
-	if(href_list["reset"])
-		reset()
 
-	updateUsrDialog(usr)
-	add_fingerprint(usr)
-	return
+	add_fingerprint(ui.user)
+	switch(action)
+		if("red_alert")
+			event = "Red alert"
+			screen = 2
+			return TRUE
+		if("send_rteam")
+			event = "Emergency Response Team"
+			screen = 2
+			return TRUE
+		if("grant_maccess")
+			event = "Grant Emergency Maintenance Access"
+			screen = 2
+			return TRUE
+		if("revoke_maccess")
+			event = "Revoke Emergency Maintenance Access"
+			screen = 2
+			return TRUE
+		if("reset")
+			reset()
+			return TRUE
 
 /obj/machinery/keycard_auth/proc/reset()
 	active = 0
