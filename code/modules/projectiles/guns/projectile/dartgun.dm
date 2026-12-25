@@ -121,7 +121,6 @@
 		B.loc = src
 		beakers += B
 		to_chat(user, span_blue("You slot [B] into [src]."))
-		updateUsrDialog(user)
 		return 1
 	..()
 
@@ -132,41 +131,33 @@
 		for(var/obj/item/reagent_containers/glass/beaker/B in mixing)
 			B.reagents.trans_to_obj(dart, mix_amount)
 
-/obj/item/gun/projectile/dartgun/attack_self(mob/user)
-	. = ..(user)
-	if(.)
-		return TRUE
-	user.set_machine(src)
-	var/dat = span_bold("[src] mixing control:") + "<br><br>"
+/obj/item/gun/projectile/dartgun/click_alt(mob/user)
+	tgui_interact(user)
 
-	if (beakers.len)
-		var/i = 1
+/obj/item/gun/projectile/dartgun/tgui_interact(mob/user, datum/tgui/ui, datum/tgui/parent_ui, custom_state)
+	. = ..()
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "Dartgun", name)
+		ui.open()
+
+/obj/item/gun/projectile/dartgun/tgui_data(mob/user, datum/tgui/ui, datum/tgui_state/state)
+	var/list/beaker_data
+	if(beakers.len)
+		beaker_data = list()
 		for(var/obj/item/reagent_containers/glass/beaker/B in beakers)
-			dat += "Beaker [i] contains: "
+			var/list/reagents
 			if(B.reagents && B.reagents.reagent_list.len)
+				reagents = list()
 				for(var/datum/reagent/R in B.reagents.reagent_list)
-					dat += "<br>    [R.volume] units of [R.name], "
-				if (check_beaker_mixing(B))
-					dat += "<A href='byond://?src=\ref[src];stop_mix=[i]'>" + span_green("Mixing") + "</A> "
-				else
-					dat += "<A href='byond://?src=\ref[src];mix=[i]'>" + span_red("Not mixing") + "</A> "
-			else
-				dat += "nothing."
-			dat += " \[<A href='byond://?src=\ref[src];eject=[i]'>Eject</A>\]<br>"
-			i++
-	else
-		dat += "There are no beakers inserted!<br><br>"
+					UNTYPED_LIST_ADD(reagents, list("volume" = R.volume, "name" = R.name))
+			UNTYPED_LIST_ADD(beaker_data, list("reagents" = reagents, "mixing" = check_beaker_mixing(B)))
 
-	if(ammo_magazine)
-		if(ammo_magazine.stored_ammo && ammo_magazine.stored_ammo.len)
-			dat += "The dart cartridge has [ammo_magazine.stored_ammo.len] shots remaining."
-		else
-			dat += span_red("The dart cartridge is empty!")
-		dat += " \[<A href='byond://?src=\ref[src];eject_cart=1'>Eject</A>\]"
-
-	var/datum/browser/popup = new(user, "dartgun", "Dartgun")
-	popup.set_content(dat)
-	popup.open()
+	var/list/data = list(
+		"beakers" = beaker_data,
+		"ammo" = ammo_magazine?.stored_ammo?.len
+	)
+	return data
 
 /obj/item/gun/projectile/dartgun/proc/check_beaker_mixing(obj/item/B)
 	if(!mixing || !beakers)
@@ -176,33 +167,40 @@
 			return 1
 	return 0
 
-/obj/item/gun/projectile/dartgun/Topic(href, href_list)
-	if(..()) return 1
-	src.add_fingerprint(usr)
-	if(href_list["stop_mix"])
-		var/index = text2num(href_list["stop_mix"])
-		if(index <= beakers.len)
-			for(var/obj/item/M in mixing)
-				if(M == beakers[index])
-					mixing -= M
-					break
-	else if (href_list["mix"])
-		var/index = text2num(href_list["mix"])
-		if(index <= beakers.len)
-			mixing += beakers[index]
-	else if (href_list["eject"])
-		var/index = text2num(href_list["eject"])
-		if(index <= beakers.len)
+/obj/item/gun/projectile/dartgun/tgui_act(action, list/params, datum/tgui/ui, datum/tgui_state/state)
+	. = ..()
+	if(.)
+		return
+
+	src.add_fingerprint(ui.user)
+
+	switch(action)
+		if("mixing_change")
+			var/index = text2num(params["index"])
+			if(index > beakers.len || index < 1)
+				return FALSE
+			var/obj/item/beaker = beakers[index]
+			if(check_beaker_mixing(beaker))
+				mixing -= beaker
+			else
+				mixing += beaker
+			return TRUE
+
+		if("eject")
+			var/index = text2num(params["index"])
+			if(index > beakers.len || index < 1)
+				return FALSE
 			if(beakers[index])
 				var/obj/item/reagent_containers/glass/beaker/B = beakers[index]
-				to_chat(usr, "You remove [B] from [src].")
+				to_chat(ui.user, "You remove [B] from [src].")
 				mixing -= B
 				beakers -= B
 				B.loc = get_turf(src)
-	else if (href_list["eject_cart"])
-		unload_ammo(usr)
-	src.updateUsrDialog(usr)
-	return
+			return TRUE
+
+		if("eject_cart")
+			unload_ammo(ui.user)
+			return TRUE
 
 ///Variants of the Dartgun and Chemdarts.///
 

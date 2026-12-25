@@ -42,47 +42,46 @@
 	. = ..(user)
 	if(.)
 		return TRUE
-	if (!in_range(src, user))
+	if(!in_range(src, user))
 		return
-	user.set_machine(src)
-	var/dat = "<html><TT><B>Soul Stone</B><BR>"
-	for(var/mob/living/simple_mob/construct/shade/A in src)
-		dat += "Captured Soul: [A.name]<br>"
-		dat += {"<A href='byond://?src=\ref[src];choice=Summon'>Summon Shade</A>"}
-		dat += "<br>"
-		dat += {"<a href='byond://?src=\ref[src];choice=Close'> Close</a></html>"}
-	user << browse(dat, "window=aicard")
-	onclose(user, "aicard")
-	return
+	tgui_interact(user)
 
+/obj/item/soulstone/tgui_interact(mob/user, datum/tgui/ui, datum/tgui/parent_ui, custom_state)
+	. = ..()
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "SoulStoneShard", name)
+		ui.open()
 
+/obj/item/soulstone/tgui_data(mob/user, datum/tgui/ui, datum/tgui_state/state)
+	var/list/captured_souls = list()
+	for(var/mob/living/simple_mob/construct/shade/captured_soul in src)
+		captured_souls += captured_soul.name
 
+	if(!length(captured_souls))
+		captured_souls = null
 
-/obj/item/soulstone/Topic(href, href_list)
-	var/mob/U = usr
-	if (!in_range(src, U) || !U.check_current_machine(src))
-		U << browse(null, "window=aicard")
-		U.unset_machine()
+	var/list/data = list(
+		"captured" = captured_souls
+	)
+	return data
+
+/obj/item/soulstone/tgui_act(action, list/params, datum/tgui/ui, datum/tgui_state/state)
+	. = ..()
+	if(.)
 		return
 
-	add_fingerprint(U)
-	U.set_machine(src)
+	add_fingerprint(ui.user)
 
-	switch(href_list["choice"])//Now we switch based on choice.
-		if ("Close")
-			U << browse(null, "window=aicard")
-			U.unset_machine()
-			return
-
-		if ("Summon")
-			for(var/mob/living/simple_mob/construct/shade/A in src)
-				A.RemoveElement(/datum/element/godmode)
-				A.canmove = 1
-				to_chat(A, span_infoplain(span_bold("You have been released from your prison, but you are still bound to [U.name]'s will. Help them suceed in their goals at all costs.")))
-				A.forceMove(U.loc)
-				A.cancel_camera()
+	switch(action)
+		if("summon")
+			for(var/mob/living/simple_mob/construct/shade/captured_soul in src)
+				captured_soul.RemoveElement(/datum/element/godmode)
+				captured_soul.canmove = TRUE
+				to_chat(captured_soul, span_infoplain(span_bold("You have been released from your prison, but you are still bound to [ui.user.name]'s will. Help them suceed in their goals at all costs.")))
+				captured_soul.forceMove(ui.user.loc)
+				captured_soul.cancel_camera()
 				src.icon_state = "soulstone"
-	attack_self(U)
 
 ///////////////////////////Transferring to constructs/////////////////////////////////////////////////////
 /obj/structure/constructshell
