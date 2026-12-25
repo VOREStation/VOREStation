@@ -256,6 +256,30 @@
 	else
 		to_chat(protie,span_notice("You're completely capped out on [substance]!"))
 
+// protean version of ShellPilot, puts its verb in the Protean tab
+/datum/component/ShellPilot/Protean
+	PilotVerb = /mob/living/carbon/human/proc/ProteanPilotBorgShell
+
+// protean checks on top of the base ones, cant be nano dead and has to be in humanoid form
+/datum/component/ShellPilot/Protean/CanPilot()
+	if(Owner.nano_dead_check(Owner))
+		to_chat(Owner, span_warning("You need to be repaired first before you can act!"))
+		return FALSE
+
+	if(Owner.temporary_form)
+		to_chat(Owner, span_warning("You need to be in your humanoid form to pilot a shell."))
+		return FALSE
+
+	return ..()
+
+// the Pilot Borg Shell verb in the Protean tab, just runs the base pilot verb
+/mob/living/carbon/human/proc/ProteanPilotBorgShell()
+	set name = "Pilot Borg Shell"
+	set desc = "Take control of an unoccupied protean shell within reach."
+	set category = "Abilities.Protean"
+
+	PilotBorgShell()
+
 ////
 //  Blob Form
 ////
@@ -916,7 +940,7 @@
 
 #undef PER_LIMB_STEEL_COST
 
-/mob/living/carbon/human/proc/chest_transparency_toggle()
+/mob/living/carbon/human/proc/ChestTransparencyToggle()
 	set name = "transparency toggle (chest only)"
 	set category = "Abilities.Protean"
 	if(stat || world.time < last_special)
@@ -930,14 +954,14 @@
 	update_icons_body()
 	update_hair()
 
-/obj/effect/protean_ability/chest_transparency
-	ability_name = "body transparency toggle (All but head)"
+/obj/effect/protean_ability/ChestTransparency
+	ability_name = "body transparency toggle (Except head)"
 	desc = "Makes everything but your head transparent!"
 	icon = 'icons/obj/slimeborg/slimecore.dmi'
 	icon_state = "core"
-	to_call = /mob/living/carbon/human/proc/chest_transparency_toggle
+	to_call = /mob/living/carbon/human/proc/ChestTransparencyToggle
 
-/mob/living/carbon/human/proc/transparency_toggle()
+/mob/living/carbon/human/proc/TransparencyToggle()
 	set name = "Toggle Transparency"
 	set category = "Abilities.Protean"
 	if(stat || world.time < last_special)
@@ -950,12 +974,12 @@
 	update_icons_body()
 	update_hair()
 
-/obj/effect/protean_ability/transparency_for_entire_body
+/obj/effect/protean_ability/TransparencyForEntireBody
 	ability_name = "Toggle Transparency"
 	desc = "transparency toggle for your entire body"
 	icon = 'icons/obj/slimeborg/slimecore.dmi'
 	icon_state = "core"
-	to_call = /mob/living/carbon/human/proc/transparency_toggle
+	to_call = /mob/living/carbon/human/proc/TransparencyToggle
 
 /obj/effect/protean_ability/absorb_implant
 	ability_name = "Absorb Implant"

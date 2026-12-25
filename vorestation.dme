@@ -733,6 +733,7 @@
 #include "code\datums\components\recursive_move.dm"
 #include "code\datums\components\remote_view.dm"
 #include "code\datums\components\resize_guard.dm"
+#include "code\datums\components\shell_pilot.dm"
 #include "code\datums\components\slippery.dm"
 #include "code\datums\components\swarm.dm"
 #include "code\datums\components\tethered_item.dm"

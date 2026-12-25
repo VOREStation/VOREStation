@@ -203,6 +203,7 @@ Works together with spawning an observer, noted above.
 			ghost.client.time_died_as_mouse = ghost.timeofdeath
 		if(ghost.client && !check_rights_for(ghost.client, R_HOLDER) && !CONFIG_GET(flag/antag_hud_allowed))		// For new ghosts we remove the verb from even showing up if it's not allowed.
 			remove_verb(ghost, /mob/observer/dead/verb/toggle_antagHUD)	// Poor guys, don't know what they are missing!
+		SEND_SIGNAL(src, COMSIG_MOB_GHOSTIZED)
 		return ghost
 
 /*

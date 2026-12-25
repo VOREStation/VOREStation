@@ -324,7 +324,7 @@
 
 	return control_computer != null
 
-/obj/machinery/cryopod/proc/check_occupant_allowed(mob/M)
+/obj/machinery/cryopod/proc/check_occupant_allowed(mob/M, mob/user)
 	var/correct_type = 0
 	for(var/type in allow_occupant_types)
 		if(istype(M, type))
@@ -335,6 +335,14 @@
 
 	for(var/type in disallow_occupant_types)
 		if(istype(M, type))
+			return 0
+
+	if(istype(M, /mob/living/silicon/robot/ProteanShell))
+		var/mob/living/silicon/robot/ProteanShell/R = M
+		if(R.CurrentPilot && R.prey_controlled)
+			to_chat(R, span_warning("You need to hand control back with -Restore Control- before entering \the [src]."))
+			if(user && user != R)
+				to_chat(user, span_warning("\The [R] cannot enter \the [src] right now."))
 			return 0
 
 	return 1
@@ -361,6 +369,10 @@
 /obj/machinery/cryopod/robot/despawn_occupant(mob/to_despawn)
 	var/mob/living/silicon/robot/R = to_despawn
 	if(!istype(R)) return ..()
+
+	if(istype(R, /mob/living/silicon/robot/ProteanShell))
+		var/mob/living/silicon/robot/ProteanShell/PShell = R
+		PShell.CurrentPilot?.CryoPilot(src)
 
 	qdel(R.mmi)
 	for(var/obj/item/I in R.module) // the tools the borg has; metal, glass, guns etc
@@ -694,7 +706,7 @@
 	go_in(target, user)
 
 /obj/machinery/cryopod/proc/go_in(mob/M, mob/user)
-	if(!check_occupant_allowed(M))
+	if(!check_occupant_allowed(M, user))
 		return
 	if(!M)
 		return
