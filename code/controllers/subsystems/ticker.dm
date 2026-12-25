@@ -341,8 +341,12 @@ SUBSYSTEM_DEF(ticker)
 /datum/controller/subsystem/ticker/proc/post_game_tick()
 	switch(end_game_state)
 		if(END_GAME_READY_TO_END)
-			callHook("roundend") // TODO, remove all hooks that use this in favor of global signal
 			SEND_GLOBAL_SIGNAL(COMSIG_GLOB_ROUND_END)
+
+			for(var/client/active_client in GLOB.clients)
+				active_client.mob.stop_all_music()
+
+			persist_locations()
 
 			if (mode.station_was_nuked)
 				feedback_set_details("end_proper", "nuke")
