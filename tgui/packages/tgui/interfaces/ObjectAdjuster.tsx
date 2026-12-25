@@ -64,7 +64,6 @@ export const ObjectAdjuster = (props) => {
                     </Stack.Item>
                   </Stack>
                 </LabeledList.Item>
-
                 <LabeledList.Item label="Y">
                   <Stack>
                     <Stack.Item>
@@ -94,7 +93,6 @@ export const ObjectAdjuster = (props) => {
                     </Stack.Item>
                   </Stack>
                 </LabeledList.Item>
-
                 <LabeledList.Item label="Rotation">
                   <Stack>
                     <Stack.Item>
@@ -123,7 +121,6 @@ export const ObjectAdjuster = (props) => {
                     </Stack.Item>
                   </Stack>
                 </LabeledList.Item>
-
                 <LabeledList.Item label="Layer">
                   <Stack>
                     <Stack.Item>
@@ -169,15 +166,21 @@ export const ObjectAdjuster = (props) => {
               </LabeledList>
             </Stack.Item>
             <Stack.Item>
-              <Button
-                icon="check"
-                onClick={() => act('apply', { x, y, rotation, layer })}
-              >
-                Apply
-              </Button>
-              <Button icon="undo" onClick={() => act('reset')}>
-                Reset
-              </Button>
+              <Stack>
+                <Stack.Item>
+                  <Button
+                    icon="check"
+                    onClick={() => act('apply', { x, y, rotation, layer })}
+                  >
+                    Apply
+                  </Button>
+                </Stack.Item>
+                <Stack.Item>
+                  <Button icon="undo" onClick={() => act('reset')}>
+                    Reset
+                  </Button>
+                </Stack.Item>
+              </Stack>
             </Stack.Item>
           </Stack>
         </Section>
