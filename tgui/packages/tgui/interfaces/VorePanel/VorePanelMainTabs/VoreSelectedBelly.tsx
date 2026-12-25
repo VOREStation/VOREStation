@@ -109,6 +109,7 @@ export const VoreSelectedBelly = (props: {
       onTargetBely={setTargetBelly}
       bellyDropdownNames={bellyDropdownNames}
       contents={contents}
+      hostMobtype={host_mobtype}
       show_pictures={show_pictures}
       icon_overflow={icon_overflow}
     />

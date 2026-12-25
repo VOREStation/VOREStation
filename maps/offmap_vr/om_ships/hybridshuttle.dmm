@@ -108,7 +108,9 @@
 /turf/simulated/shuttle/wall/alien/blue/hard_corner,
 /area/shuttle/blue_fo)
 "aq" = (
-/obj/machinery/door/airlock/alien/blue,
+/obj/machinery/door/airlock/alien/blue{
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/shuttle/blue_fo)
 "ar" = (
@@ -236,7 +238,9 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/shuttle/blue_fo)
 "aG" = (
-/obj/machinery/door/airlock/alien/blue,
+/obj/machinery/door/airlock/alien/blue{
+	req_one_access = null
+	},
 /turf/simulated/shuttle/floor/alien,
 /area/shuttle/blue_fo)
 "aH" = (
@@ -331,7 +335,9 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/shuttle/blue_fo)
 "aT" = (
-/obj/machinery/door/airlock/alien/blue,
+/obj/machinery/door/airlock/alien/blue{
+	req_one_access = null
+	},
 /obj/effect/floor_decal/techfloor/orange{
 	icon_state = "techfloororange_edges";
 	dir = 4
@@ -343,7 +349,9 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/shuttle/blue_fo)
 "aU" = (
-/obj/machinery/door/airlock/alien/blue,
+/obj/machinery/door/airlock/alien/blue{
+	req_one_access = null
+	},
 /obj/effect/floor_decal/techfloor/orange{
 	icon_state = "techfloororange_edges";
 	dir = 8
@@ -492,9 +500,12 @@
 /obj/machinery/door/airlock/alien/blue{
 	frequency = 1381;
 	id_tag = "hybrid_shuttle_afts";
-	req_one_access = list(19,43,67)
+	req_one_access = null
 	},
 /obj/structure/fans/hardlight,
+/obj/effect/mapping_helpers/airlock/access/any/command/general,
+/obj/effect/mapping_helpers/airlock/access/any/away/general,
+/obj/effect/mapping_helpers/airlock/access/any/service/pilot,
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/blue_fo)
 "bk" = (

@@ -1,7 +1,7 @@
 /datum/maint_recycler_vendor_entry/DIY_Wood
 	name = "WOOD. WOOD. WOOD. WOOD."
 	desc = "Dear Humanity. we WOULD those alien bastards. we WOULD those earthlings. and we most definately WOOD use these raggedy-ass materials to build something nice!!"
-	object_type_to_spawn = /obj/item/stack/material/wood{amount = 20}
+	object_type_to_spawn = /obj/item/stack/material/wood/twenty
 	item_cost = 15 //not too pricy
 	tagline = "hehehe. Got Wood?"
 	ad_message = "WOOD. WOOD. WOOD."
@@ -12,7 +12,7 @@
 /datum/maint_recycler_vendor_entry/DIY_SifWood
 	name = "SIF WOOD???"
 	desc = "Seeing this stuff for the first time BLUE our minds, but not your wallets!!"
-	object_type_to_spawn = /obj/item/stack/material/wood/sif{amount = 20}
+	object_type_to_spawn = /obj/item/stack/material/wood/sif/twenty
 	item_cost = 15 //not too pricy
 	tagline = "the trees are speaking 👽"
 	ad_message = "SIF! WOOD! WIF! WOOD!"
@@ -29,7 +29,7 @@
 	vendor_category = MAINTVENDOR_CONSTRUCTION
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
-	object_type_to_spawn = /obj/item/stack/material/wood/hard{amount = 20}
+	object_type_to_spawn = /obj/item/stack/material/wood/hard/twenty
 
 /datum/maint_recycler_vendor_entry/DIY_AcaciaWood //this one writes itself
 	name = "Acacia? I 'ardly Know 'er!"
@@ -39,7 +39,7 @@
 	vendor_category = MAINTVENDOR_CONSTRUCTION
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
-	object_type_to_spawn = /obj/item/stack/material/wood/acacia{amount = 20}
+	object_type_to_spawn = /obj/item/stack/material/wood/acacia/twenty
 
 /datum/maint_recycler_vendor_entry/DIY_BirchWood //this one writes itself
 	name = "Hot Birches In Your Area!!"
@@ -49,7 +49,7 @@
 	vendor_category = MAINTVENDOR_CONSTRUCTION
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
-	object_type_to_spawn = /obj/item/stack/material/wood/birch{amount = 20}
+	object_type_to_spawn = /obj/item/stack/material/wood/birch/twenty
 
 /datum/maint_recycler_vendor_entry/DIY_OakWood
 	name = "Oak-y, Pal"
@@ -59,7 +59,7 @@
 	vendor_category = MAINTVENDOR_CONSTRUCTION
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
-	object_type_to_spawn = /obj/item/stack/material/wood/oak{amount = 20}
+	object_type_to_spawn = /obj/item/stack/material/wood/oak/twenty
 
 /datum/maint_recycler_vendor_entry/DIY_PineWood
 	name = "Pine For The Fjords..."
@@ -69,7 +69,7 @@
 	vendor_category = MAINTVENDOR_CONSTRUCTION
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
-	object_type_to_spawn = /obj/item/stack/material/wood/pine{amount = 20}
+	object_type_to_spawn = /obj/item/stack/material/wood/pine/twenty
 
 /datum/maint_recycler_vendor_entry/DIY_RedWood //this one writes itself
 	name = "REDWOOD? I SURE HAVE!"
@@ -79,14 +79,14 @@
 	vendor_category = MAINTVENDOR_CONSTRUCTION
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
-	object_type_to_spawn = /obj/item/stack/material/wood/redwood{amount = 20}
+	object_type_to_spawn = /obj/item/stack/material/wood/redwood/twenty
 
 /datum/maint_recycler_vendor_entry/cardboard
 	vendor_category = MAINTVENDOR_CONSTRUCTION
 	name = "C.A.R.D.B.O.A.R.D"
 	ad_message = "5 sheets!"
 	desc = "Not an acronym (maybe?), we just asked the person in charge of designating stationbounds to make this listing, we have no idea what it means!"
-	object_type_to_spawn = /obj/item/stack/material/cardboard{amount = 5}
+	object_type_to_spawn = /obj/item/stack/material/cardboard/five
 	item_cost = 10 //not too pricy
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
@@ -96,7 +96,7 @@
 	name = "steel!"
 	ad_message = "A Steal of a STEEL!"
 	desc = "A steal of a deal! this steel is sure to make you feel like a real deal! buy now, please! I need the money!"
-	object_type_to_spawn = /obj/item/stack/material/steel{amount = 20}
+	object_type_to_spawn = /obj/item/stack/material/steel/twenty
 	item_cost = 15 //not too pricy
 	icon_state = "steal"
 	per_person_cap = 1
@@ -107,7 +107,7 @@
 	name = "Glass! Glass! Glass!"
 	ad_message = "Crystal Clear!"
 	desc = "The savings are crystal clear! You'd be a FREAK to not see straight through it!"
-	object_type_to_spawn = /obj/item/stack/material/glass{amount = 20}
+	object_type_to_spawn = /obj/item/stack/material/glass/twenty
 	item_cost = 15 //not too pricy
 	icon_state = "glass"
 	per_person_cap = 1
@@ -118,7 +118,7 @@
 	name = "Fru1ty G1a55"
 	ad_message = "Fruity!"
 	desc = "Not even the top minds at science know why it's pink! some say it's phoron! Sane people say it's gay!"
-	object_type_to_spawn = /obj/item/stack/material/glass/phoronglass{amount = 20}
+	object_type_to_spawn = /obj/item/stack/material/glass/phoronglass/twenty
 	item_cost = 15 //not too pricy
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
@@ -128,7 +128,7 @@
 	name = "Copper!"
 	ad_message = "Copper!"
 	desc = "Used since ancient times, but still more recently than the last time your outfit was in fashion!"
-	object_type_to_spawn = /obj/item/stack/material/copper{amount = 20}
+	object_type_to_spawn = /obj/item/stack/material/copper/twenty
 	item_cost = 15 //not too pricy
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
@@ -138,7 +138,7 @@
 	ad_message = "STANDRD!"
 	desc = "PR3MIUM C4RP3T @ RESONABL PRICE!"
 	vendor_category = MAINTVENDOR_CONSTRUCTION
-	object_type_to_spawn = /obj/item/stack/tile/carpet{amount = 20}
+	object_type_to_spawn = /obj/item/stack/tile/carpet/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 
@@ -147,7 +147,7 @@
 	ad_message = "BLK! DIAMND!!?"
 	desc = "PR3MIUM C4RP3T @ RESONABL PRICE!"
 	vendor_category = MAINTVENDOR_CONSTRUCTION
-	object_type_to_spawn = /obj/item/stack/tile/carpet/bcarpet{amount = 20}
+	object_type_to_spawn = /obj/item/stack/tile/carpet/bcarpet/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 
@@ -156,7 +156,7 @@
 	ad_message = "TEAL IS BLUE!"
 	desc = "PR3MIUM C4RP3T @ RESONABL PRICE! BUY BUY BUY!"
 	vendor_category = MAINTVENDOR_CONSTRUCTION
-	object_type_to_spawn = /obj/item/stack/tile/carpet/teal{amount = 20}
+	object_type_to_spawn = /obj/item/stack/tile/carpet/teal/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 
@@ -165,7 +165,7 @@
 	ad_message = "TURQUOISE IS T3AL!"
 	desc = "CARPET! BUY YOUR CARPET HERE! DEALS THAT'LL BLUE YOU AWAY"
 	vendor_category = MAINTVENDOR_CONSTRUCTION
-	object_type_to_spawn = /obj/item/stack/tile/carpet/turcarpet{amount = 20}
+	object_type_to_spawn = /obj/item/stack/tile/carpet/turcarpet/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 
@@ -174,7 +174,7 @@
 	ad_message = "BLUE IS TURQOISE!"
 	desc = "CARPET! BUY YOUR CARPET HERE! DEALS THAT'LL MAKE YOU WANT TO SPEND MONEY"
 	vendor_category = MAINTVENDOR_CONSTRUCTION
-	object_type_to_spawn = /obj/item/stack/tile/carpet/blucarpet{amount = 20}
+	object_type_to_spawn = /obj/item/stack/tile/carpet/blucarpet/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 
@@ -183,7 +183,7 @@
 	ad_message = "BLUE! SILVER! BLUE!"
 	desc = "IF YOU COULD SEE A SILVER OF THE SAVINGS YOU'D BE BLUE-N AWAY!"
 	vendor_category = MAINTVENDOR_CONSTRUCTION
-	object_type_to_spawn = /obj/item/stack/tile/carpet/sblucarpet{amount = 20}
+	object_type_to_spawn = /obj/item/stack/tile/carpet/sblucarpet/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 
@@ -192,7 +192,7 @@
 	name = "SOFT TOESIES FOR YOUR HOMESIES"
 	desc = "DUBIOUSLY STRAIGHT? THIS CAME FROM THE FACTORY FLOOR WITH A BIG \"4HOMOS\" LABEL! HATERS WILL SAY IT'S A PRODUCT CODE, BUT WE KNOW THE TRUTH!"
 	ad_message = "PINK! PINK! STINK-FREE!"
-	object_type_to_spawn = /obj/item/stack/tile/carpet/gaycarpet{amount = 20}
+	object_type_to_spawn = /obj/item/stack/tile/carpet/gaycarpet/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 	vendor_category = MAINTVENDOR_CONSTRUCTION
@@ -200,7 +200,7 @@
 /datum/maint_recycler_vendor_entry/DIY_Carpet_purple
 	name = "P1MP RUG 4 HARDCOR3 GANGST3RS."
 	desc = "KEEP UR WRIST LIMP WHEN BITCH SLAPPING THAT BUY BUTTON! "
-	object_type_to_spawn = /obj/item/stack/tile/carpet/purcarpet{amount = 20}
+	object_type_to_spawn = /obj/item/stack/tile/carpet/purcarpet/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 	vendor_category = MAINTVENDOR_CONSTRUCTION
@@ -209,7 +209,7 @@
 	name = "BLING BLING CARPET 4 U"
 	desc = "ORANGE? CHECK. DIAMOND? CHECK. YOU'RE RICHER ALREADY JUST THINKING ABOUT IT!"
 	ad_message = "JONES PELT RUG!"
-	object_type_to_spawn = /obj/item/stack/tile/carpet/oracarpet{amount = 20}
+	object_type_to_spawn = /obj/item/stack/tile/carpet/oracarpet/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 	vendor_category = MAINTVENDOR_CONSTRUCTION
@@ -218,7 +218,7 @@
 	name = "yawn.... some brown carpet for boring people i guess...."
 	desc = "not like anyone cares... but this low intensity... yawn... carpet is perfect... yawn... for the refined... yawn... individual..."
 	ad_message = "yawn..."
-	object_type_to_spawn = /obj/item/stack/tile/carpet/brncarpet{amount = 20}
+	object_type_to_spawn = /obj/item/stack/tile/carpet/brncarpet/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 	vendor_category = MAINTVENDOR_CONSTRUCTION
@@ -227,7 +227,7 @@
 	name = "BLU 4 U CARPET EXCANGE PROGRAM"
 	desc = "BLUE? CHECK. FANCY? CHECK. PROBABLY RIPPED FROM A BANK? CHECK. CHECK? CASHED WHEN U HIT BUY!"
 	ad_message = "FANCY!"
-	object_type_to_spawn = /obj/item/stack/tile/carpet/blucarpet2{amount = 20}
+	object_type_to_spawn = /obj/item/stack/tile/carpet/blucarpet2/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 	vendor_category = MAINTVENDOR_CONSTRUCTION
@@ -236,7 +236,7 @@
 	name = "CACTUS SKIN LOOKING 4 HOME"
 	desc = "SPINES REMOVED FANCY PATTERN 4 HOSERS INSTALLED V FANCY CARPET"
 	ad_message = "CACTUS GREEN!"
-	object_type_to_spawn = /obj/item/stack/tile/carpet/greencarpet{amount = 20}
+	object_type_to_spawn = /obj/item/stack/tile/carpet/greencarpet/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 	vendor_category = MAINTVENDOR_CONSTRUCTION
@@ -245,7 +245,7 @@
 	name = "PURPLE! PURPLE! PURPLE!"
 	desc = "FANCY PATTERN 4 HOSERS PURPLE MEAN RICH UR RICH"
 	ad_message = "ROYAL!"
-	object_type_to_spawn = /obj/item/stack/tile/carpet/purplecarpet{amount = 20}
+	object_type_to_spawn = /obj/item/stack/tile/carpet/purplecarpet/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 	vendor_category = MAINTVENDOR_CONSTRUCTION
@@ -254,7 +254,7 @@
 	name = "FR3AKY FLOOR COVER LOOKING 4 SUITABLE MATH DORK"
 	desc = "GEOMETRIC WITH COOL PATTERNS. I KNOW WHAT I'VE GOT NO LOWBALLS"
 	ad_message = "IT'S MATH!"
-	object_type_to_spawn = /obj/item/stack/tile/carpet/geo{amount = 20}
+	object_type_to_spawn = /obj/item/stack/tile/carpet/geo/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 	vendor_category = MAINTVENDOR_CONSTRUCTION
@@ -263,7 +263,7 @@
 	name = "RETRO. RETRO. RETRO."
 	desc = "RELIVE WHEN U WERE A LITTLE RUNT WITH THESE UGLY FUCKING CARPET.S? LIMITED TIME OFFER!"
 	ad_message = "SOUL!"
-	object_type_to_spawn = /obj/item/stack/tile/carpet/retro{amount = 20}
+	object_type_to_spawn = /obj/item/stack/tile/carpet/retro/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 	vendor_category = MAINTVENDOR_CONSTRUCTION
@@ -272,7 +272,7 @@
 	name = "CARPET 4 OLD HOS3RS & OTHER ASSORTED PEOPLE OF BAD TASTE"
 	desc = "COOL PATTERN IF U WERE BORN 5 CENTURIES AGO LOL! OWN3D N00B"
 	ad_message = "SUNBURNT SOUL!"
-	object_type_to_spawn = /obj/item/stack/tile/carpet/retro_red{amount = 20}
+	object_type_to_spawn = /obj/item/stack/tile/carpet/retro_red/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 	vendor_category = MAINTVENDOR_CONSTRUCTION
@@ -281,7 +281,7 @@
 	name = ":D RUG"
 	desc = "They say a person needs just three things to be truly happy in this world: someone to love, something to do, and something to hope for. they're wrong. they need this carpet!"
 	ad_message = ":D"
-	object_type_to_spawn = /obj/item/stack/tile/carpet/happy{amount = 20}
+	object_type_to_spawn = /obj/item/stack/tile/carpet/happy/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 	vendor_category = MAINTVENDOR_CONSTRUCTION
@@ -290,7 +290,7 @@
 	name = "S&STON3"
 	desc = "HATERS WILL SAY IT'S JUST SAND, WHICH IT IS, BUT FUCK THEM. THEY'RE HATERS. SHOW THEM WHO'S BOSS. BUILD OUT OF SAND. BUILD A SAND CASTLE."
 	ad_message = "IT'S WHAT BEACHES CRAVE"
-	object_type_to_spawn = /obj/item/stack/material/sandstone{amount = 20}
+	object_type_to_spawn = /obj/item/stack/material/sandstone/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 	vendor_category = MAINTVENDOR_CONSTRUCTION
@@ -299,7 +299,7 @@
 	name = "a dash of marble for my good fellow"
 	desc = "hmm. yes. quite exquisite I must say. the subtle veins of calcite add to the petersonian appeal of this peice. my word, I must have it, and so should you, if I should imply!"
 	ad_message = "MON3Y IN 3XC3SS!"
-	object_type_to_spawn = /obj/item/stack/material/marble{amount = 20}
+	object_type_to_spawn = /obj/item/stack/material/marble/twenty
 	per_person_cap = 1
 	per_round_cap = 3 //limited supply!
 	vendor_category = MAINTVENDOR_CONSTRUCTION

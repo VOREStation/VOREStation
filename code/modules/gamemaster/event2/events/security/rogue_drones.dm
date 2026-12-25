@@ -59,7 +59,7 @@
 			sparks.set_up(3, 0, D.loc)
 			sparks.start()
 			D.z = using_map.admin_levels[1]
-			D.loot_list = list()
+			LAZYNULL(D.loot_list)
 
 			qdel(D)
 			number_recovered++

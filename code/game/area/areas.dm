@@ -1,7 +1,3 @@
-// Areas.dm
-
-GLOBAL_LIST_EMPTY(areas_by_type)
-
 /area
 	var/fire = null
 	var/atmos = 1
@@ -54,11 +50,26 @@ GLOBAL_LIST_EMPTY(areas_by_type)
 	var/turf/base_turf //The base turf type of the area, which can be used to override the z-level's base turf
 	VAR_PROTECTED/color_grading = null // Color blending for clients that enter this area
 
+/area
+	ambience = AMBIENCE_GENERIC
+
+/**
+ * Called when an area loads
+ *
+ *  Adds the item to the GLOB.areas_by_type list based on area type
+ */
 /area/New()
-	// Used by the maploader, this must be done in New, not init
+	// This interacts with the map loader, so it needs to be set immediately
+	// rather than waiting for atoms to initialize.
 	GLOB.areas_by_type[type] = src
+	GLOB.areas += src
 	return ..()
 
+/*
+ * Initialize this area
+ *
+ * returns INITIALIZE_HINT_LATELOAD
+ */
 /area/Initialize(mapload)
 	. = ..()
 	luminosity = !(dynamic_lighting)
@@ -509,37 +520,40 @@ GLOBAL_LIST_EMPTY(forced_ambiance_list)
 
 /*Adding a wizard area teleport list because motherfucking lag -- Urist*/
 /*I am far too lazy to make it a proper list of areas so I'll just make it run the usual telepot routine at the start of the game*/
-GLOBAL_LIST_EMPTY(teleportlocs)
+GLOBAL_LIST_INIT(teleportlocs, setupTeleportLocs())
 
-/hook/startup/proc/setupTeleportLocs()
+/proc/setupTeleportLocs()
+	var/list/teleportlocs = list()
 	for(var/area/AR in world)
-		if(istype(AR, /area/shuttle) || istype(AR, /area/syndicate_station) || istype(AR, /area/wizard_station)) continue
-		if(GLOB.teleportlocs.Find(AR.name)) continue
+		if(istype(AR, /area/shuttle) || istype(AR, /area/syndicate_station) || istype(AR, /area/wizard_station))
+			continue
+		var/real_name = "\The [AR]"
+		if(teleportlocs.Find(real_name))
+			continue
 		var/turf/picked = pick(get_area_turfs(AR.type))
 		if (picked.z in using_map.station_levels)
-			GLOB.teleportlocs += AR.name
-			GLOB.teleportlocs[AR.name] = AR
+			teleportlocs += real_name
+			teleportlocs[real_name] = AR
 
-	GLOB.teleportlocs = sortAssoc(GLOB.teleportlocs)
+	return sortAssoc(teleportlocs)
 
-	return 1
+GLOBAL_LIST_INIT(ghostteleportlocs, setupGhostTeleportLocs())
 
-GLOBAL_LIST_EMPTY(ghostteleportlocs)
-
-/hook/startup/proc/setupGhostTeleportLocs()
+/proc/setupGhostTeleportLocs()
+	var/list/ghostteleportlocs = list()
 	for(var/area/AR in world)
-		if(GLOB.ghostteleportlocs.Find(AR.name)) continue
+		var/real_name = "\The [AR]"
+		if(ghostteleportlocs.Find(real_name))
+			continue
 		if(istype(AR, /area/aisat) || istype(AR, /area/derelict) || istype(AR, /area/tdome) || istype(AR, /area/shuttle/specops/centcom))
-			GLOB.ghostteleportlocs += AR.name
-			GLOB.ghostteleportlocs[AR.name] = AR
+			ghostteleportlocs += real_name
+			ghostteleportlocs[real_name] = AR
 		var/turf/picked = pick(get_area_turfs(AR.type))
 		if (picked.z in using_map.player_levels)
-			GLOB.ghostteleportlocs += AR.name
-			GLOB.ghostteleportlocs[AR.name] = AR
+			ghostteleportlocs += real_name
+			ghostteleportlocs[real_name] = AR
 
-	GLOB.ghostteleportlocs = sortAssoc(GLOB.ghostteleportlocs)
-
-	return 1
+	return sortAssoc(ghostteleportlocs)
 
 /area/proc/get_name()
 	if(flag_check(AREA_SECRET_NAME))
@@ -587,3 +601,15 @@ GLOBAL_DATUM(spoiler_obfuscation_image, /image)
 /area/proc/get_color_tint()
 	SHOULD_CALL_PARENT(TRUE)
 	return color_grading
+
+/area/Destroy()
+	if(GLOB.areas_by_type[type] == src)
+		GLOB.areas_by_type[type] = null
+	//this is not initialized until get_sorted_areas() is called so we have to do a null check
+	if(!isnull(GLOB.sortedAreas))
+		GLOB.sortedAreas -= src
+	//just for sanity sake cause why not
+	if(!isnull(GLOB.areas))
+		GLOB.areas -= src
+	//parent cleanup
+	return ..()

@@ -4,6 +4,7 @@ export type Data = {
   db_version: string;
   db_repo: string;
   mob_name: string;
+  vore_pref_type_list: Record<string, number>;
   bellies?: Belly[];
   soulcatcher?: Soulcatcher;
 };
@@ -23,6 +24,7 @@ export type Belly = {
   mode: string;
   addons: string[];
   item_mode: string;
+  vore_pref_type_flags: number;
 
   // Options
   digest_brute: number;
@@ -133,7 +135,7 @@ export type Belly = {
   count_items_for_sprite: BooleanLike;
   item_multiplier: number;
   health_impacts_size: BooleanLike;
-  resist_triggers_animation: BooleanLike;
+  resist_triggers_animation: number;
   size_factor_for_sprite: number;
   belly_sprite_to_affect: string;
 

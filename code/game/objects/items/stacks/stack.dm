@@ -51,8 +51,6 @@
 	AddElement(/datum/element/sellable/material_stack)
 
 /obj/item/stack/Destroy()
-	if (src && usr && usr.check_current_machine(src))
-		usr << browse(null, "window=stack")
 	if(islist(synths))
 		synths.Cut()
 	return ..()
@@ -76,9 +74,9 @@
 
 /obj/item/stack/proc/get_examine_string()
 	if(!uses_charge)
-		return "There [src.amount == 1 ? "is" : "are"] [src.amount] [src.singular_name]\s in the stack."
+		return span_notice("There [src.amount == 1 ? "is" : "are"] [src.amount] [src.singular_name]\s in the stack.")
 	else
-		return "There is enough charge for [get_amount()]."
+		return span_notice("There is enough charge for [get_amount()].")
 
 /obj/item/stack/examine(mob/user)
 	. = ..()
@@ -408,7 +406,7 @@
 		return
 	return max_amount
 
-/obj/item/stack/proc/add_to_stacks(mob/user as mob)
+/obj/item/stack/proc/add_to_stacks(mob/user)
 	for (var/obj/item/stack/item in user.loc)
 		if (item==src)
 			continue
@@ -418,7 +416,7 @@
 		if(!amount)
 			break
 
-/obj/item/stack/attack_hand(mob/user as mob)
+/obj/item/stack/attack_hand(mob/user)
 	if (user.get_inactive_hand() == src)
 		var/N = tgui_input_number(user, "How many stacks of [src] would you like to split off?  There are currently [amount].", "Split stacks", 1, amount, 1)
 		if(N != round(N))
@@ -430,15 +428,12 @@
 				user.put_in_hands(F)
 				src.add_fingerprint(user)
 				F.add_fingerprint(user)
-				spawn(0)
-					if (src && user.check_current_machine(src))
-						src.interact(user)
 	else
 		..()
 	return
 
 /obj/item/stack/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/gripper))
+	if(isgripper(W))
 		var/obj/item/gripper/G = W
 		G.consolidate_stacks(src, user)
 		if(QDELETED(src))
@@ -449,11 +444,6 @@
 		src.transfer_to(S)
 		if(QDELETED(src))
 			return TRUE
-
-		if (S && user.check_current_machine(S))
-			S.interact(user)
-		if (src && user.check_current_machine(src))
-			src.interact(user)
 	else
 		return ..()
 

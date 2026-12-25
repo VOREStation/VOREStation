@@ -918,10 +918,9 @@
 "cO" = (
 /obj/machinery/door/airlock/external{
 	frequency = 1089;
-	icon_state = "door_locked";
-	id_tag = "aerostat_door_inner";
-	locked = 1
+	id_tag = "aerostat_door_inner"
 	},
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/techfloor/virgo2,
 /area/tether_away/aerostat/inside)
 "cP" = (
@@ -1353,10 +1352,9 @@
 /obj/effect/floor_decal/rust,
 /obj/machinery/door/airlock/external{
 	frequency = 1089;
-	icon_state = "door_locked";
-	id_tag = "aerostat_door_outer";
-	locked = 1
+	id_tag = "aerostat_door_outer"
 	},
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/plating/virgo2,
 /area/tether_away/aerostat/inside)
 "dQ" = (

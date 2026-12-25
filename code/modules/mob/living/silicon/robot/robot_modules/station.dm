@@ -38,7 +38,9 @@
 	var/idcard_type = /obj/item/card/id/synthetic
 
 /obj/item/robot_module/proc/hide_on_manifest()
-	. = hide_on_manifest
+	if(isvrworld(get_area(loc)))
+		return TRUE
+	return hide_on_manifest
 
 /obj/item/robot_module/Initialize(mapload)
 	. = ..()
@@ -451,7 +453,7 @@
 	src.modules += new /obj/item/borg/sight/meson(src)
 	src.modules += new /obj/item/t_scanner(src)
 	src.modules += new /obj/item/analyzer(src)
-	src.modules += new /obj/item/assembly/signaler(src) // Anomaly handling
+	src.modules += new /obj/item/assembly/signaler/mounted(src) // Anomaly handling
 	src.modules += new /obj/item/geiger(src)
 	src.modules += new /obj/item/taperoll/engineering(src)
 	src.modules += new /obj/item/gripper/engineering(src)
@@ -460,11 +462,11 @@
 	src.modules += new /obj/item/floor_painter(src)
 	src.modules += new /obj/item/rms(src)
 	src.modules += new /obj/item/inflatable_dispenser/robot(src)
-	src.emag += new /obj/item/melee/robotic/baton/arm(src)
 	src.modules += new /obj/item/rcd/electric/mounted/borg(src)
 	src.modules += new /obj/item/pickaxe/plasmacutter/borg(src)
 	src.modules += new /obj/item/dogborg/stasis_clamp(src)
 	src.modules += new /obj/item/storage/pouch/eng_parts/borg(src)
+	src.emag += new /obj/item/melee/robotic/baton/arm(src)
 
 	var/datum/matter_synth/metal = new /datum/matter_synth/metal(40000)
 	var/datum/matter_synth/glass = new /datum/matter_synth/glass(40000)
@@ -804,7 +806,7 @@
 	src.modules += new /obj/item/pickaxe/excavationdrill(src)
 	// Anomaly handling
 	src.modules += new /obj/item/analyzer(src)
-	src.modules += new /obj/item/assembly/signaler(src)
+	src.modules += new /obj/item/assembly/signaler/mounted(src)
 	src.modules += new /obj/item/anomaly_scanner(src)
 
 	src.emag += new /obj/item/hand_tele(src)
@@ -875,6 +877,9 @@
 	src.modules += new /obj/item/tool/crowbar/cyborg(src)
 	src.modules += new /obj/item/tool/wirecutters/cyborg(src)
 	src.modules += new /obj/item/t_scanner(src)
+	src.modules += new /obj/item/analyzer(src)
+	src.modules += new /obj/item/assembly/signaler/mounted(src)
+	src.modules += new /obj/item/gripper/engineering(src)
 	src.modules += new /obj/item/multitool/cyborg(src)
 	src.modules += new /obj/item/lightreplacer(src)
 	src.modules += new /obj/item/gripper/drone(src)

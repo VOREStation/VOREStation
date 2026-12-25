@@ -61,6 +61,13 @@
     }
   }
 
+  &__statusIcon,
+  &__close {
+    width: fn.rem(45px);
+    min-width: fn.rem(45px);
+    max-width: fn.rem(45px);
+  }
+
   &__close {
     cursor: var(--cursor-pointer);
     opacity: 0.5;
@@ -79,12 +86,5 @@
       background-color: var(--button-background-danger);
       transition-duration: 0s;
     }
-  }
-
-  &__statusIcon,
-  &__close {
-    width: fn.rem(45px);
-    min-width: fn.rem(45px);
-    max-width: fn.rem(45px);
   }
 }

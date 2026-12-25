@@ -47,7 +47,7 @@
 	AddElement(/datum/element/climbable)
 
 /obj/machinery/shield_gen/Destroy()
-	QDEL_LIST_NULL(field)
+	QDEL_LIST(field)
 	QDEL_NULL(shield_hum)
 	return ..()
 

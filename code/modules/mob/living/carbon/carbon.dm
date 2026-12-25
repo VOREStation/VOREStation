@@ -282,7 +282,7 @@
 			if(show_ssd && !client && !teleop)
 				M.visible_message(span_notice("[M] shakes [src] trying to wake [H.p_them()] up!"), \
 				span_notice("You shake [src], but [p_they()] [p_do()] not respond... Maybe [H.p_theyre()] S.S.D?"))
-			else if(lying || src.sleeping)
+			else if((M.pullup_active && lying) || src.sleeping)
 				AdjustSleeping(-5)
 				if(src.sleeping == 0)
 					src.resting = 0
@@ -291,7 +291,7 @@
 									span_notice("You shake [src] trying to wake [H.p_them()] up!"))
 			else
 				var/mob/living/carbon/human/hugger = M
-				if(M.resting == 1) //Are they resting on the ground?
+				if(M.pullup_active && M.resting == 1) //Are they resting on the ground?
 					M.visible_message(span_notice("[M] grabs onto [src] and pulls [M.p_themselves()] up"), \
 							span_notice("You grip onto [src] and pull yourself up off the ground!"))
 					if(M.fire_stacks >= (src.fire_stacks + 3)) //Fire checks.
@@ -407,20 +407,6 @@
 
 /mob/living/carbon/cannot_use_vents()
 	return
-
-/mob/living/carbon/slip(slipped_on,stun_duration=8)
-	SEND_SIGNAL(src, COMSIG_ON_CARBON_SLIP, slipped_on, stun_duration)
-	if(buckled)
-		return FALSE
-	stop_pulling()
-	to_chat(src, span_warning("You slipped on [slipped_on]!"))
-	playsound(src, 'sound/misc/slip.ogg', 50, 1, -3)
-	if(HAS_TRAIT(src, SLIP_REFLEX_TRAIT) && !lying)
-		if(world.time >= next_emote)
-			src.emote("sflip")
-			return TRUE
-	Weaken(FLOOR(stun_duration/2, 1))
-	return TRUE
 
 /mob/living/carbon/proc/add_chemical_effect(effect, magnitude = 1)
 	if(effect in chem_effects)

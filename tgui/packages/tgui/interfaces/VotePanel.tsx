@@ -1,6 +1,7 @@
 import { useBackend } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
 import { Box, Button, Section } from 'tgui-core/components';
+import type { BooleanLike } from 'tgui-core/react';
 
 type Data = {
   remaining: number;
@@ -8,10 +9,10 @@ type Data = {
   choices: string[];
   user_vote: string | null;
   counts: Record<string, number>;
-  show_counts: boolean;
+  show_counts: BooleanLike;
 };
 
-export const VotePanel = (props, context) => {
+export const VotePanel = (props) => {
   const { act, data } = useBackend<Data>();
   const { remaining, question, choices, user_vote, counts, show_counts } = data;
 

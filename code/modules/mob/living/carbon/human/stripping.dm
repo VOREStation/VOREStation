@@ -70,7 +70,7 @@
 	var/obj/item/held = user.get_active_hand()
 	if(!istype(held) || is_robot_module(held))
 		stripping = TRUE
-		if(is_robot_module(held) && istype(held, /obj/item/gripper))
+		if(is_robot_module(held) && isgripper(held))
 			var/obj/item/gripper/G = held
 			var/obj/item/wrapped = G.get_wrapped_item()
 			if(istype(wrapped))
@@ -91,7 +91,7 @@
 			to_chat(user, span_warning("You cannot remove \the [src]'s [target_slot.name]."))
 			return
 		visible_message(span_danger("\The [user] is trying to remove \the [src]'s [target_slot.name]!"))
-	else if(!istype(held, /obj/item/gripper))
+	else if(!isgripper(held))
 		if(slot_to_strip == slot_wear_mask && istype(held, /obj/item/grenade))
 			visible_message(span_danger("\The [user] is trying to put \a [held] in \the [src]'s mouth!"))
 		else
@@ -118,7 +118,7 @@
 	if(stripping)
 		add_attack_logs(user,src,"Removed equipment from slot [target_slot]")
 		unEquip(target_slot)
-	else if(is_robot_module(held) && istype(held, /obj/item/gripper))
+	else if(is_robot_module(held) && isgripper(held))
 		var/obj/item/gripper/G = held
 		var/obj/item/wrapped = G.get_wrapped_item()
 		if(istype(wrapped))

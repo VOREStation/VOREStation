@@ -312,6 +312,8 @@
 		// Material stacks may have to accumulate across multiple stacks
 		else if(ispath(path_key, /obj/item/stack))
 			for(var/obj/item/stack/S in surroundings)
+				if(S.type != path_key) // Stack must match the type wanted
+					continue
 				if(amt <= 0 && amt_to_transfer <= 0)
 					break
 
@@ -338,7 +340,8 @@
 					continue
 
 				// Special case: the reagents may be needed for other recipes
-				if(istype(I, /obj/item/reagent_containers))
+				// But also... If it's food, just take it.
+				if(istype(I, /obj/item/reagent_containers) && !istype(I, /obj/item/reagent_containers/food))
 					var/obj/item/reagent_containers/RC = I
 					if(RC.reagents.total_volume > 0)
 						continue

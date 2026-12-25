@@ -410,7 +410,10 @@
 /turf/simulated/floor,
 /area/submap/XenoHive)
 "Mx" = (
-/obj/machinery/door/airlock/vault,
+/obj/machinery/door/airlock/vault{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/command/vault,
 /turf/simulated/floor/tiled/techfloor,
 /area/submap/XenoHive)
 "MJ" = (

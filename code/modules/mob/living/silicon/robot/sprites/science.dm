@@ -264,12 +264,25 @@
 	has_vore_belly_resting_sprites = TRUE
 	belly_capacity_list = list("sleeper" = 3)
 	has_eye_light_sprites = TRUE
-	sprite_icon_state = "dullahanscience"
+	sprite_icon_state = "dullahan"
 	rest_sprite_options = list("Default", "Sit")
 	sprite_decals = list("decals")
 	icon_x = 64
 	pixel_x = -16
 	hat_offset = DULLAHAN_HAT_OFFSET
+
+/datum/robot_sprite/dogborg/tall/science/wyvern
+	name = "Wyvern"
+	sprite_icon_state = "wyvern"
+	has_eye_light_sprites = TRUE
+	has_rest_eyes_sprites = TRUE
+	has_rest_lights_sprites = TRUE
+	has_rest_sprites = TRUE
+	sprite_icon = 'icons/mob/robot/wyvern/WyvernFrameResearch.dmi'
+	rest_sprite_options = list("Default")
+	has_dead_sprite = FALSE
+	has_dead_sprite_overlay = FALSE
+	has_custom_open_sprites = TRUE
 
 /datum/robot_sprite/dogborg/science/cat
 	name = "Cat"

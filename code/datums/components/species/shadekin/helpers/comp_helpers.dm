@@ -236,9 +236,7 @@
 	if(!T || !T.CanPass(owner,T))
 		return FALSE
 
-
-	log_admin("[key_name_admin(owner)] was stunned out of phase at [T.x],[T.y],[T.z] by [dephaser.name], last touched by [dephaser.forensic_data?.get_lastprint()].")
-	message_admins("[key_name_admin(owner)] was stunned out of phase at [T.x],[T.y],[T.z] by [dephaser.name], last touched by [dephaser.forensic_data?.get_lastprint()]. (<A href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[T.x];Y=[T.y];Z=[T.z]'>JMP</a>)", 1)
+	log_and_message_admins("was stunned out of phase at [ADMIN_COORDJMP(T)] by [dephaser.name], last touched by [dephaser.forensic_data?.get_lastprint()].", owner)
 	// start the dephase
 	owner.phase_in(T, src)
 	shadekin_adjust_energy(-20) // loss of energy for the interception
@@ -254,7 +252,7 @@
 ///Proc that takes in special considerations, such as 'no abilities in VR' and the such
 ///Returns TRUE if we try to do something forbidden
 /datum/component/shadekin/proc/special_considerations(allow_vr)
-	if(!allow_vr && istype(get_area(owner), /area/vr))
+	if(!allow_vr && isvrworld(get_area(owner)))
 		to_chat(owner, span_danger("The VR systems cannot comprehend this power! This is useless to you!"))
 		return TRUE
 	return FALSE

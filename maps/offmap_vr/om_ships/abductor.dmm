@@ -107,8 +107,9 @@
 /obj/structure/fans/hardlight/colorable/abductor,
 /obj/machinery/door/airlock/alien{
 	name = "Bridge";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "hQ" = (
@@ -200,8 +201,9 @@
 /obj/machinery/door/airlock/alien{
 	id_tag = "abd3";
 	name = "Experimentation 3";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "pa" = (
@@ -221,8 +223,9 @@
 /obj/structure/fans/hardlight/colorable/abductor,
 /obj/machinery/door/airlock/alien{
 	name = "Briefing Room 5";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "pC" = (
@@ -236,8 +239,9 @@
 /obj/machinery/door/airlock/alien{
 	id_tag = "abd1";
 	name = "Experimentation 1";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "pV" = (
@@ -375,16 +379,18 @@
 /obj/structure/fans/hardlight/colorable/abductor,
 /obj/machinery/door/airlock/alien{
 	name = "Briefing Room 6";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "wA" = (
 /obj/structure/fans/hardlight/colorable/abductor,
 /obj/machinery/door/airlock/alien{
 	name = "Starboard Engine Room";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "wZ" = (
@@ -510,8 +516,9 @@
 /obj/structure/fans/hardlight/colorable/abductor,
 /obj/machinery/door/airlock/alien{
 	name = "Briefing Room 2";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "Ge" = (
@@ -528,8 +535,9 @@
 	id_tag = "abdex";
 	locked = 1;
 	name = "Fore Port Exterior Access";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "GE" = (
@@ -571,8 +579,9 @@
 /obj/structure/fans/hardlight/colorable/abductor,
 /obj/machinery/door/airlock/alien{
 	name = "Briefing Room 3";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "Ke" = (
@@ -580,8 +589,9 @@
 /obj/machinery/door/airlock/alien{
 	id_tag = "abd5";
 	name = "Experimentation 5";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "Kx" = (
@@ -621,11 +631,12 @@
 "Lg" = (
 /obj/structure/fans/hardlight/colorable/abductor,
 /obj/machinery/door/airlock/alien{
-	req_one_access = list(777)
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "Ll" = (
@@ -653,8 +664,9 @@
 /obj/machinery/door/airlock/alien{
 	id_tag = "abd6";
 	name = "Experimentation 6";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "Nk" = (
@@ -671,8 +683,9 @@
 /obj/structure/fans/hardlight/colorable/abductor,
 /obj/machinery/door/airlock/alien{
 	name = "Briefing Room 1";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "Ov" = (
@@ -694,11 +707,12 @@
 /obj/structure/fans/hardlight/colorable/abductor,
 /obj/machinery/door/airlock/alien{
 	name = "Equipment Access";
-	req_one_access = list(777)
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "PJ" = (
@@ -736,8 +750,9 @@
 /obj/machinery/door/airlock/alien{
 	id_tag = "abd4";
 	name = "Experimentation 4";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "QJ" = (
@@ -763,8 +778,9 @@
 /obj/structure/fans/hardlight/colorable/abductor,
 /obj/machinery/door/airlock/alien{
 	name = "Port Transporter Room";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "Tm" = (
@@ -775,8 +791,9 @@
 /obj/structure/fans/hardlight/colorable/abductor,
 /obj/machinery/door/airlock/alien{
 	name = "Briefing Room 4";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "TA" = (
@@ -794,8 +811,9 @@
 /obj/machinery/door/airlock/alien{
 	id_tag = "abd2";
 	name = "Experimentation 2";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "Uq" = (
@@ -868,16 +886,18 @@
 /obj/structure/fans/hardlight/colorable/abductor,
 /obj/machinery/door/airlock/alien{
 	name = "Port Engine Room";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "XZ" = (
 /obj/structure/fans/hardlight/colorable/abductor,
 /obj/machinery/door/airlock/alien{
 	name = "Starboard Transporter Room";
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "YA" = (
@@ -890,8 +910,9 @@
 "YT" = (
 /obj/structure/fans/hardlight/colorable/abductor,
 /obj/machinery/door/airlock/alien{
-	req_one_access = list(777)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/abductor/interior)
 "YW" = (

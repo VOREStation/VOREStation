@@ -90,7 +90,7 @@
 //Water
 /obj/structure/reagent_dispensers/watertank
 	name = "water tank"
-	desc = "A water tank."
+	desc = "A water tank. Life-saving water, now on wheels!"
 	icon_state = "water"
 	amount_per_transfer_from_this = 10
 
@@ -125,7 +125,7 @@
 
 /obj/structure/reagent_dispensers/fueltank/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_FUEL,1000)
+	reagents.add_reagent(REAGENT_ID_FUEL, 1000)
 	AddElement(/datum/element/climbable)
 
 /obj/structure/reagent_dispensers/fueltank/high
@@ -135,18 +135,18 @@
 
 /obj/structure/reagent_dispensers/fueltank/high/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_FUEL,4000)
+	reagents.add_reagent(REAGENT_ID_FUEL, 4000)
 
 //Foam
 /obj/structure/reagent_dispensers/foam
 	name = "foam tank"
-	desc = "A foam tank."
+	desc = "A foam tank. Used for firefighting, not bathing."
 	icon_state = "foam"
 	amount_per_transfer_from_this = 10
 
 /obj/structure/reagent_dispensers/foam/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_FIREFOAM,1000)
+	reagents.add_reagent(REAGENT_ID_FIREFOAM, 1000)
 	AddElement(/datum/element/climbable)
 
 //Helium3
@@ -158,7 +158,7 @@
 
 /obj/structure/reagent_dispensers/he3/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_HELIUM3,1000)
+	reagents.add_reagent(REAGENT_ID_HELIUM3, 1000)
 	AddElement(/datum/element/climbable)
 
 /*
@@ -217,8 +217,8 @@
 		modded = modded ? 0 : 1
 		playsound(src, W.usesound, 75, 1)
 		if (modded)
-			message_admins("[key_name_admin(user)] opened fueltank at [loc.loc.name] ([loc.x],[loc.y],[loc.z]), leaking fuel. (<A href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[loc.x];Y=[loc.y];Z=[loc.z]'>JMP</a>)")
-			log_game("[key_name(user)] opened fueltank at [loc.loc.name] ([loc.x],[loc.y],[loc.z]), leaking fuel.")
+			message_admins("[key_name_admin(user)] opened fueltank opened by [key_name(user, user.client)] [ADMIN_QUE(user)] in [ADMIN_VERBOSEJMP(loc)], leaking fuel.")
+			log_game("[key_name(user)] opened fueltank at [AREACOORD(loc)], leaking fuel.")
 			leak_fuel(amount_per_transfer_from_this)
 	if (istype(W,/obj/item/assembly_holder))
 		if (rig)
@@ -230,8 +230,8 @@
 
 			var/obj/item/assembly_holder/H = W
 			if (istype(H.a_left,/obj/item/assembly/igniter) || istype(H.a_right,/obj/item/assembly/igniter))
-				message_admins("[key_name_admin(user)] rigged fueltank at [loc.loc.name] ([loc.x],[loc.y],[loc.z]) for explosion. (<A href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[loc.x];Y=[loc.y];Z=[loc.z]'>JMP</a>)")
-				log_game("[key_name(user)] rigged fueltank at [loc.loc.name] ([loc.x],[loc.y],[loc.z]) for explosion.")
+				message_admins("[key_name_admin(user)] rigged fueltank at by [key_name(user, user.client)] [ADMIN_QUE(user)] in [ADMIN_VERBOSEJMP(loc)] for explosion.")
+				log_game("[key_name(user)] rigged fueltank at [AREACOORD(loc)] for explosion.")
 
 			rig = W
 			user.drop_item()
@@ -248,8 +248,8 @@
 /obj/structure/reagent_dispensers/fueltank/bullet_act(obj/item/projectile/Proj)
 	if(Proj.get_structure_damage())
 		if(istype(Proj.firer))
-			message_admins("[key_name_admin(Proj.firer)] shot fueltank at [loc.loc.name] ([loc.x],[loc.y],[loc.z]) (<A href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[loc.x];Y=[loc.y];Z=[loc.z]'>JMP</a>).")
-			log_game("[key_name(Proj.firer)] shot fueltank at [loc.loc.name] ([loc.x],[loc.y],[loc.z]).")
+			message_admins("[key_name_admin(Proj.firer)] shot fueltank at at [ADMIN_VERBOSEJMP(loc)].")
+			log_game("[key_name(Proj.firer)] shot fueltank at [AREACOORD(loc)].")
 
 		if(!istype(Proj ,/obj/item/projectile/beam/lasertag) && !istype(Proj ,/obj/item/projectile/beam/practice) )
 			explode()
@@ -299,7 +299,7 @@
 
 /obj/structure/reagent_dispensers/peppertank/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_CONDENSEDCAPSAICIN,1000)
+	reagents.add_reagent(REAGENT_ID_CONDENSEDCAPSAICIN, 1000)
 
 /obj/structure/reagent_dispensers/virusfood
 	name = "Virus Food Dispenser"
@@ -329,10 +329,10 @@
 
 /obj/structure/reagent_dispensers/water_cooler
 	name = "Water-Cooler"
-	desc = "A machine that dispenses water to drink."
-	amount_per_transfer_from_this = 5
+	desc = "A machine that dispenses water to drink. Imagine how many conversations it has heard."
 	icon = 'icons/obj/vending.dmi'
 	icon_state = "water_cooler"
+	amount_per_transfer_from_this = 5
 	possible_transfer_amounts = null
 	anchored = TRUE
 	has_sockets = FALSE
@@ -348,7 +348,7 @@
 /obj/structure/reagent_dispensers/water_cooler/Initialize(mapload)
 	. = ..()
 	if(bottle)
-		reagents.add_reagent(REAGENT_ID_WATER,2000)
+		reagents.add_reagent(REAGENT_ID_WATER, 2000)
 	update_icon()
 	AddElement(/datum/element/climbable)
 	AddElement(/datum/element/rotatable)
@@ -488,6 +488,26 @@
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "nuclearbomb0"
 
+/obj/structure/reagent_dispensers/beerkeg/irish
+	name = "special irish drink keg"
+	desc = "A keg full of a cocktail drink made from imported irish whiskey."
+
+/obj/structure/reagent_dispensers/beerkeg/irish/Initialize(mapload)
+	. = ..()
+	reagents.remove_any(1000)
+	var/reagent_id = pick(REAGENT_ID_IRISHCOFFEE, REAGENT_ID_IRISHCREAM, REAGENT_ID_IRISHCARBOMB, REAGENT_ID_B52)
+	reagents.add_reagent(reagent_id, 1000)
+
+/obj/structure/reagent_dispensers/beerkeg/pirate
+	name = "vintage rum keg"
+	desc = "A keg of Captain Pete's Spiced Rum from over half a century ago. Old recipe, strong and authentic flavor, y'aaarrrr..."
+	icon_state = "beertankfantasy"
+
+/obj/structure/reagent_dispensers/beerkeg/pirate/Initialize(mapload)
+	. = ..()
+	reagents.remove_any(1000)
+	reagents.add_reagent(REAGENT_ID_RUM, 1000)
+
 //Cooking oil refill tank
 /obj/structure/reagent_dispensers/cookingoil
 	name = "cooking oil tank"
@@ -498,7 +518,7 @@
 
 /obj/structure/reagent_dispensers/cookingoil/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_COOKINGOIL,5000)
+	reagents.add_reagent(REAGENT_ID_COOKINGOIL, 5000)
 	AddElement(/datum/element/climbable)
 
 /obj/structure/reagent_dispensers/cookingoil/bullet_act(obj/item/projectile/Proj)

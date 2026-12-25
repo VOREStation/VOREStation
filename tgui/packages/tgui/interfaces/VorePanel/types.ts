@@ -68,6 +68,7 @@ export type BellyModeData = {
   mode: string;
   item_mode: string;
   addons: CheckBoxEntry[];
+  vore_types: CheckBoxEntry[];
   name_length: number;
   name_min: number;
   mode_options: string[];
@@ -179,7 +180,7 @@ export type BellyVisualData = {
   item_voresprite: BooleanLike;
   item_multiplier: number;
   health_voresprite: number;
-  resist_animation: BooleanLike;
+  resist_animation: number;
   voresprite_size_factor: number;
   belly_sprite_to_affect: string;
   belly_sprite_options: string[] | null;
@@ -209,6 +210,8 @@ export type ContentData = {
   outside: BooleanLike;
   icon: string;
   our_type: string;
+  damage: number;
+  nutrition?: number;
 };
 
 export type BellyLiquidData = {
@@ -355,6 +358,7 @@ export type PrefData = {
   soulcatcher_allow_deletion: BooleanLike;
   soulcatcher_allow_takeover: BooleanLike;
   max_voreoverlay_alpha: number;
+  vore_pref_types: CheckBoxEntry[];
 };
 
 export type DropdownPrefernces = {

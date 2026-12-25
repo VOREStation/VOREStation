@@ -31,7 +31,10 @@
 /turf/simulated/shuttle/floor/alienplating,
 /area/tether_away/alienship/equip_dump)
 "ai" = (
-/obj/machinery/door/airlock/alien/locked,
+/obj/machinery/door/airlock/alien/locked{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/tether_away/alienship)
 "aj" = (

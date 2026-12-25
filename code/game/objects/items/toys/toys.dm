@@ -257,6 +257,7 @@
 	qdel(src)
 
 /obj/item/toy/snappop/Crossed(atom/movable/H as mob|obj)
+	. = ..()
 	if(H.is_incorporeal())
 		return
 	if((ishuman(H))) //i guess carp and shit shouldn't set them off
@@ -309,7 +310,7 @@
 
 /obj/item/toy/figure/Initialize(mapload)
 	. = ..()
-	desc = "A \"Space Life\" brand [name]"
+	desc = "A \"Space Life\" brand [name]."
 
 /obj/item/toy/figure/attack_self(mob/user)
 	. = ..(user)
@@ -963,6 +964,17 @@
 	icon_state = "lizardplushie"
 	pokephrase = "Hiss!"
 	bubble_icon = "heart"
+
+/obj/item/toy/plushie/awakened
+	name = "awakened plushie"
+	desc = "An ancient plushie that has grown enlightened to the true nature of reality."
+	icon_state = "plushie_awake"
+	item_state = "plushie_awake"
+	pokephrase = "Ough..."
+
+/obj/item/toy/plushie/awakened/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/edit_complainer)
 
 /obj/item/toy/plushie/spider
 	name = "spider plush"

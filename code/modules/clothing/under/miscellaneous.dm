@@ -222,6 +222,9 @@
 	icon_state = "black_suit_fem"
 	item_state = "black_formal_skirt"
 
+/obj/item/clothing/under/suit_jacket/accessory/wcoat
+	starting_accessories = list(/obj/item/clothing/accessory/wcoat)
+
 /obj/item/clothing/under/schoolgirl
 	name = "schoolgirl uniform"
 	desc = "It's just like one of my Japanese animes!"
@@ -1388,6 +1391,9 @@
 	icon_state = "pcrc"
 	item_state = "jensensuit"
 	worn_state = "pcrc"
+
+/obj/item/clothing/under/corp/pcrc/accessory/holster/hip
+	starting_accessories = list(/obj/item/clothing/accessory/holster/hip)
 
 /obj/item/clothing/under/corp/centauri
 	name = "\improper Centauri Provisions jumpsuit"

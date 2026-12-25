@@ -153,7 +153,7 @@
  *
  * Tracks open UIs for a user.
  */
-/mob/var/list/tgui_open_uis = list()
+/mob/var/list/tgui_open_uis
 
 /**
  * global
@@ -205,10 +205,7 @@
  *
  * required uiref ref The UI that was closed.
  */
-/client/verb/tguiclose(window_id as text)
-	// Name the verb, and hide it from the user panel.
-	set name = "uiclose"
-	set hidden = TRUE
+GAME_VERB_NATIVE(/client, uiclose, "uiclose", null, window_id as text)
 	var/mob/user = src?.mob
 	if(!user)
 		return

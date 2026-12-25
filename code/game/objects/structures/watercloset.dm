@@ -494,7 +494,8 @@
 
 /obj/machinery/shower/examine(mob/user)
 	. = ..()
-	. += span_notice("You can <b>alt-click</b> to change the temperature.")
+	. += span_notice("You can " + span_bold("alt-click") + " to change the temperature.")
+	. += span_notice("The water seems to be set to " + span_bold("[current_temperature]") + ".")
 
 /obj/machinery/shower/update_icon()
 	cut_overlays()
@@ -677,7 +678,7 @@
 		if(honk_text)
 			audible_message(span_maroon("[honk_text]"))
 		var/turf/simulated/whereweare = get_turf(src)
-		whereweare.wet_floor(2)
+		whereweare.MakeSlippery(TURF_WET_LUBE, 160 SECONDS)
 	return
 
 /obj/item/bikehorn/rubberducky/pink

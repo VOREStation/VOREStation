@@ -1922,7 +1922,7 @@
 "ST" = (
 /obj/machinery/door/airlock/glass_medical{
 	name = "First Aid Staton";
-	req_one_access = list()
+	req_one_access = null
 	},
 /obj/structure/cable/cyan{
 	icon_state = "1-2"

@@ -42,7 +42,7 @@ FIRE ALARM
 
 /obj/machinery/firealarm/examine()
 	. = ..()
-	. += "Current security level: [seclevel]"
+	. += span_notice("Current security level: [seclevel]")
 
 /obj/machinery/firealarm/Initialize(mapload)
 	. = ..()
@@ -148,7 +148,7 @@ FIRE ALARM
 		else
 			alarm()
 			time = 0
-			timing = 0
+			timing = FALSE
 			STOP_PROCESSING(SSobj, src)
 	last_process = world.timeofday
 
@@ -219,89 +219,117 @@ Just a object used in constructing fire alarms
 	var/detecting = 1.0
 	var/working = 1.0
 	var/time = 10.0
-	var/timing = 0.0
+	var/timing = FALSE
 	var/lockdownbyai = 0
+	var/last_process = 0
 	anchored = TRUE
 	use_power = USE_POWER_IDLE
 	idle_power_usage = 2
 	active_power_usage = 6
 
-/obj/machinery/partyalarm/attack_hand(mob/user as mob)
+/obj/machinery/partyalarm/Destroy()
+	STOP_PROCESSING(SSobj, src)
+	. = ..()
+
+/obj/machinery/partyalarm/process()//Note: this processing was mostly phased out due to other code, and only runs when needed
+	if(stat & (NOPOWER|BROKEN))
+		return
+
+	if(timing)
+		if(time > 0)
+			time = time - ((world.timeofday - last_process) / 10)
+			if(time < 0)
+				time = 0
+		else
+			var/area/target_area = get_area(src)
+			alarm(target_area)
+			time = 0
+			timing = FALSE
+			STOP_PROCESSING(SSobj, src)
+	last_process = world.timeofday
+
+/obj/machinery/partyalarm/attack_hand(mob/user)
 	if(user.stat || stat & (NOPOWER|BROKEN))
 		return
 
-	user.set_machine(src)
+	tgui_interact(user)
+
+/obj/machinery/partyalarm/tgui_status(mob/user)
+	if(stat & (BROKEN|NOPOWER))
+		return STATUS_CLOSE
+	return ..()
+
+/obj/machinery/partyalarm/tgui_interact(mob/user, datum/tgui/ui, datum/tgui/parent_ui, custom_state)
+	. = ..()
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "Partyalarm", name)
+		ui.open()
+
+/obj/machinery/partyalarm/tgui_data(mob/user, datum/tgui/ui, datum/tgui_state/state)
+	var/button1
+	var/button2
+
 	var/area/A = get_area(src)
 	ASSERT(isarea(A))
-	var/d1
-	var/d2
-	if(ishuman(user) || isAI(user))
-
-		if(A.party)
-			d1 = text("<A href='byond://?src=\ref[];reset=1'>No Party :(</A>", src)
-		else
-			d1 = text("<A href='byond://?src=\ref[];alarm=1'>PARTY!!!</A>", src)
-		if(timing)
-			d2 = text("<A href='byond://?src=\ref[];time=0'>Stop Time Lock</A>", src)
-		else
-			d2 = text("<A href='byond://?src=\ref[];time=1'>Initiate Time Lock</A>", src)
-		var/second = time % 60
-		var/minute = (time - second) / 60
-		var/dat = text("<HTML><HEAD></HEAD><BODY><TT><B>Party Button</B> []\n<HR>\nTimer System: []<BR>\nTime Left: [][] <A href='byond://?src=\ref[];tp=-30'>-</A> <A href='byond://?src=\ref[];tp=-1'>-</A> <A href='byond://?src=\ref[];tp=1'>+</A> <A href='byond://?src=\ref[];tp=30'>+</A>\n</TT></BODY></HTML>", d1, d2, (minute ? text("[]:", minute) : null), second, src, src, src, src)
-		user << browse(dat, "window=partyalarm")
-		onclose(user, "partyalarm")
+	if(A.party)
+		button1 = "No Party :("
 	else
-		if(A.fire)
-			d1 = text("<A href='byond://?src=\ref[];reset=1'>[]</A>", src, stars("No Party :("))
-		else
-			d1 = text("<A href='byond://?src=\ref[];alarm=1'>[]</A>", src, stars("PARTY!!!"))
-		if(timing)
-			d2 = text("<A href='byond://?src=\ref[];time=0'>[]</A>", src, stars("Stop Time Lock"))
-		else
-			d2 = text("<A href='byond://?src=\ref[];time=1'>[]</A>", src, stars("Initiate Time Lock"))
-		var/second = time % 60
-		var/minute = (time - second) / 60
-		var/dat = text("<HTML><HEAD></HEAD><BODY><TT><B>[]</B> []\n<HR>\nTimer System: []<BR>\nTime Left: [][] <A href='byond://?src=\ref[];tp=-30'>-</A> <A href='byond://?src=\ref[];tp=-1'>-</A> <A href='byond://?src=\ref[];tp=1'>+</A> <A href='byond://?src=\ref[];tp=30'>+</A>\n</TT></BODY></HTML>", stars("Party Button"), d1, d2, (minute ? text("[]:", minute) : null), second, src, src, src, src)
-		user << browse(dat, "window=partyalarm")
-		onclose(user, "partyalarm")
-	return
+		button1 = "PARTY!!!"
+	if(timing)
+		button2 = "Stop Time Lock"
+	else
+		button2 = "Initiate Time Lock"
 
-/obj/machinery/partyalarm/proc/reset()
+	var/party_button = "Party Button"
+	if(!ishuman(user) && !isAI(user))
+		button1 = stars(button1)
+		button2 = stars(button2)
+		party_button = stars(party_button)
+
+	var/list/data = list(
+		"button1" = button1,
+		"button2" = button2,
+		"time" = time,
+		"pbutton" = party_button
+	)
+	return data
+
+/obj/machinery/partyalarm/proc/reset(area/target)
 	if(!(working))
 		return
-	var/area/A = get_area(src)
-	ASSERT(isarea(A))
-	A.partyreset()
-	return
+	target.partyreset()
 
-/obj/machinery/partyalarm/proc/alarm()
+/obj/machinery/partyalarm/proc/alarm(area/target)
 	if(!(working))
 		return
-	var/area/A = get_area(src)
-	ASSERT(isarea(A))
-	A.partyalert()
-	return
+	target.partyalert()
 
-/obj/machinery/partyalarm/Topic(href, href_list)
-	..()
-	if(usr.stat || stat & (BROKEN|NOPOWER))
+/obj/machinery/partyalarm/tgui_act(action, list/params, datum/tgui/ui, datum/tgui_state/state)
+	. = ..()
+	if(.)
 		return
-	if((usr.contents.Find(src) || ((get_dist(src, usr) <= 1) && istype(loc, /turf))) || (isAI(usr)))
-		usr.set_machine(src)
-		if(href_list["reset"])
-			reset()
-		else if(href_list["alarm"])
-			alarm()
-		else if(href_list["time"])
-			timing = text2num(href_list["time"])
-		else if(href_list["tp"])
-			var/tp = text2num(href_list["tp"])
-			time += tp
-			time = min(max(round(time), 0), 120)
-		updateUsrDialog(usr)
+	if(stat & (BROKEN|NOPOWER))
+		return
 
-		add_fingerprint(usr)
-	else
-		usr << browse(null, "window=partyalarm")
-		return
-	return
+	add_fingerprint(ui.user)
+	switch(action)
+		if("toggle")
+			var/area/target_area = get_area(src)
+			if(target_area.party)
+				reset(target_area)
+			else
+				alarm(target_area)
+			return TRUE
+		if("time")
+			timing = !timing
+			if(timing)
+				last_process = world.timeofday
+				START_PROCESSING(SSobj, src)
+			return TRUE
+		if("tp")
+			var/tp = text2num(params["val"])
+			if(!isnum(tp))
+				return FALSE
+			time = min(max(round(tp), 0), 120)
+			return TRUE

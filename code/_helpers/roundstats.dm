@@ -80,7 +80,7 @@ GLOBAL_LIST_EMPTY(refined_chems_sold)
 			dronecount++
 			continue
 
-		if (!robo.connected_ai)
+		if (!robo.connected_ai && robo.mind)
 			var/list/robot_stat_display = list()
 			if (robo.stat != 2)
 				robot_stat_display += span_filter_system(span_bold("[robo.name] survived as an AI-less stationbound synthetic! Its laws were:"))
@@ -194,3 +194,5 @@ GLOBAL_LIST_EMPTY(refined_chems_sold)
 
 		for(var/body in valid_stats_list)
 			to_chat(world, span_filter_system("[body]"))
+
+		to_chat(world, span_world("Thanks for playing!"))

@@ -89,9 +89,10 @@
 	frequency = 1313;
 	id_tag = "northinteriordoor";
 	name = "Modified External Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/effect/floor_decal/borderfloorblack/full,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor,
 /area/ship/mercenary/northairlock)
 "al" = (
@@ -238,7 +239,7 @@
 "aB" = (
 /obj/machinery/door/airlock/hatch{
 	name = "Secure Airtight Hatch";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -246,6 +247,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/hangar)
 "aC" = (
@@ -262,9 +264,10 @@
 	frequency = 1313;
 	id_tag = "northinteriordoor";
 	name = "Modified External Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/effect/floor_decal/borderfloorblack/full,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor,
 /area/ship/mercenary/northairlock)
 "aE" = (
@@ -404,8 +407,7 @@
 	dir = 4
 	},
 /obj/machinery/door/window/brigdoor/southleft{
-	req_access = newlist();
-	req_one_access = list(150)
+	req_access = null
 	},
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 1
@@ -414,6 +416,9 @@
 /obj/item/storage/belt/security/tactical,
 /obj/item/storage/backpack/dufflebag/syndie,
 /obj/item/gun/projectile/silenced,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/barracks)
 "aT" = (
@@ -630,7 +635,7 @@
 	},
 /obj/machinery/door/airlock/hatch{
 	name = "Secure Airtight Hatch";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8;
@@ -642,6 +647,7 @@
 	},
 /obj/machinery/door/firedoor,
 /obj/effect/floor_decal/borderfloorblack/full,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/med1)
 "br" = (
@@ -820,10 +826,6 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/machinery/door/window/brigdoor/southleft{
-	req_access = newlist();
-	req_one_access = list(150)
-	},
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 1
 	},
@@ -831,6 +833,12 @@
 /obj/item/storage/belt/security/tactical,
 /obj/item/storage/backpack/dufflebag/syndie,
 /obj/item/gun/projectile/silenced,
+/obj/machinery/door/window/brigdoor/southleft{
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/barracks)
 "bJ" = (
@@ -919,10 +927,6 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/machinery/door/window/brigdoor/southleft{
-	req_access = newlist();
-	req_one_access = list(150)
-	},
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 5
 	},
@@ -930,6 +934,12 @@
 /obj/item/storage/belt/security/tactical,
 /obj/item/storage/backpack/dufflebag/syndie,
 /obj/item/gun/projectile/silenced,
+/obj/machinery/door/window/brigdoor/southleft{
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/barracks)
 "bR" = (
@@ -1150,11 +1160,12 @@
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/atmos{
 	name = "Modified Atmospherics Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/barracks)
 "cj" = (
@@ -1239,7 +1250,7 @@
 "cq" = (
 /obj/machinery/door/airlock/hatch{
 	name = "Secure Airtight Hatch";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -1247,6 +1258,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/med)
 "cr" = (
@@ -1269,16 +1281,16 @@
 "cs" = (
 /obj/machinery/door/airlock/hatch{
 	name = "Secure Airtight Hatch";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor,
 /obj/effect/floor_decal/borderfloorblack/full,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/bridge)
 "ct" = (
 /obj/machinery/door/airlock/glass{
-	name = "Secure Glass Airlock";
-	req_one_access = list(150)
+	name = "Secure Glass Airlock"
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -1288,6 +1300,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/machinery/door/firedoor,
 /obj/effect/floor_decal/borderfloorblack/full,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/barracks)
 "cu" = (
@@ -1304,9 +1317,10 @@
 "cv" = (
 /obj/machinery/door/airlock/hatch{
 	name = "Secure Airtight Hatch";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/structure/fans/hardlight,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/mercboat)
 "cw" = (
@@ -1316,12 +1330,13 @@
 "cx" = (
 /obj/machinery/door/airlock/hatch{
 	name = "Secure Airtight Hatch";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor,
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 1
 	},
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/hangar)
 "cy" = (
@@ -1550,7 +1565,7 @@
 "cR" = (
 /obj/machinery/door/airlock/hatch{
 	name = "Secure Airtight Hatch";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 8;
@@ -1560,6 +1575,7 @@
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 1
 	},
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/hall2)
 "cS" = (
@@ -1610,11 +1626,11 @@
 /area/ship/mercenary/hall1)
 "cV" = (
 /obj/machinery/door/airlock/glass{
-	name = "Secure Glass Airlock";
-	req_one_access = list(150)
+	name = "Secure Glass Airlock"
 	},
 /obj/machinery/door/firedoor,
 /obj/effect/floor_decal/borderfloorblack/full,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/barracks)
 "cW" = (
@@ -1697,7 +1713,7 @@
 "dc" = (
 /obj/machinery/door/airlock/hatch{
 	name = "Secure Airtight Hatch";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -1712,6 +1728,7 @@
 	},
 /obj/machinery/door/firedoor,
 /obj/effect/floor_decal/borderfloorblack,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/hangar)
 "dd" = (
@@ -1796,7 +1813,7 @@
 "dm" = (
 /obj/machinery/door/airlock/hatch{
 	name = "Secure Airtight Hatch";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -1811,12 +1828,13 @@
 	},
 /obj/machinery/door/firedoor,
 /obj/effect/floor_decal/borderfloorblack,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/hall2)
 "dn" = (
 /obj/machinery/door/airlock/hatch{
 	name = "Secure Airtight Hatch";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -1831,6 +1849,7 @@
 	},
 /obj/machinery/door/firedoor,
 /obj/effect/floor_decal/borderfloorblack/full,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/bridge)
 "do" = (
@@ -1875,7 +1894,7 @@
 "dt" = (
 /obj/machinery/door/airlock/hatch{
 	name = "Secure Airtight Hatch";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -1884,6 +1903,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/door/firedoor,
 /obj/effect/floor_decal/borderfloorblack/full,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/armoury)
 "du" = (
@@ -1909,7 +1929,7 @@
 	},
 /obj/machinery/door/airlock/hatch{
 	name = "Secure Airtight Hatch";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8;
@@ -1921,6 +1941,7 @@
 	},
 /obj/machinery/door/firedoor,
 /obj/effect/floor_decal/borderfloorblack/full,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/white,
 /area/ship/mercenary/armoury)
 "dw" = (
@@ -2478,11 +2499,12 @@
 "eE" = (
 /obj/machinery/door/airlock/engineering{
 	name = "Modified Engineering Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/engineeringcntrl)
 "eF" = (
@@ -2575,8 +2597,7 @@
 /area/ship/mercenary/atmos)
 "eO" = (
 /obj/machinery/door/airlock/glass{
-	name = "Secure Glass Airlock";
-	req_one_access = list(150)
+	name = "Secure Glass Airlock"
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -2588,6 +2609,7 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/borderfloorblack/full,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/air)
 "eP" = (
@@ -3109,11 +3131,11 @@
 /area/ship/mercenary/hall2)
 "fJ" = (
 /obj/machinery/door/airlock/glass{
-	name = "Secure Glass Airlock";
-	req_one_access = list(150)
+	name = "Secure Glass Airlock"
 	},
 /obj/machinery/door/firedoor,
 /obj/effect/floor_decal/borderfloorblack/full,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/air)
 "fK" = (
@@ -3169,10 +3191,11 @@
 	},
 /obj/machinery/door/airlock/atmos{
 	name = "Modified Atmospherics Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor,
 /obj/effect/floor_decal/borderfloorblack/full,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/atmos)
 "fP" = (
@@ -3189,16 +3212,17 @@
 	},
 /obj/machinery/door/airlock/engineering{
 	name = "Modified Engineering Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor,
 /obj/effect/floor_decal/borderfloorblack/full,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/engineering)
 "fQ" = (
 /obj/machinery/door/airlock/hatch{
 	name = "Secure Airtight Hatch";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -3212,6 +3236,7 @@
 	icon_state = "intact-scrubbers"
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor/tiled/dark,
 /area/ship/mercenary/engineeringcntrl)
 "fR" = (
@@ -3302,8 +3327,9 @@
 	frequency = 1313;
 	id_tag = "northexteriordoor";
 	name = "Modified External Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor,
 /area/ship/mercenary/northairlock)
 "fZ" = (
@@ -3311,8 +3337,9 @@
 	frequency = 1415;
 	id_tag = "southexteriordoor";
 	name = "Modified External Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor,
 /area/ship/mercenary/southairlock)
 "ga" = (
@@ -3993,9 +4020,10 @@
 	frequency = 1415;
 	id_tag = "southinteriordoor";
 	name = "Modified External Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/effect/floor_decal/borderfloorblack/full,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor,
 /area/ship/mercenary/southairlock)
 "hi" = (
@@ -4004,9 +4032,10 @@
 	frequency = 1415;
 	id_tag = "southinteriordoor";
 	name = "Modified External Airlock";
-	req_one_access = list(150)
+	req_one_access = null
 	},
 /obj/effect/floor_decal/borderfloorblack/full,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general,
 /turf/simulated/floor,
 /area/ship/mercenary/southairlock)
 "hj" = (
@@ -4280,6 +4309,35 @@
 /obj/structure/sign/warning/vacuum,
 /turf/simulated/wall/rshull,
 /area/ship/mercenary/armoury)
+"hP" = (
+/obj/structure/closet/secure_closet{
+	req_one_access = list(150)
+	},
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/structure/window/reinforced{
+	dir = 8;
+	icon_state = "rwindow"
+	},
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/effect/floor_decal/borderfloorblack{
+	dir = 1
+	},
+/obj/item/flashlight/maglight,
+/obj/item/storage/belt/security/tactical,
+/obj/item/storage/backpack/dufflebag/syndie,
+/obj/item/gun/projectile/silenced,
+/obj/machinery/door/window/brigdoor/southleft{
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/general{
+	apply_to_windoors = 1
+	},
+/turf/simulated/floor/tiled/dark,
+/area/ship/mercenary/barracks)
 
 (1,1,1) = {"
 aa
@@ -16133,7 +16191,7 @@ aa
 as
 as
 as
-aS
+hP
 aQ
 bM
 df
@@ -16417,7 +16475,7 @@ aa
 as
 as
 as
-aS
+hP
 aQ
 ca
 db

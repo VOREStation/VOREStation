@@ -21,9 +21,9 @@ export const RCONSmesList = () => {
             </Stack>
           </Section>
         </Stack.Item>
-        <Stack.Item>Page Selection:</Stack.Item>
         <Stack.Item>
-          <Stack>
+          <Stack align="baseline">
+            <Stack.Item>Page Selection:</Stack.Item>
             {Array.from({ length: pages }, (_, i) => (
               <Stack.Item key={i}>
                 <Button

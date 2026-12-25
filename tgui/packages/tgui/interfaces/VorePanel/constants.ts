@@ -8,6 +8,13 @@ export const vorespawnAbsorbedColor = [undefined, 'green', 'orange'] as const;
 
 export const selectiveBellyOptions = ['Digest', 'Absorb'];
 
+export const resistAnimationOptions = [
+  { value: '0', displayText: 'None' },
+  { value: '1', displayText: 'Only Normal Prey' },
+  { value: '2', displayText: 'Only Absorbed Prey' },
+  { value: '3', displayText: 'Both' },
+];
+
 export const digestModeToColor = {
   Default: undefined,
   Hold: undefined,
@@ -119,6 +126,36 @@ export const modeToTooltip = {
   'Absorbed Prey Can Devour': 'Allows absorbed prey to devour other prey.',
   'Makes Prey Wet':
     'Prey will be constantly made wet. This means they will drip if you let them out.',
+} as const;
+
+export const typeToTooltip = {
+  'Oral Vore': 'The act of consuming a prey with the mouth.',
+  'Anal Vore': 'The act of consuming a prey with the rearhole.',
+  'Cock Vore': 'The act of consuming a prey with a cock.',
+  'Sheath Vore': 'The act of consuming a prey into the sheath.',
+  'Bladder Vore': 'The act of consuming a prey into the bladder.',
+  Unbirth: 'The act of consuming a prey with a pussy.',
+  'Breast Vore': 'The act of consuming a prey with a breast.',
+  'Udder Vore': 'The act of consuming a prey with the udder.',
+  'Tail Vore': 'The act of consuming a prey with the tail.',
+  Absorption: 'The act of absorbing a prey.',
+  'Soul Vore': "The act of consuming a prey's soul.",
+  'Hard Vore':
+    'The act of brutally devouring / goring a prey. Includes bone break bellies.',
+  'Dirty / Filth':
+    'The act of doing dirty / filthy things to a prey. Includes messy internals.',
+  'High Damage':
+    'The act of severely damaging the prey. (High damage bellies or high potency liquids)',
+  Plinko: 'Automatic transfer setups without much interaction.',
+  'Other / Unlisted Vore': 'The act of consuming a prey in another manner.',
+  'Cock Transformation': 'The act of transforming a prey into a cock.',
+  'Pussy Transformation': 'The act of transforming a prey into a pussy.',
+  'Anus Transformation': 'The act of transforming a prey into a rearhole.',
+  'Paw Transformation': 'The act of transforming a prey into a paw',
+  'Tail Transformation': 'The act of transforming a prey into a tail.',
+  'Object Transformation': 'The act of transforming a prey into an object.',
+  'Other / Unlisted Transformation':
+    'The act of transforming a prey into something else.',
 } as const;
 
 export const spriteToTooltip = {

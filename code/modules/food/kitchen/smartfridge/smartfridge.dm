@@ -45,8 +45,7 @@
 
 /obj/machinery/smartfridge/Destroy()
 	qdel(wires)
-	for(var/A in item_records)	//Get rid of item records.
-		qdel(A)
+	QDEL_LIST(item_records) //Get rid of item records.
 	wires = null
 	if(persistent)
 		SSpersistence.forget_value(src, persistent)
@@ -81,6 +80,9 @@
 			soundloop.start()
 			playing_sound = TRUE
 
+/obj/machinery/smartfridge/proc/stored_count()
+	return length(contents) - SMARTFRIDGE_BASE_COMPONENT_COUNT
+
 /obj/machinery/smartfridge/update_icon()
 	cut_overlays()
 	if(panel_open)
@@ -92,7 +94,7 @@
 
 	if(stat & (NOPOWER))
 		icon_state = "[icon_base]-off"
-		switch(contents.len)
+		switch(stored_count())
 			if(0)
 				add_overlay("[icon_base]-0-off")
 			if(1 to 3)
@@ -103,8 +105,8 @@
 				add_overlay("[icon_base]-[icon_contents]3-off")
 	else
 		icon_state = icon_base
-		switch(contents.len)
-			if(0)
+		switch(stored_count())
+			if(-INFINITY to 0)
 				add_overlay("[icon_base]-0")
 			if(1 to 3)
 				add_overlay("[icon_base]-[icon_contents]1")
@@ -168,7 +170,7 @@
 			if(P.contents.len > 0)
 				to_chat(user, span_notice("Some items are refused."))
 
-	else if(istype(O, /obj/item/gripper)) // Grippers. ~Mechoid.
+	else if(isgripper(O)) // Grippers. ~Mechoid.
 		var/obj/item/gripper/B = O	//B, for Borg.
 		var/obj/item/wrapped = B.get_wrapped_item()
 		if(!wrapped)

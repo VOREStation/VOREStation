@@ -11,3 +11,7 @@
 #define UNHOLY_TRAIT "unholy"
 /// trait associated to a stat value or range of
 #define STAT_TRAIT "stat"
+/// trait associated with an aberration
+#define ABERRATION_TRAIT "aberration"
+/// obtained from mapping helper
+#define MAPPING_HELPER_TRAIT "mapping-helper"

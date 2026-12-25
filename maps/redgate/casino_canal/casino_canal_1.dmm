@@ -98,8 +98,13 @@
 /turf/simulated/floor/wood/sif,
 /area/redgate/underwater_casino/indoors/lower/dorms/vip)
 "as" = (
-/obj/machinery/door/window/brigdoor/eastright,
+/obj/machinery/door/window/brigdoor/eastright{
+	req_access = null
+	},
 /obj/effect/floor_decal/milspec/color/orange,
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/redgate/underwater_casino/indoors/lower/security)
 "at" = (
@@ -3904,8 +3909,13 @@
 /turf/simulated/floor/wood/alt/tile,
 /area/redgate/underwater_casino/indoors/lower/dorms/vip)
 "pR" = (
-/obj/machinery/door/window/brigdoor/westleft,
+/obj/machinery/door/window/brigdoor/westleft{
+	req_access = null
+	},
 /obj/effect/floor_decal/milspec/color/orange,
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/redgate/underwater_casino/indoors/lower/security)
 "qc" = (

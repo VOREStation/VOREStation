@@ -29,13 +29,13 @@
 		plantname = planttype
 
 	if(!plantname)
-		log_runtime("Plantname not provided and [src] requires it at [x],[y],[z]")
+		log_runtime("Plantname not provided and [src] requires it at [AREACOORD(loc)]")
 		return INITIALIZE_HINT_QDEL
 
 	seed = SSplants.seeds[plantname]
 
 	if(!seed)
-		log_runtime("Plant name '[plantname]' does not exist and [src] requires it at [x],[y],[z]")
+		log_runtime("Plant name '[plantname]' does not exist and [src] requires it at [AREACOORD(loc)]")
 		return INITIALIZE_HINT_QDEL
 
 	name = "[seed.seed_name]"
@@ -144,6 +144,7 @@
 	add_overlay(plant_icon)
 
 /obj/item/reagent_containers/food/snacks/grown/Crossed(mob/living/M)
+	. = ..()
 	if(M.is_incorporeal())
 		return
 	if(seed && seed.get_trait(TRAIT_JUICY) == 2)

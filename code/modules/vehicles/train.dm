@@ -118,9 +118,9 @@
 		return 0
 
 	if(user != load && (user in src))
-		user.forceMove(loc)			//for handling players stuck in src
+		user.forceMove(loc)				//for handling players stuck in src
 	else if(load)
-		unload(user)			//unload if loaded
+		unload(user)					//unload if loaded
 	else if(!load && !user.buckled)
 		load(user, user)				//else try climbing on board
 	else

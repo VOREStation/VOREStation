@@ -2520,8 +2520,10 @@
 /area/redgate/jungle/temple)
 "Cb" = (
 /obj/machinery/door/airlock/hatch{
-	id_tag = "crashedpod"
+	id_tag = "crashedpod";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/shuttle/floor/red,
 /area/redgate/jungle/aboveground)
 "Cn" = (

@@ -64,21 +64,6 @@
 			return 1
 	return 0
 
-/proc/hassensorlevel(A, level)
-	var/mob/living/carbon/human/H = A
-	if(istype(H) && istype(H.w_uniform, /obj/item/clothing/under))
-		var/obj/item/clothing/under/U = H.w_uniform
-		return U.sensor_mode >= level
-	return 0
-
-/proc/getsensorlevel(A)
-	var/mob/living/carbon/human/H = A
-	if(istype(H) && istype(H.w_uniform, /obj/item/clothing/under))
-		var/obj/item/clothing/under/U = H.w_uniform
-		return U.sensor_mode
-	return SUIT_SENSOR_OFF
-
-
 /proc/is_admin(mob/user)
 	return check_rights_for(user.client, R_ADMIN|R_EVENT) != 0
 
@@ -554,7 +539,7 @@ It's fairly easy to fix if dealing with single letters but not so much with comp
 			say_dead_direct(span_name("[name]") + " no longer [pick("skulks","lurks","prowls","creeps","stalks")] in the realm of the dead. [message]")
 
 /mob/proc/switch_to_camera(obj/machinery/camera/C)
-	if (!C.can_use() || stat || (get_dist(C, src) > 1 || !check_current_machine(src) || blinded || !canmove))
+	if (!C.can_use() || stat || (get_dist(C, src) > 1 || blinded || !canmove))
 		return 0
 	return 1
 

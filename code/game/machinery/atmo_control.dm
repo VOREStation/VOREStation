@@ -190,10 +190,12 @@
 	return proximity_flag
 
 /obj/machinery/computer/general_air_control/receive_signal(datum/signal/signal)
-	if(!signal || signal.encryption) return
+	if(!signal || signal.encryption)
+		return
 
 	var/id_tag = signal.data["tag"]
-	if(!id_tag || !sensors.Find(id_tag)) return
+	if(!id_tag || !sensors.Find(id_tag))
+		return
 
 	sensor_information[id_tag] = signal.data
 
@@ -204,17 +206,15 @@
 		ui.open()
 
 /obj/machinery/computer/general_air_control/tgui_data(mob/user)
-	var/list/data = list()
-	var/sensors_ui[0]
+	var/list/sensors_ui = list()
 	if(sensors.len)
 		for(var/id_tag in sensors)
-			var/long_name = sensors[id_tag]
-			var/list/sensor_data = sensor_information[id_tag]
-			sensors_ui[++sensors_ui.len] = list("long_name" = long_name, "sensor_data" = sensor_data)
+			UNTYPED_LIST_ADD(sensors_ui, list("long_name" = sensors[id_tag], "sensor_data" = sensor_information[id_tag]))
 	else
 		sensors_ui = null
 
-	data["sensors"] = sensors_ui
+
+	var/list/data = list("sensors" = sensors_ui)
 
 	return data
 
@@ -750,6 +750,40 @@
 
 			radio_connection.post_signal(src, signal, radio_filter = RADIO_ATMOSIA)
 			. = TRUE
+
+///For Atmosia Mapping use
+/obj/machinery/computer/general_air_control/storage_monitor
+	name = "Atmospheric Storage Monitor"
+	desc = "Monitors gas pressures in Atmospheric's holding tanks and gas loops."
+	//1444
+	frequency = ATMOMETER_FREQ
+	sensors = list(
+		"dist_main_meter"="Distribution Loop",
+		"scrub_main_meter"="Scrubbers Loop",
+		"mair_main_meter"="Standard Air Mix Reserves",
+		"aux_mix_meter"="Gas Mixing Buffer",
+		"n2_tank"="Nitrogen Reserves",
+		"o2_tank"="Oxygen Reserves",
+		"no2_tank"="Nitrous Oxide Reserves",
+		"phoron_tank"="Phoron Reserves",
+		"co2_tank"="Carbon Dioxide Reserves",
+		"engine_fuel"="Engine Fuel"
+		)
+
+///Station with a mining outpost (Tether)
+/obj/machinery/computer/general_air_control/storage_monitor/station
+	sensors = list(
+		"dist_main_meter"="Distribution Loop",
+		"scrub_main_meter"="Scrubbers Loop",
+		"mair_main_meter"="Standard Air Mix Reserves",
+		"aux_mix_meter"="Gas Mixing Buffer",
+		"n2_tank"="Nitrogen Reserves",
+		"o2_tank"="Oxygen Reserves",
+		"no2_tank"="Nitrous Oxide Reserves",
+		"phoron_tank"="Phoron Reserves",
+		"co2_tank"="Carbon Dioxide Reserves",
+		"mining_air"="Outpost Air Reserves"
+		)
 
 #undef SENSOR_PRESSURE
 #undef SENSOR_TEMPERATURE
