@@ -334,7 +334,7 @@ GLOBAL_LIST_BOILERPLATE(all_crematoriums, /obj/structure/morgue/crematorium)
 /obj/machinery/button/crematorium
 	name = "crematorium igniter"
 	desc = "Burn baby burn!"
-	icon = 'icons/obj/power.dmi'
+	icon = 'icons/obj/machines/power/structures/power.dmi'
 	icon_state = "crema_switch"
 	req_access = list(ACCESS_CREMATORIUM)
 	id = 1

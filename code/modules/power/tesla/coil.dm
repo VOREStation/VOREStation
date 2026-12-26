@@ -3,7 +3,7 @@
 /obj/machinery/power/tesla_coil
 	name = "tesla coil"
 	desc = "Balanced power generation and zapping."
-	icon = 'icons/obj/tesla_engine/tesla_coil.dmi'
+	icon = 'icons/obj/machines/power/tesla_coil.dmi'
 	icon_state = "coil0"
 	var/icontype = "coil"
 	anchored = FALSE
@@ -358,7 +358,7 @@
 /obj/machinery/power/grounding_rod
 	name = "grounding rod"
 	desc = "Keep an area from being fried from Edison's Bane."
-	icon = 'icons/obj/tesla_engine/tesla_coil.dmi'
+	icon = 'icons/obj/machines/power/tesla_coil.dmi'
 	icon_state = "grounding_rod0"
 	anchored = FALSE
 	density = TRUE

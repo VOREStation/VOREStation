@@ -50,7 +50,7 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 	var/datum/powernet/powernet
 	name = "power cable"
 	desc = "A flexible superconducting cable for heavy-duty power transfer."
-	icon = 'icons/obj/power_cond_white.dmi'
+	icon = 'icons/obj/machines/power/cables/power_cond_white.dmi'
 	icon_state = "0-1"
 	var/d1 = 0
 	var/d2 = 1
@@ -176,12 +176,12 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 	alpha = invisibility ? 127 : 255
 	cut_overlays()
 	if(broken && !invisibility)
-		var/image/broke = image('icons/obj/power_cond_damaged.dmi', src, "[d1]-[d2]")
+		var/image/broke = image('icons/obj/machines/power/cables/power_cond_damaged.dmi', src, "[d1]-[d2]")
 		broke.appearance_flags = (RESET_COLOR|PIXEL_SCALE|KEEP_APART)
 		broke.plane = OBJ_PLANE
 		broke.layer = HIDING_LAYER // Above things for SAFETY
 		add_overlay(broke)
-		var/image/spark = image('icons/obj/power_cond_damaged.dmi', src, "spark")
+		var/image/spark = image('icons/obj/machines/power/cables/power_cond_damaged.dmi', src, "spark")
 		spark.appearance_flags = (RESET_COLOR|PIXEL_SCALE|RESET_ALPHA|KEEP_APART)
 		spark.plane = OBJ_PLANE
 		spark.layer = UNDER_JUNK_LAYER-0.001 // Spark above most things
@@ -582,11 +582,12 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 ////////////////////////////////
 
 #define MAXCOIL 30
+#define CABLE_RESTRAINTS_COST		15
 
 /obj/item/stack/cable_coil
 	name = "cable coil"
 	desc = "A coil of power cable."
-	icon = 'icons/obj/power.dmi'
+	icon = 'icons/obj/machines/power/structures/power.dmi'
 	icon_state = "coil"
 	amount = MAXCOIL
 	max_amount = MAXCOIL
@@ -654,9 +655,59 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 	else
 		return ..()
 
+/obj/item/stack/cable_coil/attack_self(mob/living/user)
+	. = ..()
+
+	if(!user)
+		return
+
+	var/image/restraints_icon = image(icon = 'icons/obj/items.dmi', icon_state = "cuff_white")
+	restraints_icon.maptext = "<span [amount >= CABLE_RESTRAINTS_COST ? "" : "style='color: red'"]>[CABLE_RESTRAINTS_COST]</span>"
+	restraints_icon.color = color
+
+	var/image/multizadaptor = image(icon = 'icons/obj/machines/power/structures/deck_relay.dmi', icon_state = "cablerelay-broken-cable")
+	multizadaptor.maptext = "<span [amount >= CABLE_CONSTRUCTIONS_COSTS ? "" : "style='color: red'"]>[CABLE_CONSTRUCTIONS_COSTS]</span>"
+	multizadaptor.color = COLOR_WHITE
+
+	var/list/radial_menu = list(
+	"Multi-deck Power Relay" = multizadaptor,
+	"Cable Restraints" = restraints_icon
+	)
+	var/choice = show_radial_menu(user, src, radial_menu, custom_check = CALLBACK(src, PROC_REF(check_menu), user), require_near = TRUE, tooltips = TRUE)
+	if(!check_menu(user))
+		return
+	switch(choice)
+		if("Multi-deck Power Relay")
+			var/turf/T = get_turf(user)
+			if(!isturf(user.loc) || !T.is_plating())
+				to_chat(user, span_warning("You can't install a power relay unless the floor tiles are removed."))
+				return
+			if(locate(/obj/machinery/power/deck_relay) in T)
+				to_chat(user, span_warning("There's already a power relay here."))
+				return
+			if (amount >= CABLE_CONSTRUCTIONS_COSTS)
+				if(use(CABLE_CONSTRUCTIONS_COSTS))
+					var/obj/machinery/power/deck_relay/relay = new /obj/machinery/power/deck_relay(user.loc)
+					relay.find_and_connect()
+
+		if("Cable Restraints")
+			if (amount >= CABLE_RESTRAINTS_COST)
+				if(use(CABLE_RESTRAINTS_COST))
+					var/obj/item/handcuffs/cable/restraints = new(null, color)
+					user.put_in_hands(restraints)
+	update_icon()
+
+/obj/item/stack/cable_coil/proc/check_menu(mob/living/user)
+	if(!istype(user))
+		return FALSE
+	if(user.incapacitated() || !user.Adjacent(src))
+		return FALSE
+	return TRUE
+
 /obj/item/stack/cable_coil/update_icon()
-	if (!color)
-		color = pick(COLOR_RED, COLOR_BLUE, COLOR_LIME, COLOR_ORANGE, COLOR_WHITE, COLOR_PINK, COLOR_YELLOW, COLOR_CYAN)
+	if(!color)
+		var/colorpick = pick(GLOB.possible_cable_coil_colours)
+		set_cable_color(colorpick)
 	if(amount == 1)
 		icon_state = "coil1"
 		name = "cable piece"
@@ -685,7 +736,7 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 		w_class = ITEMSIZE_SMALL
 
 /obj/item/stack/cable_coil/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/multitool))
+	if(W.has_tool_quality(TOOL_MULTITOOL))
 		var/selected_type = tgui_input_list(user, "Pick new colour.", "Cable Colour", GLOB.possible_cable_coil_colours)
 		set_cable_color(selected_type, user)
 		return
@@ -698,13 +749,13 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 
 	if(ishuman(M) && !M.restrained() && !M.stat && !M.paralysis && ! M.stunned)
 		if(!istype(M.loc,/turf)) return
-		if(src.amount <= 14)
-			to_chat(M, span_warning("You need at least 15 lengths to make restraints!"))
+		if(src.amount <= CABLE_RESTRAINTS_COST - 1)
+			to_chat(M, span_warning("You need at least [CABLE_RESTRAINTS_COST] lengths to make restraints!"))
 			return
 		var/obj/item/handcuffs/cable/B = new /obj/item/handcuffs/cable(M.loc)
 		B.color = color
 		to_chat(M, span_notice("You wind some cable together to make some restraints."))
-		src.use(15)
+		src.use(CABLE_RESTRAINTS_COST)
 	else
 		to_chat(M, span_notice("You cannot do that."))
 
@@ -912,90 +963,82 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 	update_wclass()
 
 /obj/item/stack/cable_coil/yellow
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_YELLOW
 
 /obj/item/stack/cable_coil/blue
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_BLUE
 
 /obj/item/stack/cable_coil/green
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_LIME
 
 /obj/item/stack/cable_coil/pink
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_PINK
 
 /obj/item/stack/cable_coil/orange
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_ORANGE
 
 /obj/item/stack/cable_coil/cyan
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_CYAN
 
 /obj/item/stack/cable_coil/white
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_WHITE
 
 /obj/item/stack/cable_coil/silver
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_SILVER
 
 /obj/item/stack/cable_coil/gray
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_GRAY
 
 /obj/item/stack/cable_coil/black
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_BLACK
 
 /obj/item/stack/cable_coil/maroon
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_MAROON
 
 /obj/item/stack/cable_coil/olive
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_OLIVE
 
 /obj/item/stack/cable_coil/lime
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_LIME
 
 /obj/item/stack/cable_coil/teal
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_TEAL
 
 /obj/item/stack/cable_coil/navy
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_NAVY
 
 /obj/item/stack/cable_coil/purple
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_PURPLE
 
 /obj/item/stack/cable_coil/beige
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_BEIGE
 
 /obj/item/stack/cable_coil/brown
-	stacktype = /obj/item/stack/cable_coil
 	color = COLOR_BROWN
 
 /obj/item/stack/cable_coil/random/Initialize(mapload)
-	stacktype = /obj/item/stack/cable_coil
-	color = pick(COLOR_RED, COLOR_BLUE, COLOR_LIME, COLOR_WHITE, COLOR_PINK, COLOR_YELLOW, COLOR_CYAN, COLOR_SILVER, COLOR_GRAY, COLOR_BLACK, COLOR_MAROON, COLOR_OLIVE, COLOR_LIME, COLOR_TEAL, COLOR_NAVY, COLOR_PURPLE, COLOR_BEIGE, COLOR_BROWN)
+	var/colorpick = pick(GLOB.possible_cable_coil_colours) //don't need a massive check list when we've already got a cable color list
+	set_cable_color(colorpick)
 	. = ..()
 
 /obj/item/stack/cable_coil/random_belt/Initialize(mapload)
-	stacktype = /obj/item/stack/cable_coil
-	color = pick(COLOR_RED, COLOR_YELLOW, COLOR_ORANGE)
-	amount = 30
+	color = pick(GLOB.possible_cable_coil_colours)
+	amount = MAXCOIL
 	. = ..()
+
+///Since cable_coil is a tool quality now, it should contain checks like these, like welder fuel checks I guess. try not use double dip!
+/obj/item/stack/cable_coil/proc/apply_wiring(repaircost)
+	if(amount >= repaircost)
+		use(repaircost)
+		return TRUE
+	else
+		return FALSE
 
 /obj/item/stack/cable_coil/five
 	amount = 5
+
+/obj/item/stack/cable_coil/ten
+	amount = 10
 
 //Endless alien cable coil
 
@@ -1021,15 +1064,9 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 	catalogue_data = list(/datum/category_item/catalogue/anomalous/precursor_a/alien_wire)
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "coil"
-	amount = MAXCOIL
-	max_amount = MAXCOIL
 	color = COLOR_SILVER
 	throwforce = 10
-	w_class = ITEMSIZE_SMALL
-	throw_speed = 2
-	throw_range = 5
 	matter = list(MAT_STEEL = MATERIAL_COST(0.025), MAT_GLASS = MATERIAL_COST(0.01))
-	slot_flags = SLOT_BELT
 	attack_verb = list("whipped", "lashed", "disciplined", "flogged")
 	stacktype = null
 	toolspeed = 0.25
@@ -1047,16 +1084,16 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 	icon_state = initial(icon_state)
 
 /obj/item/stack/cable_coil/alien/can_use(used)
-	return 1
+	return TRUE
 
 /obj/item/stack/cable_coil/alien/use()	//It's endless
-	return 1
+	return TRUE
 
 /obj/item/stack/cable_coil/alien/add()	//Still endless
-	return 0
+	return FALSE
 
 /obj/item/stack/cable_coil/alien/update_wclass()
-	return 0
+	return FALSE
 
 /obj/item/stack/cable_coil/alien/examine(mob/user)
 	. = ..()
@@ -1083,3 +1120,4 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 	return
 
 #undef MAXCOIL
+#undef CABLE_RESTRAINTS_COST
