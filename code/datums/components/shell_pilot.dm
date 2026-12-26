@@ -9,15 +9,15 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 ))
 
 /datum/component/ShellPilot
-	var/mob/living/carbon/human/Owner
-	var/mob/living/silicon/robot/ProteanShell/Shell
+	var/mob/living/carbon/human/owner
+	var/mob/living/silicon/robot/proteanshell/shell
 	var/PilotVerb = /mob/living/carbon/human/proc/PilotBorgShell
 
 /datum/component/ShellPilot/Initialize()
 	if(!ishuman(parent))
 		return COMPONENT_INCOMPATIBLE
 
-	Owner = parent
+	owner = parent
 
 /datum/component/ShellPilot/RegisterWithParent()
 	add_verb(parent, PilotVerb)
@@ -26,33 +26,33 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 	remove_verb(parent, PilotVerb)
 
 /datum/component/ShellPilot/Destroy(force)
-	if(Shell)
-		var/mob/living/silicon/robot/ProteanShell/OldShell = DetachShell()
+	if(shell)
+		var/mob/living/silicon/robot/proteanshell/OldShell = DetachShell()
 		INVOKE_ASYNC(OldShell, TYPE_PROC_REF(/mob, ghostize))
 
-	Owner = null
+	owner = null
 	return ..()
 
 /datum/component/ShellPilot/proc/CanPilot()
-	if(Owner.stat || Owner.incapacitated())
-		to_chat(Owner, span_warning("You must be awake and standing to perform this action!"))
+	if(owner.stat || owner.incapacitated())
+		to_chat(owner, span_warning("You must be awake and standing to perform this action!"))
 		return FALSE
 
-	if(Owner.prey_controlled)
-		to_chat(Owner, span_warning("You cannot pilot a shell while you are in control of someone else's body."))
+	if(owner.prey_controlled)
+		to_chat(owner, span_warning("You cannot pilot a shell while you are in control of someone else's body."))
 		return FALSE
 
-	if(Shell)
-		to_chat(Owner, span_warning("You are already piloting a shell."))
+	if(shell)
+		to_chat(owner, span_warning("You are already piloting a shell."))
 		return FALSE
 
 	return TRUE
 
-/datum/component/ShellPilot/proc/ShellUsableCheck(mob/living/silicon/robot/ProteanShell/R)
-	return !R.CurrentPilot && R.stat != DEAD && !isbelly(R.loc) && Owner.Adjacent(R) && (!R.AntagShell || Owner.mind?.special_role)
+/datum/component/ShellPilot/proc/ShellUsableCheck(mob/living/silicon/robot/proteanshell/R)
+	return !R.CurrentPilot && R.stat != DEAD && !isbelly(R.loc) && owner.Adjacent(R) && (!R.AntagShell || owner.mind?.special_role)
 
 /datum/component/ShellPilot/proc/ShellJobs()
-	var/datum/job/J = SSjob.get_job(Owner.mind?.assigned_role)
+	var/datum/job/J = SSjob.get_job(owner.mind?.assigned_role)
 	var/list/JobShells = list()
 
 	for(var/Department in J?.departments)
@@ -65,7 +65,7 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 
 	return JobShells
 
-/datum/component/ShellPilot/proc/AllowedShellsFor(mob/living/silicon/robot/ProteanShell/R)
+/datum/component/ShellPilot/proc/AllowedShellsFor(mob/living/silicon/robot/proteanshell/R)
 	return R.ShellModules || ShellJobs()
 
 /datum/component/ShellPilot/proc/ChooseShell()
@@ -74,48 +74,48 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 
 	var/list/UsableShells = list()
 
-	for(var/mob/living/silicon/robot/ProteanShell/R as anything in GLOB.AvailableProteanShells)
+	for(var/mob/living/silicon/robot/proteanshell/R as anything in GLOB.AvailableProteanShells)
 		if(ShellUsableCheck(R))
 			UsableShells += R
 
 	if(!length(UsableShells))
-		to_chat(Owner, span_warning("No usable shell within reach."))
+		to_chat(owner, span_warning("No usable shell within reach."))
 		return
 
-	var/mob/living/silicon/robot/ProteanShell/R = tgui_input_list(Owner, "Which shell?", "Shell Choice", UsableShells)
-	if(!R || !Owner.Adjacent(R))
+	var/mob/living/silicon/robot/proteanshell/R = tgui_input_list(owner, "Which shell?", "Shell Choice", UsableShells)
+	if(!R || !owner.Adjacent(R))
 		return
 
 	if(R.module && !(R.modtype in AllowedShellsFor(R)))
-		to_chat(Owner, span_warning("That shell is set up for another job. It needs a module reset before you can pilot it."))
+		to_chat(owner, span_warning("That shell is set up for another job. It needs a module reset before you can pilot it."))
 		return
 
-	if(!do_after(Owner, 3 SECONDS, target = R))
+	if(!do_after(owner, 3 SECONDS, target = R))
 		return
 
 	if(!CanPilot())
 		return
 
-	if(!Owner.mind || !ShellUsableCheck(R))
-		to_chat(Owner, span_warning("It is no longer possible to pilot \the [R]."))
+	if(!owner.mind || !ShellUsableCheck(R))
+		to_chat(owner, span_warning("It is no longer possible to pilot \the [R]."))
 		return
 
 	PilotShell(R, AllowedShellsFor(R))
 
-/datum/component/ShellPilot/proc/PilotShell(mob/living/silicon/robot/ProteanShell/R, list/AllowedShells)
-	log_and_message_admins("began piloting [R].", Owner)
+/datum/component/ShellPilot/proc/PilotShell(mob/living/silicon/robot/proteanshell/R, list/AllowedShells)
+	log_and_message_admins("began piloting [R].", owner)
 
-	Owner.stop_pulling()
-	Owner.pulledby?.stop_pulling()
-	Owner.buckled?.unbuckle_mob(Owner)
-	for(var/BuckledMob in Owner.buckled_mobs)
-		Owner.riding_datum.force_dismount(BuckledMob)
+	owner.stop_pulling()
+	owner.pulledby?.stop_pulling()
+	owner.buckled?.unbuckle_mob(owner)
+	for(var/BuckledMob in owner.buckled_mobs)
+		owner.riding_datum.force_dismount(BuckledMob)
 
-	Owner.drop_l_hand()
-	Owner.drop_r_hand()
-	remove_micros(Owner, Owner)
+	owner.drop_l_hand()
+	owner.drop_r_hand()
+	remove_micros(owner, owner)
 
-	Shell = R
+	shell = R
 	R.CurrentPilot = src
 
 	RegisterSignal(R, COMSIG_MOB_DEATH, PROC_REF(OnShellDeath))
@@ -125,27 +125,27 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 
 	R.deployed = TRUE
 	R.restrict_modules_to = AllowedShells
-	R.SetName(Owner.real_name)
+	R.SetName(owner.real_name)
 	add_verb(R, /mob/living/silicon/robot/proc/undeploy_act)
 	R.update_icon()
 
 	R.release_vore_contents(silent = TRUE)
 	QDEL_LIST(R.vore_organs)
 
-	MovePilot(Owner, R)
+	MovePilot(owner, R)
 
 	R.updatename()
 	R.idcard.access = R.ProteanShellAccess()
 
-	Owner.moveToNullspace()
+	owner.moveToNullspace()
 
 // unlinks the shell and resets it back to an empty shell, returns the old shell
 /datum/component/ShellPilot/proc/DetachShell()
-	var/mob/living/silicon/robot/ProteanShell/OldShell = Shell
+	var/mob/living/silicon/robot/proteanshell/OldShell = shell
 
 	UnregisterSignal(OldShell, list(COMSIG_MOB_DEATH, COMSIG_MOB_GHOSTIZED, COMSIG_MOB_LOGIN, COMSIG_QDELETING))
 	OldShell.CurrentPilot = null
-	Shell = null
+	shell = null
 
 	OldShell.deployed = FALSE
 	OldShell.idcard.access = OldShell.ProteanShellAccess()
@@ -156,21 +156,21 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 	return OldShell
 
 /datum/component/ShellPilot/proc/ReleaseShell(PShellMessage)
-	var/mob/living/silicon/robot/ProteanShell/OldShell = DetachShell()
+	var/mob/living/silicon/robot/proteanshell/OldShell = DetachShell()
 
 	if(isbelly(OldShell.loc))
-		Owner.forceMove(OldShell.loc)
+		owner.forceMove(OldShell.loc)
 	else
-		Owner.forceMove(get_turf(OldShell))
+		owner.forceMove(get_turf(OldShell))
 
-	MovePilot(OldShell, Owner)
+	MovePilot(OldShell, owner)
 
-	log_and_message_admins("stopped piloting [OldShell].", Owner)
+	log_and_message_admins("stopped piloting [OldShell].", owner)
 
 	if(PShellMessage)
-		to_chat(Owner, span_notice(PShellMessage))
+		to_chat(owner, span_notice(PShellMessage))
 
-	Owner.reset_perspective()
+	owner.reset_perspective()
 
 /datum/component/ShellPilot/proc/MovePilot(mob/living/From, mob/living/To)
 	From.copy_vore_prefs_to_mob(To)
@@ -200,13 +200,13 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 	From.mind?.transfer_to(To)
 
 /datum/component/ShellPilot/proc/CryoPilot(obj/machinery/cryopod/Pod)
-	if(Shell.prey_controlled)
+	if(shell.prey_controlled)
 		return
 
 	ReleaseShell()
 
-	Owner.forceMove(Pod)
-	Pod.despawn_occupant(Owner)
+	owner.forceMove(Pod)
+	Pod.despawn_occupant(owner)
 
 /datum/component/ShellPilot/proc/ShellDied(ShellDigested)
 	if(!ShellDigested)
@@ -215,37 +215,37 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 
 	ReleaseShell("Your shell has been digested.")
 
-	Owner.death()
+	owner.death()
 
 /datum/component/ShellPilot/proc/OnShellDeath()
 	SIGNAL_HANDLER
 
-	if(Shell.prey_controlled)
+	if(shell.prey_controlled)
 		return
 
-	INVOKE_ASYNC(src, PROC_REF(ShellDied), isbelly(Shell.loc))
+	INVOKE_ASYNC(src, PROC_REF(ShellDied), isbelly(shell.loc))
 
 /datum/component/ShellPilot/proc/OnShellGhostized()
 	SIGNAL_HANDLER
 
-	Shell.deployed = FALSE
-	Shell.resting = TRUE
-	Shell.lights_on = FALSE
-	Shell.update_icon()
+	shell.deployed = FALSE
+	shell.resting = TRUE
+	shell.lights_on = FALSE
+	shell.update_icon()
 
 /datum/component/ShellPilot/proc/OnShellLogin()
 	SIGNAL_HANDLER
 
-	if(Shell.deployed)
+	if(shell.deployed)
 		return
 
-	Shell.deployed = TRUE
-	Shell.update_icon()
+	shell.deployed = TRUE
+	shell.update_icon()
 
 /datum/component/ShellPilot/proc/OnShellDeleted()
 	SIGNAL_HANDLER
 
-	if(Shell.prey_controlled)
+	if(shell.prey_controlled)
 		return
 
 	INVOKE_ASYNC(src, PROC_REF(ReleaseShell))

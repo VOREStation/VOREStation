@@ -65,7 +65,7 @@
 
 /mob/living/silicon/robot/handle_regular_status_updates()
 
-	if(camera && (!scrambledcodes || ProteanShell))
+	if(camera && (!scrambledcodes || proteanshell))
 		if(stat == 2 || wires.is_cut(WIRE_BORG_CAMERA))
 			camera.set_status(0)
 		else
@@ -150,7 +150,7 @@
 		blinded = 1
 
 	//fixes spam waking up bug with protean shells when getting digested
-	if(ProteanShell)
+	if(proteanshell)
 		return stat != DEAD
 
 	// Call parent to handle signals

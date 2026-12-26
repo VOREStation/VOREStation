@@ -156,7 +156,7 @@
 /obj/machinery/door/airlock/BorgShiftClick(mob/living/silicon/robot/user)
 	if(user.bolt && !user.bolt.malfunction)
 		return
-	if(user.ProteanShell)
+	if(user.proteanshell)
 		return ..()
 	AIShiftClick(user)
 
@@ -164,7 +164,7 @@
 /obj/machinery/door/airlock/BorgCtrlClick(mob/living/silicon/robot/user)
 	if(user.bolt && !user.bolt.malfunction)
 		return
-	if(user.ProteanShell)
+	if(user.proteanshell)
 		return ..()
 	ctrl_click_ai(user)
 
@@ -172,7 +172,7 @@
 /obj/machinery/door/airlock/BorgAltClick(mob/living/silicon/robot/user)
 	if(user.bolt && !user.bolt.malfunction)
 		return
-	if(user.ProteanShell)
+	if(user.proteanshell)
 		return ..()
 	AIAltClick(user)
 
@@ -183,7 +183,7 @@
 	AIclick_ctrl_shift(user)
 
 /obj/machinery/door/airlock/attack_robot(mob/living/silicon/robot/user)
-	if(user.ProteanShell)
+	if(user.proteanshell)
 		return
 	return ..()
 

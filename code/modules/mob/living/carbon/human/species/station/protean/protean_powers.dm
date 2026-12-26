@@ -262,12 +262,12 @@
 
 // protean checks on top of the base ones, cant be nano dead and has to be in humanoid form
 /datum/component/ShellPilot/Protean/CanPilot()
-	if(Owner.nano_dead_check(Owner))
-		to_chat(Owner, span_warning("You need to be repaired first before you can act!"))
+	if(owner.nano_dead_check(owner))
+		to_chat(owner, span_warning("You need to be repaired first before you can act!"))
 		return FALSE
 
-	if(Owner.temporary_form)
-		to_chat(Owner, span_warning("You need to be in your humanoid form to pilot a shell."))
+	if(owner.temporary_form)
+		to_chat(owner, span_warning("You need to be in your humanoid form to pilot a shell."))
 		return FALSE
 
 	return ..()

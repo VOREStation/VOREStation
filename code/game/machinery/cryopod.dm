@@ -337,8 +337,8 @@
 		if(istype(M, type))
 			return 0
 
-	if(istype(M, /mob/living/silicon/robot/ProteanShell))
-		var/mob/living/silicon/robot/ProteanShell/R = M
+	if(istype(M, /mob/living/silicon/robot/proteanshell))
+		var/mob/living/silicon/robot/proteanshell/R = M
 		if(R.CurrentPilot && R.prey_controlled)
 			to_chat(R, span_warning("You need to hand control back with -Restore Control- before entering \the [src]."))
 			if(user && user != R)
@@ -370,8 +370,8 @@
 	var/mob/living/silicon/robot/R = to_despawn
 	if(!istype(R)) return ..()
 
-	if(istype(R, /mob/living/silicon/robot/ProteanShell))
-		var/mob/living/silicon/robot/ProteanShell/PShell = R
+	if(istype(R, /mob/living/silicon/robot/proteanshell))
+		var/mob/living/silicon/robot/proteanshell/PShell = R
 		PShell.CurrentPilot?.CryoPilot(src)
 
 	qdel(R.mmi)

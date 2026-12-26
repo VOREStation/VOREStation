@@ -288,7 +288,7 @@
 	id = "mmi_ai_shell"
 	build_path = /obj/item/mmi/inert/ai_remote
 
-/datum/design_techweb/prosfab/cyborg/component/ProteanShell
+/datum/design_techweb/prosfab/cyborg/component/proteanshell
 	name = "Protean Integrated Latch Keystone"
 	id = "mmi_protean_shell"
 	build_type = PROTOLATHE | PROSFAB
