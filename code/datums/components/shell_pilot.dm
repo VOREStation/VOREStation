@@ -173,11 +173,13 @@ GLOBAL_LIST_INIT(protean_department_shells, list(
 	owner.reset_perspective()
 
 /datum/component/ShellPilot/proc/MovePilot(mob/living/source, mob/living/target)
-	source.copy_vore_prefs_to_mob(target)
-
+	target.ooc_notes = source.ooc_notes
 	target.ooc_notes_favs = source.ooc_notes_favs
+	target.ooc_notes_likes = source.ooc_notes_likes
 	target.ooc_notes_maybes = source.ooc_notes_maybes
+	target.ooc_notes_dislikes = source.ooc_notes_dislikes
 	target.ooc_notes_style = source.ooc_notes_style
+	source.copy_vore_prefs_to_mob(target)
 
 	target.vore_selected = source.vore_selected
 	source.vore_selected = null
