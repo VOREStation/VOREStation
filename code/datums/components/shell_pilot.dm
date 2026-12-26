@@ -83,7 +83,7 @@ GLOBAL_LIST_INIT(protean_department_shells, list(
 		return
 
 	var/mob/living/silicon/robot/proteanshell/target_shell = tgui_input_list(owner, "Which shell?", "Shell Choice", usable_shells)
-	if(!target_shell || !owner.Adjacent(target_shell))
+	if(!(target_shell in GLOB.available_proteanshells) || !owner.Adjacent(target_shell))
 		return
 
 	if(target_shell.module && !(target_shell.modtype in AllowedShellsFor(target_shell)))
@@ -117,6 +117,7 @@ GLOBAL_LIST_INIT(protean_department_shells, list(
 
 	shell = target_shell
 	target_shell.current_pilot = src
+	GLOB.available_proteanshells -= target_shell
 
 	RegisterSignal(target_shell, COMSIG_MOB_DEATH, PROC_REF(OnShellDeath))
 	RegisterSignal(target_shell, COMSIG_MOB_GHOSTIZED, PROC_REF(OnShellGhostized))
@@ -146,6 +147,7 @@ GLOBAL_LIST_INIT(protean_department_shells, list(
 	UnregisterSignal(old_shell, list(COMSIG_MOB_DEATH, COMSIG_MOB_GHOSTIZED, COMSIG_MOB_LOGIN, COMSIG_QDELETING))
 	old_shell.current_pilot = null
 	shell = null
+	GLOB.available_proteanshells += old_shell
 
 	old_shell.deployed = FALSE
 	old_shell.idcard.access = old_shell.proteanshell_access()
