@@ -273,15 +273,15 @@ GLOBAL_LIST_EMPTY(available_proteanshells)
 		death()
 		return
 
-	var/obj/belly/B = loc
+	var/obj/belly/preds_belly = loc
 
-	if(B.slow_digestion)
-		addtimer(CALLBACK(src, PROC_REF(FinishDigestion), B), 1, TIMER_UNIQUE)
+	if(preds_belly.slow_digestion)
+		addtimer(CALLBACK(src, PROC_REF(FinishDigestion), preds_belly), 1, TIMER_UNIQUE)
 
 // lets the belly finish digesting the dead shell if its still inside
-/mob/living/silicon/robot/proteanshell/proc/FinishDigestion(obj/belly/B)
-	if(loc == B && stat == DEAD)
-		B.handle_digestion_death(src, instant = TRUE)
+/mob/living/silicon/robot/proteanshell/proc/FinishDigestion(obj/belly/preds_belly)
+	if(loc == preds_belly && stat == DEAD)
+		preds_belly.handle_digestion_death(src, instant = TRUE)
 
 // takes the shell off available_proteanshells
 /mob/living/silicon/robot/proteanshell/Destroy()

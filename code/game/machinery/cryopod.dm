@@ -338,11 +338,11 @@
 			return 0
 
 	if(istype(M, /mob/living/silicon/robot/proteanshell))
-		var/mob/living/silicon/robot/proteanshell/R = M
-		if(R.current_pilot && R.prey_controlled)
-			to_chat(R, span_warning("You need to hand control back with -Restore Control- before entering \the [src]."))
-			if(user && user != R)
-				to_chat(user, span_warning("\The [R] cannot enter \the [src] right now."))
+		var/mob/living/silicon/robot/proteanshell/pshell = M
+		if(pshell.current_pilot && pshell.prey_controlled)
+			to_chat(pshell, span_warning("You need to hand control back with -Restore Control- before entering \the [src]."))
+			if(user && user != pshell)
+				to_chat(user, span_warning("\The [pshell] cannot enter \the [src] right now."))
 			return 0
 
 	return 1
