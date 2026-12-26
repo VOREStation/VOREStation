@@ -292,7 +292,7 @@
 	name = "Protean Integrated Latch Keystone"
 	id = "mmi_protean_shell"
 	build_type = PROTOLATHE | PROSFAB
-	build_path = /obj/item/mmi/inert/ProteanShellMMI
+	build_path = /obj/item/mmi/inert/proteanshell_mmi
 	category = list(
 		RND_CATEGORY_MECHFAB_CYBORG + RND_SUBCATEGORY_MECHFAB_CONTROL_INTERFACES
 	)

@@ -1,4 +1,4 @@
-GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
+GLOBAL_LIST_INIT(protean_department_shells, list(
 	DEPARTMENT_COMMAND = list("Command", "Clerical"),
 	DEPARTMENT_SECURITY = list("Security"),
 	DEPARTMENT_ENGINEERING = list("Engineering"),
@@ -11,7 +11,7 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 /datum/component/ShellPilot
 	var/mob/living/carbon/human/owner
 	var/mob/living/silicon/robot/proteanshell/shell
-	var/PilotVerb = /mob/living/carbon/human/proc/PilotBorgShell
+	var/pilot_verb = /mob/living/carbon/human/proc/PilotBorgShell
 
 /datum/component/ShellPilot/Initialize()
 	if(!ishuman(parent))
@@ -20,15 +20,15 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 	owner = parent
 
 /datum/component/ShellPilot/RegisterWithParent()
-	add_verb(parent, PilotVerb)
+	add_verb(parent, pilot_verb)
 
 /datum/component/ShellPilot/UnregisterFromParent()
-	remove_verb(parent, PilotVerb)
+	remove_verb(parent, pilot_verb)
 
 /datum/component/ShellPilot/Destroy(force)
 	if(shell)
-		var/mob/living/silicon/robot/proteanshell/OldShell = DetachShell()
-		INVOKE_ASYNC(OldShell, TYPE_PROC_REF(/mob, ghostize))
+		var/mob/living/silicon/robot/proteanshell/old_shell = DetachShell()
+		INVOKE_ASYNC(old_shell, TYPE_PROC_REF(/mob, ghostize))
 
 	owner = null
 	return ..()
@@ -49,40 +49,40 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 	return TRUE
 
 /datum/component/ShellPilot/proc/ShellUsableCheck(mob/living/silicon/robot/proteanshell/R)
-	return !R.CurrentPilot && R.stat != DEAD && !isbelly(R.loc) && owner.Adjacent(R) && (!R.AntagShell || owner.mind?.special_role)
+	return !R.current_pilot && R.stat != DEAD && !isbelly(R.loc) && owner.Adjacent(R) && (!R.antag_shell || owner.mind?.special_role)
 
 /datum/component/ShellPilot/proc/ShellJobs()
 	var/datum/job/J = SSjob.get_job(owner.mind?.assigned_role)
-	var/list/JobShells = list()
+	var/list/job_shells = list()
 
-	for(var/Department in J?.departments)
-		var/list/DepartmentShells = GLOB.ProteanDepartmentShells[Department]
-		if(DepartmentShells)
-			JobShells |= DepartmentShells
+	for(var/department in J?.departments)
+		var/list/department_shells = GLOB.protean_department_shells[department]
+		if(department_shells)
+			job_shells |= department_shells
 
-	if(!length(JobShells))
-		JobShells += "Standard"
+	if(!length(job_shells))
+		job_shells += "Standard"
 
-	return JobShells
+	return job_shells
 
 /datum/component/ShellPilot/proc/AllowedShellsFor(mob/living/silicon/robot/proteanshell/R)
-	return R.ShellModules || ShellJobs()
+	return R.shell_modules || ShellJobs()
 
 /datum/component/ShellPilot/proc/ChooseShell()
 	if(!CanPilot())
 		return
 
-	var/list/UsableShells = list()
+	var/list/usable_shells = list()
 
-	for(var/mob/living/silicon/robot/proteanshell/R as anything in GLOB.AvailableProteanShells)
+	for(var/mob/living/silicon/robot/proteanshell/R as anything in GLOB.available_proteanshells)
 		if(ShellUsableCheck(R))
-			UsableShells += R
+			usable_shells += R
 
-	if(!length(UsableShells))
+	if(!length(usable_shells))
 		to_chat(owner, span_warning("No usable shell within reach."))
 		return
 
-	var/mob/living/silicon/robot/proteanshell/R = tgui_input_list(owner, "Which shell?", "Shell Choice", UsableShells)
+	var/mob/living/silicon/robot/proteanshell/R = tgui_input_list(owner, "Which shell?", "Shell Choice", usable_shells)
 	if(!R || !owner.Adjacent(R))
 		return
 
@@ -102,21 +102,21 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 
 	PilotShell(R, AllowedShellsFor(R))
 
-/datum/component/ShellPilot/proc/PilotShell(mob/living/silicon/robot/proteanshell/R, list/AllowedShells)
+/datum/component/ShellPilot/proc/PilotShell(mob/living/silicon/robot/proteanshell/R, list/allowed_shells)
 	log_and_message_admins("began piloting [R].", owner)
 
 	owner.stop_pulling()
 	owner.pulledby?.stop_pulling()
 	owner.buckled?.unbuckle_mob(owner)
-	for(var/BuckledMob in owner.buckled_mobs)
-		owner.riding_datum.force_dismount(BuckledMob)
+	for(var/buckled_mob in owner.buckled_mobs)
+		owner.riding_datum.force_dismount(buckled_mob)
 
 	owner.drop_l_hand()
 	owner.drop_r_hand()
 	remove_micros(owner, owner)
 
 	shell = R
-	R.CurrentPilot = src
+	R.current_pilot = src
 
 	RegisterSignal(R, COMSIG_MOB_DEATH, PROC_REF(OnShellDeath))
 	RegisterSignal(R, COMSIG_MOB_GHOSTIZED, PROC_REF(OnShellGhostized))
@@ -124,7 +124,7 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 	RegisterSignal(R, COMSIG_QDELETING, PROC_REF(OnShellDeleted))
 
 	R.deployed = TRUE
-	R.restrict_modules_to = AllowedShells
+	R.restrict_modules_to = allowed_shells
 	R.SetName(owner.real_name)
 	add_verb(R, /mob/living/silicon/robot/proc/undeploy_act)
 	R.update_icon()
@@ -135,81 +135,81 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 	MovePilot(owner, R)
 
 	R.updatename()
-	R.idcard.access = R.ProteanShellAccess()
+	R.idcard.access = R.proteanshell_access()
 
 	owner.moveToNullspace()
 
 // unlinks the shell and resets it back to an empty shell, returns the old shell
 /datum/component/ShellPilot/proc/DetachShell()
-	var/mob/living/silicon/robot/proteanshell/OldShell = shell
+	var/mob/living/silicon/robot/proteanshell/old_shell = shell
 
-	UnregisterSignal(OldShell, list(COMSIG_MOB_DEATH, COMSIG_MOB_GHOSTIZED, COMSIG_MOB_LOGIN, COMSIG_QDELETING))
-	OldShell.CurrentPilot = null
+	UnregisterSignal(old_shell, list(COMSIG_MOB_DEATH, COMSIG_MOB_GHOSTIZED, COMSIG_MOB_LOGIN, COMSIG_QDELETING))
+	old_shell.current_pilot = null
 	shell = null
 
-	OldShell.deployed = FALSE
-	OldShell.idcard.access = OldShell.ProteanShellAccess()
-	remove_verb(OldShell, /mob/living/silicon/robot/proc/undeploy_act)
-	OldShell.SetName(OldShell.ProteanShellName())
-	OldShell.update_icon()
+	old_shell.deployed = FALSE
+	old_shell.idcard.access = old_shell.proteanshell_access()
+	remove_verb(old_shell, /mob/living/silicon/robot/proc/undeploy_act)
+	old_shell.SetName(old_shell.proteanshell_name())
+	old_shell.update_icon()
 
-	return OldShell
+	return old_shell
 
-/datum/component/ShellPilot/proc/ReleaseShell(PShellMessage)
-	var/mob/living/silicon/robot/proteanshell/OldShell = DetachShell()
+/datum/component/ShellPilot/proc/ReleaseShell(pshell_message)
+	var/mob/living/silicon/robot/proteanshell/old_shell = DetachShell()
 
-	if(isbelly(OldShell.loc))
-		owner.forceMove(OldShell.loc)
+	if(isbelly(old_shell.loc))
+		owner.forceMove(old_shell.loc)
 	else
-		owner.forceMove(get_turf(OldShell))
+		owner.forceMove(get_turf(old_shell))
 
-	MovePilot(OldShell, owner)
+	MovePilot(old_shell, owner)
 
-	log_and_message_admins("stopped piloting [OldShell].", owner)
+	log_and_message_admins("stopped piloting [old_shell].", owner)
 
-	if(PShellMessage)
-		to_chat(owner, span_notice(PShellMessage))
+	if(pshell_message)
+		to_chat(owner, span_notice(pshell_message))
 
 	owner.reset_perspective()
 
-/datum/component/ShellPilot/proc/MovePilot(mob/living/From, mob/living/To)
-	From.copy_vore_prefs_to_mob(To)
+/datum/component/ShellPilot/proc/MovePilot(mob/living/source, mob/living/target)
+	source.copy_vore_prefs_to_mob(target)
 
-	To.ooc_notes_favs = From.ooc_notes_favs
-	To.ooc_notes_maybes = From.ooc_notes_maybes
-	To.ooc_notes_style = From.ooc_notes_style
+	target.ooc_notes_favs = source.ooc_notes_favs
+	target.ooc_notes_maybes = source.ooc_notes_maybes
+	target.ooc_notes_style = source.ooc_notes_style
 
-	To.vore_selected = From.vore_selected
-	From.vore_selected = null
-	To.mob_belly_transfer(From)
+	target.vore_selected = source.vore_selected
+	source.vore_selected = null
+	target.mob_belly_transfer(source)
 
-	From.soulgem?.transfer_self(To)
+	source.soulgem?.transfer_self(target)
 
-	From.handle_belly_update()
-	To.handle_belly_update()
+	source.handle_belly_update()
+	target.handle_belly_update()
 
-	for(var/mob/living/dominated_brain/PilotTempBrain in From)
-		PilotTempBrain.forceMove(To)
-		PilotTempBrain.UnregisterSignal(From, COMSIG_QDELETING)
-		PilotTempBrain.pred_body = To
-		PilotTempBrain.lets_register_our_signals()
+	for(var/mob/living/dominated_brain/pilot_temp_brain in source)
+		pilot_temp_brain.forceMove(target)
+		pilot_temp_brain.UnregisterSignal(source, COMSIG_QDELETING)
+		pilot_temp_brain.pred_body = target
+		pilot_temp_brain.lets_register_our_signals()
 
-	From.absorb_langs()
-	To.absorb_langs()
+	source.absorb_langs()
+	target.absorb_langs()
 
-	From.mind?.transfer_to(To)
+	source.mind?.transfer_to(target)
 
-/datum/component/ShellPilot/proc/CryoPilot(obj/machinery/cryopod/Pod)
+/datum/component/ShellPilot/proc/CryoPilot(obj/machinery/cryopod/pod)
 	if(shell.prey_controlled)
 		return
 
 	ReleaseShell()
 
-	owner.forceMove(Pod)
-	Pod.despawn_occupant(owner)
+	owner.forceMove(pod)
+	pod.despawn_occupant(owner)
 
-/datum/component/ShellPilot/proc/ShellDied(ShellDigested)
-	if(!ShellDigested)
+/datum/component/ShellPilot/proc/ShellDied(shell_digested)
+	if(!shell_digested)
 		ReleaseShell("Your shell has been destroyed.")
 		return
 
@@ -255,5 +255,5 @@ GLOBAL_LIST_INIT(ProteanDepartmentShells, list(
 	set desc = "Take control of an unoccupied shell within reach."
 	set category = "Abilities.General"
 
-	var/datum/component/ShellPilot/Pilot = GetComponent(/datum/component/ShellPilot)
-	Pilot?.ChooseShell()
+	var/datum/component/ShellPilot/pilot = GetComponent(/datum/component/ShellPilot)
+	pilot?.ChooseShell()

@@ -352,13 +352,13 @@
 // This type shouldn't care about brainmobs.
 /obj/item/mmi/inert
 
-/obj/item/mmi/inert/ProteanShellMMI
+/obj/item/mmi/inert/proteanshell_mmi
 	name = "Protean Integrated Latch Keystone"
 	desc = "A sophisticated board which allows a protean to pilot a synthetic chassis with their nanites."
 	icon = 'icons/obj/module.dmi'
 	icon_state = "proteanshell_board"
 
-/obj/item/mmi/inert/ProteanShellMMI/attackby(obj/item/O, mob/user)
+/obj/item/mmi/inert/proteanshell_mmi/attackby(obj/item/O, mob/user)
 	if(istype(O, /obj/item/organ/internal/brain))
 		to_chat(user, span_warning("\The [src] has no place for a brain."))
 		return

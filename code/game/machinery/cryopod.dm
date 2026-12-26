@@ -339,7 +339,7 @@
 
 	if(istype(M, /mob/living/silicon/robot/proteanshell))
 		var/mob/living/silicon/robot/proteanshell/R = M
-		if(R.CurrentPilot && R.prey_controlled)
+		if(R.current_pilot && R.prey_controlled)
 			to_chat(R, span_warning("You need to hand control back with -Restore Control- before entering \the [src]."))
 			if(user && user != R)
 				to_chat(user, span_warning("\The [R] cannot enter \the [src] right now."))
@@ -371,8 +371,8 @@
 	if(!istype(R)) return ..()
 
 	if(istype(R, /mob/living/silicon/robot/proteanshell))
-		var/mob/living/silicon/robot/proteanshell/PShell = R
-		PShell.CurrentPilot?.CryoPilot(src)
+		var/mob/living/silicon/robot/proteanshell/pshell = R
+		pshell.current_pilot?.CryoPilot(src)
 
 	qdel(R.mmi)
 	for(var/obj/item/I in R.module) // the tools the borg has; metal, glass, guns etc

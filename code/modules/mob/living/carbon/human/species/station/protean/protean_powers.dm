@@ -258,7 +258,7 @@
 
 // protean version of ShellPilot, puts its verb in the Protean tab
 /datum/component/ShellPilot/Protean
-	PilotVerb = /mob/living/carbon/human/proc/ProteanPilotBorgShell
+	pilot_verb = /mob/living/carbon/human/proc/ProteanPilotBorgShell
 
 // protean checks on top of the base ones, cant be nano dead and has to be in humanoid form
 /datum/component/ShellPilot/Protean/CanPilot()

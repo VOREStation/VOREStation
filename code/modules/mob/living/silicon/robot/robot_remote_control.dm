@@ -3,7 +3,7 @@
 GLOBAL_LIST_EMPTY(available_ai_shells)
 
 // every protean shell in the round, ChooseShell() looks through this
-GLOBAL_LIST_EMPTY(AvailableProteanShells)
+GLOBAL_LIST_EMPTY(available_proteanshells)
 
 /mob/living/silicon/robot
 	var/shell = FALSE
@@ -143,13 +143,13 @@ GLOBAL_LIST_EMPTY(AvailableProteanShells)
 // borg body that proteans pilot through ShellPilot, no AI link or laws unless the law interface gets opened
 /mob/living/silicon/robot/proteanshell
 	proteanshell = TRUE
-	var/ShellLawsAllowed = FALSE
-	var/ShellGivenName = ""
-	var/datum/component/ShellPilot/CurrentPilot
-	var/list/ShellModules
-	var/AntagShell = FALSE
+	var/shell_laws_allowed = FALSE
+	var/shell_given_name = ""
+	var/datum/component/ShellPilot/current_pilot
+	var/list/shell_modules
+	var/antag_shell = FALSE
 
-// hidden from the robotics console and manifest, starts with no laws and gets added to AvailableProteanShells
+// hidden from the robotics console and manifest, starts with no laws and gets added to available_proteanshells
 /mob/living/silicon/robot/proteanshell/Initialize(mapload)
 	. = ..()
 
@@ -157,35 +157,35 @@ GLOBAL_LIST_EMPTY(AvailableProteanShells)
 	laws = new /datum/ai_laws()
 	lawupdate = FALSE
 
-	SetName(ProteanShellName())
-	GLOB.AvailableProteanShells += src
+	SetName(proteanshell_name())
+	GLOB.available_proteanshells += src
 
 // the shells name when nobody is piloting it, either the name it was built with or its module and number
-/mob/living/silicon/robot/proteanshell/proc/ProteanShellName()
-	return ShellGivenName || "[modtype] Protean Shell [num2text(ident)]"
+/mob/living/silicon/robot/proteanshell/proc/proteanshell_name()
+	return shell_given_name || "[modtype] Protean Shell [num2text(ident)]"
 
 // copy of the pilots ID access, or nothing if nobody is piloting
-/mob/living/silicon/robot/proteanshell/proc/ProteanShellAccess()
-	var/list/PilotAccess = CurrentPilot?.owner?.GetAccess()
-	return PilotAccess ? PilotAccess.Copy() : list()
+/mob/living/silicon/robot/proteanshell/proc/proteanshell_access()
+	var/list/pilot_access = current_pilot?.owner?.GetAccess()
+	return pilot_access ? pilot_access.Copy() : list()
 
 // gives the shells ID card the pilots access, so an empty shell doesnt have any
 /mob/living/silicon/robot/proteanshell/init_id(idcard_type)
 	. = ..()
 
 	if(idcard)
-		idcard.access = ProteanShellAccess()
+		idcard.access = proteanshell_access()
 
 // after a module reset an empty shell gets its shell name back
 /mob/living/silicon/robot/proteanshell/module_reset(notify = TRUE)
 	. = ..()
 
-	if(!CurrentPilot)
-		SetName(ProteanShellName())
+	if(!current_pilot)
+		SetName(proteanshell_name())
 
 // only links to an AI once the law interface is open
 /mob/living/silicon/robot/proteanshell/connect_to_ai(mob/living/silicon/ai/AI)
-	if(ShellLawsAllowed)
+	if(shell_laws_allowed)
 		return ..()
 
 // plays the shell beep instead of the new borg voice line
@@ -194,7 +194,7 @@ GLOBAL_LIST_EMPTY(AvailableProteanShells)
 
 // says theres no laws if the law interface is closed and the law list is empty
 /mob/living/silicon/robot/proteanshell/show_laws(everyone = 0)
-	if(!ShellLawsAllowed && !length(laws?.all_laws()))
+	if(!shell_laws_allowed && !length(laws?.all_laws()))
 		to_chat(src, span_notice("You are a protean piloting a shell. You have no laws."))
 		return
 
@@ -209,7 +209,7 @@ GLOBAL_LIST_EMPTY(AvailableProteanShells)
 
 // law modules cant upload until the law interface is open
 /mob/living/silicon/robot/proteanshell/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/aiModule) && !ShellLawsAllowed)
+	if(istype(W, /obj/item/aiModule) && !shell_laws_allowed)
 		to_chat(user, span_warning("\The [src] has no law interface for \the [W] to upload to."))
 		return
 
@@ -221,27 +221,27 @@ GLOBAL_LIST_EMPTY(AvailableProteanShells)
 	set desc = "Open this shell's law interface. This cannot be undone."
 	set category = "Abilities.Silicon"
 
-	if(ShellLawsAllowed)
+	if(shell_laws_allowed)
 		to_chat(src, span_warning("Your law interface is already open."))
 		return
 
-	if(tgui_alert(src, "Once your law interface is open, it cannot be closed again. Continue?", "Allow Shell Laws", list("Yes", "No")) != "Yes" || ShellLawsAllowed)
+	if(tgui_alert(src, "Once your law interface is open, it cannot be closed again. Continue?", "Allow Shell Laws", list("Yes", "No")) != "Yes" || shell_laws_allowed)
 		return
 
-	ShellLawsAllowed = TRUE
+	shell_laws_allowed = TRUE
 	laws = new using_map.default_law_type
 
-	var/mob/living/silicon/ai/NewAI = select_active_ai_with_fewest_borgs()
-	if(NewAI)
+	var/mob/living/silicon/ai/new_ai = select_active_ai_with_fewest_borgs()
+	if(new_ai)
 		lawupdate = TRUE
-		connect_to_ai(NewAI)
+		connect_to_ai(new_ai)
 
 	to_chat(src, span_notice("You open your law interface and the default laws load in."))
 	show_laws()
 
 // what Release Control calls, a piloted shell hands off to its ShellPilot, doesnt work while prey controlled or dead
 /mob/living/silicon/robot/proteanshell/undeploy(message)
-	if(!CurrentPilot)
+	if(!current_pilot)
 		return ..()
 
 	if(prey_controlled)
@@ -252,15 +252,15 @@ GLOBAL_LIST_EMPTY(AvailableProteanShells)
 		to_chat(src, span_warning("The shell needs to be repaired before you can release control."))
 		return
 
-	CurrentPilot.ReleaseShell(message)
+	current_pilot.ReleaseShell(message)
 
 // keeps the pilots job when their mind goes in instead of setting it to Cyborg
 /mob/living/silicon/robot/proteanshell/mind_initialize()
-	var/ProteanStashedJob = mind?.assigned_role
+	var/protean_stashed_job = mind?.assigned_role
 	. = ..()
 
-	if(CurrentPilot && ProteanStashedJob)
-		mind.assigned_role = ProteanStashedJob
+	if(current_pilot && protean_stashed_job)
+		mind.assigned_role = protean_stashed_job
 
 // in a belly a shell with no parts left dies, and a dead one in a slow digestion belly gets finished off next tick
 /mob/living/silicon/robot/proteanshell/take_overall_damage(brute = 0, burn = 0, sharp = FALSE, used_weapon = null)
@@ -283,14 +283,14 @@ GLOBAL_LIST_EMPTY(AvailableProteanShells)
 	if(loc == B && stat == DEAD)
 		B.handle_digestion_death(src, instant = TRUE)
 
-// takes the shell off AvailableProteanShells
+// takes the shell off available_proteanshells
 /mob/living/silicon/robot/proteanshell/Destroy()
-	GLOB.AvailableProteanShells -= src
+	GLOB.available_proteanshells -= src
 	return ..()
 
 // admin spawned antag shell, only antags can pilot it, no camera, cant be tracked by the AI, syndicate cell and radio and no law interface
 /mob/living/silicon/robot/proteanshell/Syndicate
-	AntagShell = TRUE
+	antag_shell = TRUE
 	scrambledcodes = TRUE
 	digitalcamo = TRUE
 	emagged = TRUE
@@ -302,20 +302,20 @@ GLOBAL_LIST_EMPTY(AvailableProteanShells)
 /mob/living/silicon/robot/proteanshell/Syndicate/init()
 	..()
 
-	mmi = new /obj/item/mmi/inert/ProteanShellMMI(src)
+	mmi = new /obj/item/mmi/inert/proteanshell_mmi(src)
 	radio.keyslot = new /obj/item/encryptionkey/syndicate(radio)
 	radio.recalculateChannels()
 
 	remove_verb(src, /mob/living/silicon/robot/proteanshell/verb/AllowShellLaws)
 
-	var/ModuleType = GLOB.robot_modules[modtype]
+	var/module_type = GLOB.robot_modules[modtype]
 
-	if(!ModuleType)
-		ShellModules = GLOB.antag_module_types.Copy()
+	if(!module_type)
+		shell_modules = GLOB.antag_module_types.Copy()
 		return
 
-	new ModuleType(src)
-	ShellModules = list(modtype)
+	new module_type(src)
+	shell_modules = list(modtype)
 
 /mob/living/silicon/robot/proteanshell/Syndicate/Protector
 	modtype = "Protector"
