@@ -631,7 +631,7 @@ GLOBAL_LIST_INIT(alt_titles_with_icons, list(
 
 GLOBAL_LIST_EMPTY(existing_solargrubs)
 
-/hook/startup/proc/init_vore_datum_ref_lists()
+/proc/init_vore_datum_ref_lists()
 	var/paths
 
 	// Custom Hair Accessories
@@ -675,7 +675,6 @@ GLOBAL_LIST_EMPTY(existing_solargrubs)
 					if(!(T.custom_only))
 						GLOB.everyone_traits_positive[traitpath] = T
 
-
 	// Weaver recipe stuff
 	paths = subtypesof(/datum/weaver_recipe/structure)
 	for(var/path in paths)
@@ -697,8 +696,6 @@ GLOBAL_LIST_EMPTY(existing_solargrubs)
 		if(!instance.title)
 			continue //A prototype or something
 		GLOB.all_weavable[instance.title] = instance
-
-	return 1 // Hooks must return 1
 
 GLOBAL_LIST_EMPTY(weavable_structures)
 GLOBAL_LIST_EMPTY(weavable_items)

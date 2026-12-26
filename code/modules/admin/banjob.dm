@@ -54,10 +54,6 @@ DEBUG
 	jobban_loadbanfile()
 */
 
-/hook/startup/proc/loadJobBans()
-	jobban_loadbanfile()
-	return 1
-
 /proc/jobban_loadbanfile()
 	if(CONFIG_GET(flag/ban_legacy_system))
 		var/savefile/S=new("data/job_full.ban")
