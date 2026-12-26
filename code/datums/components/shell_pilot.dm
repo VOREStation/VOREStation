@@ -28,7 +28,7 @@ GLOBAL_LIST_INIT(protean_department_shells, list(
 /datum/component/ShellPilot/Destroy(force)
 	if(shell)
 		var/mob/living/silicon/robot/proteanshell/old_shell = DetachShell()
-		INVOKE_ASYNC(old_shell, TYPE_PROC_REF(/mob, ghostize))
+		old_shell.ghostize()
 
 	owner = null
 	return ..()
@@ -227,7 +227,7 @@ GLOBAL_LIST_INIT(protean_department_shells, list(
 	if(shell.prey_controlled)
 		return
 
-	INVOKE_ASYNC(src, PROC_REF(ShellDied), isbelly(shell.loc))
+	ShellDied(isbelly(shell.loc))
 
 /datum/component/ShellPilot/proc/OnShellGhostized()
 	SIGNAL_HANDLER
@@ -252,7 +252,7 @@ GLOBAL_LIST_INIT(protean_department_shells, list(
 	if(shell.prey_controlled)
 		return
 
-	INVOKE_ASYNC(src, PROC_REF(ReleaseShell))
+	ReleaseShell()
 
 /mob/living/carbon/human/proc/PilotBorgShell()
 	set name = "Pilot Shell"
