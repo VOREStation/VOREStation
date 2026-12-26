@@ -195,3 +195,6 @@
   - bugfix: double encode for pda notes
   Will:
   - code_imp: Upported many yawnwider files to virgo
+2026-12-26:
+  Kashargul:
+  - qol: block posts the holiday messages
