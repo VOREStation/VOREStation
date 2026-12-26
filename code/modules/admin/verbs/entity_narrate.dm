@@ -130,8 +130,8 @@ ADMIN_VERB(narrate_mob_args, R_FUN, "Narrate Entity", "Narrate entities using po
 	var/datum/entity_narrate/holder = user.entity_narrate_holder
 
 	//Sanitizing args
-	name = sanitize(name)
-	mode = sanitize(mode)
+	name = copytext_char(name, 1, MAX_MESSAGE_LEN)
+	mode = copytext_char(mode, 1, MAX_MESSAGE_LEN)
 
 	if(!(mode in list("Speak", "Emote")))
 		to_chat(user, span_notice("Valid modes are 'Speak' and 'Emote'."))
