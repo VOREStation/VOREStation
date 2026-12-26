@@ -72,9 +72,9 @@
 	return FALSE
 
 /mob/living/proc/eat_trash_verb()
-	set name = "Eat Trash"
+	set name = "Swallow Object"
 	set category = "Abilities.Vore"
-	set desc = "Consume held garbage."
+	set desc = "Consume whatever object you are holding whole."
 
 	if(stat || is_paralyzed() || weakened || stunned || world.time < last_special)
 		to_chat(src, span_warning("You can't do that in your current state."))
@@ -106,15 +106,15 @@
 
 	vore_selected.nom_atom(item_to_eat)
 	updateVRPanel()
-	log_admin("VORE: [src] used Eat Trash to swallow [item_to_eat].")
+	log_admin("VORE: [src] used All-Eater to swallow [item_to_eat].")
 	item_to_eat.after_trash_eaten(src)
 	visible_message(span_vwarning(src.vore_selected.belly_format_string(src.vore_selected.trash_eater_in, item_to_eat, item=item_to_eat)))
 	return TRUE
 
 /mob/living/proc/toggle_trash_catching() //Ported from chompstation
-	set name = "Toggle Trash Catching"
+	set name = "Toggle Vore Catching"
 	set category = "Abilities.Vore"
-	set desc = "Toggle Trash Eater throw vore abilities."
+	set desc = "Toggle throw vore abilities."
 	trash_catching = !trash_catching
 	to_chat(src, span_vwarning("Trash catching [trash_catching ? "enabled" : "disabled"]."))
 
@@ -138,7 +138,6 @@
 /obj/item/after_trash_eaten(mob/living/user)
 	if(!..(user))
 		return
-	to_chat(user, span_notice("You can taste the flavor of garbage. Delicious."))
 
 // PAI
 /obj/item/paicard/on_trash_eaten(mob/living/user, send_failure_message)
@@ -363,10 +362,7 @@
 /obj/item/reagent_containers/food/after_trash_eaten(mob/living/user)
 	if(!..(user))
 		return
-	if(!reagents?.total_volume)
-		to_chat(user, span_notice("You can taste the flavor of garbage and leftovers. Delicious?"))
-	else
-		to_chat(user, span_notice("You can taste the flavor of gluttonous waste of food."))
+	to_chat(user, span_notice("You can taste the flavor of gluttonous waste of food."))
 
 /obj/item/clothing/accessory/collar/after_trash_eaten(mob/living/user)
 	if(!..(user))
