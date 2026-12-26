@@ -5,6 +5,13 @@
 // This is subtype of SMES that should be normally used. It can be constructed, deconstructed and hacked.
 // It also supports RCON System which allows you to operate it remotely, if properly set.
 
+/// Fraction of a SMES's capacity that one metal rod bleeds off through a tesla bolt while the containment field is failing
+#define SMES_ROD_BLEED 0.1
+/// Power of the bolt a rod discharge throws, see tesla_zap()
+#define SMES_ROD_ZAP_POWER 25 KILOWATTS
+/// Below this percentage of charge a failing SMES's containment field stabilises
+#define SMES_CONTAINMENT_SAFE 25
+
 //MAGNETIC COILS - These things actually store and transmit power within the SMES. Different types have different
 /obj/item/smes_coil
 	name = "superconductive magnetic coil"
@@ -100,17 +107,27 @@
 
 // SMES itself
 /obj/machinery/power/smes/buildable
-	var/max_coils = 6 			//30M capacity, 1.5MW input/output when fully upgraded /w default coils
-	var/cur_coils = 1 			// Current amount of installed coils
-	var/safeties_enabled = 1 	// If 0 modifications can be done without discharging the SMES, at risk of critical failure.
-	var/failing = 0 			// If 1 critical failure has occured and SMES explosion is imminent.
-	var/grounding = 1			// Cut to quickly discharge, at cost of "minor" electrical issues in output powernet.
-	var/RCon = 1				// Cut to disable AI and remote control.
-	var/RCon_tag = "NO_TAG"		// RCON tag, change to show it on SMES Remote control console.
+	/// 30M capacity, 1.5MW input/output when fully upgraded /w default coils
+	var/max_coils = 6
+	/// Current amount of installed coils
+	var/cur_coils = 1
+	/// If FALSE modifications can be done without discharging the SMES, at risk of critical failure.
+	var/safeties_enabled = TRUE
+	/// If TRUE a critical failure has occured and SMES explosion is imminent.
+	var/failing = FALSE
+	/// Cut to quickly discharge, at cost of "minor" electrical issues in output powernet.
+	var/grounding = TRUE
+	/// Cut to disable AI and remote control.
+	var/RCon = TRUE
+	/// RCON tag, change to show it on SMES Remote control console.
+	var/RCon_tag = "NO_TAG"
+	/// ID of our impending explosion, so we can interrupt it via fixing
+	var/failure_timer
 	charge = 0
-	should_be_mapped = 1
+	should_be_mapped = TRUE
 
 /obj/machinery/power/smes/buildable/Destroy()
+	deltimer(failure_timer)
 	qdel(wires)
 	wires = null
 	for(var/datum/tgui_module/rcon/R in world)
@@ -187,116 +204,144 @@
 		return 1
 	return 0
 
-// Proc: total_system_failure()
-// Parameters: 2 (intensity - how strong the failure is, user - person which caused the failure)
-// Description: Checks the sensors for alerts. If change (alerts cleared or detected) occurs, calls for icon update.
-/obj/machinery/power/smes/buildable/proc/total_system_failure(intensity = 0, mob/user)
-	// SMESs store very large amount of power. If someone screws up (ie: Disables safeties and attempts to modify the SMES) very bad things happen.
-	// Bad things are based on charge percentage.
-	// Possible effects:
-	// Sparks - Lets out few sparks, mostly fire hazard if phoron present. Otherwise purely aesthetic.
-	// Shock - Depending on intensity harms the user. Insultated Gloves protect against weaker shocks, but strong shock bypasses them.
-	// EMP Pulse - Lets out EMP pulse discharge which screws up nearby electronics.
-	// Light Overload - X% chance to overload each lighting circuit in connected powernet. APC based.
-	// APC Failure - X% chance to destroy APC causing very weak explosion too. Won't cause hull breach or serious harm.
-	// SMES Explosion - X% chance to destroy the SMES, in moderate explosion. May cause small hull breach.
+	/* Proc: total_system_failure()
+		Parameters: 2 (intensity - how strong the failure is, user - person which caused the failure)
+		Description: SMESs store very large amount of power. If someone screws up (ie: Disables safeties and attempts to modify the SMES) very bad things happen.
+		Bad things are based on charge percentage:
+		-----------------
+		up to 15  - Sparks, weak burn. Insulated gloves usually stop it.
+		16 to 35  - More sparks, worse burn, weak EMP.
+		36 to 60  - Strong shock (gloves only turn it into a burn), strong EMP, lights overload and the odd APC breaks.
+		61 and up - Near-lethal shock, huge EMP, more broken APCs, and an even chance that the containment field starts to fail.
+		-----------------
+		A failing SMES keeps its charge and explodes when the countdown ends, unless it is stabilised first. See stabilise_containment().
 
-	if (!intensity)
+		You could be a hero, pry up the floor tiles and get you some steel rods. What's the worse that could happen?
+	*/
+
+/obj/machinery/power/smes/buildable/proc/total_system_failure(intensity = 0, mob/living/user)
+	if(!intensity || !istype(user))
 		return
 
-	var/mob/living/carbon/human/h_user = user
-	if (!istype(h_user))
-		return
+	log_game("SMES FAILURE: <b>[AREACOORD(src)]</b> User: [user.ckey], Intensity: [intensity]/100")
+	message_admins("SMES FAILURE: <b>[AREACOORD(src)]</b> User: [user.ckey], Intensity: [intensity]/100 - [ADMIN_COORDJMP(src)]")
 
+	// Prepare our lightshow
+	var/sparks = 2
+	var/shock_damage = 0 // only used when the user is not protected, or if it is a meltdown
+	var/list/emp_ranges
+	var/apc_failure = 0 // % chance per APC
+	var/apc_lights = 0 // % chance per APC
+	var/apc_warning
+	var/meltdown = FALSE
 
-	// Preparations
+	switch(intensity)
+		if(0 to 15) // Small overcharge
+			shock_damage = rand(15, 35)
+
+		if(16 to 35) // Medium overcharge
+			sparks = 4
+			shock_damage = rand(25, 45)
+			emp_ranges = list(1, 2, 3, 4)
+
+		if(36 to 60) // Strong overcharge
+			sparks = 7
+			shock_damage = rand(35, 75)
+			emp_ranges = list(6, 8, 12, 16)
+			apc_failure = 1
+			apc_lights = 10
+			apc_warning = "Caution. Output regulator malfunction. Uncontrolled discharge detected."
+
+		else // Massive overcharge. Remember, we have few gigajoules of electricity here.. Turn them into crispy toast.
+			sparks = 10
+			shock_damage = rand(150, 195)
+			emp_ranges = list(32, 64, null, null)
+			apc_failure = 5
+			apc_lights = 25
+			apc_warning = "Caution. Output regulator malfunction. Significant uncontrolled discharge detected."
+			meltdown = TRUE
+
 	var/datum/effect/effect/system/spark_spread/s = new /datum/effect/effect/system/spark_spread
-	// Check if user has protected gloves.
-	var/user_protected = 0
-	if(h_user.gloves)
-		var/obj/item/clothing/gloves/G = h_user.gloves
-		if(G.siemens_coefficient == 0)
-			user_protected = 1
-	log_game("SMES FAILURE: <b>[AREACOORD(src)]</b> User: [h_user.ckey], Intensity: [intensity]/100")
-	message_admins("SMES FAILURE: <b>[AREACOORD(src)]</b> User: [h_user.ckey], Intensity: [intensity]/100 - [ADMIN_COORDJMP(src)]")
-
-	var/used_hand = h_user.hand?BP_L_HAND:BP_R_HAND
-
-	switch (intensity)
-		if (0 to 15)
-			// Small overcharge
-			// Sparks, Weak shock
-			s.set_up(2, 1, src)
-			if (user_protected && prob(80))
-				to_chat(h_user, "A small electrical arc almost burns your hand. Luckily you had your gloves on!")
-			else
-				to_chat(h_user, "A small electrical arc sparks and burns your hand as you touch the [src]!")
-				h_user.adjustFireLossByPart(rand(5,10), used_hand)
-				h_user.Weaken(2)
-
-		if (16 to 35)
-			// Medium overcharge
-			// Sparks, Medium shock, Weak EMP
-			s.set_up(4,1,src)
-			if (user_protected && prob(25))
-				to_chat(h_user, "A medium electrical arc sparks and almost burns your hand. Luckily you had your gloves on!")
-			else
-				to_chat(h_user, "A medium electrical arc sparks as you touch the [src], severely burning your hand!")
-				h_user.adjustFireLossByPart(rand(10,25), used_hand)
-				h_user.Weaken(5)
-			spawn()
-				empulse(get_turf(src), 1, 2, 3, 4)
-
-		if (36 to 60)
-			// Strong overcharge
-			// Sparks, Strong shock, Strong EMP, 10% light overload. 1% APC failure
-			s.set_up(7,1,src)
-			if (user_protected)
-				to_chat(h_user, "A strong electrical arc sparks between you and [src], ignoring your gloves and burning your hand!")
-				h_user.adjustFireLossByPart(rand(25,60), used_hand)
-				h_user.Weaken(8)
-			else
-				to_chat(h_user, "A strong electrical arc sparks between you and [src], knocking you out for a while!")
-				h_user.electrocute_act(rand(35,75), src, def_zone = BP_TORSO)
-			spawn()
-				empulse(get_turf(src), 6, 8, 12, 16)
-			apcs_overload(1, 10)
-			ping("Caution. Output regulator malfunction. Uncontrolled discharge detected.")
-
-		if (61 to INFINITY)
-			// Massive overcharge
-			// Sparks, Near - instantkill shock, Strong EMP, 25% light overload, 5% APC failure. 50% of SMES explosion. This is bad.
-			s.set_up(10,1,src)
-			to_chat(h_user, "A massive electrical arc sparks between you and [src]. The last thing you can think about is \"Oh shit...\"")
-			// Remember, we have few gigajoules of electricity here.. Turn them into crispy toast.
-			h_user.electrocute_act(rand(150,195), src, def_zone = BP_TORSO)
-			spawn()
-				empulse(get_turf(src), 32, 64)
-			apcs_overload(5, 25)
-			ping("Caution. Output regulator malfunction. Significant uncontrolled discharge detected.")
-
-			if (prob(50))
-				// Added admin-notifications so they can stop it when griffed.
-				log_game("SMES explosion imminent.")
-				message_admins("SMES explosion imminent.")
-				ping("DANGER! Magnetic containment field unstable! Containment field failure imminent!")
-				failing = 1
-				update_icon()
-				// 30 - 60 seconds and then BAM!
-				spawn(rand(300,600))
-					if(!failing) // Admin can manually set this var back to 0 to stop overload, for use when griffed.
-						update_icon()
-						ping("Magnetic containment stabilised.")
-						return
-					ping("DANGER! Magnetic containment field failure in 3 ... 2 ... 1 ...")
-					explosion(get_turf(src),1,2,4,8)
-					// Not sure if this is necessary, but just in case the SMES *somehow* survived..
-					qdel(src)
-
+	s.set_up(sparks, 1, src)
 	s.start()
-	charge = 0
 
+		// glove insulation matters, but we use electrocute_act to handle damage
+	var/glove_protect = 1
+	var/shock_immune = FALSE
+	var/used_hand = BP_R_HAND
+	var/mob/living/carbon/human/h_user = user
+	if(istype(h_user))
+		used_hand = h_user.hand ? BP_L_HAND : BP_R_HAND
+		if(h_user.species.siemens_coefficient <= 0 && !(h_user.species.flags & SHOCK_ABSORB)) //If we're shock immune, don't try the shock. If we absorb shock, shock us!
+			shock_immune = TRUE
+		else if(h_user.gloves)
+			var/obj/item/clothing/gloves/G = h_user.gloves
+			glove_protect = G.siemens_coefficient
 
+	// What happens to the person who caused it
+	if(meltdown)
+		to_chat(user, span_danger("A massive electrical arc sparks between you and [src]. [shock_immune ? "It stings a little, but could have been so much worse." : "The last thing you can think about is \"Oh shit...\""]"))
+		user.electrocute_act(shock_damage, src, def_zone = used_hand)
+	else if(shock_immune || glove_protect <= 0)
+		to_chat(user, span_warning("An electrical arc [shock_immune ? "dances harmlessly over you" : "jumps out at you, but you avoid injury"]!"))
+	else
+		to_chat(user, span_danger("An electrical arc sparks between you and [src]!"))
+		user.electrocute_act(shock_damage, src, def_zone = used_hand)
+
+	// What happens to everyone else
+	if(emp_ranges)
+		empulse(get_turf(src), emp_ranges[1], emp_ranges[2], emp_ranges[3], emp_ranges[4])
+	if(apc_warning)
+		apcs_overload(apc_failure, apc_lights)
+		ping(apc_warning)
+
+	// Containment failure, a failing SMES keeps its charge so there is something to bleed off, and something to explode
+	if(meltdown && prob(50))
+		// Added admin-notifications so they can stop it when griffed.
+		log_game("SMES explosion imminent.")
+		message_admins("SMES explosion imminent.")
+		ping("DANGER! Magnetic containment field unstable! Containment field failure imminent! Conductive material can bleed the charge off to a ground.")
+		failing = TRUE
+		update_icon()
+		// 3 to 5 minutes and then BAM! Up from literally a minute so people have a chance
+		failure_timer = addtimer(CALLBACK(src, PROC_REF(containment_failure)), rand(180, 300) SECONDS, TIMER_STOPPABLE)
+	else
+		charge = 0
+
+/// EnJoY tHe cOnSquenCes - no actually fuck you. you can fix this by throwing metal sticks.
+/obj/machinery/power/smes/buildable/proc/rod_discharge(obj/item/stack/rods/rod)
+	if(!failing || !rod.use(1))
+		return FALSE
+	charge = max(charge - capacity * SMES_ROD_BLEED, 0)
+	visible_message(span_danger("A metal rod vaporises as a bolt of lightning arcs out of \the [src]!"))
+	//UNGA BUNGA OH SHIT
+	tesla_zap(src, 4, SMES_ROD_ZAP_POWER, FALSE, TRUE, MAXIMUM_TESLA_JUMPS - 1)
+	if(Percentage() < SMES_CONTAINMENT_SAFE)
+		stabilise_containment()
+	return TRUE
+
+/obj/machinery/power/smes/buildable/hitby(atom/movable/source, datum/thrownthing/throwingdatum)
+	. = ..()
+	if(failing && istype(source, /obj/item/stack/rods))
+		rod_discharge(source)
+
+/// The countdown ran out, and nothing stopped it
+/obj/machinery/power/smes/buildable/proc/containment_failure()
+	failure_timer = null
+	if(!failing) // Admin can manually set this var back to 0 to stop overload, for use when griffed.
+		update_icon()
+		ping("Magnetic containment stabilised.")
+		return
+	ping("DANGER! Magnetic containment field failure in 3 ... 2 ... 1 ...")
+	charge_explode()
+
+/// Call this from anything that fixes an overload, it cancels the countdown
+/obj/machinery/power/smes/buildable/proc/stabilise_containment()
+	deltimer(failure_timer)
+	failure_timer = null
+	failing = FALSE
+	update_icon()
+	ping("Magnetic containment stabilised.")
 
 // Proc: apcs_overload()
 // Parameters: 2 (failure_chance - chance to actually break the APC, overload_chance - Chance of breaking lights)
@@ -319,7 +364,8 @@
 /obj/machinery/power/smes/buildable/update_icon()
 	if (failing)
 		cut_overlays()
-		add_overlay("smes-crit")
+		var/paintjob = legacy ? "legacy" : ""
+		add_overlay("smes-crit[paintjob]")
 	else
 		..()
 
@@ -327,9 +373,11 @@
 // Parameters: 2 (W - object that was used on this machine, user - person which used the object)
 // Description: Handles tool interaction. Allows deconstruction/upgrading/fixing.
 /obj/machinery/power/smes/buildable/attackby(obj/item/W, mob/user)
-	// No more disassembling of overloaded SMESs. You broke it, now enjoy the consequences.
+	// No more disassembling of overloaded SMESs. You broke it, now enjoy the consequences. //bad game design is unrecoverable situations. let players play a game my guy
 	if (failing)
-		to_chat(user, span_warning("The [src]'s indicator lights are flashing wildly. It seems to be overloaded! Touching it now is probably not a good idea."))
+		if(istype(W, /obj/item/stack/rods) && rod_discharge(W))
+			return
+		to_chat(user, span_danger("The [src]'s indicator lights are flashing wildly. It seems to be overloaded! Touching it now is probably not a good idea, but something conductive might bleed the charge off..."))
 		return
 	// If parent returned 1:
 	// - Hatch is open, so we can modify the SMES
@@ -398,3 +446,7 @@
 				recalc_coils()
 			else
 				to_chat(user, span_red("You can't insert more coils into this SMES unit!"))
+
+#undef SMES_ROD_BLEED
+#undef SMES_ROD_ZAP_POWER
+#undef SMES_CONTAINMENT_SAFE
