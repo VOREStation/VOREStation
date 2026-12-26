@@ -1,5 +1,6 @@
 import { type RefObject, useEffect, useRef, useState } from 'react';
 import { useBackend } from 'tgui/backend';
+import { SafeHTML } from 'tgui/components';
 import { Window } from 'tgui/layouts';
 import {
   Box,
@@ -91,11 +92,7 @@ export const TicketChat = (props) => {
                   {Object.keys(log)
                     .slice(0)
                     .map((L, i) => (
-                      <div
-                        key={i}
-                        // biome-ignore lint/security/noDangerouslySetInnerHtml: Ticket Chat
-                        dangerouslySetInnerHTML={{ __html: log[L] }}
-                      />
+                      <SafeHTML html={log[L]} key={i} />
                     ))}
                 </Stack.Item>
               </Stack>

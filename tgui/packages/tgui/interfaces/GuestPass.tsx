@@ -1,4 +1,5 @@
 import { useBackend } from 'tgui/backend';
+import { SafeHTML } from 'tgui/components';
 import { Window } from 'tgui/layouts';
 import { Box, Button, LabeledList, Section } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
@@ -45,10 +46,9 @@ export const GuestPass = (props) => {
             </Button>
             <Section title="Logs">
               {(log.length &&
-                log.map((l) => (
-                  // biome-ignore lint/security/noDangerouslySetInnerHtml: These are internally generated only.
-                  <div key={l} dangerouslySetInnerHTML={{ __html: l }} />
-                ))) || <Box>No logs.</Box>}
+                log.map((l) => <SafeHTML key={l} html={l} />)) || (
+                <Box>No logs.</Box>
+              )}
             </Section>
           </Section>
         )) || (

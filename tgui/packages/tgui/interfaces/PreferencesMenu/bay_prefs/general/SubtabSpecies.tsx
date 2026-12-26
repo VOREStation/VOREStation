@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { resolveAsset } from 'tgui/assets';
 import { useBackend } from 'tgui/backend';
+import { SafeHTML } from 'tgui/components';
 import {
   Box,
   Button,
@@ -11,7 +12,6 @@ import {
   Stack,
 } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
-
 import {
   AppearanceFlags,
   type GeneralData,
@@ -153,10 +153,7 @@ export const SubtabSpecies = (props: {
                   {viewed_species.name}
                 </Box>
                 <Box>
-                  <div
-                    // biome-ignore lint/security/noDangerouslySetInnerHtml: Species
-                    dangerouslySetInnerHTML={{ __html: viewed_species.blurb }}
-                  />
+                  <SafeHTML html={viewed_species.blurb} />
                 </Box>
               </Stack.Item>
               <Stack.Item grow textAlign="center">
