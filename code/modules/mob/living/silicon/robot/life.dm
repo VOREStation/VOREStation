@@ -65,7 +65,7 @@
 
 /mob/living/silicon/robot/handle_regular_status_updates()
 
-	if(camera && (!scrambledcodes || proteanshell))
+	if(camera && !scrambledcodes)
 		if(stat == 2 || wires.is_cut(WIRE_BORG_CAMERA))
 			camera.set_status(0)
 		else
