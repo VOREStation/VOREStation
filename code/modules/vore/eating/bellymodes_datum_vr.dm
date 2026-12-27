@@ -404,8 +404,8 @@ GLOBAL_LIST_INIT(digest_modes, list())
 	var/new_percent
 
 	if(ishuman(L))
-		old_percent = ((old_health + 50) / (L.getMaxHealth() + 50)) * 100
-		new_percent = ((L.health + 50) / (L.getMaxHealth() + 50)) * 100
+		old_percent = ((old_health + L.getMaxHealth()) / (L.getMaxHealth() * 2)) * 100
+		new_percent = ((L.health + L.getMaxHealth()) / (L.getMaxHealth() * 2)) * 100
 	else
 		old_percent = (old_health / L.getMaxHealth()) * 100
 		new_percent = (L.health / L.getMaxHealth()) * 100
@@ -435,8 +435,8 @@ GLOBAL_LIST_INIT(digest_modes, list())
 	var/new_percent
 
 	if(ishuman(L))
-		old_percent = ((old_health + 50) / (L.getMaxHealth() + 50)) * 100
-		new_percent = ((L.health + 50) / (L.getMaxHealth() + 50)) * 100
+		old_percent = ((old_health + L.getMaxHealth()) / (L.getMaxHealth() * 2)) * 100
+		new_percent = ((L.health + L.getMaxHealth()) / (L.getMaxHealth() * 2)) * 100
 	else
 		old_percent = (old_health / L.getMaxHealth()) * 100
 		new_percent = (L.health / L.getMaxHealth()) * 100
