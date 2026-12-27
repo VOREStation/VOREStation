@@ -15,7 +15,6 @@
 	randpixel = 7
 	center_of_mass_x = 0
 	center_of_mass_y = 0
-	var/stacking_path = null // Stacks with this matching are considered the same stack type and will merge together, if the stack has a material it will be checked first
 	var/list/datum/stack_recipe/recipes
 	var/singular_name
 	var/amount = 1
