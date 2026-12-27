@@ -233,7 +233,6 @@ GLOBAL_LIST_INIT(flooring_types, populate_flooring_types())
 
 /datum/decl/flooring/snow/plating/drift
 	icon_base = "snowyplayingdrift"
-	is_plating = TRUE
 
 /datum/decl/flooring/carpet
 	name = "carpet"
