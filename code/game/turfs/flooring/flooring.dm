@@ -224,7 +224,7 @@ GLOBAL_LIST_INIT(flooring_types, populate_flooring_types())
 	desc = "Steel plating coated with a light layer of snow."
 	icon = 'icons/turf/snow.dmi'
 	icon_base = "snowyplating"
-	flags = NONE
+	is_plating = TRUE
 
 /datum/decl/flooring/snow/ice
 	name = "ice"
@@ -233,6 +233,7 @@ GLOBAL_LIST_INIT(flooring_types, populate_flooring_types())
 
 /datum/decl/flooring/snow/plating/drift
 	icon_base = "snowyplayingdrift"
+	is_plating = TRUE
 
 /datum/decl/flooring/carpet
 	name = "carpet"
