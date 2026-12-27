@@ -309,7 +309,7 @@
 
 			var/obj/item/used_item = ui.user.get_active_hand()
 			if(isgripper(used_item))
-				var/obj/item/used_gripper = used_item
+				var/obj/item/gripper/used_gripper = used_item
 				var/obj/item/held = used_gripper.get_wrapped_item()
 				if(held)
 					used_item = held
