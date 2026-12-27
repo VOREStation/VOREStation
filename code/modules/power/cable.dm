@@ -588,6 +588,7 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 	desc = "A coil of power cable."
 	icon = 'icons/obj/power.dmi'
 	icon_state = "coil"
+	stacktype = /obj/item/stack/cable_coil
 	amount = MAXCOIL
 	max_amount = MAXCOIL
 	color = COLOR_RED
@@ -600,7 +601,6 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 	slot_flags = SLOT_BELT
 	item_state = "coil"
 	attack_verb = list("whipped", "lashed", "disciplined", "flogged")
-	stacktype = /obj/item/stack/cable_coil
 	singular_name = "length"
 	drop_sound = 'sound/items/drop/accessory.ogg'
 	pickup_sound = 'sound/items/pickup/accessory.ogg'

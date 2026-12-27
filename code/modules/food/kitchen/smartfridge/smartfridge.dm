@@ -200,7 +200,11 @@
 /obj/machinery/smartfridge/proc/stock(obj/item/O)
 	var/datum/stored_item/I = find_record(O)
 	if(!istype(I))
-		I = new stored_datum_type(src, O.type, O.name)
+		var/actual_path = O.type
+		if(istype(O,/obj/item/stack))
+			var/obj/item/stack/stackable = O
+			actual_path = stackable.stacktype
+		I = new stored_datum_type(src, actual_path, O.name)
 		item_records.Add(I)
 	I.add_product(O)
 	SStgui.update_uis(src)

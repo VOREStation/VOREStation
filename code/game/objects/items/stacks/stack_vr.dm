@@ -13,7 +13,7 @@
 /obj/item/stack/proc/can_merge(obj/item/stack/S)
 	if(uses_charge || S.uses_charge) // This should realistically never happen, but in case it does lets avoid breaking things.
 		return
-	if(S.stacktype != stacktype)
+	if(!is_stackable_with(S))
 		return
 	if(S.amount >= S.max_amount)
 		return
@@ -30,7 +30,7 @@
 	return TRUE
 
 /obj/item/stack/Crossed(atom/movable/AM)
-	if(istype(AM, src.type)) // Sanity so we don't try to merge non-stacks.
+	if(istype(AM, /obj/item/stack)) // Sanity so we don't try to merge non-stacks.
 		if(can_merge(AM))
 			merge(AM)
 	return ..()

@@ -15,6 +15,7 @@
 	randpixel = 7
 	center_of_mass_x = 0
 	center_of_mass_y = 0
+	var/stacking_path = null // Stacks with this matching are considered the same stack type and will merge together, if the stack has a material it will be checked first
 	var/list/datum/stack_recipe/recipes
 	var/singular_name
 	var/amount = 1
@@ -462,6 +463,20 @@
 
 /obj/item/stack/proc/reagents_per_sheet()
 	return REAGENTS_PER_SHEET // units total of reagents when grinded
+
+/obj/item/stack/proc/is_stackable_with(obj/item/stack/other)
+	// This is set by init, and if it is a material it'll be from the material datum. If the other stack is an actual stack instance this is really simple.
+	if(!ispath(other))
+		return stacktype == other.stacktype
+
+	// We need to do some blackmagic to compare if the other is a path
+	if(is_path_in_list(other, subtypesof(/obj/item/stack/material)))
+		var/obj/item/stack/material/mat_stack = other
+		var/datum/material/mat_data = get_material_by_name("[initial(mat_stack.default_type)]")
+		return stacktype == mat_data.stack_type
+
+	// Finally, fallback to trying the initial path. We don't check initial in the first check because init sets it from material datum.
+	return stacktype == initial(other.stacktype)
 
 /*
  * Recipe datum
