@@ -48,6 +48,46 @@
 	temperature = 405
 	carbon_dioxide = 0.15848
 
+// Fairly close to Mars in terms of temperature and pressure.
+/turf/unsimulated/wall/planetary/magni
+	carbon_dioxide = 0.90998361
+	temperature = 202
+
+/turf/unsimulated/wall/planetary/desert
+	oxygen = MOLES_O2STANDARD
+	nitrogen = MOLES_N2STANDARD
+	temperature = 310.92 // About 37.7C / 100F
+
+
+//////////////////////////////////////////////////////////////////
+// VIRGO
+//////////////////////////////////////////////////////////////////
+/turf/unsimulated/wall/planetary/virgo3b
+	name = "facility wall"
+	desc = "An eight-meter tall carbyne wall. For when the wildlife on your planet is mostly militant megacorps."
+	alpha = 0xFF
+	VIRGO3B_SET_ATMOS
+
+//other set - for map building
+/turf/unsimulated/wall2/planetary/virgo3b_better
+	icon_state = "riveted2"
+
+/turf/unsimulated/wall/planetary/virgo3b_better
+	name = "facility wall"
+	desc = "An eight-meter tall carbyne wall. For when the wildlife on your planet is mostly militant megacorps."
+	alpha = 0xFF
+	VIRGO3BB_SET_ATMOS
+
+/turf/unsimulated/wall/planetary/virgo3b_unpassable
+	desc = "You can't go there!"
+	icon = 'icons/turf/flooring/plating.dmi'
+	icon_state = ""
+	name = "impassible landscape"
+
+
+//////////////////////////////////////////////////////////////////
+// CHOMP
+//////////////////////////////////////////////////////////////////
 // Wiki says it's 92.6 kPa, composition 18.1% O2 80.8% N2 1.1% trace.  We're gonna pretend trace is actually nitrogen.
 /turf/unsimulated/wall/planetary/sif
 	oxygen		= 114.50978 * 0.181
@@ -58,12 +98,21 @@
 /turf/unsimulated/wall/planetary/sif/alt
 	temperature	= 225.15
 
-// Fairly close to Mars in terms of temperature and pressure.
-/turf/unsimulated/wall/planetary/magni
-	carbon_dioxide = 0.90998361
-	temperature = 202
 
-/turf/unsimulated/wall/planetary/desert
-	oxygen = MOLES_O2STANDARD
-	nitrogen = MOLES_N2STANDARD
-	temperature = 310.92 // About 37.7C / 100F
+//////////////////////////////////////////////////////////////////
+// YAWNWIDER
+//////////////////////////////////////////////////////////////////
+/turf/unsimulated/wall/planetary/borealis2
+	name = "Ice wall"
+	desc = "Frigid Ice that seems to be stronger then most manmade structures."
+	icon = 'icons/turf/snow.dmi'
+	icon_state = "Icerock"
+	alpha = 0xFF
+	oxygen = 93.9542
+	nitrogen = 31.3181
+	carbon_dioxide = 5.21968
+	temperature = 233.15
+
+//Unsimulated mine edges
+/turf/unsimulated/mineral/cryogaia
+	blocks_air = TRUE

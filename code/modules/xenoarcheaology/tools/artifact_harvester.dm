@@ -286,9 +286,9 @@
 			//if the effect works by touch, activate it on anyone viewing the console
 			if(inserted_battery.battery_effect.effect == EFFECT_TOUCH)
 				var/list/nearby = viewers(1, src)
-				for(var/mob/M in nearby)
-					if(M.check_current_machine(src))
-						inserted_battery.battery_effect.DoEffectTouch(M)
+				for(var/mob/viewing_mob in nearby)
+					if(SStgui.get_open_ui(viewing_mob, src))
+						inserted_battery.battery_effect.DoEffectTouch(viewing_mob)
 
 		//if there's no charge left, finish
 		if(inserted_battery.stored_charge <= 0)

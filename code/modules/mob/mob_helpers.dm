@@ -539,7 +539,7 @@ It's fairly easy to fix if dealing with single letters but not so much with comp
 			say_dead_direct(span_name("[name]") + " no longer [pick("skulks","lurks","prowls","creeps","stalks")] in the realm of the dead. [message]")
 
 /mob/proc/switch_to_camera(obj/machinery/camera/C)
-	if (!C.can_use() || stat || (get_dist(C, src) > 1 || !check_current_machine(src) || blinded || !canmove))
+	if (!C.can_use() || stat || (get_dist(C, src) > 1 || blinded || !canmove))
 		return 0
 	return 1
 

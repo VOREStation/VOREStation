@@ -9,7 +9,7 @@
 	icon_state ="chipmachine"
 	anchored = 1
 
-/obj/machinery/chipmachine/attackby(obj/item/I as obj, mob/user as mob)
+/obj/machinery/chipmachine/attackby(obj/item/I, mob/user)
 	if(istype(I,/obj/item/spacecash) && (I:worth >= 5))
 		//consume the money
 		if(prob(50))
@@ -52,7 +52,12 @@
 	access = ACCESS_CRATE_CASH
 	var/worth = 0
 
-/obj/item/spacecasinocash/attackby(obj/item/W as obj, mob/user as mob)
+/obj/item/spacecasinocash/attackby(obj/item/W, mob/user)
+	if(isgripper(W))
+		var/obj/item/gripper/G = W
+		G.consolidate_casino_chips(src, user)
+		if(QDELETED(src))
+			return TRUE
 	if(istype(W, /obj/item/spacecasinocash))
 
 		var/obj/item/spacecasinocash/SC = W
@@ -183,12 +188,12 @@
 	desc = "It's worth 1000 credits."
 	worth = 1000
 
-/proc/spawn_casinochips(sum, spawnloc, mob/living/carbon/human/human_user as mob)
+/proc/spawn_casinochips(sum, spawnloc, mob/user)
 	var/obj/item/spacecasinocash/SC = new (spawnloc)
 
 	SC.set_worth(sum, TRUE)
-	if (ishuman(human_user) && !human_user.get_active_hand())
-		human_user.put_in_hands(SC)
+	if (ishuman(user) && !user.get_active_hand())
+		user.put_in_hands(SC)
 	return
 
 /obj/item/casino_platinum_chip
@@ -240,7 +245,12 @@
 	access = ACCESS_CRATE_CASH
 	var/worth = 0
 
-/obj/item/spacecasinocash_fake/attackby(obj/item/W as obj, mob/user as mob)
+/obj/item/spacecasinocash_fake/attackby(obj/item/W, mob/user)
+	if(isgripper(W))
+		var/obj/item/gripper/G = W
+		G.consolidate_fake_casino_chips(src, user)
+		if(QDELETED(src))
+			return TRUE
 	if(istype(W, /obj/item/spacecasinocash_fake))
 
 		var/obj/item/spacecasinocash_fake/SC = W

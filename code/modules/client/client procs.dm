@@ -413,7 +413,10 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 /client/Destroy()
 	GLOB.directory -= ckey
 	GLOB.clients -= src
-	persistent_client?.set_client(null)
+	if(persistent_client)
+		persistent_client.set_client(null)
+	else
+		stack_trace("A client was Del()'d without a persistent_client! This should not be happening.")
 
 	log_access("Logout: [key_name(src)]")
 	GLOB.tickets.ClientLogout(src)
@@ -424,8 +427,13 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 		QDEL_NULL(skybox)
 	if(fakeConversations)
 		QDEL_NULL(fakeConversations)
+
+	QDEL_NULL(tooltips)
 	QDEL_NULL(loot_panel)
+	clear_tgui_references()
+
 	..()
+
 	return QDEL_HINT_HARDDEL_NOW
 
 // here because it's similar to below
