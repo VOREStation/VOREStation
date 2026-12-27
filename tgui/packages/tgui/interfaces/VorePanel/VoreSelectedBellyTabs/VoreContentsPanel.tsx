@@ -299,6 +299,7 @@ export const VoreContentsPanel = (props: {
                         <Stack vertical g={0}>
                           <Stack.Item>
                             <ProgressBar
+                              minValue={0}
                               value={thing.damage}
                               ranges={{
                                 bad: [0, 0.2],
