@@ -4,7 +4,7 @@
 		set_stat(CONSCIOUS)
 		return
 	health = getMaxHealth() - (getBruteLoss() + getFireLoss())
-	if(health <= -getMaxHealth()) //die only once
+	if(health <= -getMaxHealth() && stat != DEAD) //die only once
 		death()
 		return
 	return
