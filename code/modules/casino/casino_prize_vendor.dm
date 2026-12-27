@@ -196,7 +196,13 @@
 		return
 	tgui_interact(user)
 
-/obj/machinery/casino_prize_dispenser/attackby(obj/item/W as obj, mob/user as mob)
+/obj/machinery/casino_prize_dispenser/attackby(obj/item/W, mob/user)
+	if(isgripper(W))
+		var/obj/item/gripper/used_gripper = W
+		var/obj/item/held = used_gripper.get_wrapped_item()
+		if(held)
+			W = held
+
 	if(currently_vending)
 		if(istype(W, /obj/item/spacecasinocash))
 			to_chat(user, span_warning("Please select prize on display with sufficient amount of chips."))
@@ -301,8 +307,14 @@
 
 			currently_vending = bi
 
-			if(istype(ui.user.get_active_hand(), /obj/item/spacecasinocash))
-				var/obj/item/spacecasinocash/cash = ui.user.get_active_hand()
+			var/obj/item/used_item = ui.user.get_active_hand()
+			if(isgripper(used_item))
+				var/obj/item/gripper/used_gripper = used_item
+				var/obj/item/held = used_gripper.get_wrapped_item()
+				if(held)
+					used_item = held
+			if(istype(used_item, /obj/item/spacecasinocash))
+				var/obj/item/spacecasinocash/cash = used_item
 				paid = pay_with_chips(cash, ui.user, price)
 			else
 				to_chat(ui.user, span_warning("Payment failure: Improper payment method, please provide chips."))
