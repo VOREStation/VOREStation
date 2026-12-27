@@ -262,26 +262,12 @@ GLOBAL_LIST_EMPTY(available_proteanshells)
 	if(current_pilot && protean_stashed_job)
 		mind.assigned_role = protean_stashed_job
 
-// in a belly a shell with no parts left dies, and a dead one in a slow digestion belly gets finished off next tick
+// in a belly a shell with no parts left dies
 /mob/living/silicon/robot/proteanshell/take_overall_damage(brute = 0, burn = 0, sharp = FALSE, used_weapon = null)
 	. = ..()
 
-	if(!isbelly(loc) || length(get_damageable_components()))
-		return
-
-	if(stat != DEAD)
+	if(stat != DEAD && isbelly(loc) && !length(get_damageable_components()))
 		death()
-		return
-
-	var/obj/belly/preds_belly = loc
-
-	if(preds_belly.slow_digestion)
-		addtimer(CALLBACK(src, PROC_REF(FinishDigestion), preds_belly), 1, TIMER_UNIQUE)
-
-// lets the belly finish digesting the dead shell if its still inside
-/mob/living/silicon/robot/proteanshell/proc/FinishDigestion(obj/belly/preds_belly)
-	if(loc == preds_belly && stat == DEAD)
-		preds_belly.handle_digestion_death(src, instant = TRUE)
 
 // takes the shell off available_proteanshells
 /mob/living/silicon/robot/proteanshell/Destroy()
