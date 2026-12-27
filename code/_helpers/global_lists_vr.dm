@@ -18,6 +18,7 @@ GLOBAL_LIST_EMPTY(latejoin_plainspath) //NYI - Used downstream
 GLOBAL_LIST_EMPTY(latejoin_fueldepot) //NYI - Used downstream
 GLOBAL_LIST_EMPTY(latejoin_tyrvillage) //NYI - Used downstream
 GLOBAL_LIST_EMPTY(latejoin_thedark) //NYI - Used downstream
+GLOBAL_LIST_EMPTY(latejoin_residential) //NYI - Used downstream
 //Global vars for making the overmap_renamer subsystem.
 //Collects all instances by reference of visitable overmap objects of /obj/effect/overmap/visitable like the debris field.
 GLOBAL_LIST_EMPTY(visitable_overmap_object_instances)
