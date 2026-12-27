@@ -149,10 +149,6 @@
 	else
 		blinded = 1
 
-	//fixes spam waking up bug with protean shells when getting digested
-	if(proteanshell)
-		return stat != DEAD
-
 	// Call parent to handle signals
 	. = ..()
 
