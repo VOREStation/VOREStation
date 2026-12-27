@@ -31,5 +31,5 @@ stat_set_event, /datum/decl/observ/stat_set, new)
 				return
 			if(stat == CONSCIOUS && old_stat >= UNCONSCIOUS) //Unconcious or dead to concious
 				to_chat(ourbelly.owner, span_notice("\The [src.name] is awake."))
-			else if(stat >= UNCONSCIOUS) //Concious to dead or unconcious
+			else if(stat >= UNCONSCIOUS && old_stat == CONSCIOUS) //Concious to dead or unconcious
 				to_chat(ourbelly.owner, span_red("\The [src.name] has fallen unconscious!"))
