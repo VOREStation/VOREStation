@@ -1,6 +1,0 @@
-author: "ItsSelis"
-delete-after: True
-changes:
-  - bugfix: "Toggle Build Mode Self no longer pulls up a long list of all mobs"
-  - bugfix: "Over sanitation of some verbs have been reduced (asay, msay, esay, mentorsay, aooc, dsay, entity narrate)"
-  - code_imp: "More refs are being cleared on client destroy and check for persistent_client"

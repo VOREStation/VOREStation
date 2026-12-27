@@ -1,4 +1,0 @@
-author: "Kashargul"
-delete-after: True
-changes:
-  - bugfix: "some gripper handling issues introduced with the simply casino handling fix"
