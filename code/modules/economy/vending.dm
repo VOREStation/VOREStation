@@ -364,13 +364,13 @@ GLOBAL_LIST_EMPTY(vending_products)
 		if(shock(user, 100))
 			return
 
-	if(tilted && !user.buckled)
+	if(tilted && !user.buckled && Adjacent(Adjacent(user)))
 		to_chat(user, span_notice("You begin righting [src]."))
 		if(do_after(user, 5 SECONDS, target = src))
 			untilt(user)
 		return
 
-	if(user.a_intent == I_HURT && density)
+	if(user.a_intent == I_HURT && density && Adjacent(user))
 		punch_machine(user)
 		return
 

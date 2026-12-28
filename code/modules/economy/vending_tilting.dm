@@ -50,6 +50,9 @@
 			if(SEND_SIGNAL(atom_target, COMSIG_PRE_TILT_AND_CRUSH, src) & COMPONENT_IMMUNE_TO_TILT_AND_CRUSH)
 				continue
 
+			if(is_incorporeal(atom_target)) // Ghosts, phased kin, whatever phases.
+				continue
+
 			var/crit_case = forced_crit_case
 			if(isnull(crit_case) && chance_to_crit > 0)
 				if(prob(chance_to_crit))
