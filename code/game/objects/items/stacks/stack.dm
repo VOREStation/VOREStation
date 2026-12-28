@@ -270,8 +270,16 @@
 	if(!uses_charge)
 		amount -= used
 		if (amount <= 0)
+			// Tell grippers to let go
+			if(isgripperpocket(loc))
+				// Yes, this is convoluted, but it's in the pocket instead of the gripper at this point in the logic.
+				var/obj/item/storage/internal/gripper/pocket = loc
+				var/obj/item/gripper/gripping = pocket.loc
+				if(gripping.get_wrapped_item() == src)
+					gripping.clear_and_select_pocket()
+				pocket.remove_from_storage( src, null)
 			// Tell container that we used up a stack
-			if(istype( loc, /obj/item/storage))
+			else if(istype(loc, /obj/item/storage))
 				var/obj/item/storage/holder = loc
 				holder.remove_from_storage( src, null)
 			qdel(src) //should be safe to qdel immediately since if someone is still using this stack it will persist for a little while longer
