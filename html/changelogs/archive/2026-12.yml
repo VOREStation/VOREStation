@@ -207,3 +207,10 @@
   Kashargul:
   - bugfix: some gripper handling issues introduced with the simply casino handling
       fix
+2026-12-28:
+  Kashargul:
+  - bugfix: vorepanel no longer updating after auto update false was fixed
+  - bugfix: robot message spam in bellies
+  - bugfix: healthbars relying to legacy health
+  Will:
+  - bugfix: snow covered plating, and snowdrift plating now actually counts as plating.
