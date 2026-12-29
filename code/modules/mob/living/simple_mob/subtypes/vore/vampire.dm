@@ -45,8 +45,6 @@
 	vore_pounce_chance = 50
 	vore_standing_too = 1
 	vore_ignores_undigestable = 0
-	vore_default_mode = DM_DRAIN
-	vore_digest_chance = 25
 	vore_icons = SA_ICON_LIVING | SA_ICON_REST
 
 /datum/say_list/count
@@ -55,20 +53,10 @@
 	emote_see = list("wafts about","licks their lips","flaps a bit")
 
 /mob/living/simple_mob/vore/vampire/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "stomach"
-	B.desc = "Having been rapidly gulped up by the vampire, you find yourself tightly contained with a set of groaning, wrinkled walls. It seems that the beast has decided against draining your lifeforce through you blood, and instead taking a more direct approach as it saps your strength from all around you. Your attacker seems content to just take that essence for now, but it is a gut afterall and struggling may set it off."
-	B.mode_flags = DM_FLAG_THICKBELLY
-	B.belly_fullscreen = "VBO_fleshs"
-	B.digest_brute = 3
-	B.digest_burn = 0
-	B.digest_oxy = 1
-	B.digestchance = 25
-	B.absorbchance = 0
-	B.escapechance = 10
-	B.selective_preference = DM_DRAIN
-	B.escape_stun = 5
+	var/datum/vore_data/custom_data = new /datum/vore_data/basic/vampire(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	default_belly.escape_stun = 0.5 SECONDS
+	return default_belly
 
 /mob/living/simple_mob/vore/vampire/count
 	random_skin = 0

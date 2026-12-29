@@ -48,9 +48,8 @@
 	var/tmp/entrance_log_count = 0
 	/// When we're supposed to print our next emote, as a world.time
 	var/tmp/next_emote = 0
-
+	/// Do not save this belly to file
 	var/tmp/prevent_saving = FALSE
-
 	/// Time in deciseconds to swallow /mob/living/carbon/human
 	var/tmp/human_prey_swallow_time = 100
 	/// Time in deciseconds to swallow anything else
@@ -79,10 +78,8 @@
 	var/tmp/static/list/slots = list(slot_back,slot_handcuffed,slot_l_store,slot_r_store,slot_wear_mask,slot_l_hand,slot_r_hand,slot_wear_id,slot_glasses,slot_gloves,slot_head,slot_shoes,slot_belt,slot_wear_suit,slot_w_uniform,slot_s_store,slot_l_ear,slot_r_ear)
 
 	var/tmp/mob/living/owner					// The mob whose belly this is.
-	var/tmp/digest_mode = DM_HOLD				// Current mode the belly is set to from digest_modes (+transform_modes if human)
 	var/tmp/list/items_preserved = list()		// Stuff that wont digest so we shouldn't process it again.
 	var/tmp/recent_sound = FALSE				// Prevent audio spam
-	var/tmp/drainmode = DR_NORMAL				// Simply drains the prey then does nothing.
 	var/tmp/digested_prey_count = 0				// Amount of prey that have been digested
 
 	var/tmp/static/list/reagent_mode_flag_list= list(
@@ -785,18 +782,18 @@
 	if(!(content in src) || !istype(target))
 		return FALSE
 	content.belly_cycles = 0
-	var/old_entrance_logs = target.entrance_logs
+	var/old_entrance_logs = target.belly_data.entrance_logs
 	if(silent)
-		target.entrance_logs = FALSE
+		target.belly_data.entrance_logs = FALSE
 	content.forceMove(target)
-	target.entrance_logs = old_entrance_logs
+	target.belly_data.entrance_logs = old_entrance_logs
 	if(isitem(content))
 		var/obj/item/I = content
 		if(istype(I,/obj/item/card/id))
-			I.gurgle_contaminate(target.contents, target.contamination_flavor, target.contamination_color, src)
-		if(I.gurgled && target.contaminates)
+			I.gurgle_contaminate(target.contents, target.belly_data.contamination_flavor, target.belly_data.contamination_color, src)
+		if(I.gurgled && target.belly_data.contaminates)
 			I.wash(CLEAN_WASH)
-			I.gurgle_contaminate(target.contents, target.contamination_flavor, target.contamination_color, src)
+			I.gurgle_contaminate(target.contents, target.belly_data.contamination_flavor, target.belly_data.contamination_color, src)
 	items_preserved -= content
 	if(!silent)
 		handle_visual_update()

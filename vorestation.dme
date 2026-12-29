@@ -5052,6 +5052,7 @@
 #include "code\modules\vore\mob_bellies\sonadile.dm"
 #include "code\modules\vore\mob_bellies\stalker.dm"
 #include "code\modules\vore\mob_bellies\succubus.dm"
+#include "code\modules\vore\mob_bellies\vampire.dm"
 #include "code\modules\vore\mob_bellies\wolf.dm"
 #include "code\modules\vore\mob_bellies\synx.dm"
 #include "code\modules\vore\fluffstuff\custom_permits_vr.dm"

@@ -94,7 +94,6 @@
 		if(islist(belly_data["addons"]))
 			new_belly.belly_data.mode_flags = 0
 			new_belly.belly_data.slow_digestion = FALSE
-			new_belly.belly_data.speedy_mob_processing = FALSE
 			STOP_PROCESSING(SSbellies, new_belly)
 			STOP_PROCESSING(SSobj, new_belly)
 			START_PROCESSING(SSbellies, new_belly)
@@ -104,7 +103,6 @@
 					if("Slow Body Digestion")
 						new_belly.belly_data.slow_digestion = TRUE
 					if("TURBO MODE")
-						new_belly.belly_data.speedy_mob_processing = TRUE
 						STOP_PROCESSING(SSbellies, new_belly)
 						START_PROCESSING(SSobj, new_belly)
 
@@ -1045,7 +1043,7 @@
 		if(istext(belly_data["reagent_chosen"]))
 			var/new_reagent_chosen = sanitize(belly_data["reagent_chosen"],MAX_MESSAGE_LEN,0,0,0)
 			if(new_reagent_chosen)
-				if(new_reagent_chosen in new_belly.belly_data.reagent_choices)
+				if(new_reagent_chosen in new_belly.reagent_choices)
 					new_belly.belly_data.reagent_chosen = new_reagent_chosen
 					new_belly.ReagentSwitch()
 

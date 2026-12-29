@@ -151,7 +151,7 @@
 			reagents.trans_to_holder(connected_to, reagents.maximum_volume) // Load our current reagents back into tank, it's mixed!
 			connected_to.trans_to_holder(reagents, rand(1,reagents.maximum_volume) ) // Fill back up to a random amount
 
-	if(connection_mode == CHEM_VORE && human_owner.vore_selected.count_liquid_for_sprite)
+	if(connection_mode == CHEM_VORE && human_owner.vore_selected.belly_data.count_liquid_for_sprite)
 		human_owner.handle_belly_update()
 
 	if(prob(5) && (reagents.total_volume > 0 || connected_to.total_volume > 0))

@@ -13,7 +13,7 @@
 		var/list/belly_data = list()
 		belly_data += list(
 			"name" = B.name,
-			"display_name" = B.display_name,
+			"display_name" = B.belly_data.display_name,
 			"ref" = "\ref[B]"
 		)
 		if(full_data)
@@ -39,10 +39,10 @@
 	var/mob/living/pred = inside_belly.owner
 
 	var/inside_desc = "No description."
-	if(owner.absorbed && inside_belly.absorbed_desc)
-		inside_desc = inside_belly.absorbed_desc
-	else if(inside_belly.desc)
-		inside_desc = inside_belly.desc
+	if(owner.absorbed && inside_belly.belly_data.absorbed_desc)
+		inside_desc = inside_belly.belly_data.absorbed_desc
+	else if(inside_belly.belly_data.desc)
+		inside_desc = inside_belly.belly_data.desc
 
 	if(inside_desc != "No description.")
 		inside_desc = inside_belly.belly_format_string(inside_desc, owner, use_first_only = TRUE)
@@ -85,13 +85,13 @@
 	var/list/inside = list(
 		"absorbed" = owner.absorbed,
 		"belly_name" = inside_belly.get_belly_name(),
-		"belly_mode" = inside_belly.digest_mode,
+		"belly_mode" = inside_belly.belly_data.digest_mode,
 		"desc" = inside_desc,
 		"pred" = pred,
 		"ref" = "\ref[inside_belly]",
 		"liq_lvl" = inside_belly.reagents.total_volume,
-		"liq_reagent_type" = inside_belly.reagent_chosen,
-		"liuq_name" = inside_belly.reagent_name,
+		"liq_reagent_type" = inside_belly.belly_data.reagent_chosen,
+		"liuq_name" = inside_belly.belly_data.reagent_name,
 		"contents" = inside_contents
 	)
 
@@ -111,12 +111,12 @@
 		return null
 
 	return list(
-		"active" = inside_belly.escapable == B_ESCAPABLE_INTENT,
+		"active" = inside_belly.belly_data.escapable == B_ESCAPABLE_INTENT,
 		"current_intent" = owner.a_intent,
 		"help" = !!inside_belly.belchchance,
-		"disarm" = (inside_belly.transferchance && inside_belly.transferlocation) || (inside_belly.transferchance_secondary && inside_belly.transferlocation_secondary),
-		"grab" = (inside_belly.absorbchance && inside_belly.digest_mode != DM_ABSORB) || (inside_belly.digestchance && inside_belly.digest_mode != DM_DIGEST) || (inside_belly.selectchance && inside_belly.digest_mode != DM_SELECT),
-		"harm" = !!inside_belly.escapechance
+		"disarm" = (inside_belly.belly_data.transferchance && inside_belly.belly_data.transferlocation) || (inside_belly.belly_data.transferchance_secondary && inside_belly.belly_data.transferlocation_secondary),
+		"grab" = (inside_belly.belly_data.absorbchance && inside_belly.belly_data.digest_mode != DM_ABSORB) || (inside_belly.belly_data.digestchance && inside_belly.belly_data.digest_mode != DM_DIGEST) || (inside_belly.belly_data.selectchance && inside_belly.belly_data.digest_mode != DM_SELECT),
+		"harm" = !!inside_belly.belly_data.escapechance
 	)
 
 /datum/vore_look/proc/get_host_mobtype(mob/owner)
@@ -140,7 +140,7 @@
 				var/list/addons = list()
 				var/list/vore_pref_type_list = list()
 				for(var/flag_name in selected.belly_data.mode_flag_list)
-					UNTYPED_LIST_ADD(addons, list("label" = flag_name, "selection" = selected.belly_data.mode_flags & selected.belly_data.mode_flag_list[flag_name]))
+					UNTYPED_LIST_ADD(addons, list("label" = flag_name, "selection" = selected.belly_data.mode_flags & selected.mode_flag_list[flag_name]))
 				for(var/flag_name in GLOB.vore_pref_types)
 					UNTYPED_LIST_ADD(vore_pref_type_list, list("label" = flag_name, "selection" = selected.belly_data.vore_pref_type_flags & GLOB.vore_pref_types[flag_name]))
 
@@ -151,7 +151,7 @@
 					"vore_types" = vore_pref_type_list,
 					"name_length" = BELLIES_NAME_MAX,
 					"name_min" = BELLIES_NAME_MIN,
-					"mode_options" = selected.belly_data.digest_modes,
+					"mode_options" = selected.belly_data.belly_data.digest_modes,
 					"item_mode_options" = selected.belly_data.item_digest_modes,
 				)
 				selected_list["belly_mode_data"] = belly_mode_data
@@ -208,7 +208,7 @@
 					"digest_tox" = selected.belly_data.digest_tox,
 					"digest_clone" = selected.belly_data.digest_clone,
 					"digest_max" = selected.belly_data.digest_max,
-					"digest_free" = selected.belly_data.get_unused_digestion_damage(),
+					"digest_free" = selected.get_unused_digestion_damage(),
 					"bellytemperature" = selected.belly_data.bellytemperature,
 					"temperature_damage" = selected.belly_data.temperature_damage,
 					"bulge_size" = selected.belly_data.bulge_size,
@@ -233,7 +233,7 @@
 					"absorbedrename_name_max" = BELLIES_NAME_MAX,
 					"absorbedrename_name_min" = BELLIES_NAME_MIN,
 					"drainmode" = selected.belly_data.drainmode,
-					"drainmode_options" = selected.belly_data.drainmodes,
+					"drainmode_options" = selected.drainmodes,
 				)
 				if(selected.belly_data.contaminates)
 					belly_option_data += list(
@@ -275,7 +275,7 @@
 
 				var/list/vs_flags = list()
 				for(var/flag_name in selected.belly_data.vore_sprite_flag_list)
-					UNTYPED_LIST_ADD(vs_flags, list("label" = flag_name, "selection" = selected.belly_data.vore_sprite_flags & selected.belly_data.vore_sprite_flag_list[flag_name]))
+					UNTYPED_LIST_ADD(vs_flags, list("label" = flag_name, "selection" = selected.belly_data.vore_sprite_flags & selected.vore_sprite_flag_list[flag_name]))
 
 				var/datum/category_group/underwear/UWC = GLOB.global_underwear.categories_by_name[host.vore_selected.belly_data.undergarment_chosen]
 				var/list/undergarments
@@ -344,7 +344,7 @@
 					"damage" = 1
 				)
 				if(show_pictures) //disables icon mode
-					if(selected.belly_data.contents.len <= max_icon_content)
+					if(selected.contents.len <= max_icon_content)
 						icon_overflow = FALSE
 						info["icon"] = cached_nom_icon(O)
 					else

@@ -63,8 +63,8 @@
 		message = span_emote(span_bold("[src]") + " [input]")
 		if(src.absorbed && isbelly(src.loc))
 			var/obj/belly/B = src.loc
-			if(B.absorbedrename_enabled)
-				var/formatted_name = B.absorbedrename_name
+			if(B.belly_data.absorbedrename_enabled)
+				var/formatted_name = B.belly_data.absorbedrename_name
 				formatted_name = replacetext(formatted_name,"%pred", B.owner)
 				formatted_name = replacetext(formatted_name,"%belly", B.get_belly_name())
 				formatted_name = replacetext(formatted_name,"%prey", name)

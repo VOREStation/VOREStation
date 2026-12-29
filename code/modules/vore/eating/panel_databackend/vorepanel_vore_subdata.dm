@@ -631,16 +631,16 @@
 	var/list/interact_data = list()
 	if(selected.belly_data.escapable)
 		interact_data += list(
-			"escapechance" = selected.belly_data.belly_data.escapechance,
-			"escapechance_absorbed" = selected.belly_data.belly_data.escapechance_absorbed,
-			"escapetime" = selected.belly_data.belly_data.escapetime,
-			"transferchance" = selected.belly_data.belly_data.transferchance,
-			"transferlocation" = selected.belly_data.belly_data.transferlocation,
-			"transferchance_secondary" = selected.belly_data.belly_data.transferchance_secondary,
-			"transferlocation_secondary" = selected.belly_data.belly_data.transferlocation_secondary,
-			"absorbchance" = selected.belly_data.belly_data.absorbchance,
-			"digestchance" = selected.belly_data.belly_data.digestchance,
-			"belchchance" = selected.belly_data.belly_data.belchchance
+			"escapechance" = selected.belly_data.escapechance,
+			"escapechance_absorbed" = selected.belly_data.escapechance_absorbed,
+			"escapetime" = selected.belly_data.escapetime,
+			"transferchance" = selected.belly_data.transferchance,
+			"transferlocation" = selected.belly_data.transferlocation,
+			"transferchance_secondary" = selected.belly_data.transferchance_secondary,
+			"transferlocation_secondary" = selected.belly_data.transferlocation_secondary,
+			"absorbchance" = selected.belly_data.absorbchance,
+			"digestchance" = selected.belly_data.digestchance,
+			"belchchance" = selected.belly_data.belchchance
 		)
 
 	return interact_data
@@ -653,20 +653,20 @@
 		var/list/at_secondary_whitelist = list()
 		var/list/at_blacklist = list()
 		var/list/at_secondary_blacklist = list()
-		for(var/flag_name in selected.belly_data.autotransfer_flags_list)
-			UNTYPED_LIST_ADD(at_whitelist, list("label" = flag_name, "selection" = selected.belly_data.autotransfer_whitelist & selected.belly_data.autotransfer_flags_list[flag_name]))
-			UNTYPED_LIST_ADD(at_blacklist, list("label" = flag_name, "selection" = selected.belly_data.autotransfer_blacklist & selected.belly_data.autotransfer_flags_list[flag_name]))
-			UNTYPED_LIST_ADD(at_secondary_whitelist, list("label" = flag_name, "selection" = selected.belly_data.autotransfer_secondary_whitelist & selected.belly_data.autotransfer_flags_list[flag_name]))
-			UNTYPED_LIST_ADD(at_secondary_blacklist, list("label" = flag_name, "selection" = selected.belly_data.autotransfer_secondary_blacklist & selected.belly_data.autotransfer_flags_list[flag_name]))
+		for(var/flag_name in selected.autotransfer_flags_list)
+			UNTYPED_LIST_ADD(at_whitelist, list("label" = flag_name, "selection" = selected.belly_data.autotransfer_whitelist & selected.autotransfer_flags_list[flag_name]))
+			UNTYPED_LIST_ADD(at_blacklist, list("label" = flag_name, "selection" = selected.belly_data.autotransfer_blacklist & selected.autotransfer_flags_list[flag_name]))
+			UNTYPED_LIST_ADD(at_secondary_whitelist, list("label" = flag_name, "selection" = selected.belly_data.autotransfer_secondary_whitelist & selected.autotransfer_flags_list[flag_name]))
+			UNTYPED_LIST_ADD(at_secondary_blacklist, list("label" = flag_name, "selection" = selected.belly_data.autotransfer_secondary_blacklist & selected.autotransfer_flags_list[flag_name]))
 		var/list/at_whitelist_items = list()
 		var/list/at_blacklist_items = list()
 		var/list/at_secondary_whitelist_items = list()
 		var/list/at_secondary_blacklist_items = list()
-		for(var/flag_name in selected.belly_data.autotransfer_flags_list_items)
-			UNTYPED_LIST_ADD(at_whitelist_items, list("label" = flag_name, "selection" = selected.belly_data.autotransfer_whitelist_items & selected.belly_data.autotransfer_flags_list_items[flag_name]))
-			UNTYPED_LIST_ADD(at_blacklist_items, list("label" = flag_name, "selection" = selected.belly_data.autotransfer_blacklist_items & selected.belly_data.autotransfer_flags_list_items[flag_name]))
-			UNTYPED_LIST_ADD(at_secondary_whitelist_items, list("label" = flag_name, "selection" = selected.belly_data.autotransfer_secondary_whitelist_items & selected.belly_data.autotransfer_flags_list_items[flag_name]))
-			UNTYPED_LIST_ADD(at_secondary_blacklist_items, list("label" = flag_name, "selection" = selected.belly_data.autotransfer_secondary_blacklist_items & selected.belly_data.autotransfer_flags_list_items[flag_name]))
+		for(var/flag_name in selected.autotransfer_flags_list_items)
+			UNTYPED_LIST_ADD(at_whitelist_items, list("label" = flag_name, "selection" = selected.belly_data.autotransfer_whitelist_items & selected.autotransfer_flags_list_items[flag_name]))
+			UNTYPED_LIST_ADD(at_blacklist_items, list("label" = flag_name, "selection" = selected.belly_data.autotransfer_blacklist_items & selected.autotransfer_flags_list_items[flag_name]))
+			UNTYPED_LIST_ADD(at_secondary_whitelist_items, list("label" = flag_name, "selection" = selected.belly_data.autotransfer_secondary_whitelist_items & selected.autotransfer_flags_list_items[flag_name]))
+			UNTYPED_LIST_ADD(at_secondary_blacklist_items, list("label" = flag_name, "selection" = selected.belly_data.autotransfer_secondary_blacklist_items & selected.autotransfer_flags_list_items[flag_name]))
 
 		var/list/primary_transfer = list(
 			"autotransferchance" = selected.belly_data.autotransferchance,
@@ -698,7 +698,7 @@
 
 /datum/vore_look/proc/compile_liquid_interact_data(obj/belly/selected)
 	var/list/liquid_composition = list()
-	for(var/datum/reagent/reagent in selected.belly_data.reagents.reagent_list)
+	for(var/datum/reagent/reagent in selected.reagents.reagent_list)
 		UNTYPED_LIST_ADD(liquid_composition, list("name" = reagent.name, "volume" = reagent.volume))
 
 	var/list/liq_interacts = list(
@@ -708,12 +708,12 @@
 	if(selected.belly_data.show_liquids)
 		var/list/liquid_addon_list = list()
 		for(var/flag_name in selected.reagent_mode_flag_list)
-			UNTYPED_LIST_ADD(liquid_addon_list, list("label" = flag_name, "selection" = selected.reagent_mode_flags & selected.reagent_mode_flag_list[flag_name]))
+			UNTYPED_LIST_ADD(liquid_addon_list, list("label" = flag_name, "selection" = selected.belly_data.reagent_mode_flags & selected.reagent_mode_flag_list[flag_name]))
 
 		liq_interacts += list(
 			"liq_reagent_gen" = selected.belly_data.reagentbellymode,
 			"liq_reagent_type" = selected.belly_data.reagent_chosen,
-			"liq_reagent_types" = selected.belly_data.reagent_choices,
+			"liq_reagent_types" = selected.reagent_choices,
 			"liq_reagent_name" = selected.belly_data.reagent_name,
 			"liq_custom_name_max" = BELLIES_NAME_MAX,
 			"liq_custom_name_min" = BELLIES_NAME_MIN,
@@ -723,7 +723,7 @@
 			"liq_gen_cost_limit" = selected.belly_data.reagent_gen_cost_limit,
 			"liq_sloshing" = selected.belly_data.vorefootsteps_sounds,
 			"liq_reagent_addons" = liquid_addon_list,
-			"custom_reagentcolor" = (selected.belly_data.custom_reagentcolor ? selected.belly_data.custom_reagentcolor : selected.belly_data.reagentcolor),
+			"custom_reagentcolor" = (selected.belly_data.custom_reagentcolor ? selected.belly_data.custom_reagentcolor : selected.reagentcolor),
 			"custom_reagentalpha" = selected.belly_data.custom_reagentalpha,
 			"liquid_overlay" = selected.belly_data.liquid_overlay,
 			"max_liquid_level" = selected.belly_data.max_liquid_level,

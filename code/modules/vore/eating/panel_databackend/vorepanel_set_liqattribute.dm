@@ -30,7 +30,7 @@
 			. = TRUE
 		if("b_liq_reagent_type")
 			var/new_reagent = params["val"]
-			if(!(new_reagent in host.vore_selected.belly_data.reagent_choices))
+			if(!(new_reagent in host.vore_selected.reagent_choices))
 				return FALSE
 
 			host.vore_selected.belly_data.reagent_chosen = new_reagent
@@ -90,7 +90,7 @@
 			var/reagent_toggle_addon = params["val"]
 			if(!reagent_toggle_addon)
 				return FALSE
-			host.vore_selected.belly_data.reagent_mode_flags ^= host.vore_selected.belly_data.reagent_mode_flag_list[reagent_toggle_addon]
+			host.vore_selected.belly_data.reagent_mode_flags ^= host.vore_selected.reagent_mode_flag_list[reagent_toggle_addon]
 			. = TRUE
 		if("b_liquid_overlay")
 			if(!host.vore_selected.belly_data.liquid_overlay)
@@ -140,7 +140,7 @@
 			else
 				host.vore_selected.belly_data.mush_overlay = 0
 				to_chat(user,span_warning("Your [lowertext(host.vore_selected.belly_data.name)] no longer has fullness overlay enabled."))
-			host.vore_selected.belly_data.update_internal_overlay()
+			host.vore_selected.update_internal_overlay()
 			. = TRUE
 		if("b_mush_color")
 			var/newcolor = sanitize_hexcolor(lowertext(params["val"]))

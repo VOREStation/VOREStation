@@ -43,7 +43,7 @@
 	if(splashing > 0)
 		g_damage = 0.25 * splashing
 	else if(istype(B))
-		g_damage = 0.25 * (B.digest_brute + B.digest_burn) / touchable_amount
+		g_damage = 0.25 * (B.belly_data.digest_brute + B.belly_data.digest_burn) / touchable_amount
 	if(g_damage <= 0)
 		return FALSE
 	if(g_damage > digest_stage)
@@ -72,8 +72,8 @@
 				cleanname = "[d_stage_name] [oldname]"
 				wash(CLEAN_ALL)
 				if(istype(B))
-					gurgled_color = B.contamination_color //Apply the correct color setting so uncontaminable things can still have the right overlay.
-					gurgle_contaminate(B, B.contamination_flavor, B.contamination_color, B)
+					gurgled_color = B.belly_data.contamination_color //Apply the correct color setting so uncontaminable things can still have the right overlay.
+					gurgle_contaminate(B, B.belly_data.contamination_flavor, B.belly_data.contamination_color, B)
 	if(digest_stage <= 0)
 		if(istype(src, /obj/item/pda))
 			var/obj/item/pda/P = src
@@ -98,8 +98,8 @@
 		var/g_sound_volume = 100
 		var/noise_freq = 42500
 		if(istype(B))
-			g_sound_volume = B.sound_volume
-			noise_freq = B.noise_freq
+			g_sound_volume = B.belly_data.sound_volume
+			noise_freq = B.belly_data.noise_freq
 		var/soundfile
 		if(w_class >= 4)
 			soundfile = pick('sound/vore/shortgurgles/gurgle_L1.ogg', 'sound/vore/shortgurgles/gurgle_L2.ogg', 'sound/vore/shortgurgles/gurgle_L3.ogg')
@@ -118,8 +118,8 @@
 				qdel(V) //Destroy the voice.
 		if(istype(B) && recycled)
 			g_damage = w_class / 2
-			if(B.item_digest_logs)
-				to_chat(B.owner, span_vnotice("[src] was digested inside your [lowertext(B.name)]."))
+			if(B.belly_data.item_digest_logs)
+				to_chat(B.owner, span_vnotice("[src] was digested inside your [B.get_belly_name()]."))
 			qdel(src)
 		else if(istype(src,/obj/item/stack))
 			var/obj/item/stack/S = src
@@ -132,9 +132,9 @@
 			if(istype(B) && istype(src, /obj/item/reagent_containers/food))
 				if(ishuman(B.owner) && reagents)
 					var/mob/living/carbon/human/H = B.owner
-					reagents.trans_to_holder(H.ingested, (reagents.total_volume), B.nutrition_percent / 100, 0)
+					reagents.trans_to_holder(H.ingested, (reagents.total_volume), B.belly_data.nutrition_percent / 100, 0)
 				else if(isliving(B.owner))
-					B.owner.nutrition += 15 * w_class * B.nutrition_percent / 100
+					B.owner.nutrition += 15 * w_class * B.belly_data.nutrition_percent / 100
 				if(istype(src,/obj/item/reagent_containers/food/snacks))
 					var/obj/item/reagent_containers/food/snacks/goodmeal = src //What a typecast
 					//Drop the leftover garbage when the food melts
@@ -142,8 +142,8 @@
 						new goodmeal.package_trash(src)
 					if(goodmeal.trash)
 						new goodmeal.trash(src)
-			if(istype(B) && B.item_digest_logs)
-				to_chat(B.owner, span_vnotice("[src] was digested inside your [lowertext(B.name)]."))
+			if(istype(B) && B.belly_data,.item_digest_logs)
+				to_chat(B.owner, span_vnotice("[src] was digested inside your [B.get_belly_name()]."))
 			qdel(src)
 	if(g_damage > w_class)
 		return w_class
@@ -224,10 +224,10 @@
 /obj/item/reagent_containers/food/rawnutrition/digest_act(atom/movable/item_storage = null)
 	if(isbelly(item_storage))
 		var/obj/belly/B = item_storage
-		if(istype(B) && B.storing_nutrition)
+		if(istype(B) && B.belly_data,.storing_nutrition)
 			return FALSE
 		else if(isliving(B.owner))
-			B.owner.nutrition += stored_nutrition * (B.nutrition_percent / 100)
+			B.owner.nutrition += stored_nutrition * (B.belly_data,.nutrition_percent / 100)
 			stored_nutrition = 0
 			qdel(src)
 			return w_class

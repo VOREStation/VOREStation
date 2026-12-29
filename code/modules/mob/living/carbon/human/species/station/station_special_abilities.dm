@@ -1400,10 +1400,10 @@
 	if (get_dist(src,target) >= 2)
 		to_chat(src, span_warning("You need to be closer to do that."))
 		return
-	target.visible_message(span_vnotice("\The [pred]'s [belly] seems interested in \the [target]."),\
-			span_vwarning("\The [pred]'s [belly] threatens to [lowertext(belly.vore_verb)] you!"))
-	to_chat(pred, span_vnotice("Your [belly] tries to [lowertext(belly.vore_verb)] \the [target].")) //people who want this will often be unaware pred players, so I'm making the warning a bit smaller text for them
-	to_chat(pred, span_vwarning("You look for a chance to [lowertext(belly.vore_verb)] \the [target]."))
+	target.visible_message(span_vnotice("\The [pred]'s [belly.get_belly_name()] seems interested in \the [target]."),\
+			span_vwarning("\The [pred]'s [belly.get_belly_name()] threatens to [lowertext(belly.belly_data.vore_verb)] you!"))
+	to_chat(pred, span_vnotice("Your [belly.get_belly_name()] tries to [lowertext(belly.belly_data.vore_verb)] \the [target].")) //people who want this will often be unaware pred players, so I'm making the warning a bit smaller text for them
+	to_chat(pred, span_vwarning("You look for a chance to [lowertext(belly.belly_data.vore_verb)] \the [target]."))
 	var/starting_loc = target.loc
 	if(do_after(src, 5 SECONDS, target))
 		if(target.loc != starting_loc)
@@ -1411,9 +1411,9 @@
 			return
 		if(target.buckled)
 			target.buckled.unbuckle_mob()
-		to_chat(src, span_vwarning("You manage to [lowertext(belly.vore_verb)] \the [target]!"))
-		to_chat(pred, span_vnotice("Your [belly] manages to [lowertext(belly.vore_verb)] \the [target]."))
-		to_chat(target, span_vwarning("You are [lowertext(belly.vore_verb)]ed by \The [pred]'s [belly]!"))
+		to_chat(src, span_vwarning("You manage to [lowertext(belly.belly_data.vore_verb)] \the [target]!"))
+		to_chat(pred, span_vnotice("Your [belly.get_belly_name()] manages to [lowertext(belly.belly_data.vore_verb)] \the [target]."))
+		to_chat(target, span_vwarning("You are [lowertext(belly.belly_data.vore_verb)]ed by \The [pred]'s [belly.get_belly_name()]!"))
 		return pred.begin_instant_nom(src, target, pred, belly, FALSE)
 
 /mob/living/proc/name_change_verb()

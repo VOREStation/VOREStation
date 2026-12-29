@@ -151,25 +151,25 @@
 					M.playsound_local(get_turf(owner), play_sound, vol = sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = noise_freq)
 				//these are all external sound triggers now, so it's ok.
 
-	if(emote_active)
+	if(belly_data.emote_active)
 		// emote_lists can be = ""
 		var/list/EL
-		if(islist(emote_lists))
-			EL = emote_lists[digest_mode]
+		if(islist(belly_data.emote_lists))
+			EL = belly_data.emote_lists[digest_mode]
 
-		if((LAZYLEN(EL) || LAZYLEN(emote_lists[DM_HOLD_ABSORBED]) || (digest_mode == DM_DIGEST && LAZYLEN(emote_lists[DM_HOLD])) || (digest_mode == DM_SELECT && (LAZYLEN(emote_lists[DM_HOLD])||LAZYLEN(emote_lists[DM_DIGEST])||LAZYLEN(emote_lists[DM_ABSORB])) )) && next_emote <= world.time)
+		if((LAZYLEN(EL) || LAZYLEN(belly_data.emote_lists[DM_HOLD_ABSORBED]) || (belly_data.digest_mode == DM_DIGEST && LAZYLEN(belly_data.emote_lists[DM_HOLD])) || (belly_data.digest_mode == DM_SELECT && (LAZYLEN(belly_data.emote_lists[DM_HOLD])||LAZYLEN(belly_data.emote_lists[DM_DIGEST])||LAZYLEN(belly_data.emote_lists[DM_ABSORB])) )) && next_emote <= world.time)
 			next_emote = world.time + (emote_time SECONDS)
 			for(var/mob/living/M in contents)
 				if(M.absorbed)
-					EL = emote_lists[DM_HOLD_ABSORBED]
+					EL = belly_data.emote_lists[DM_HOLD_ABSORBED]
 					if(LAZYLEN(EL))
 						to_chat(M, span_vnotice(belly_format_string(EL, M, use_absorbed_count = TRUE)))
 				else
-					if (digest_mode == DM_SELECT)
+					if (belly_data.digest_mode == DM_SELECT)
 						var/datum/digest_mode/selective/DM_S = GLOB.digest_modes[DM_SELECT]
-						EL = emote_lists[DM_S.get_selective_mode(src, M)]
-					else if(digest_mode == DM_DIGEST && !M.digestable)
-						EL = emote_lists[DM_HOLD]					// Use Hold's emote list if we're indigestible
+						EL = belly_data.emote_lists[DM_S.get_selective_mode(src, M)]
+					else if(belly_data.digest_mode == DM_DIGEST && !M.digestable)
+						EL = belly_data.emote_lists[DM_HOLD]					// Use Hold's emote list if we're indigestible
 
 					if(LAZYLEN(EL))
 						to_chat(M, span_vnotice(belly_format_string(EL, M)))

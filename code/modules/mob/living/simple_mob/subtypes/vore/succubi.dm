@@ -76,7 +76,7 @@ GLOBAL_LIST_INIT(succubus_safewords, list(
 	default_belly.escape_stun = 0.5 SECONDS
 
 	custom_data = new /datum/vore_data/basic/shadekin(src)
-	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 
 	return default_belly
 

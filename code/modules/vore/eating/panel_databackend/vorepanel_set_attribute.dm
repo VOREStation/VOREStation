@@ -68,11 +68,9 @@
 				STOP_PROCESSING(SSbellies, host.vore_selected)
 				STOP_PROCESSING(SSobj, host.vore_selected)
 				if(host.vore_selected.belly_data.mode_flags & DM_FLAG_TURBOMODE)
-					host.vore_selected.belly_data.speedy_mob_processing = TRUE
 					START_PROCESSING(SSobj, host.vore_selected)
 					to_chat(user, span_warning("TURBO MODE activated! Belly processing speed tripled! This also affects timed settings, such as autotransfer and liquid generation."))
 				else
-					host.vore_selected.belly_data.speedy_mob_processing = FALSE
 					START_PROCESSING(SSbellies, host.vore_selected)
 					to_chat(user, span_warning("TURBO MODE deactivated. Belly processing returned to normal speed."))
 			. = TRUE
@@ -489,10 +487,10 @@
 			host.vore_selected.belly_data.display_absorbed_examine = !host.vore_selected.belly_data.display_absorbed_examine
 			. = TRUE
 		if("b_display_outside_struggle")
-			host.vore_selected.belly_data.toggle_displayed_message_flags(MS_FLAG_STRUGGLE_OUTSIDE)
+			host.vore_selected.toggle_displayed_message_flags(MS_FLAG_STRUGGLE_OUTSIDE)
 			. = TRUE
 		if("b_display_absorbed_outside_struggle")
-			host.vore_selected.belly_data.toggle_displayed_message_flags(MS_FLAG_STRUGGLE_ABSORBED_OUTSIDE)
+			host.vore_selected.toggle_displayed_message_flags(MS_FLAG_STRUGGLE_ABSORBED_OUTSIDE)
 			. = TRUE
 		if("b_grow_shrink")
 			var/new_grow = text2num(params["val"])
@@ -551,7 +549,7 @@
 			. = TRUE
 		if("b_drainmode")
 			var/new_drainmode = params["val"]
-			if(!(new_drainmode in host.vore_selected.belly_data.drainmodes))
+			if(!(new_drainmode in host.vore_selected.drainmodes))
 				return FALSE
 			host.vore_selected.belly_data.drainmode = new_drainmode
 			host.vore_selected.updateVRPanels()
@@ -772,10 +770,10 @@
 		if("b_disable_hud")
 			host.vore_selected.belly_data.disable_hud = !host.vore_selected.belly_data.disable_hud
 			if(host.vore_selected.belly_data.disable_hud)
-				for(var/mob/living/living_prey in host.vore_selected.belly_data.contents)
+				for(var/mob/living/living_prey in host.vore_selected.contents)
 					host.vore_selected.check_hud_disable(living_prey)
 			else
-				for(var/mob/living/living_prey in host.vore_selected.belly_data.contents)
+				for(var/mob/living/living_prey in host.vore_selected.contents)
 					host.vore_selected.check_hud_enable(living_prey)
 			. = TRUE
 		if("b_colorization_enabled") //ALLOWS COLORIZATION.
@@ -840,7 +838,7 @@
 					failure_msg += "This is the destiantion for at least '[dest_for]' secondary belly transfers. Remove it as the destination from any bellies before deleting it. "
 					break
 
-			if(length(host.vore_selected.belly_data.contents))
+			if(length(host.vore_selected.contents))
 				failure_msg += "You cannot delete bellies with contents! " //These end with spaces, to be nice looking. Make sure you do the same.
 			if(host.vore_selected.belly_data.immutable)
 				failure_msg += "This belly is marked as undeletable. "

@@ -30,6 +30,6 @@
 /obj/item/proc/muffled_by_belly(mob/user)
 	if(isbelly(user.loc))
 		var/obj/belly/B = user.loc
-		if(B.mode_flags & DM_FLAG_MUFFLEITEMS)
+		if(B.belly_data.mode_flags & DM_FLAG_MUFFLEITEMS)
 			return TRUE
 	return FALSE

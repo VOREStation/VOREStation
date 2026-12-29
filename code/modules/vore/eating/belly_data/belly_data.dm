@@ -6,6 +6,8 @@
 	var/desc = ""
 	/// Current mode the belly is set to from digest_modes (+transform_modes if human)
 	var/digest_mode = DM_HOLD
+	/// Simply drains the prey then does nothing.
+	var/drain_mode = DR_NORMAL
 	/// Optional display name
 	var/display_name = ""
 	/// If all options for messages are shown
@@ -245,8 +247,6 @@
 	var/slow_brutal = FALSE
 	/// Volume knob.
 	var/sound_volume = 100
-	/// Independent belly processing to utilize SSobj instead of SSbellies 3x speed.
-	var/speedy_mob_processing = FALSE
 	/// Recycling mode.
 	var/recycling = FALSE
 	/// Belly-specific entry message toggle.
@@ -507,6 +507,7 @@
 	var/list/to_save = list(
 		nameof(name),
 		nameof(desc),
+		nameof(drain_mode),
 		nameof(display_name),
 		nameof(message_mode),
 		nameof(vore_sound),
@@ -627,7 +628,6 @@
 		nameof(slow_digestion),
 		nameof(slow_brutal),
 		nameof(sound_volume),
-		nameof(speedy_mob_processing),
 		nameof(recycling),
 		nameof(entrance_logs),
 		nameof(noise_freq),
@@ -820,7 +820,7 @@
 		generated_reagents = list(REAGENT_ID_WATER = 1)
 	STOP_PROCESSING(SSbellies, src)
 	STOP_PROCESSING(SSobj, src)
-	if(speedy_mob_processing)
+	if(belly_data.mode_flags & DM_FLAG_TURBOMODE)
 		START_PROCESSING(SSobj, src)
 	else
 		START_PROCESSING(SSbellies, src)
