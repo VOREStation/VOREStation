@@ -34,8 +34,12 @@
 	vore_active = TRUE
 	vore_bump_chance = 10
 	vore_bump_emote	= "greedily leaps at"
-	vore_default_mode = DM_HOLD
 	vore_icons = SA_ICON_LIVING
+
+/mob/living/simple_mob/vore/turkey/load_default_bellies()
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/turkey(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /datum/say_list/turkey
 	speak = list("GOBBLEGOBBLE!","Gobble?","Gobblegobble...")

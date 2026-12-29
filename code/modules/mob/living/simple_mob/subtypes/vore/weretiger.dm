@@ -40,8 +40,12 @@
 	vore_bump_chance = 10
 	vore_bump_emote	= "sneaks up on"
 	vore_pounce_chance = 50
-	vore_default_mode = DM_HOLD
 	vore_icons = SA_ICON_LIVING
+
+/mob/living/simple_mob/vore/weretiger/load_default_bellies()
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/weretiger(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /datum/say_list/weretiger
 	speak = list("Gruff.","ROAR!","Growl.")

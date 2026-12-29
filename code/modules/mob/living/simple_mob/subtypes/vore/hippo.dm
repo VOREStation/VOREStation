@@ -60,13 +60,13 @@
 	vore_bump_emote = "lazily wraps its mouth around"
 	vore_standing_too = 1
 	vore_ignores_undigestable = 0
-	vore_default_mode = DM_HOLD
-	vore_digest_chance = 10
-	vore_escape_chance = 20
 	vore_pounce_chance = 35 //it's hippo sized it doesn't care it just eats you
-	vore_stomach_name = "rumen" //First stomach of a ruminant. It's where the pre digestion bacteria stuff happens. Very warm.
-	vore_stomach_flavor	= "You are squeezed into the sweltering insides of the herbivore rumen."
 	vore_icons = SA_ICON_LIVING
+
+/mob/living/simple_mob/vore/hippo/load_default_bellies()
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/hippo(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /mob/living/simple_mob/vore/hippo/Login()
 	. = ..()

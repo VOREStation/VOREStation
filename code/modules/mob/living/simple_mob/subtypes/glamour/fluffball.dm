@@ -42,7 +42,7 @@
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 5 SECONDS, 5 SECONDS)
 	default_belly.escape_stun = 0.5 SECONDS
 
-	ustom_data = new /datum/belly_data/fluffball_fluff(src)
+	custom_data = new /datum/belly_data/fluffball_fluff(src)
 	new /obj/belly(src, custom_data)
 
 	return default_belly

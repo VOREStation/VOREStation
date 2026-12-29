@@ -144,7 +144,7 @@
 	qdel(src)
 
 /mob/living/simple_mob/vore/aggressive/macrophage/load_default_bellies()
-	var/datum/belly_data/custom_data = new /datum/belly_data/basic/macrophage(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/macrophage(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 	return default_belly
 

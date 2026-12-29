@@ -42,9 +42,13 @@
 	vore_bump_chance = 25
 	vore_bump_emote	= "greedily dives at"
 	vore_pounce_chance = 70
-	vore_default_mode = DM_HOLD
 	vore_icons = SA_ICON_LIVING
 	belly_size_multiplier = 2.5
+
+/mob/living/simple_mob/vore/seagull/load_default_bellies()
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/seagull(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /datum/say_list/seagull
 	speak = list("Ha-Ha-Ha!","Huoh-Huoh-Huoh!","Keow?")

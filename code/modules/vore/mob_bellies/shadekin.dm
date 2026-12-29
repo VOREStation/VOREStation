@@ -40,3 +40,131 @@
 			"The stinging and aching gives way to numbness as you're slowly smothered out. Your body is steadily reduced to nutrients and energy for the creature to continue on its way.",
 			"The chaos of being digested fades as you're snuffed out by a harsh clench! You're steadily broken down into a thick paste, processed and absorbed by the predator!"
 		)
+
+/datum/belly_data/basic/shadekin/red
+	desc = "You slip past pointy triangle teeth and down the slick, \
+			slippery gullet of the creature. It's warm, and the air is thick. You can hear \
+			its body squelch and shift around you as you settle into its stomach! Thick digestive \
+			enzymes cling to you within that dark space, tingling and stinging immediately! The weight of \
+			the doughy walls press in around you instantly, churning you up as you begin to digest!"
+
+/datum/belly_data/basic/shadekin/red/rakshasa
+	desc = "You're floating in a warm, viscous goop, too dark to see. \
+			Your efforts to find light have failed. Darkness consumes you. \
+			Rakshasa's gelatenous body squeezes over your form, leaving no inch unmolested. \
+			The hot goop you float in makes it hard to breathe; all consuming of space and light.  \
+			Your body feels hot, growing weaker, more tired. Draining. Darkness coming. \
+			You struggle to stay awake while floating helplessly in the goo."
+
+/datum/belly_data/basic/shadekin/red/New(mob/owner)
+	return
+
+/datum/belly_data/basic/shadekin/blue
+	desc = "You slip past pointy triangle teeth and down the slick, \
+			slippery gullet of the creature. It's warm, and the air is thick. You can hear its body \
+			squelch and shift around you as you settle into its stomach! It's oddly calm, and very dark. \
+			The doughy flesh rolls across your form in gentle waves. The aches and pains across your form slowly begin to \
+			diminish, your body is healing much faster than normal! You're also soon soaked in harmless slime."
+	digest_mode = DM_HEAL
+	escapechance = 75
+
+/datum/belly_data/basic/shadekin/blue/rivyr
+	desc = "Blue flesh gleams in the fading light as you slip down the little mar's gullet! \
+			Gooey flesh and heat surrounds your form as you're tucked away into the darkness of her stomach! Thick slimes cling \
+			to you, but they seem to be harmless. The organ gently churns around you, clinging to your shape and forcing \
+			you to curl up a bit. You can feel her rub at you some through the layers of flesh and fluff, while aches \
+			and pains begin to fade away across your body."
+
+/datum/belly_data/basic/shadekin/blue/luna
+	desc = "Dark blue flesh fills your vision as you slip past the Shadekin's tongue and into the darkness \
+			of her gullet. The flesh around you seems squishy and pliable and malleable to say the least, warmth rolling up \
+			your body as the humid air rises across the deeper you slide into the darkness of her stomach. As you splash \
+			inside, you curl up comfortably inside the walls that churn and squeeze around you, any fidgeting quickly \
+			subdued by the strength of the walls, and any movement of your predator seems to coax a light sway from \
+			your current prison. The slime inside stuck fairly well, though harmless - your aches and pains slowly soothing \
+			up and fading away."
+
+/datum/belly_data/basic/shadekin/blue/muninn
+	desc = "You're stuck in a warm, tight stomach. \
+			A blue glow, as soft as the walls surrounding you, illuminates the cramped chamber. \
+			Muninn's walls gently squeeze over your form, like a tight, yet comfortable hug. \
+			The gut itself was relatively dry, only slightly damp. \
+			As Muninn ambles along, you'd gently sway within. It's quite the nice place to stay for a while."
+
+/datum/belly_data/basic/shadekin/blue/roti
+	desc ="You stare into Roti's maw as he moves it towards your head, putting it in and tasting your sweet delicious chocolately flavor. \
+			Wet saliva covers your head as he pushes you inward, gulping down your head and shoulders into his pulsating throat. It pulses and eases you downward towards your destination \
+			cramming your torso into his maw and taking wet SCHLURP, GLUK, to get it down and up to your waist. Roti continues to taste you all over wanting that succulent flavor \
+			to himself. Another loud wet swallow and down goes your waist into his hungry maw, lifting up the legs high into the sky while allowing gravity and his gulps \
+			to send you packing away into his chubby gut that now expands to fit you inside of the wet chamber. At least you were safe for now that is."
+
+/datum/belly_data/basic/shadekin/blue/New(mob/owner)
+	return
+
+/datum/belly_data/basic/shadekin/purple
+	desc = "You slip past pointy triangle teeth and down the slick, slippery gullet of the creature. \
+			It's warm, and the air is thick. You can hear its body squelch and shift around you as you settle into its stomach! \
+			It's relatively calm inside the dark organ. Wet and almost molten for how gooey your surroundings feel. \
+			You can feel the doughy walls cling to you possessively... It's almost like you could sink into them. \
+			There is also an ominous gurgling from somewhere nearby..."
+	digest_mode = DM_HOLD
+	digestchance = 25
+	absorbchance = 25
+
+/datum/belly_data/basic/shadekin/purple/zylas
+	desc = "You are trapped in a cramped tight space. The color purple seems to dominate your vision. \
+			His walls rolled over your form as you lay trapped in his depths. There wasnt a drop of fluid in sight inside that	\
+			stomach. Instead, you could feel your energy slowly draining away over time, like... he was leeching off you."
+
+/datum/belly_data/basic/shadekin/purple/muninn
+	desc = "You're stuck in a warm, tight stomach. \
+			A purple glow, as soft as the walls surrounding you, illuminates the cramped chamber. \
+			Muninn's walls gently squeeze over your form, like a tight hug. \
+			The gut itself was relatively dry, only slightly damp.  \
+			It didn't seem that Muninn was digesting you. More like... sapping your energy and making you feel tired. \
+			A nap in this comfortable chamber wouldn't be the worst thing, would it?"
+
+/datum/belly_data/basic/shadekin/purple/anno
+	desc = "You're stuck in a warm, tight stomach. \
+			A purple glow, as soft as the walls surrounding you, illuminates the cramped chamber. \
+			Anno's stomach walls squeeze and hug over your form somewhat tightly. \
+			The gut itself was wetish and slightly slick.  \
+			The gut seemed somewhat inviting with the warmth and softness, yet there was an ominous feeling to it with all the noises it made.\
+			You'll probably be safe in here. Probably."
+
+/datum/belly_data/basic/shadekin/purple/New(mob/owner)
+	return
+
+/datum/belly_data/basic/shadekin/yellow
+	desc = "You slip past pointy triangle teeth and down the slick, slippery gullet \
+			of the creature. It's warm, and the air is thick. You can hear its body squelch and shift around you \
+			as you settle into its stomach! The doughy walls within cling to you heavily, churning down on you, wearing \
+			you out!! There doesn't appear to be any actual danger here, harmless slime clings to you, but it's getting \
+			harder and harder to move as those walls press in on you insistently!"
+	digest_mode = DM_DRAIN
+	digestchance = 5
+
+/datum/belly_data/basic/shadekin/yellow/New(mob/owner)
+	return
+
+/datum/belly_data/basic/shadekin/green
+	desc = "You slip past pointy triangle teeth and down the slick, slippery gullet \
+			of the creature. It's warm, and the air is thick. You can hear its body squelch and shift around you \
+			as you settle into its stomach! The doughy walls within cling to you heavily, churning down on you, wearing \
+			you out!! There doesn't appear to be any actual danger here, harmless slime clings to you, but it's getting \
+			harder and harder to move as those walls press in on you insistently!"
+	digest_mode = DM_DRAIN
+	digestchance = 0
+
+/datum/belly_data/basic/shadekin/green/New(mob/owner)
+	return
+
+/datum/belly_data/basic/shadekin/orange
+	desc = "You slip past pointy triangle teeth and down the slick, \
+			slippery gullet of the creature. It's warm, and the air is thick. You can hear \
+			its body squelch and shift around you as you settle into its stomach! Thick digestive \
+			enzymes cling to you within that dark space, tingling and stinging immediately! The weight of \
+			the doughy walls press in around you instantly, churning you up as you begin to digest!"
+
+/datum/belly_data/basic/shadekin/orange/New(mob/owner)
+	return

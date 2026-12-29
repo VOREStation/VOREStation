@@ -7,10 +7,8 @@
 	icon_state = "jelly"
 	icon = 'icons/mob/vore.dmi'
 
-	swallowTime = 1 SECOND
 	vore_active = TRUE
 	vore_capacity = 3
-	vore_default_mode = DM_DIGEST
 	vore_icons = SA_ICON_LIVING
 	vore_bump_chance = 100 //Don't want to be eaten? Watch your step. :)
 	vore_bump_emote	= "glomps"

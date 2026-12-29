@@ -104,7 +104,6 @@
 
 	// If you're immune to digestion, they can't digest you anyway!
 	vore_ignores_undigestable = TRUE
-	vore_default_mode = DM_DIGEST
 	devourable = FALSE // until KO'd
 	vore_icons = 0
 

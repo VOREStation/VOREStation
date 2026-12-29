@@ -1,5 +1,6 @@
 /datum/belly_data/basic/lamia
 	name = "Upper Stomach"
+	desc = "You've ended up inside of the lamia's human stomach. It's pretty much identical to any human stomach, but the valve leading deeper is much bigger."
 	transferlocation = "Tail stomach"
 	digest_mode = DM_HOLD
 	digestchance = 0

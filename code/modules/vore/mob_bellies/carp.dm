@@ -46,3 +46,9 @@
 	digestchance = 100
 	escapechance = 3
 	selective_preference = DM_DIGEST
+
+/datum/belly_data/basic/carp/holo/safe
+	digestchance = 0
+
+/datum/belly_data/basic/carp/holo/safe
+	digest_mode = DM_HOLD

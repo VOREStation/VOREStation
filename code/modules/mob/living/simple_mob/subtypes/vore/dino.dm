@@ -45,8 +45,12 @@
 // Activate Noms!
 /mob/living/simple_mob/vore/aggressive/dino
 	vore_active = TRUE
-	swallowTime = 1 SECOND // Hungry little bastards.
 	vore_icons = SA_ICON_LIVING
+
+/mob/living/simple_mob/vore/aggressive/dino/load_default_bellies()
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 1 SECOND, 1 SECOND) // Hungry little bastards.
+	return default_belly
 
 /mob/living/simple_mob/vore/aggressive/dino/virgo3b
 	faction = FACTION_VIRGO3B

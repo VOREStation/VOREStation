@@ -38,9 +38,6 @@
 	vore_bump_emote = "coils their tail around"
 	vore_icons = 0
 	vore_icon_bellies = list("stomach", "tail")
-	// Default stomach
-	vore_stomach_name = "upper stomach"
-	vore_stomach_flavor = "You've ended up inside of the lamia's human stomach. It's pretty much identical to any human stomach, but the valve leading deeper is much bigger."
 
 	// Meaningful stats
 	vore_pounce_chance = 65
@@ -255,6 +252,7 @@ GLOBAL_LIST_INIT(valid_random_lamias, list(
 	icon_dead = initial(new_attrs.icon_dead)
 
 	preset_type = initial(preset_type)
+	. = ..()
 
 /datum/say_list/lamia
 	speak = list("Sss...","Sss!","Hiss!","HSSSSS")

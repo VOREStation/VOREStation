@@ -43,8 +43,6 @@
 
 	showvoreprefs = 0
 	vore_active = TRUE
-	vore_default_mode = DM_HOLD
-
 
 	var/morphed = FALSE
 	var/tooltip = TRUE
@@ -72,6 +70,11 @@
 /mob/living/simple_mob/vore/morph/Destroy()
 	form = null
 	return ..()
+
+/mob/living/simple_mob/vore/morph/load_default_bellies()
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/morph(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /mob/living/simple_mob/vore/morph/proc/allowed(atom/movable/A)
 	return !is_type_in_typecache(A, blacklist_typecache) && (isobj(A) || ismob(A))

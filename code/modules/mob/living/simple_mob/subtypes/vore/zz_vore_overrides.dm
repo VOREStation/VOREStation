@@ -173,9 +173,13 @@
 /mob/living/simple_mob/animal/passive/cat/fluff
 	vore_ignores_undigestable = 0
 	vore_pounce_chance = 100
-	vore_digest_chance = 0 // just use the toggle
-	vore_default_mode = DM_HOLD //can use the toggle if you wanna be catfood
 	vore_standing_too = TRUE //gonna get pounced
+
+/mob/living/simple_mob/animal/passive/cat/fluff/load_default_bellies()
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/cat/fluff(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
+
 
 /* //VOREStation AI Temporary Removal
 /mob/living/simple_mob/animal/passive/cat/fluff/EatTarget()
@@ -195,8 +199,6 @@
 /mob/living/simple_mob/animal/passive/fox/renault
 	vore_ignores_undigestable = 0
 	vore_pounce_chance = 100
-	vore_digest_chance = 0 // just use the toggle
-	vore_default_mode = DM_HOLD //can use the toggle if you wanna be foxfood
 	vore_standing_too = TRUE // gonna get pounced
 
 /mob/living/simple_mob/animal/space/goose
@@ -221,15 +223,17 @@
 
 /mob/living/simple_mob/animal/space/carp/holographic
 	vore_icons = 0 // NO VORE SPRITES
-	vore_digest_chance = 0
-	vore_absorb_chance = 0
 
 // Override stuff for holodeck carp to make them not digest when set to safe!
 /mob/living/simple_mob/animal/space/carp/holographic/load_default_bellies()
-	. = ..()
-	var/safe = (faction == FACTION_NEUTRAL)
-	for(var/obj/belly/B as anything in vore_organs)
-		B.belly_data.digest_mode = safe ? DM_HOLD : initial(B.belly_data.digest_mode)
+	var/datum/belly_data/custom_data
+	if(faction == FACTION_NEUTRAL)
+		custom_data = new /datum/belly_data/basic/carp/holo/safe(src)
+	else
+		custom_data = new /datum/belly_data/basic/carp/holo(src)
+
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /mob/living/simple_mob/animal/space/carp/holographic/set_safety(safe)
 	. = ..()

@@ -30,8 +30,6 @@
 	say_list_type = /datum/say_list/sonadile
 
 	vore_bump_chance = 25
-	vore_digest_chance = 50
-	vore_escape_chance = 5
 	vore_pounce_chance = 1000
 	vore_active = TRUE
 	vore_icons = 1

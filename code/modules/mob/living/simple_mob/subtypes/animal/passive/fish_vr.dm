@@ -72,6 +72,10 @@
 	meat_type = /obj/item/reagent_containers/food/snacks/sliceable/sharkchunk
 	vore_active = TRUE
 	vore_bump_chance = 100
-	vore_default_mode = DM_HOLD //docile shark
 	vore_capacity = 5
 	pixel_x = -50
+
+/mob/living/simple_mob/animal/passive/fish/measelshark/load_default_bellies()
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/fish(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
