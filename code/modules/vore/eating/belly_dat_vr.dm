@@ -108,7 +108,7 @@
 	new_belly.belly_data.nutrition_percent = nutrition_percent
 	new_belly.belly_data.digest_brute = digest_brute
 	new_belly.belly_data.digest_burn = digest_burn
-	new_belly.belly_data.immutable = immutable
+	new_belly.immutable = immutable
 	new_belly.belly_data.can_taste = can_taste
 	new_belly.belly_data.escapable = escapable
 	new_belly.belly_data.escapetime = escapetime

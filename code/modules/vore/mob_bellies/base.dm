@@ -1,7 +1,6 @@
 /datum/vore_data/basic
 	name = "Stomach"
 	desc = "Your surroundings are warm, soft, and slimy. Makes sense, considering you're inside "
-	immutable = TRUE
 	digest_mode = DM_DIGEST
 	mode_flags = NONE
 	affects_vore_sprites = TRUE

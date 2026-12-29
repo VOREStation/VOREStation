@@ -142,7 +142,7 @@
 						new goodmeal.package_trash(src)
 					if(goodmeal.trash)
 						new goodmeal.trash(src)
-			if(istype(B) && B.belly_data,.item_digest_logs)
+			if(istype(B) && B.belly_data.item_digest_logs)
 				to_chat(B.owner, span_vnotice("[src] was digested inside your [B.get_belly_name()]."))
 			qdel(src)
 	if(g_damage > w_class)
@@ -210,24 +210,24 @@
 /obj/item/debris_pack/digested/digest_act(atom/movable/item_storage = null)
 	if(isbelly(item_storage))
 		var/obj/belly/B = item_storage
-		if(istype(B) && B.recycling)
+		if(istype(B) && B.belly_data.recycling)
 			return FALSE
 	. = ..()
 
 /obj/item/ore_chunk/digest_act(atom/movable/item_storage = null)
 	if(isbelly(item_storage))
 		var/obj/belly/B = item_storage
-		if(istype(B) && B.recycling)
+		if(istype(B) && B.belly_data.recycling)
 			return FALSE
 	. = ..()
 
 /obj/item/reagent_containers/food/rawnutrition/digest_act(atom/movable/item_storage = null)
 	if(isbelly(item_storage))
 		var/obj/belly/B = item_storage
-		if(istype(B) && B.belly_data,.storing_nutrition)
+		if(istype(B) && B.belly_data.storing_nutrition)
 			return FALSE
 		else if(isliving(B.owner))
-			B.owner.nutrition += stored_nutrition * (B.belly_data,.nutrition_percent / 100)
+			B.owner.nutrition += stored_nutrition * (B.belly_data.nutrition_percent / 100)
 			stored_nutrition = 0
 			qdel(src)
 			return w_class

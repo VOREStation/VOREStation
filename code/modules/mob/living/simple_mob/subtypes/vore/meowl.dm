@@ -57,7 +57,6 @@
 	B.transferlocation_absorb = "chub"
 
 	var/obj/belly/chub = new /obj/belly(src)
-	chub.immutable = TRUE
 	chub.name = "chub"
 	chub.desc = "Your body quickly begins to feel very... different? In fact, you can't really feel your body much at all any more, but you certainly still feel something. The pressure of the gut that was practically crushing you before is relieved, but somehow still present as though you were now on the other side of the interaction. Your being feels much more spread out and practically intertwined with the world around, that world being the meowl itself. The strange cat-owl's purring feels like it's reverberating throughout your entire form, whatever that might be. Every time the critter shakes to ruffle its feathers, you feel yourself shake with it. Even the creatures emotions feel tangible to you, as though you share themselves, and mostly they are ones of fullness and content."
 	chub.digest_mode = DM_HOLD // like, its got you already, doesn't need to get you more

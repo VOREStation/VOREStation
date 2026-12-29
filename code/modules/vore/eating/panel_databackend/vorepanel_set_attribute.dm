@@ -57,9 +57,9 @@
 			. = TRUE
 		if("b_addons")
 			var/toggle_addon = params["val"]
-			if(!(toggle_addon in host.vore_selected.belly_data.mode_flag_list))
+			if(!(toggle_addon in host.vore_selected.mode_flag_list))
 				return FALSE
-			host.vore_selected.belly_data.mode_flags ^= host.vore_selected.belly_data.mode_flag_list[toggle_addon]
+			host.vore_selected.belly_data.mode_flags ^= host.vore_selected.mode_flag_list[toggle_addon]
 			host.vore_selected.items_preserved.Cut() //Re-evaltuate all items in belly on
 			host.vore_selected.belly_data.slow_digestion = FALSE
 			if(host.vore_selected.belly_data.mode_flags & DM_FLAG_SLOWBODY)
@@ -76,11 +76,11 @@
 			. = TRUE
 		if("b_item_mode")
 			var/new_mode = params["val"]
-			if(!(new_mode in host.vore_selected.belly_data.item_digest_modes))
+			if(!(new_mode in host.vore_selected.item_digest_modes))
 				return FALSE
 
 			host.vore_selected.belly_data.item_digest_mode = new_mode
-			host.vore_selected.belly_data.items_preserved.Cut() //Re-evaltuate all items in belly on belly-mode change
+			host.vore_selected.items_preserved.Cut() //Re-evaltuate all items in belly on belly-mode change
 			. = TRUE
 		if("b_contaminates") // Reverting upstream's change because why reset save files due to a different server's drama?
 			host.vore_selected.belly_data.contaminates = !host.vore_selected.belly_data.contaminates
@@ -96,7 +96,7 @@
 			if(!(new_color in GLOB.contamination_colors))
 				return FALSE
 			host.vore_selected.belly_data.contamination_color = new_color
-			host.vore_selected.belly_data.items_preserved.Cut() //To re-contaminate for new color
+			host.vore_selected.items_preserved.Cut() //To re-contaminate for new color
 			. = TRUE
 		if("b_egg_type")
 			var/new_egg_type = params["val"]
@@ -337,7 +337,7 @@
 					var/confirm = tgui_alert(user,"This will delete any custom messages. Are you sure?","Confirmation",list("Cancel","DELETE"))
 					if(!confirm == "DELETE")
 						return FALSE
-					host.vore_selected.belly_data.belly_data.reset_belly_messages()
+					host.vore_selected.belly_data.reset_belly_messages()
 			. = TRUE
 		if("b_verb")
 			var/new_verb = html_encode(params["val"])
@@ -368,7 +368,7 @@
 			if(!(belly_choice in list("Sleeper", "Vorebelly", "Both")))
 				return FALSE
 			for(var/obj/belly/B in host.vore_organs)
-				B.silicon_belly_overlay_preference = belly_choice
+				B.belly_data.silicon_belly_overlay_preference = belly_choice
 			host.update_icon()
 			. = TRUE
 		if("b_belly_mob_mult")
@@ -840,7 +840,7 @@
 
 			if(length(host.vore_selected.contents))
 				failure_msg += "You cannot delete bellies with contents! " //These end with spaces, to be nice looking. Make sure you do the same.
-			if(host.vore_selected.belly_data.immutable)
+			if(host.vore_selected.immutable)
 				failure_msg += "This belly is marked as undeletable. "
 			if(length(host.vore_organs) == 1)
 				failure_msg += "You must have at least one belly. "

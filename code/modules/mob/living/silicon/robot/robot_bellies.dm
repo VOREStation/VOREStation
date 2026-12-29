@@ -27,8 +27,8 @@
 		vore_light_states[b_class] = 2
 		for (var/belly in vore_organs)
 			var/obj/belly/B = belly
-			if(b_class == "sleeper" && (B.silicon_belly_overlay_preference == "Vorebelly" || B.silicon_belly_overlay_preference == "Both") || b_class != "sleeper")
-				if(B.digest_mode != DM_DIGEST || B.belly_sprite_to_affect != b_class || !B.contents.len)
+			if(b_class == "sleeper" && (B.belly_data.silicon_belly_overlay_preference == "Vorebelly" || B.belly_data.silicon_belly_overlay_preference == "Both") || b_class != "sleeper")
+				if(B.digest_mode != DM_DIGEST || B.belly_data.belly_sprite_to_affect != b_class || !B.contents.len)
 					continue
 				for(var/contents in B.contents)
 					if(isliving(contents))

@@ -8,7 +8,7 @@
 		new_fullness[belly_class] = 0
 	for(var/obj/belly/B as anything in vore_organs)
 		if(DM_FLAG_VORESPRITE_BELLY & B.belly_data.vore_sprite_flags)
-			new_fullness[B.belly_sprite_to_affect] += B.GetFullnessFromBelly()
+			new_fullness[B.belly_data.belly_sprite_to_affect] += B.GetFullnessFromBelly()
 		if(ishuman(src) && DM_FLAG_VORESPRITE_ARTICLE & B.belly_data.vore_sprite_flags)
 			if(!new_fullness[B.belly_data.undergarment_chosen])
 				new_fullness[B.belly_data.undergarment_chosen] = 1

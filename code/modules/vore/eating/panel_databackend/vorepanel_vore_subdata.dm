@@ -703,7 +703,7 @@
 
 	var/list/liq_interacts = list(
 									"current_reagents" = liquid_composition,
-									"total_volume" = selected.belly_data.reagents.total_volume
+									"total_volume" = selected.reagents.total_volume
 								)
 	if(selected.belly_data.show_liquids)
 		var/list/liquid_addon_list = list()

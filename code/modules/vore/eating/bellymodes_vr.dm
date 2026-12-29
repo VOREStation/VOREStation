@@ -33,18 +33,18 @@
 				if(!M || !M.autotransferable)
 					continue
 				// If the prey can't pass the filter of at least one transfer location, skip it
-				if(ismob(M) && !(autotransfer_filter(M, autotransfer_secondary_whitelist, autotransfer_secondary_blacklist) || autotransfer_filter(M, autotransfer_whitelist, autotransfer_blacklist))) continue
-				if(isitem(M) && !(autotransfer_filter(M, autotransfer_secondary_whitelist_items, autotransfer_secondary_blacklist_items) || autotransfer_filter(M, autotransfer_whitelist_items, autotransfer_blacklist_items))) continue
+				if(ismob(M) && !(autotransfer_filter(M, belly_data.autotransfer_secondary_whitelist, belly_data.autotransfer_secondary_blacklist) || autotransfer_filter(M, belly_data.autotransfer_whitelist, belly_data.autotransfer_blacklist))) continue
+				if(isitem(M) && !(autotransfer_filter(M, belly_data.autotransfer_secondary_whitelist_items, belly_data.autotransfer_secondary_blacklist_items) || autotransfer_filter(M, belly_data.autotransfer_whitelist_items, belly_data.autotransfer_blacklist_items))) continue
 				M.belly_cycles++
 				if(M.belly_cycles < autotransferwait / 60)
 					continue
 				autotransferables += M
-			if(LAZYLEN(autotransferables) >= autotransfer_min_amount)
+			if(LAZYLEN(belly_data.autotransferables) >= belly_data.autotransfer_min_amount)
 				var/tally = 0
 				for(var/atom/movable/M in autotransferables)
 					if(check_autotransfer(M, transfer_bellies))
 						tally++
-					if(autotransfer_max_amount > 0 && tally >= autotransfer_max_amount)
+					if(belly_data.autotransfer_max_amount > 0 && tally >= belly_data.autotransfer_max_amount)
 						break
 				for(var/obj/belly/transfer_belly in (transfer_bellies["primary"] + transfer_bellies["secondary"]))
 					transfer_belly.handle_visual_update()
@@ -57,11 +57,11 @@
 	var/list/touchable_atoms = contents - items_preserved
 	for(var/mob/observer/G in touchable_atoms) // don't bother trying to process ghosts.
 		touchable_atoms -= G
-	var/datum/digest_mode/DM = GLOB.digest_modes["[digest_mode]"]
+	var/datum/digest_mode/DM = GLOB.digest_modes["[belly_data.digest_mode]"]
 	if(!DM)
-		log_runtime("Digest mode [digest_mode] didn't exist in the digest_modes list!!")
+		log_runtime("Digest mode [belly_data.digest_mode] didn't exist in the digest_modes list!!")
 		return FALSE
-	if(digest_mode == DM_EGG)
+	if(belly_data.digest_mode == DM_EGG)
 		prey_loop() //Apparently on Egg mode the sound loop never played before? Just slapping this here to fix that
 		if(DM.handle_atoms(src, contents))
 			updateVRPanels()
@@ -118,10 +118,10 @@
 				if(!M.check_sound_preference(/datum/preference/toggle/digestion_noises))
 					continue
 				if(isturf(M.loc) || (M.loc != src)) //to avoid people on the inside getting the outside sounds and their direct sounds + built in sound pref check
-					if(fancy_vore)
-						M.playsound_local(get_turf(owner), play_sound, vol = sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = noise_freq)
+					if(belly_data.fancy_vore)
+						M.playsound_local(get_turf(owner), play_sound, vol = belly_data.sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = belly_data.noise_freq)
 					else
-						M.playsound_local(get_turf(owner), play_sound, vol = sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = noise_freq)
+						M.playsound_local(get_turf(owner), play_sound, vol = belly_data.sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = belly_data.noise_freq)
 				//these are all external sound triggers now, so it's ok.
 		return
 
@@ -146,16 +146,16 @@
 				continue
 			if(isturf(M.loc) || (M.loc != src)) //to avoid people on the inside getting the outside sounds and their direct sounds + built in sound pref check
 				if(fancy_vore)
-					M.playsound_local(get_turf(owner), play_sound, vol = sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = noise_freq)
+					M.playsound_local(get_turf(owner), play_sound, vol = belly_data.sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = belly_data.noise_freq)
 				else
-					M.playsound_local(get_turf(owner), play_sound, vol = sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = noise_freq)
+					M.playsound_local(get_turf(owner), play_sound, vol = belly_data.sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = belly_data.noise_freq)
 				//these are all external sound triggers now, so it's ok.
 
 	if(belly_data.emote_active)
 		// emote_lists can be = ""
 		var/list/EL
 		if(islist(belly_data.emote_lists))
-			EL = belly_data.emote_lists[digest_mode]
+			EL = belly_data.emote_lists[belly_data.digest_mode]
 
 		if((LAZYLEN(EL) || LAZYLEN(belly_data.emote_lists[DM_HOLD_ABSORBED]) || (belly_data.digest_mode == DM_DIGEST && LAZYLEN(belly_data.emote_lists[DM_HOLD])) || (belly_data.digest_mode == DM_SELECT && (LAZYLEN(belly_data.emote_lists[DM_HOLD])||LAZYLEN(belly_data.emote_lists[DM_DIGEST])||LAZYLEN(belly_data.emote_lists[DM_ABSORB])) )) && next_emote <= world.time)
 			next_emote = world.time + (emote_time SECONDS)

@@ -123,6 +123,7 @@
 	if(mob_preset)
 		belly_data = mob_preset
 		name = mob_preset.name
+		immutable = TRUE // Mob default belly
 	else
 		belly_data = new()
 	if(mob_swallow_time)
@@ -205,14 +206,14 @@
 					last_transfer_log = world.time
 
 	//Sound w/ antispam flag setting
-	if(vore_sound && !recent_sound && !istype(thing, /mob/observer))
+	if(belly_data.vore_sound && !recent_sound && !istype(thing, /mob/observer))
 		var/soundfile
 		if(!fancy_vore)
-			soundfile = GLOB.classic_vore_sounds[vore_sound]
+			soundfile = GLOB.classic_vore_sounds[belly_data.vore_sound]
 		else
-			soundfile = GLOB.fancy_vore_sounds[vore_sound]
-		if(special_entrance_sound) // Custom sound set by mob's init_vore or ingame varedits.
-			soundfile = special_entrance_sound
+			soundfile = GLOB.fancy_vore_sounds[belly_data.vore_sound]
+		if(belly_data.special_entrance_sound) // Custom sound set by mob's init_vore or ingame varedits.
+			soundfile = belly_data.special_entrance_sound
 		if(soundfile)
 			playsound(src, soundfile, vol = sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = noise_freq, preference = /datum/preference/toggle/eating_noises, volume_channel = VOLUME_CHANNEL_VORE)
 			recent_sound = TRUE
@@ -259,7 +260,7 @@
 			if(reagents.has_reagent(REAGENT_ID_LUBE)) //Slip people on entry if we're full of lube. Teehee.
 				living_mob.slip(10, src, GALOSHES_DONT_HELP, 0, 0, FALSE)
 			to_chat(living_mob, span_vwarning(span_bold("You splash into a pool of [reagent_name]!")))
-	if(!isliving(thing) && count_items_for_sprite) // If this is enabled also update fullness for non-living things
+	if(!isliving(thing) && belly_data.count_items_for_sprite) // If this is enabled also update fullness for non-living things
 		owner.handle_belly_update() // This is run whenever a belly's contents are changed.
 
 // Called whenever an atom leaves this belly
@@ -270,7 +271,7 @@
 	thing.exit_belly(src) // atom movable proc, does nothing by default. Overridden in children for special behavior.
 	if(isbelly(thing.loc))
 		var/obj/belly/NB = thing.loc
-		if(count_items_for_sprite && !NB.count_items_for_sprite)
+		if(belly_data.belly_data.count_items_for_sprite && !NB.belly_data.count_items_for_sprite)
 			owner.handle_belly_update()
 		return
 

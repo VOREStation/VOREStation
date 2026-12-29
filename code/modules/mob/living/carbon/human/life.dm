@@ -913,7 +913,7 @@
 					throw_alert("temp", /atom/movable/screen/alert/hot, HOT_ALERT_SEVERITY_LOW)
 			else
 				throw_alert("temp", /atom/movable/screen/alert/warm, HOT_ALERT_SEVERITY_LOW)
-			if(digestable && b.temperature_damage)
+			if(digestable && b.belly_data.temperature_damage)
 				take_overall_damage(burn=burn_dam, used_weapon = "High Body Temperature")
 		else if(b.belly_data.bellytemperature <= species.cold_discomfort_level)
 			var/cold_dam = 0
