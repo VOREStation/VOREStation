@@ -1,5 +1,10 @@
 GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 
+/////////////////////////////////////////////////////////////////////////////////////
+// Helper proc, you should ALWAYS use this. Nothing else inside this file is intended to be used outside of it.
+/////////////////////////////////////////////////////////////////////////////////////
+
+/// Creates a shared_list datum that can be stored in a var for quick lookup. Do not qdel shared_list datums. They are global singletons stored in the shared_list_repository datum
 /proc/SHAREDLIST(list/input_list)
 	RETURN_TYPE(/datum/shared_list)
 	ASSERT(!length(input_list), "Lists with length of 0 cannot become shared lists.")
@@ -62,7 +67,6 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 // Shared List Entry
 /////////////////////////////////////////////////////////////////////////////////////
 /datum/shared_list
-	VAR_PRIVATE/list_hash = null
 	VAR_PRIVATE/list/contents = list()
 
 // These are intended to be used in a CONST CONTEXT and either rarely, or never extended/changed during gameplay. It should only be done by init for collapsing many duplicated lists into the same sharedlist datum.
@@ -75,7 +79,7 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 	var/hash = GLOB.shared_list_repository.create_hash(contents)
 	GLOB.shared_list_repository.inject_list(hash, length(input), src) // Make a new hash entry
 
-/// Adds an element or list to the content list by creating a new shared_list datum(if a matching shared list does not already exist).
+/// Adds an element or list to the content list by creating a new shared_list datum(or return an existing one if a matching list exists).
 /datum/shared_list/Append(input)
 	RETURN_TYPE(/datum/shared_list)
 	if(!islist(input))
@@ -84,7 +88,7 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 	appended += input
 	return SHAREDLIST(appended)
 
-/// Ors an element or list to the content list by creating a new shared_list datum(if a matching shared list does not already exist).
+/// Ors an element or list to the content list by creating a new shared_list datum(or return an existing one if a matching list exists).
 /datum/shared_list/Merge(input)
 	RETURN_TYPE(/datum/shared_list)
 	if(!islist(input))
@@ -93,7 +97,7 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 	mixed |= input
 	return SHAREDLIST(mixed)
 
-/// Remove an element or list from the content list by creating a new shared_list datum(if a matching shared list does not already exist).
+/// Remove an element or list from the content list by creating a new shared_list datum(or return an existing one if a matching list exists).
 /datum/shared_list/Deduct(input)
 	RETURN_TYPE(/datum/shared_list)
 	if(!islist(input))
@@ -101,9 +105,6 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 	var/list/deduct = contents.Copy()
 	deduct -= input
 	return SHAREDLIST(deduct)
-
-/datum/shared_list/proc/get_hash()
-	return list_hash
 
 /datum/shared_list/proc/get_list()
 	RETURN_TYPE(/list)
