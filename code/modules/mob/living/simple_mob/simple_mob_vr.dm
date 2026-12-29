@@ -225,10 +225,7 @@
 	can_be_drop_pred = TRUE // Mobs will eat anyone that decides to drop/slip into them by default.
 	vore_selected = load_default_bellies()
 
-/mob/living/simple_mob/proc/load_default_bellies()
-	RETURN_TYPE(/obj/belly)
-	SHOULD_CALL_PARENT(FALSE)
-	//A much more detailed version of the default /living implementation
+/mob/living/simple_mob/load_default_bellies()
 	var/datum/belly_data/custom_data = new /datum/belly_data/basic(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 	return default_belly

@@ -8,7 +8,6 @@
 	digestchance = 100
 	escapechance = 5
 	selective_preference = DM_DIGEST
-	escape_stun = 5
 
 /datum/belly_data/basic/stalker/New(mob/owner)
 	return

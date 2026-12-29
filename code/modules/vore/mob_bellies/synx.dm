@@ -31,5 +31,15 @@
 	return
 
 /datum/belly_data/basic/synx/holo
+	digest_mode = DM_HEAL
 	digest_burn = 5
 	digest_brute = 5
+	digestchance = 0
+	escapechance = 30
+
+/datum/belly_data/basic/synx/clown
+	digest_mode = DM_HEAL
+	digest_burn = 5
+	digest_brute = 5
+	digestchance = 0
+	escapechance = 100

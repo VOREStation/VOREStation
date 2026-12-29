@@ -61,11 +61,7 @@
 	//Or, we can create a basic one for them
 	if(!LAZYLEN(vore_organs) && isliving(src))
 		LAZYINITLIST(vore_organs)
-		var/obj/belly/B = new /obj/belly(src)
-		vore_selected = B
-		B.set_name("Stomach")
-		B.belly_data.desc = "It appears to be rather warm and wet. Makes sense, considering it's inside \the [name]."
-		B.belly_data.can_taste = TRUE
+		vore_selected = load_default_bellies()
 		if(ishuman(src))
 			var/mob/living/carbon/human/H = src
 			if(istype(H.species,/datum/species/monkey))
@@ -73,6 +69,14 @@
 		if(!soulgem)
 			soulgem = new(src)
 		return TRUE
+
+/mob/proc/load_default_bellies()
+	RETURN_TYPE(/obj/belly)
+	SHOULD_CALL_PARENT(FALSE)
+	var/datum/belly_data/custom_data = new /datum/belly_data/placeholder(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data)
+	default_belly.immutable = FALSE
+	return default_belly
 
 /mob/living/init_vore(force)
 	if(no_vore)
@@ -287,11 +291,7 @@
 		for(var/entry in P.belly_prefs)
 			list_to_object(entry,src)
 		if(!length(vore_organs))
-			var/obj/belly/B = new /obj/belly(src)
-			vore_selected = B
-			B.set_name("Stomach")
-			B.belly_data.desc = "It appears to be rather warm and wet. Makes sense, considering it's inside \the [name]."
-			B.belly_data.can_taste = TRUE
+			vore_selected = load_default_bellies()
 		else
 			vore_selected = vore_organs[1]
 

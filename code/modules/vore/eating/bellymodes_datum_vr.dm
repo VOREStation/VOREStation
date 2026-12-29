@@ -243,13 +243,13 @@ GLOBAL_LIST_INIT(digest_modes, list())
 			continue
 		if(istype(E, /obj/item/storage/vore_egg)) // Don't egg other eggs.
 			var/obj/item/storage/vore_egg/EG = E
-			if(EG.egg_name != B.egg_name)
-				if(!B.egg_name)
+			if(EG.egg_name != B.belly_data.egg_name)
+				if(!B.belly_data.egg_name)
 					EG.egg_name = null
 					EG.name = initial(EG.name)
 				else
-					EG.egg_name = B.egg_name
-					EG.name = B.egg_name
+					EG.egg_name = B.belly_data.egg_name
+					EG.name = B.belly_data.egg_name
 			continue
 		if(isliving(E))
 			var/mob/living/L = E
@@ -259,63 +259,62 @@ GLOBAL_LIST_INIT(digest_modes, list())
 		if(isitem(E))
 			egg_contents += E
 	if(egg_contents.len)
-		if(!B.belly_data.ownegg)
-			if(B.belly_data.egg_type in GLOB.tf_vore_egg_types)
-				B.belly_data.egg_path = GLOB.tf_vore_egg_types[B.belly_data.egg_type]
-			B.belly_data.ownegg = new B.belly_data.egg_path(B)
-			if(B.belly_data.ownegg && B.belly_data.egg_name)
-				B.belly_data.ownegg.egg_name = B.belly_data.egg_name
-				B.belly_data.ownegg.name = B.belly_data.egg_name
+		var/egg_path
+		if(B.belly_data.egg_type in GLOB.tf_vore_egg_types)
+			egg_path = GLOB.tf_vore_egg_types[B.belly_data.egg_type]
+		var/obj/item/storage/vore_egg/ownegg = new egg_path(B)
+		if(ownegg && B.belly_data.egg_name)
+			ownegg.egg_name = B.belly_data.egg_name
+			ownegg.name = B.belly_data.egg_name
 		var/scale_clamp = 1
 		for(var/atom/movable/C in egg_contents)
 			if(isitem(C) && egg_contents.len == 1) //Only egging one item
 				var/obj/item/I = C
-				B.belly_data.ownegg.w_class = I.w_class
-				B.belly_data.ownegg.max_storage_space = B.belly_data.ownegg.w_class
-				I.forceMove(B.belly_data.ownegg)
+				ownegg.w_class = I.w_class
+				ownegg.max_storage_space = ownegg.w_class
+				I.forceMove(ownegg)
 				if(B.belly_data.egg_size)
-					B.belly_data.ownegg.icon_scale_x = B.belly_data.egg_size
-					B.belly_data.ownegg.icon_scale_y = B.belly_data.egg_size
+					ownegg.icon_scale_x = B.belly_data.egg_size
+					ownegg.icon_scale_y = B.belly_data.egg_size
 				else
-					B.belly_data.ownegg.icon_scale_x = 0.2 * B.belly_data.ownegg.w_class
-					B.belly_data.ownegg.icon_scale_y = 0.2 * B.belly_data.ownegg.w_class
-				B.belly_data.ownegg.update_transform()
+					ownegg.icon_scale_x = 0.2 * ownegg.w_class
+					ownegg.icon_scale_y = 0.2 * ownegg.w_class
+				ownegg.update_transform()
 				egg_contents -= I
-				B.belly_data.ownegg = null
+				ownegg = null
 				return list("to_update" = TRUE)
 			if(isitem(C))
 				var/obj/item/I = C
-				B.belly_data.ownegg.w_class += I.w_class //Let's assume a regular outfit can reach total w_class of 16.
-				I.forceMove(B.belly_data.ownegg)
+				ownegg.w_class += I.w_class //Let's assume a regular outfit can reach total w_class of 16.
+				I.forceMove(ownegg)
 			if(isliving(C))
 				var/mob/living/M = C
 				var/mob_holder_type = M.holder_type || /obj/item/holder
-				B.belly_data.ownegg.w_class += M.size_multiplier * 4 //Egg size and weight scaled to match occupant.
+				ownegg.w_class += M.size_multiplier * 4 //Egg size and weight scaled to match occupant.
 				if(M.size_multiplier > scale_clamp)
 					scale_clamp = M.size_multiplier
-				var/obj/item/holder/H = new mob_holder_type(B.belly_data.ownegg, M)
-				B.belly_data.ownegg.max_storage_space = H.w_class
-				//B.belly_data.ownegg.icon_scale_x = 0.25 * B.belly_data.ownegg.w_class
-				//B.belly_data.ownegg.icon_scale_y = 0.25 * B.belly_data.ownegg.w_class
-				//B.belly_data.ownegg.update_transform()
+				var/obj/item/holder/H = new mob_holder_type(ownegg, M)
+				ownegg.max_storage_space = H.w_class
+				//ownegg.icon_scale_x = 0.25 * ownegg.w_class
+				//ownegg.icon_scale_y = 0.25 * ownegg.w_class
+				//ownegg.update_transform()
 				egg_contents -= M
-				//if(B.belly_data.ownegg.w_class > 4)
-				//	B.belly_data.ownegg.slowdown = B.belly_data.ownegg.w_class - 4
-				//B.belly_data.ownegg = null
+				//if(ownegg.w_class > 4)
+				//	ownegg.slowdown = ownegg.w_class - 4
+				//ownegg = null
 				//return list("to_update" = TRUE)
-		B.ownegg.calibrate_size()
-		B.ownegg.orient2hud()
-		B.belly_data.ownegg.w_class = clamp(B.belly_data.ownegg.w_class * 0.25, 1, 8) //A total w_class of 16 will result in a backpack sized egg.
+		ownegg.calibrate_size()
+		ownegg.orient2hud()
+		ownegg.w_class = clamp(ownegg.w_class * 0.25, 1, 8) //A total w_class of 16 will result in a backpack sized egg.
 		if(B.belly_data.egg_size)
-			B.belly_data.ownegg.icon_scale_x = B.belly_data.egg_size
-			B.belly_data.ownegg.icon_scale_y = B.belly_data.egg_size
+			ownegg.icon_scale_x = B.belly_data.egg_size
+			ownegg.icon_scale_y = B.belly_data.egg_size
 		else
-			B.belly_data.ownegg.icon_scale_x = clamp(0.25 * B.belly_data.ownegg.w_class, 0.25, scale_clamp)
-			B.belly_data.ownegg.icon_scale_y = clamp(0.25 * B.belly_data.ownegg.w_class, 0.25, scale_clamp)
-		B.belly_data.ownegg.update_transform()
-		if(B.belly_data.ownegg.w_class > 4)
-			B.belly_data.ownegg.slowdown = 4
-		B.belly_data.ownegg = null
+			ownegg.icon_scale_x = clamp(0.25 * ownegg.w_class, 0.25, scale_clamp)
+			ownegg.icon_scale_y = clamp(0.25 * ownegg.w_class, 0.25, scale_clamp)
+		ownegg.update_transform()
+		if(ownegg.w_class > 4)
+			ownegg.slowdown = 4
 		return list("to_update" = TRUE)
 	return
 

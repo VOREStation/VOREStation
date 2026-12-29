@@ -720,7 +720,7 @@
 
 /mob/living/simple_mob/animal/synx/ai/pet/holo/load_default_bellies()
 	var/datum/belly_data/custom_data = new /datum/belly_data/basic/synx/holo(src)
-	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 6 SECONDS, 6 SECONDS)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 10 SECONDS, 10 SECONDS)
 	return default_belly
 
 /mob/living/simple_mob/animal/synx/ai/pet
@@ -773,13 +773,9 @@
 	meat_amount = 0
 	meat_type = null
 	//Vore Section
-	vore_default_mode = DM_HEAL
 	vore_capacity = 2
-	vore_digest_chance = 0    //Holos cannot digest
 	vore_pounce_chance = 40 //Shouldn't fight
 	vore_bump_chance = 0 //lowered bump chance
-	vore_escape_chance = 30 //Much higher escape chance.. it's a hologram.
-	swallowTime = 10 SECONDS //Much more time to run
 
 //Commenting out OC content as to fit with content policy while I'm at it-- it won't work with the modular system anyways currently. Sorry, Shark!! I might try to add in a back marking category at some point so Greed can be recreated here at least, though. -Azel
 /*/mob/living/simple_mob/animal/synx/ai/pet/greed
@@ -889,12 +885,14 @@
 	//environment_smash = 0
 	//destroy_surroundings = 0
 	//Vore Section
-	vore_default_mode = DM_HEAL
 	vore_capacity = 10
-	vore_digest_chance = 0
 	vore_pounce_chance = 1 //MAKE THEM HONK
 	vore_bump_chance = 0 //lowered bump chance
-	vore_escape_chance = 100
+
+/mob/living/simple_mob/animal/synx/ai/pet/clown/load_default_bellies()
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/synx/clown(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 6 SECONDS, 6 SECONDS)
+	return default_belly
 
 ////////////////////////////////////////
 ////////////////SYNX DEBUG//////////////

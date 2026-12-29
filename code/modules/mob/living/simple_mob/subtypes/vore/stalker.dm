@@ -42,6 +42,7 @@
 /mob/living/simple_mob/vore/stalker/load_default_bellies()
 	var/datum/belly_data/custom_data = new /datum/belly_data/basic/stalker(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 5 SECONDS, 5 SECONDS)
+	dafualt_belly.escape_stun = 0.5 SECONDS
 	return default_belly
 
 /datum/say_list/stalker

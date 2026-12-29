@@ -143,22 +143,10 @@
 		sick.viruses += base_disease
 	qdel(src)
 
-/obj/belly/macrophage
-	name = "capsid"
-	fancy_vore = TRUE
-	contamination_color = "green"
-	vore_verb = "absorb"
-	escapable = B_ESCAPABLE_DEFAULT
-	escapechance = 20
-	desc = "In an attempt to get away from the giant virus, it's oversized envelope proteins dragged you right past it's matrix, encapsulating you deep inside it's capsid... The strange walls kneading and keeping you tight along within it's nucleoprotein."
-	belly_fullscreen = "VBO_gematically_angular"
-	belly_fullscreen_color = "#87d8d8"
-	digest_mode = DM_ABSORB
-	affects_vore_sprites = FALSE
-
 /mob/living/simple_mob/vore/aggressive/macrophage/load_default_bellies()
-	var/obj/belly/B = new /obj/belly/macrophage(src)
-	vore_selected = B
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/macrophage(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /datum/ai_holder/simple_mob/melee/macrophage
 	var/datum/disease/virus = null
