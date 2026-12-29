@@ -13,7 +13,6 @@ Category: Fiction
 	description_info = "This book is titled \"The Tale of the Rainbow Cat\" by Miyahara Koichiro. There is a blurb on the back: <br>\<br>\
 						A wildly imaginative tale of powerful gods and a mischievous cat. Written originally in Japanese, it has been translated to GalCom."
 
-	title = "The Tale of the Rainbow Cat"
 	icon_state = "book2"
 	origkey = "Schnayy"
 	author = "Miyahara Koichiro"
@@ -184,7 +183,6 @@ Category: Fiction
 	desc = "A barely held together book titled \"Woody's Got Wood\". There doesn't seem to be an author listed."
 	description_info = "This worn book is titled \"Woody's Got Wood\" and has no author visibly listed. Just holding it gives you a sense this is from a different time."
 
-	title = "Woody's Got Wood"
 	icon_state = "book1"
 	origkey = "Schnayy"
 	author = "Unknown"
@@ -218,7 +216,6 @@ Category: Fiction
 	desc = "A hardbound book titled \"Song from Arcadia: My True Love Hath My Heart\" by Sir Philip Sidney."
 	description_info = "This book is titled \"Song from Arcadia: My True Love Hath My Heart\" by Sir Philip Sidney. It appears to be a short poem."
 
-	title = "My True Love Hath My Heart"
 	icon_state = "book6"
 	origkey = "Schnayy"
 	author = "Sir Philip Sidney"
@@ -262,7 +259,6 @@ Category: Fiction
 	desc = "A hardbound book titled \"An Irish Airman Forsees His Death\" by W.B. Yeats."
 	description_info = "This book is titled \"An Irish Airman Forsees His Death\" by W.B. Yeats. It is a poem from the point of view of an aircraft pilot in Earth's First World War."
 
-	title = "An Irish Airman Forsees His Death"
 	icon_state = "book2"
 	origkey = "Schnayy"
 	author = "W.B. Yeats"
@@ -308,7 +304,6 @@ Category: Fiction
 	desc = "A hardbound book titled \"Poems for a Rainy Day\" by Wilfred Owen."
 	description_info = "This book is titled \"Poems for a Rainy Day\" by Wilfred Owen. It's a collection of three poems by an old Earth poet by the name of Wilfred Owen."
 
-	title = "Poems for a Rainy Day"
 	icon_state = "book3"
 	origkey = "Schnayy"
 	author = "Wilfred Owen"
@@ -446,7 +441,6 @@ Category: Fiction
 	desc = "A hardbound book titled \"Silence\" by Samara McCollough."
 	description_info = "This book is titled \"Silence\" by Samara McCollough. It appears to be an excerpt from a longer novel."
 
-	title = "Silence"
 	icon_state = "book1"
 	origkey = "Schnayy"
 	author = "Samara McCollough"
@@ -496,7 +490,6 @@ Category: Fiction
 	desc = "A hardbound book titled \"My Rock\" by Roman Pilduski."
 	description_info = "This book is titled \"My Rock\" by Roman Pilduski."
 
-	title = "My Rock"
 	icon_state = "book7"
 	origkey = "Schnayy"
 	author = "Roman Pilduski"
@@ -537,7 +530,6 @@ Category: Fiction
 	desc = "A hardbound book titled \"Ghost Ship\" by Ogawa Mimei."
 	description_info = "This book is titled \"Ghost Ship\" by Ogawa Mimei. It seems to be a fictional story about three fishermen."
 
-	title = "Ghost Ship"
 	icon_state = "bookHacking"
 	origkey = "Schnayy"
 	author = "Ogawa Mimei"
@@ -651,7 +643,6 @@ Category: Fiction
 	desc = "A hardbound book titled \"The Metal Glen\" by Jawn Mancer."
 	description_info = "This book is titled \"The Metal Glen\" by Jawn Mancer. It is a poem about a hare and a cat."
 
-	title = "The Metal Glen"
 	icon_state = "book1"
 	origkey = "Schnayy"
 	author = "Jawn Mancer"
@@ -769,7 +760,6 @@ Category: Fiction
 	desc = "A hardbound book titled \"RA - Issue 142\" by Jawn Mancer."
 	description_info = "This book is titled \"RA - Issue 142\" by Jawn Mancer. It appears to be part of an apocalyptic series."
 
-	title = "RA - Issue 142"
 	icon_state = "book7"
 	origkey = "Schnayy"
 	author = "Jawn Mancer"
@@ -903,7 +893,6 @@ Category: Fiction
 	desc = "A hardbound book titled \"RA - Issue 147\" by Jawn Mancer."
 	description_info = "This book is titled \"RA - Issue 147\" by Jawn Mancer. It seems to be part of an apocalyptic series."
 
-	title = "RA - Issue 147"
 	icon_state = "book7"
 	origkey = "Schnayy"
 	author = "Jawn Mancer"
@@ -1075,7 +1064,6 @@ Category: Fiction
 	desc = "A hardbound book titled \"Cold Mountain\" by Han Shan."
 	description_info = "This book is titled \"Cold Mountain\" by Han Shan. It is a collection of three poems."
 
-	title = "Cold Mountain"
 	icon_state = "book5"
 	origkey = "Schnayy"
 	author = "Han Shan"
@@ -1183,7 +1171,6 @@ Category: Fiction
 	desc = "A hardbound book titled \"Tha' Story o' tha' Blacksmith an' tha' Kingly Bloke\" by Haggis MacDougall."
 	description_info = "This book is titled \"Tha' Story o' tha' Blacksmith an' tha' Kingly Bloke\" by Haggis MacDougall. It seems to be some ancient, unknown dialect detailing the dangers of a different era."
 
-	title = "Tha' Story o' tha' Blacksmith an' tha' Kingly Bloke"
 	icon_state = "book3"
 	origkey = "Schnayy"
 	author = "Haggis MacDougall"
@@ -1222,7 +1209,6 @@ Category: Fiction
 	desc = "A hardbound book titled \"Stars and Sometimes Falling Ones\" by Henry Clement Fandango."
 	description_info = "This book is titled \"Stars and Sometimes Falling Ones\" by Henry Clement Fandango. It is a poem on the life of a spaceman."
 
-	title = "Stars and Sometimes Falling Ones"
 	icon_state = "stasis"
 	origkey = "Schnayy"
 	author = "Henry Clement Fandango"

@@ -105,7 +105,10 @@
 /turf/simulated/wall/r_wall,
 /area/submap/debrisfield/derelict/bridge)
 "aq" = (
-/obj/machinery/door/airlock/alien/locked,
+/obj/machinery/door/airlock/alien/locked{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/tiled/techfloor,
 /area/submap/debrisfield/derelict/bridge)
 "ar" = (
@@ -182,22 +185,31 @@
 /turf/simulated/floor/bluegrid,
 /area/submap/debrisfield/derelict/interior)
 "aD" = (
-/obj/machinery/door/airlock/alien,
+/obj/machinery/door/airlock/alien{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/tiled/dark,
 /area/submap/debrisfield/derelict/interior)
 "aE" = (
-/obj/machinery/door/airlock/alien,
+/obj/machinery/door/airlock/alien{
+	req_one_access = null
+	},
 /obj/structure/cable{
 	icon_state = "1-2";
 	pixel_y = 0
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/tiled/dark,
 /area/submap/debrisfield/derelict/interior)
 "aF" = (
 /turf/simulated/floor/tiled/dark,
 /area/submap/debrisfield/derelict/interior)
 "aG" = (
-/obj/machinery/door/airlock/alien,
+/obj/machinery/door/airlock/alien{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/tiled/steel_dirty,
 /area/submap/debrisfield/derelict/interior)
 "aH" = (
@@ -280,7 +292,10 @@
 "aT" = (
 /obj/effect/map_effect/interval/effect_emitter/sparks/frequent,
 /obj/effect/map_effect/interval/effect_emitter/smoke,
-/obj/machinery/door/airlock/alien,
+/obj/machinery/door/airlock/alien{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/plating,
 /area/submap/debrisfield/derelict/interior)
 "aU" = (
@@ -289,7 +304,10 @@
 /turf/simulated/floor/plating,
 /area/submap/debrisfield/derelict/interior)
 "aV" = (
-/obj/machinery/door/airlock/alien,
+/obj/machinery/door/airlock/alien{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/plating,
 /area/submap/debrisfield/derelict/interior)
 "aW" = (
@@ -474,17 +492,23 @@
 /turf/simulated/floor/reinforced,
 /area/submap/debrisfield/derelict/interior)
 "bH" = (
-/obj/machinery/door/airlock/alien,
+/obj/machinery/door/airlock/alien{
+	req_one_access = null
+	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/reinforced,
 /area/submap/debrisfield/derelict/interior)
 "bI" = (
-/obj/machinery/door/airlock/alien,
+/obj/machinery/door/airlock/alien{
+	req_one_access = null
+	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/tiled/steel_dirty,
 /area/submap/debrisfield/derelict/interior)
 "bJ" = (
@@ -547,7 +571,10 @@
 /turf/simulated/floor/reinforced,
 /area/submap/debrisfield/derelict/interior)
 "bU" = (
-/obj/machinery/door/airlock/alien,
+/obj/machinery/door/airlock/alien{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/reinforced,
 /area/submap/debrisfield/derelict/interior)
 "bV" = (
@@ -610,10 +637,13 @@
 /turf/simulated/floor/tiled/dark,
 /area/submap/debrisfield/derelict/interior)
 "ce" = (
-/obj/machinery/door/airlock/alien,
+/obj/machinery/door/airlock/alien{
+	req_one_access = null
+	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/tiled/dark,
 /area/submap/debrisfield/derelict/interior)
 "cf" = (
@@ -670,11 +700,14 @@
 /turf/simulated/floor/tiled/white,
 /area/submap/debrisfield/derelict/interior)
 "co" = (
-/obj/machinery/door/airlock/alien,
+/obj/machinery/door/airlock/alien{
+	req_one_access = null
+	},
 /obj/structure/cable{
 	icon_state = "1-2";
 	pixel_y = 0
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/tiled/steel_dirty,
 /area/submap/debrisfield/derelict/interior)
 "cp" = (
@@ -765,15 +798,21 @@
 /turf/simulated/wall,
 /area/submap/debrisfield/derelict/ai_access_port)
 "cI" = (
-/obj/machinery/door/airlock/alien,
+/obj/machinery/door/airlock/alien{
+	req_one_access = null
+	},
 /obj/structure/cable{
 	icon_state = "1-2";
 	pixel_y = 0
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/tiled/dark,
 /area/submap/debrisfield/derelict/ai_access_port)
 "cJ" = (
-/obj/machinery/door/airlock/alien,
+/obj/machinery/door/airlock/alien{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/tiled/dark,
 /area/submap/debrisfield/derelict/ai_access_port)
 "cM" = (
@@ -802,22 +841,31 @@
 /turf/simulated/floor/plating,
 /area/submap/debrisfield/derelict/ai_access_port)
 "cU" = (
-/obj/machinery/door/airlock/alien/locked,
+/obj/machinery/door/airlock/alien/locked{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/plating,
 /area/submap/debrisfield/derelict/ai_access_port)
 "cV" = (
-/obj/machinery/door/airlock/alien/locked,
+/obj/machinery/door/airlock/alien/locked{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/plating,
 /area/submap/debrisfield/derelict/interior)
 "cW" = (
 /turf/simulated/wall,
 /area/submap/debrisfield/derelict/ai_access_starboard)
 "cX" = (
-/obj/machinery/door/airlock/alien,
+/obj/machinery/door/airlock/alien{
+	req_one_access = null
+	},
 /obj/structure/cable{
 	icon_state = "1-2";
 	pixel_y = 0
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/tiled/dark,
 /area/submap/debrisfield/derelict/ai_access_starboard)
 "cY" = (
@@ -908,8 +956,9 @@
 	id_tag = null;
 	locked = 1;
 	name = "AI Core";
-	req_access = list(16)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/command/ai_upload,
 /turf/simulated/floor/plating,
 /area/submap/debrisfield/derelict/ai_chamber)
 "dm" = (
@@ -918,12 +967,13 @@
 	id_tag = null;
 	locked = 1;
 	name = "AI Core";
-	req_access = list(16)
+	req_one_access = null
 	},
 /obj/structure/cable{
 	icon_state = "1-2";
 	pixel_y = 0
 	},
+/obj/effect/mapping_helpers/airlock/access/all/command/ai_upload,
 /turf/simulated/floor/plating,
 /area/submap/debrisfield/derelict/ai_chamber)
 "dn" = (

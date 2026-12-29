@@ -153,7 +153,7 @@
  *
  * Tracks open UIs for a user.
  */
-/mob/var/list/tgui_open_uis = list()
+/mob/var/list/tgui_open_uis
 
 /**
  * global
@@ -161,6 +161,20 @@
  * Tracks open windows for a user.
  */
 /client/var/list/tgui_windows = list()
+
+/**
+ * private
+ *
+ * Breaks the links from tgui windows back to this client, since pooled
+ * windows outlive their menus. Called when the client is destroyed.
+ */
+/client/proc/clear_tgui_references()
+	tgui_panel?.client = null
+	tgui_say?.client = null
+	for(var/window_id, value in tgui_windows)
+		var/datum/tgui_window/window = value
+		window.unsubscribe(window.subscriber_object)
+		window.client = null
 
 /**
  * global
@@ -205,10 +219,7 @@
  *
  * required uiref ref The UI that was closed.
  */
-/client/verb/tguiclose(window_id as text)
-	// Name the verb, and hide it from the user panel.
-	set name = "uiclose"
-	set hidden = TRUE
+GAME_VERB_NATIVE(/client, uiclose, "uiclose", null, window_id as text)
 	var/mob/user = src?.mob
 	if(!user)
 		return

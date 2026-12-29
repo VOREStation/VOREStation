@@ -994,6 +994,9 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 	amount = 30
 	. = ..()
 
+/obj/item/stack/cable_coil/five
+	amount = 5
+
 //Endless alien cable coil
 
 
@@ -1073,9 +1076,6 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 				user.put_in_hands(CC)
 				src.add_fingerprint(user)
 				CC.add_fingerprint(user)
-				spawn(0)
-					if (src && user.check_current_machine(src))
-						src.interact(user)
 		else
 			return
 	else

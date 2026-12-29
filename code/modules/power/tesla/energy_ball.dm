@@ -37,8 +37,7 @@
 		var/obj/singularity/energy_ball/EB = orbiting.parent
 		EB.orbiting_balls -= src
 
-	for(var/obj/singularity/energy_ball/EB as anything in orbiting_balls)
-		qdel(EB)
+	QDEL_LIST(orbiting_balls)
 
 	. = ..()
 

@@ -8,3 +8,7 @@
 #define PLASTIC_SYNTH "Plastic Synthesizer"
 #define WIRE_SYNTH "Wire Synthesizer"
 #define CLOTH_SYNTH "Cloth Synthesizer"
+
+#define HAS_SIT_EFFECT_NONE 0
+#define HAS_SIT_EFFECT_DEFAULT 1
+#define ROBOT_SIT_EFFECT_LARGE 2

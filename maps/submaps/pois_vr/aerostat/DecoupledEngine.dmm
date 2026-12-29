@@ -231,8 +231,9 @@
 	icon_state = "door_closed";
 	locked = 0;
 	name = "Engine Access";
-	req_one_access = list(11)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment,
 /turf/simulated/floor,
 /area/submap/virgo2/DecoupledEngine)
 "aR" = (

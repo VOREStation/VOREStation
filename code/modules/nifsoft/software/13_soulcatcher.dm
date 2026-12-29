@@ -17,7 +17,7 @@
 	load_settings()
 
 /datum/nifsoft/soulcatcher/Destroy()
-	QDEL_LIST_NULL(brainmobs)
+	QDEL_LIST(brainmobs)
 	return ..()
 
 /datum/nifsoft/soulcatcher/activate()
@@ -41,7 +41,7 @@
 			add_verb(nif.human, /mob/proc/nme)
 
 /datum/nifsoft/soulcatcher/uninstall()
-	QDEL_LIST_NULL(brainmobs)
+	QDEL_LIST(brainmobs)
 	if((. = ..()) && nif?.human) //Sometimes NIFs are deleted outside of a human
 		remove_verb(nif.human, /mob/proc/nsay)
 		remove_verb(nif.human, /mob/proc/nme)

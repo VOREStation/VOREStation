@@ -328,8 +328,10 @@
 "bg" = (
 /obj/machinery/door/airlock/security{
 	icon_state = "door_locked";
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general,
 /turf/simulated/floor/tiled,
 /area/submap/virgo2/Rockybase)
 "bh" = (
@@ -429,7 +431,10 @@
 /turf/simulated/floor/tiled/techfloor/virgo2,
 /area/submap/virgo2/Rockybase)
 "by" = (
-/obj/machinery/door/airlock/engineering,
+/obj/machinery/door/airlock/engineering{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/tiled,
 /area/submap/virgo2/Rockybase)
 "bz" = (

@@ -1,4 +1,5 @@
-ADMIN_VERB_AND_CONTEXT_MENU(modify_robot, R_ADMIN|R_FUN|R_VAREDIT|R_EVENT, "Modify Robot", "Allows to add or remove modules to/from robots.", ADMIN_CATEGORY_SILICON, mob/living/silicon/robot/target in GLOB.silicon_mob_list)
+ADMIN_VERB_AND_CONTEXT_MENU(modify_robot, R_ADMIN|R_FUN|R_VAREDIT|R_EVENT, "Modify Robot", "Allows to add or remove modules to/from robots.", ADMIN_CATEGORY_SILICON, /mob/living/silicon/robot)
+	VERB_ARG_TYPED(target, VERB_ARG_TYPE_MOB, VERB_ARG_SOURCE_WORLD, /mob/living/silicon/robot)
 	if(!target)
 		return
 	var/datum/eventkit/modify_robot/modify_robot = new()
@@ -46,6 +47,10 @@ ADMIN_VERB_AND_CONTEXT_MENU(modify_robot, R_ADMIN|R_FUN|R_VAREDIT|R_EVENT, "Modi
 	for(var/entry in GLOB.robot_sprite_sheets)
 		our_assets += GLOB.robot_sprite_sheets[entry]
 	return our_assets
+
+/datum/eventkit/modify_robot/tgui_static_data(mob/user)
+	. = ..()
+	.["law_sets"] = package_multiple_laws(law_list)
 
 /datum/eventkit/modify_robot/tgui_data(mob/user)
 	. = list()
@@ -112,7 +117,7 @@ ADMIN_VERB_AND_CONTEXT_MENU(modify_robot, R_ADMIN|R_FUN|R_VAREDIT|R_EVENT, "Modi
 				active_access += list(list("id" = access, "name" = SSaccess.get_access_desc(access)))
 			.["target"]["active_access"] = active_access
 			var/list/access_options = list()
-			for(var/datum/access/acc)
+			for(var/datum/access/acc as anything in SSaccess.get_all_access_datums())
 				if(acc.id in target.idcard?.GetAccess())
 					continue
 				access_options += list(list("id" = acc.id, "name" = acc.desc))
@@ -155,7 +160,6 @@ ADMIN_VERB_AND_CONTEXT_MENU(modify_robot, R_ADMIN|R_FUN|R_VAREDIT|R_EVENT, "Modi
 		channels[++channels.len] = list("channel" = ch_name)
 	.["channel"] = target.lawchannel
 	.["channels"] = channels
-	.["law_sets"] = package_multiple_laws(law_list)
 
 
 /datum/eventkit/modify_robot/tgui_state(mob/user)

@@ -278,10 +278,15 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
 	},
-/obj/machinery/door/window/brigdoor/northleft,
+/obj/machinery/door/window/brigdoor/northleft{
+	req_access = null
+	},
 /obj/structure/extinguisher_cabinet{
 	dir = 4;
 	pixel_x = -30
+	},
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/sdf_cutter)

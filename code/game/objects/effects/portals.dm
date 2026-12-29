@@ -13,7 +13,7 @@ GLOBAL_LIST_BOILERPLATE(all_portals, /obj/effect/portal)
 	anchored = TRUE
 	var/event = FALSE
 
-/obj/effect/portal/Bumped(mob/M as mob|obj)
+/obj/effect/portal/Bumped(mob/M)
 	if(ismob(M) && !(isliving(M)))
 		return	//do not send ghosts, zshadows, ai eyes, etc
 	spawn(0)
@@ -21,7 +21,7 @@ GLOBAL_LIST_BOILERPLATE(all_portals, /obj/effect/portal)
 		return
 	return
 
-/obj/effect/portal/Crossed(atom/movable/AM as mob|obj)
+/obj/effect/portal/Crossed(atom/movable/AM)
 	. = ..()
 	if(AM.is_incorporeal())
 		if(!event)
@@ -38,7 +38,7 @@ GLOBAL_LIST_BOILERPLATE(all_portals, /obj/effect/portal)
 		return
 	return
 
-/obj/effect/portal/attack_hand(mob/user as mob)
+/obj/effect/portal/attack_hand(mob/user)
 	if(istype(user) && !(isliving(user)))
 		return	//do not send ghosts, zshadows, ai eyes, etc
 	spawn(0)
@@ -50,27 +50,26 @@ GLOBAL_LIST_BOILERPLATE(all_portals, /obj/effect/portal)
 	. = ..()
 	QDEL_IN(src, 30 SECONDS)
 
-/obj/effect/portal/proc/teleport(atom/movable/M as mob|obj)
-	if(istype(M, /obj/effect)) //sparks don't teleport
+/obj/effect/portal/proc/teleport(atom/movable/M)
+	if(iseffect(M)) //sparks don't teleport
 		return
-	if (M.anchored&&istype(M, /obj/mecha))
+	if (M.anchored && !ismecha(M))
 		return
 	if (icon_state == "portal1")
 		return
-	if (!( target ))
+	if (!(target))
 		qdel(src)
 		return
-	if (istype(M, /atom/movable))
-		//VOREStation Addition Start: Prevent taurriding abuse
+	if (ismovable(M))
+		// Prevent taurriding abuse
 		if(isliving(M))
 			var/mob/living/L = M
 			if(LAZYLEN(L.buckled_mobs))
 				var/datum/riding/R = L.riding_datum
 				for(var/rider in L.buckled_mobs)
 					R.force_dismount(rider)
-		//VOREStation Addition End: Prevent taurriding abuse
 		if(prob(failchance)) //oh dear a problem, put em in deep space
 			src.icon_state = "portal1"
 			do_teleport(M, locate(rand(5, world.maxx - 5), rand(5, world.maxy -5), 3), 0)
-		else
-			do_teleport(M, target, 1) ///You will appear adjacent to the beacon
+			return
+		do_teleport(M, target, 1) ///You will appear adjacent to the beacon

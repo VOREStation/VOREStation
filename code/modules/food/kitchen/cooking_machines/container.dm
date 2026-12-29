@@ -37,7 +37,7 @@
 
 
 /obj/item/reagent_containers/cooking_container/attackby(obj/item/I as obj, mob/user as mob)
-	if(istype(I, /obj/item/gripper))
+	if(isgripper(I))
 		var/obj/item/gripper/GR = I
 		var/obj/item/wrapped = GR.get_wrapped_item()
 		if(wrapped)

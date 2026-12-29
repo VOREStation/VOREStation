@@ -85,7 +85,7 @@ will need these:
 Run `bun install` once to install tgui dependencies.
 
 - `bun tgui:build` - Build tgui in production mode.
-  - `bun tgui:build [options]` - Build tgui with custom webpack options.
+  - `bun tgui:build [options]` - Build tgui with custom rspack options.
 - `bun tgui:dev` - Launch a development server.
   - `bun tgui:dev --reload` - Reload byond cache once.
   - `bun tgui:dev --debug` - Run server with debug logging enabled.
@@ -129,15 +129,11 @@ with a full path to BYOND cache.
 BYOND_CACHE="E:/Libraries/Documents/BYOND/cache"
 ```
 
-**Webpack errors out with some cryptic messages!**
+**Rspack errors out with cryptic messages, or the build ignores my changes!**
 
-> Example: `No template for dependency: PureExpressionDependency`
-
-Webpack stores its cache on disk since tgui 4.3, and it is very sensitive to
-build configuration. So if you update webpack, or share the same cache directory
-between development and production build, it will start hallucinating.
-
-To fix this kind of problem, run `bin/tgui --clean` and try again.
+Rspack keeps a build cache on disk in `node_modules/.cache/rspack`, so rebuilds
+only redo what changed. If it ever gets confused, run
+`tools/build/build.sh tgui-clean` (or delete that folder) and build again.
 
 ## Dev Server Tools
 
@@ -184,12 +180,6 @@ Inspection". You can then f12 to open the standard chrome dev tools.
 - `/packages/tgui/styles/layouts` - Layout-related styles.
 - `/packages/tgui/styles/themes` - Contains themes that you can use in tgui.
   Each theme must be registered in `/packages/tgui/index.ts` file.
-
-## FontAwesome Icons
-
-For a list of usable icons, see [FontAwesome website](https://fontawesome.com/v7/search?ip=classic&ic=free&o=r)
-
-For additional, check the [FontAwesome Docs](https://fontawesome.com/v7/docs/web/style/style-cheatsheet#contentHeader)
 
 ## License
 

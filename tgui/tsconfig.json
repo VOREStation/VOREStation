@@ -11,7 +11,7 @@
 		"module": "ESNext",
 		"moduleResolution": "Bundler",
 		"noEmit": true,
-		"types": ["webpack-env", "wicg-file-system-access"],
+		"noUncheckedSideEffectImports": false,
 		"paths": {
 			"tgui": ["./packages/tgui"],
 			"tgui/*": ["./packages/tgui/*"],
@@ -26,7 +26,8 @@
 		"skipLibCheck": true,
 		"strict": false,
 		"strictNullChecks": true,
-		"target": "ESNext"
+		"target": "ESNext",
+		"types": ["bun", "webpack-env", "wicg-file-system-access"]
 	},
 	"include": ["./*.d.ts", "./packages", "happydom.ts"]
 }

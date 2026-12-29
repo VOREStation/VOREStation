@@ -279,7 +279,8 @@
 		disposal_holder.destinationTag = sortTag
 
 // Mail spawn for events
-ADMIN_VERB(spawn_mail, R_SPAWN, "Spawn Mail", "Spawn mail for a specific player, with a specific item.", ADMIN_CATEGORY_FUN_EVENT_KIT, object as text)
+ADMIN_VERB(spawn_mail, R_SPAWN, "Spawn Mail", "Spawn mail for a specific player, with a specific item.", ADMIN_CATEGORY_FUN_EVENT_KIT)
+	VERB_ARG(object, VERB_ARG_TYPE_TEXT, VERB_ARG_SOURCE_INPUT)
 	var/list/types = typesof(/atom)
 	var/list/matches = new()
 	var/list/recipients = list()
@@ -324,7 +325,7 @@ ADMIN_VERB(spawn_mail, R_SPAWN, "Spawn Mail", "Spawn mail for a specific player,
 		var/obj/item/mail/ground_mail = new /obj/item/mail(user_mob.loc)
 		ground_mail.initialize_for_recipient(recipient_mind, TRUE)
 		new chosen(ground_mail)
-		log_and_message_admins("spawned [chosen] inside an envelope at ([user_mob.x],[user_mob.y],[user_mob.z])")
+		log_and_message_admins("spawned [chosen] inside an envelope at [AREACOORD(user_mob.loc)]")
 
 	feedback_add_details("admin_verb","SM")
 

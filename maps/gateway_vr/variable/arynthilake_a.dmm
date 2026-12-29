@@ -923,7 +923,10 @@
 /turf/simulated/mineral/ignore_cavegen/cave,
 /area/gateway/arynthilake/caves)
 "nx" = (
-/obj/machinery/door/airlock/engineering,
+/obj/machinery/door/airlock/engineering{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/gateway/arynthilake/engine)
 "nB" = (
@@ -1524,9 +1527,9 @@
 /area/gateway/arynthilake)
 "Cp" = (
 /obj/machinery/door/airlock/freezer{
-	name = "Automatic Door";
-	req_one_access = list(10)
+	name = "Automatic Door"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/gateway/arynthilake/engine)
 "CQ" = (

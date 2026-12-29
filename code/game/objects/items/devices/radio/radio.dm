@@ -86,7 +86,7 @@
 					AIO.link_radio(src)
 					break
 		if(!bs_tx_weakref)
-			log_mapping("A radio [src] at [x],[y],[z] specified bluespace prelink IDs, but the machines with corresponding IDs ([bs_tx_preload_id], [bs_rx_preload_id]) couldn't be found.")
+			log_mapping("A radio [src] at [AREACOORD(loc)] specified bluespace prelink IDs, but the machines with corresponding IDs ([bs_tx_preload_id], [bs_rx_preload_id]) couldn't be found.")
 
 	if(bs_rx_preload_id)
 		var/found = 0
@@ -104,7 +104,7 @@
 					found = 1
 					break
 		if(!found)
-			log_mapping("A radio [src] at [x],[y],[z] specified bluespace prelink IDs, but the machines with corresponding IDs ([bs_tx_preload_id], [bs_rx_preload_id]) couldn't be found.")
+			log_mapping("A radio [src] at [AREACOORD(loc)] specified bluespace prelink IDs, but the machines with corresponding IDs ([bs_tx_preload_id], [bs_rx_preload_id]) couldn't be found.")
 
 /obj/item/radio/Destroy()
 	qdel(wires)

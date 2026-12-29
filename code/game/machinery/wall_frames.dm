@@ -52,7 +52,7 @@
 
 	var/obj/machinery/M = new build_machine_type(get_turf(src.loc), ndir, 1, frame_type)
 	M.init_forensic_data().merge_allprints(forensic_data)
-	if(istype(src.loc, /obj/item/gripper)) //Typical gripper shenanigans
+	if(isgripper(src.loc)) //Typical gripper shenanigans
 		user.drop_item()
 	qdel(src)
 
@@ -99,7 +99,7 @@
 
 	var/obj/machinery/M = new build_machine_type(loc, ndir, 1, frame_type)
 	M.init_forensic_data().merge_allprints(forensic_data)
-	if(istype(src.loc, /obj/item/gripper)) //Typical gripper shenanigans
+	if(isgripper(src.loc)) //Typical gripper shenanigans
 		user.drop_item()
 	qdel(src)
 

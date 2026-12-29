@@ -20,12 +20,13 @@
 
 	perform_aooc(msg)
 
-ADMIN_VERB(admin_aooc, R_ADMIN|R_MOD|R_EVENT, "Admin AOOC", "Send a message to antagonist OOC.", ADMIN_CATEGORY_CHAT, msg as text)
-	msg = sanitize(msg)
-	if(!msg)
+ADMIN_VERB(admin_aooc, R_ADMIN|R_MOD|R_EVENT, "Admin AOOC", "Send a message to antagonist OOC.", ADMIN_CATEGORY_CHAT)
+	VERB_ARG(message, VERB_ARG_TYPE_TEXT, VERB_ARG_SOURCE_INPUT)
+	message = copytext_char(message, 1, MAX_MESSAGE_LEN)
+	if (!message)
 		return
 
-	user.perform_aooc(msg)
+	user.perform_aooc(message)
 
 /client/proc/perform_aooc(msg)
 	// Name shown to admins.

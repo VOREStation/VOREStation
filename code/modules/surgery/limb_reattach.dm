@@ -37,7 +37,7 @@
 		return FALSE
 	var/obj/item/organ/external/E = tool
 	if(istype(user,/mob/living/silicon/robot))
-		if(!istype(E, /obj/item/gripper))
+		if(!isgripper(E))
 			return
 		var/obj/item/gripper/gripper = E
 		var/obj/item/wrapped = gripper.get_wrapped_item()
@@ -67,7 +67,7 @@
 		return TRUE
 
 /datum/surgery_step/limb/attach/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	if(isrobot(user) && istype(tool, /obj/item/gripper))
+	if(isrobot(user) && isgripper(tool))
 		var/obj/item/gripper/G = tool
 		tool = G.get_wrapped_item()
 	var/obj/item/organ/external/E = tool
@@ -76,7 +76,7 @@
 	user.balloon_alert_visible("starts attaching [E.name] to [target]'s [E.amputation_point]", "attaching [E.name] to [E.amputation_point]")
 
 /datum/surgery_step/limb/attach/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	if(isrobot(user) && istype(tool, /obj/item/gripper))
+	if(isrobot(user) && isgripper(tool))
 		var/obj/item/gripper/G = tool
 		tool = G.get_wrapped_item()
 	var/obj/item/organ/external/E = tool

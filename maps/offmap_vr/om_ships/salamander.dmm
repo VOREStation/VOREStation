@@ -1,18 +1,29 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
+/obj/effect/map_helper/airlock/door/int_door,
+/turf/simulated/floor/tiled/techmaint,
+/area/shuttle/salamander)
 "ab" = (
-/obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander)
 "aK" = (
-/obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/effect/map_helper/airlock/sensor/ext_sensor,
 /obj/machinery/airlock_sensor/airlock_exterior/shuttle{
 	dir = 1;
 	pixel_x = 24;
 	pixel_y = 11
+	},
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander)
@@ -98,8 +109,9 @@
 "bL" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list(160)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/trader,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander)
 "bN" = (
@@ -179,7 +191,9 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/salamander_head)
 "cX" = (
-/obj/machinery/door/airlock/glass_external/public,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel,
 /turf/simulated/floor/tiled/techmaint,
@@ -286,9 +300,8 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/door/airlock/voidcraft{
-	req_one_access = list(160)
-	},
+/obj/machinery/door/airlock/voidcraft,
+/obj/effect/mapping_helpers/airlock/access/any/event/trader,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander_head)
 "fh" = (
@@ -518,8 +531,10 @@
 	dir = 4
 	},
 /obj/machinery/door/window/brigdoor/westleft{
-	req_access = list();
-	req_one_access = list(160)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/trader{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander)
@@ -590,14 +605,16 @@
 /area/shuttle/salamander)
 "iL" = (
 /obj/machinery/door/window/brigdoor/eastleft{
-	req_access = list();
-	req_one_access = list(160)
+	req_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/trader{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander)
@@ -673,8 +690,7 @@
 /area/shuttle/salamander)
 "jV" = (
 /obj/machinery/door/airlock/multi_tile/glass{
-	dir = 2;
-	req_one_access = list(160)
+	dir = 2
 	},
 /obj/machinery/door/firedoor/multi_tile{
 	dir = 1
@@ -685,6 +701,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/trader,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander_cockpit)
 "ks" = (
@@ -757,9 +774,8 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/door/airlock/voidcraft{
-	req_one_access = list(160)
-	},
+/obj/machinery/door/airlock/voidcraft,
+/obj/effect/mapping_helpers/airlock/access/any/event/trader,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander_q2)
 "ll" = (
@@ -854,12 +870,14 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/salamander_engineering)
 "mg" = (
-/obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/effect/map_helper/airlock/sensor/ext_sensor,
 /obj/machinery/airlock_sensor/airlock_exterior/shuttle{
 	pixel_x = 24;
 	pixel_y = -11
+	},
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander)
@@ -978,14 +996,17 @@
 /area/shuttle/salamander_engineering)
 "oc" = (
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list(160)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/event/trader,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander)
 "oe" = (
-/obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander)
 "oi" = (
@@ -1068,8 +1089,10 @@
 /obj/machinery/door/window/brigdoor/eastleft{
 	layer = 2.9;
 	open_layer = 2.9;
-	req_access = list();
-	req_one_access = list(160)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/trader{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander)
@@ -1195,14 +1218,16 @@
 /area/shuttle/salamander)
 "ry" = (
 /obj/machinery/door/window/brigdoor/eastright{
-	req_access = list();
-	req_one_access = list(160)
+	req_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/trader{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander)
@@ -1540,8 +1565,10 @@
 /obj/machinery/door/window/brigdoor/eastright{
 	layer = 2.9;
 	open_layer = 2.9;
-	req_access = list();
-	req_one_access = list(160)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/trader{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander)
@@ -1585,9 +1612,8 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/door/airlock/voidcraft{
-	req_one_access = list(160)
-	},
+/obj/machinery/door/airlock/voidcraft,
+/obj/effect/mapping_helpers/airlock/access/any/event/trader,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander_q1)
 "Lf" = (
@@ -1637,8 +1663,10 @@
 /obj/machinery/door/window/brigdoor/eastright{
 	layer = 2.9;
 	open_layer = 2.9;
-	req_access = list();
-	req_one_access = list(160)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/trader{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander)
@@ -1688,9 +1716,8 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/door/airlock/voidcraft{
-	req_one_access = list(160)
-	},
+/obj/machinery/door/airlock/voidcraft,
+/obj/effect/mapping_helpers/airlock/access/any/event/trader,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander_galley)
 "Rd" = (
@@ -1770,8 +1797,10 @@
 /obj/machinery/door/window/brigdoor/eastleft{
 	layer = 2.9;
 	open_layer = 2.9;
-	req_access = list();
-	req_one_access = list(160)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/trader{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander)
@@ -1826,14 +1855,18 @@
 	dir = 8
 	},
 /obj/machinery/door/window/brigdoor/westright{
-	req_access = list();
-	req_one_access = list(160)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/trader{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander)
 "UT" = (
-/obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander)
 "Vh" = (
@@ -1899,8 +1932,7 @@
 	},
 /obj/machinery/door/airlock/multi_tile/metal{
 	dir = 2;
-	name = "Salamander Engineering Bay";
-	req_one_access = list(160)
+	name = "Salamander Engineering Bay"
 	},
 /obj/machinery/door/firedoor/multi_tile{
 	dir = 1
@@ -1908,6 +1940,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/trader,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander_engineering)
 "WP" = (
@@ -2365,7 +2398,7 @@ WP
 aK
 pH
 pH
-oe
+aa
 eJ
 Qn
 IR

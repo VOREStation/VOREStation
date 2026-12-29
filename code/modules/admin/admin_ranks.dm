@@ -72,6 +72,8 @@ GLOBAL_PROTECT(protected_ranks)
 				flag = R_SERVER
 			if("DEBUG")
 				flag = R_DEBUG
+			if("BUGHUNT")
+				flag = R_BUGHUNT
 			if("PERMISSIONS")
 				flag = R_PERMISSIONS
 			if("POSSESS")

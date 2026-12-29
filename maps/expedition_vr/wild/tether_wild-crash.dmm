@@ -323,9 +323,10 @@
 /turf/simulated/shuttle/floor/black/virgo3b,
 /area/tether/surfacebase/crash)
 "aS" = (
+/obj/effect/mapping_helpers/airlock/access/all/event/trader,
 /obj/machinery/door/airlock/glass_medical{
 	name = "Medical Bay";
-	req_access = list(160)
+	req_access = null
 	},
 /turf/simulated/shuttle/floor/black/virgo3b,
 /area/tether/surfacebase/crash)
@@ -659,9 +660,9 @@
 /turf/simulated/shuttle/floor/black/virgo3b,
 /area/tether/surfacebase/crash)
 "bO" = (
+/obj/effect/mapping_helpers/airlock/access/all/event/trader,
 /obj/machinery/door/window/westright{
-	name = "Storefront";
-	req_access = list(160)
+	name = "Storefront"
 	},
 /obj/structure/table/marble,
 /turf/simulated/shuttle/floor/black/virgo3b,
@@ -688,6 +689,7 @@
 /turf/simulated/shuttle/floor/black/virgo3b,
 /area/tether/surfacebase/outside/wilderness)
 "bS" = (
+/obj/effect/mapping_helpers/airlock/access/all/command/general,
 /obj/machinery/door/airlock/command,
 /turf/simulated/shuttle/floor/black/virgo3b,
 /area/tether/surfacebase/outside/wilderness)
@@ -714,9 +716,10 @@
 /turf/simulated/shuttle/floor/black/virgo3b,
 /area/tether/surfacebase/crash)
 "bX" = (
+/obj/effect/mapping_helpers/airlock/access/all/event/trader,
 /obj/machinery/door/window/westleft{
 	name = "Storefront";
-	req_access = list(160)
+	req_access = null
 	},
 /obj/structure/window/reinforced,
 /obj/structure/table/marble,
@@ -867,9 +870,10 @@
 /turf/simulated/shuttle/floor/black/virgo3b,
 /area/tether/surfacebase/crash)
 "cu" = (
+/obj/effect/mapping_helpers/airlock/access/all/event/trader,
 /obj/machinery/door/airlock/glass_engineering{
 	name = "Engineering";
-	req_access = list(160)
+	req_access = null
 	},
 /turf/simulated/shuttle/floor/black/virgo3b,
 /area/tether/surfacebase/crash)
@@ -924,6 +928,7 @@
 /turf/simulated/shuttle/floor/black/virgo3b,
 /area/tether/surfacebase/crash)
 "cD" = (
+/obj/effect/mapping_helpers/airlock/access/all/command/general,
 /obj/machinery/door/airlock/command,
 /turf/simulated/shuttle/floor/black/virgo3b,
 /area/tether/surfacebase/crash)

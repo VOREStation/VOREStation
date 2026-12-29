@@ -1,6 +1,7 @@
 import {
   ItemModeSpan,
   ModeSpan,
+  ResistAnimationOptions,
   STRUGGLE_OUTSIDE_ABSORBED_MESSAGE,
   STRUGGLE_OUTSIDE_MESSAGE,
 } from './constants';
@@ -663,8 +664,7 @@ export const generateBellyString = (
     },
     {
       label: 'Animation when prey resist',
-      value: resist_triggers_animation,
-      formatter: getYesNo,
+      value: ResistAnimationOptions[resist_triggers_animation],
     },
     { label: 'Vore Sprite Size Factor', value: size_factor_for_sprite },
     { label: 'Belly Sprite to affect', value: belly_sprite_to_affect },

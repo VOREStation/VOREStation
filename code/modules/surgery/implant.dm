@@ -133,7 +133,7 @@
 	if(..())
 		var/obj/item/organ/external/affected = target.get_organ(target_zone)
 		if(istype(user,/mob/living/silicon/robot))
-			if(istype(tool, /obj/item/gripper))
+			if(isgripper(tool))
 				var/obj/item/gripper/gripper = tool
 				var/obj/item/wrapped = gripper.get_wrapped_item()
 				if(wrapped)
@@ -152,7 +152,7 @@
 
 /datum/surgery_step/cavity/place_item/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	if(isrobot(user) && istype(tool, /obj/item/gripper))
+	if(isrobot(user) && isgripper(tool))
 		var/obj/item/gripper/G = tool
 		tool = G.get_wrapped_item()
 	user.visible_message(span_notice("[user] starts putting \the [tool] inside [target]'s [get_cavity(affected)] cavity."), \
@@ -163,7 +163,7 @@
 
 /datum/surgery_step/cavity/place_item/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/chest/affected = target.get_organ(target_zone)
-	if(isrobot(user) && istype(tool, /obj/item/gripper))
+	if(isrobot(user) && isgripper(tool))
 		var/obj/item/gripper/G = tool
 		tool = G.get_wrapped_item()
 		G.drop_item_nm()

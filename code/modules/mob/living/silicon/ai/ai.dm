@@ -29,17 +29,6 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	/mob/living/silicon/ai/proc/add_multicam_verb
 ))
 
-//Not sure why this is necessary...
-/proc/AutoUpdateAI(obj/subject)
-	var/is_in_use = 0
-	if (subject!=null)
-		for(var/mob/living/silicon/ai/M as anything in GLOB.ai_list)
-			if ((M.client && M.check_current_machine(subject)))
-				is_in_use = 1
-				subject.attack_ai(M)
-	return is_in_use
-
-
 /mob/living/silicon/ai
 	name = JOB_AI
 	icon = 'icons/mob/AI.dmi'//

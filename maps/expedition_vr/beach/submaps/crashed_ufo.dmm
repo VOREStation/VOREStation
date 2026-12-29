@@ -21,7 +21,10 @@
 /turf/simulated/shuttle/floor/alienplating,
 /area/submap/cave/crashed_ufo)
 "ag" = (
-/obj/machinery/door/airlock/alien/locked,
+/obj/machinery/door/airlock/alien/locked{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/submap/cave/crashed_ufo)
 "ah" = (
@@ -111,8 +114,10 @@
 /area/submap/cave/crashed_ufo)
 "az" = (
 /obj/machinery/door/airlock/alien/locked{
-	welded = 1
+	welded = 1;
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/submap/cave/crashed_ufo)
 "aA" = (
@@ -156,8 +161,10 @@
 /area/submap/cave/crashed_ufo)
 "aI" = (
 /obj/machinery/door/airlock/alien/locked{
-	p_open = 1
+	p_open = 1;
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/submap/cave/crashed_ufo)
 "aJ" = (
@@ -245,7 +252,10 @@
 /turf/simulated/shuttle/floor/alien,
 /area/submap/cave/crashed_ufo)
 "ba" = (
-/obj/machinery/door/airlock/alien/locked,
+/obj/machinery/door/airlock/alien/locked{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alien,
 /area/submap/cave/crashed_ufo)
 "bb" = (
@@ -336,7 +346,9 @@
 /turf/simulated/shuttle/floor/alienplating,
 /area/submap/cave/crashed_ufo)
 "bt" = (
-/obj/machinery/door/airlock/alien/public,
+/obj/machinery/door/airlock/alien/public{
+	req_one_access = null
+	},
 /turf/simulated/shuttle/floor/alienplating,
 /area/submap/cave/crashed_ufo)
 "bu" = (

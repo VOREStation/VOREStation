@@ -446,6 +446,40 @@
 				to_chat(user, "You collect \the [stack_to_consolidate] and consolidate it.")
 				return TRUE
 
+/obj/item/gripper/proc/consolidate_casino_chips(obj/item/spacecasinocash/chip, mob/user)
+	if(!chip)
+		return FALSE
+
+	for(var/obj/item/storage/internal/gripper/pocket in pockets)
+		for(var/obj/item/spacecasinocash/existing in pocket.contents)
+			if(existing == chip)
+				continue
+
+			if(isnull(existing.adjust_worth(chip.worth)))
+				return FALSE
+			to_chat(user, "You consolidate your casino chips. New total [existing.worth].")
+			qdel(chip)
+			return TRUE
+
+	return FALSE
+
+/obj/item/gripper/proc/consolidate_fake_casino_chips(obj/item/spacecasinocash_fake/chip, mob/user)
+	if(!chip)
+		return FALSE
+
+	for(var/obj/item/storage/internal/gripper/pocket in pockets)
+		for(var/obj/item/spacecasinocash_fake/existing in pocket.contents)
+			if(existing == chip)
+				continue
+
+			if(isnull(existing.adjust_worth(chip.worth)))
+				return FALSE
+			to_chat(user, "You consolidate your replica casino chips. New total [existing.worth].")
+			qdel(chip)
+			return TRUE
+
+	return FALSE
+
 /obj/item/gripper/proc/grab_cell(obj/item/cell, mob/user)
 	var/obj/item/storage/internal/gripper/P = find_empty_pocket()
 	if(!P)

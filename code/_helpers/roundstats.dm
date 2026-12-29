@@ -194,3 +194,5 @@ GLOBAL_LIST_EMPTY(refined_chems_sold)
 
 		for(var/body in valid_stats_list)
 			to_chat(world, span_filter_system("[body]"))
+
+		to_chat(world, span_world("Thanks for playing!"))

@@ -96,7 +96,7 @@
 
 /obj/structure/reagent_dispensers/watertank/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_WATER,rand(980, 1000))
+	reagents.add_reagent(REAGENT_ID_WATER, 1000)
 	AddElement(/datum/element/climbable)
 
 /obj/structure/reagent_dispensers/watertank/high
@@ -125,7 +125,7 @@
 
 /obj/structure/reagent_dispensers/fueltank/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_FUEL,rand(980, 1000))
+	reagents.add_reagent(REAGENT_ID_FUEL, 1000)
 	AddElement(/datum/element/climbable)
 
 /obj/structure/reagent_dispensers/fueltank/high
@@ -146,7 +146,7 @@
 
 /obj/structure/reagent_dispensers/foam/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_FIREFOAM,rand(980, 1000))
+	reagents.add_reagent(REAGENT_ID_FIREFOAM, 1000)
 	AddElement(/datum/element/climbable)
 
 //Helium3
@@ -217,8 +217,8 @@
 		modded = modded ? 0 : 1
 		playsound(src, W.usesound, 75, 1)
 		if (modded)
-			message_admins("[key_name_admin(user)] opened fueltank at [loc.loc.name] ([loc.x],[loc.y],[loc.z]), leaking fuel. (<A href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[loc.x];Y=[loc.y];Z=[loc.z]'>JMP</a>)")
-			log_game("[key_name(user)] opened fueltank at [loc.loc.name] ([loc.x],[loc.y],[loc.z]), leaking fuel.")
+			message_admins("[key_name_admin(user)] opened fueltank opened by [key_name(user, user.client)] [ADMIN_QUE(user)] in [ADMIN_VERBOSEJMP(loc)], leaking fuel.")
+			log_game("[key_name(user)] opened fueltank at [AREACOORD(loc)], leaking fuel.")
 			leak_fuel(amount_per_transfer_from_this)
 	if (istype(W,/obj/item/assembly_holder))
 		if (rig)
@@ -230,8 +230,8 @@
 
 			var/obj/item/assembly_holder/H = W
 			if (istype(H.a_left,/obj/item/assembly/igniter) || istype(H.a_right,/obj/item/assembly/igniter))
-				message_admins("[key_name_admin(user)] rigged fueltank at [loc.loc.name] ([loc.x],[loc.y],[loc.z]) for explosion. (<A href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[loc.x];Y=[loc.y];Z=[loc.z]'>JMP</a>)")
-				log_game("[key_name(user)] rigged fueltank at [loc.loc.name] ([loc.x],[loc.y],[loc.z]) for explosion.")
+				message_admins("[key_name_admin(user)] rigged fueltank at by [key_name(user, user.client)] [ADMIN_QUE(user)] in [ADMIN_VERBOSEJMP(loc)] for explosion.")
+				log_game("[key_name(user)] rigged fueltank at [AREACOORD(loc)] for explosion.")
 
 			rig = W
 			user.drop_item()
@@ -248,8 +248,8 @@
 /obj/structure/reagent_dispensers/fueltank/bullet_act(obj/item/projectile/Proj)
 	if(Proj.get_structure_damage())
 		if(istype(Proj.firer))
-			message_admins("[key_name_admin(Proj.firer)] shot fueltank at [loc.loc.name] ([loc.x],[loc.y],[loc.z]) (<A href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[loc.x];Y=[loc.y];Z=[loc.z]'>JMP</a>).")
-			log_game("[key_name(Proj.firer)] shot fueltank at [loc.loc.name] ([loc.x],[loc.y],[loc.z]).")
+			message_admins("[key_name_admin(Proj.firer)] shot fueltank at at [ADMIN_VERBOSEJMP(loc)].")
+			log_game("[key_name(Proj.firer)] shot fueltank at [AREACOORD(loc)].")
 
 		if(!istype(Proj ,/obj/item/projectile/beam/lasertag) && !istype(Proj ,/obj/item/projectile/beam/practice) )
 			explode()
@@ -299,7 +299,7 @@
 
 /obj/structure/reagent_dispensers/peppertank/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_CONDENSEDCAPSAICIN,1000)
+	reagents.add_reagent(REAGENT_ID_CONDENSEDCAPSAICIN, 1000)
 
 /obj/structure/reagent_dispensers/virusfood
 	name = "Virus Food Dispenser"
@@ -343,16 +343,15 @@
 /obj/structure/reagent_dispensers/water_cooler/full
 	bottle = 1
 	cupholder = 1
-	cups = 90
+	cups = 10
 
 /obj/structure/reagent_dispensers/water_cooler/Initialize(mapload)
 	. = ..()
 	if(bottle)
-		reagents.add_reagent(REAGENT_ID_WATER,rand(1900, 2000))
+		reagents.add_reagent(REAGENT_ID_WATER, 2000)
 	update_icon()
 	AddElement(/datum/element/climbable)
 	AddElement(/datum/element/rotatable)
-	cups = rand(40, 70)
 
 /obj/structure/reagent_dispensers/water_cooler/examine(mob/user)
 	. = ..()
@@ -519,7 +518,7 @@
 
 /obj/structure/reagent_dispensers/cookingoil/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent(REAGENT_ID_COOKINGOIL,5000)
+	reagents.add_reagent(REAGENT_ID_COOKINGOIL, 5000)
 	AddElement(/datum/element/climbable)
 
 /obj/structure/reagent_dispensers/cookingoil/bullet_act(obj/item/projectile/Proj)

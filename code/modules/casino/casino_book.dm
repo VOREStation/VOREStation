@@ -11,7 +11,7 @@
 	icon_state ="casinomanual"
 	author = "Sleazy Serpent Saren"
 	w_class = ITEMSIZE_SMALL // To allow it to be stuffed away into wallets for easy readings during events
-	title = "A dummy guide to losing your thalers"
+
 	dat = {"<html>
 				<head>
 				<style>

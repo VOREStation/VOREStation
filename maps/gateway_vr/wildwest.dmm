@@ -346,8 +346,10 @@
 /area/awaymission/wwmines)
 "cB" = (
 /obj/machinery/door/airlock/vault{
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/command/vault,
 /turf/simulated/floor/cult,
 /area/awaymission/wwvaultdoors)
 "cI" = (
@@ -367,8 +369,10 @@
 /area/awaymission/wwmines)
 "cV" = (
 /obj/machinery/door/airlock/vault{
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/command/vault,
 /turf/simulated/floor/cult,
 /area/awaymission/wwvault)
 "dd" = (
@@ -386,9 +390,11 @@
 /area/awaymission/wwmines)
 "dl" = (
 /obj/machinery/door/airlock/vault{
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
 /obj/structure/fans/tiny,
+/obj/effect/mapping_helpers/airlock/access/any/command/vault,
 /turf/simulated/floor/cult,
 /area/awaymission/wwvaultdoors)
 "dm" = (

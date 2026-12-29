@@ -80,10 +80,10 @@
 	//if(resting) // VOREStation edit. Our borgos would rather not.
 	//	Weaken(5)
 
-	if(health < (-getMaxHealth()) && stat != 2) //die only once
+	if(health < (-getMaxHealth()) && stat != DEAD) //die only once
 		death()
 
-	if (stat != 2) //Alive.
+	if (stat != DEAD) //Alive.
 		if (weakened > 0)	// Do not fullstun on weaken
 			AdjustWeakened(-1)
 		if (paralysis || stunned || !has_power) //Stunned etc.
@@ -99,7 +99,7 @@
 				blinded = 0
 
 		else	//Not stunned.
-			if(stat != 0) //We are just getting done with being stunned
+			if(stat != CONSCIOUS) //We are just getting done with being stunned
 				set_stat(CONSCIOUS)
 				update_icon()
 
@@ -135,7 +135,7 @@
 		druggy = max(0, druggy)
 
 	//update the state of modules and components here
-	if (stat != 0)
+	if (stat != CONSCIOUS)
 		uneq_all()
 
 	if(radio)
@@ -149,8 +149,7 @@
 	else
 		blinded = 1
 
-	// Call parent to handle signals
-	. = ..()
+	return TRUE
 
 /mob/living/silicon/robot/handle_vision()
 	var/fullbright = FALSE

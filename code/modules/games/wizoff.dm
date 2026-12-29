@@ -61,7 +61,6 @@
 	icon_state ="wizoff_guide"
 	item_state = "book16"
 	author = "Donk Co."
-	title = "WizOff Guide"
 	drop_sound = 'sound/items/drop/paper.ogg'
 	pickup_sound = 'sound/items/pickup/paper.ogg'
 	dat = {"

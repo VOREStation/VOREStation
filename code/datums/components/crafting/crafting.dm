@@ -312,6 +312,8 @@
 		// Material stacks may have to accumulate across multiple stacks
 		else if(ispath(path_key, /obj/item/stack))
 			for(var/obj/item/stack/S in surroundings)
+				if(S.type != path_key) // Stack must match the type wanted
+					continue
 				if(amt <= 0 && amt_to_transfer <= 0)
 					break
 

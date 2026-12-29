@@ -36,6 +36,7 @@ export type Data = {
   facial_hair_color: string;
   ears_color: string;
   ears2_color: string;
+  ears3_color: number;
   ears_alpha: number;
   secondary_ears_alpha: number;
   tail_color: string;

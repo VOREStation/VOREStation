@@ -217,8 +217,8 @@
 		var/obj/item/clothing/gloves/G = h_user.gloves
 		if(G.siemens_coefficient == 0)
 			user_protected = 1
-	log_game("SMES FAILURE: <b>[src.x]X [src.y]Y [src.z]Z</b> User: [h_user.ckey], Intensity: [intensity]/100")
-	message_admins("SMES FAILURE: <b>[src.x]X [src.y]Y [src.z]Z</b> User: [h_user.ckey], Intensity: [intensity]/100 - <A href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[src.x];Y=[src.y];Z=[src.z]'>JMP</a>")
+	log_game("SMES FAILURE: <b>[AREACOORD(src)]</b> User: [h_user.ckey], Intensity: [intensity]/100")
+	message_admins("SMES FAILURE: <b>[AREACOORD(src)]</b> User: [h_user.ckey], Intensity: [intensity]/100 - [ADMIN_COORDJMP(src)]")
 
 	var/used_hand = h_user.hand?BP_L_HAND:BP_R_HAND
 

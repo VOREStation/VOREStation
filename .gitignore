@@ -57,3 +57,7 @@ prof.dll
 
 # From /tools/define_sanity/check.py - potential output file that we load onto the user's machine that we don't want to have committed.
 define_sanity_output.txt
+
+# Running OpenDream locally
+vorestation.json
+rust_g64.dll

@@ -36,7 +36,7 @@
 	icon_state = "machine1"
 	salvageable_parts = list(
 		/obj/item/stock_parts/console_screen = 80,
-		/obj/item/stack/cable_coil{amount = 5} = 80,
+		/obj/item/stack/cable_coil/five = 80,
 		/obj/item/trash/material/circuit = 60,
 		/obj/item/trash/material/metal = 60,
 		/obj/item/stock_parts/capacitor = 40,
@@ -65,8 +65,8 @@
 	icon_state = "computer0"
 	salvageable_parts = list(
 		/obj/item/stock_parts/console_screen = 80,
-		/obj/item/stack/cable_coil{amount = 5} = 90,
-		/obj/item/stack/material/glass{amount = 5} = 90,
+		/obj/item/stack/cable_coil/five = 90,
+		/obj/item/stack/material/glass/five = 90,
 		/obj/item/trash/material/circuit = 60,
 		/obj/item/trash/material/metal = 60,
 		/obj/item/stock_parts/capacitor = 60,
@@ -89,7 +89,7 @@
 	icon_state = "autolathe"
 	salvageable_parts = list(
 		/obj/item/stock_parts/console_screen = 80,
-		/obj/item/stack/cable_coil{amount = 5} = 80,
+		/obj/item/stack/cable_coil/five = 80,
 		/obj/item/trash/material/circuit = 60,
 		/obj/item/trash/material/metal = 60,
 		/obj/item/stock_parts/capacitor = 40,
@@ -107,13 +107,13 @@
 		/obj/item/stock_parts/micro_laser/high = 20,
 		/obj/item/stock_parts/matter_bin/adv = 20,
 		/obj/item/stock_parts/matter_bin/adv = 20,
-		/obj/item/stack/material/steel{amount = 20} = 40,
-		/obj/item/stack/material/glass{amount = 20} = 40,
-		/obj/item/stack/material/plastic{amount = 20} = 40,
-		/obj/item/stack/material/plasteel{amount = 10} = 40,
-		/obj/item/stack/material/silver{amount = 10} = 20,
-		/obj/item/stack/material/gold{amount = 10} = 20,
-		/obj/item/stack/material/phoron{amount = 10} = 20
+		/obj/item/stack/material/steel/twenty = 40,
+		/obj/item/stack/material/glass/twenty = 40,
+		/obj/item/stack/material/plastic/twenty = 40,
+		/obj/item/stack/material/plasteel/ten = 40,
+		/obj/item/stack/material/silver/ten = 20,
+		/obj/item/stack/material/gold/ten = 20,
+		/obj/item/stack/material/phoron/ten = 20
 	)
 
 /obj/structure/salvageable/implant_container
@@ -121,7 +121,7 @@
 	icon_state = "implant_container0"
 	salvageable_parts = list(
 		/obj/item/stock_parts/console_screen = 80,
-		/obj/item/stack/cable_coil{amount = 5} = 80,
+		/obj/item/stack/cable_coil/five = 80,
 		/obj/item/trash/material/circuit = 60,
 		/obj/item/trash/material/metal = 60,
 		/obj/item/implant/death_alarm = 15,
@@ -131,9 +131,9 @@
 		/obj/item/implant/chem = 10,
 		/obj/item/implantcase = 30,
 		/obj/item/implanter = 30,
-		/obj/item/stack/material/steel{amount = 10} = 30,
-		/obj/item/stack/material/glass{amount = 10} = 30,
-		/obj/item/stack/material/silver{amount = 10} = 30
+		/obj/item/stack/material/steel/ten = 30,
+		/obj/item/stack/material/glass/ten = 30,
+		/obj/item/stack/material/silver/ten = 30
 	)
 
 /obj/structure/salvageable/implant_container/Initialize(mapload)
@@ -145,8 +145,8 @@
 	icon_state = "data0"
 	salvageable_parts = list(
 		/obj/item/stock_parts/console_screen = 80,
-		/obj/item/stack/cable_coil{amount = 5} = 90,
-		/obj/item/stack/material/glass{amount = 5} = 90,
+		/obj/item/stack/cable_coil/five = 90,
+		/obj/item/stack/material/glass/five = 90,
 		/obj/item/trash/material/circuit = 60,
 		/obj/item/trash/material/metal = 60,
 		/obj/item/computer_hardware/network_card = 40,
@@ -173,8 +173,8 @@
 	icon_state = "server0"
 	salvageable_parts = list(
 		/obj/item/stock_parts/console_screen = 80,
-		/obj/item/stack/cable_coil{amount = 5} = 90,
-		/obj/item/stack/material/glass{amount = 5} = 90,
+		/obj/item/stack/cable_coil/five = 90,
+		/obj/item/stack/material/glass/five = 90,
 		/obj/item/trash/material/circuit = 60,
 		/obj/item/trash/material/metal = 60,
 		/obj/item/computer_hardware/network_card = 40,
@@ -203,8 +203,8 @@
 	icon_state = "personal0"
 	salvageable_parts = list(
 		/obj/item/stock_parts/console_screen = 90,
-		/obj/item/stack/cable_coil{amount = 5} = 90,
-		/obj/item/stack/material/glass{amount = 5} = 70,
+		/obj/item/stack/cable_coil/five = 90,
+		/obj/item/stack/material/glass/five = 70,
 		/obj/item/trash/material/circuit = 60,
 		/obj/item/trash/material/metal = 60,
 		/obj/item/computer_hardware/network_card = 60,
@@ -229,7 +229,7 @@
 	icon_state = "bliss0"
 	salvageable_parts = list(
 		/obj/item/stock_parts/console_screen = 90,
-		/obj/item/stack/cable_coil{amount = 5} = 90,
+		/obj/item/stack/cable_coil/five = 90,
 		/obj/item/computer_hardware/processor_unit/photonic = 60,
 		/obj/item/computer_hardware/hard_drive/cluster = 50
 	)
@@ -250,8 +250,8 @@
 	name = "console"
 	icon_state = "console0"
 	salvageable_parts = list(
-		/obj/item/stack/cable_coil{amount = 5} = 90,
-		/obj/item/stack/material/glass{amount = 5} = 70,
+		/obj/item/stack/cable_coil/five = 90,
+		/obj/item/stack/material/glass/five = 70,
 		/obj/item/trash/material/circuit = 60,
 		/obj/item/trash/material/metal = 60,
 		/obj/item/stock_parts/capacitor = 40,
@@ -268,8 +268,8 @@
 	name = "shuttle console"
 	icon_state = "shuttle"
 	salvageable_parts = list(
-		/obj/item/stack/cable_coil{amount = 5} = 90,
-		/obj/item/stack/material/glass{amount = 5} = 70,
+		/obj/item/stack/cable_coil/five = 90,
+		/obj/item/stack/material/glass/five = 70,
 		/obj/item/trash/material/circuit = 60,
 		/obj/item/trash/material/metal = 60,
 		/obj/item/stock_parts/capacitor = 40,
@@ -287,7 +287,7 @@
 	icon_state = "os-machine"
 	salvageable_parts = list(
 		/obj/item/stock_parts/console_screen = 80,
-		/obj/item/stack/cable_coil{amount = 5} = 80,
+		/obj/item/stack/cable_coil/five = 80,
 		/obj/item/stock_parts/capacitor = 40,
 		/obj/item/stock_parts/capacitor = 40,
 		/obj/item/stock_parts/scanning_module = 40,
@@ -305,8 +305,8 @@
 	icon_state = "os-computer"
 	salvageable_parts = list(
 		/obj/item/stock_parts/console_screen = 80,
-		/obj/item/stack/cable_coil{amount = 5} = 90,
-		/obj/item/stack/material/glass{amount = 5} = 90,
+		/obj/item/stack/cable_coil/five = 90,
+		/obj/item/stack/material/glass/five = 90,
 		/obj/item/stock_parts/capacitor = 60,
 		/obj/item/stock_parts/capacitor = 60,
 		/obj/item/computer_hardware/processor_unit/photonic = 40,
@@ -321,7 +321,7 @@
 	icon_state = "os-container"
 	salvageable_parts = list(
 		/obj/item/stock_parts/console_screen = 80,
-		/obj/item/stack/cable_coil{amount = 5} = 80,
+		/obj/item/stack/cable_coil/five = 80,
 		/obj/item/implant/death_alarm = 30,
 		/obj/item/implant/explosive = 20,
 		/obj/item/implant/freedom = 20,
@@ -336,8 +336,8 @@
 	icon_state = "os-data"
 	salvageable_parts = list(
 		/obj/item/stock_parts/console_screen = 90,
-		/obj/item/stack/cable_coil{amount = 5} = 90,
-		/obj/item/stack/material/glass{amount = 5} = 90,
+		/obj/item/stack/cable_coil/five = 90,
+		/obj/item/stack/material/glass/five = 90,
 		/obj/item/computer_hardware/processor_unit/small = 60,
 		/obj/item/computer_hardware/processor_unit/photonic = 50,
 		/obj/item/computer_hardware/hard_drive/super = 50,
@@ -351,8 +351,8 @@
 	icon_state = "os-server"
 	salvageable_parts = list(
 		/obj/item/stock_parts/console_screen = 80,
-		/obj/item/stack/cable_coil{amount = 5} = 90,
-		/obj/item/stack/material/glass{amount = 5} = 90,
+		/obj/item/stack/cable_coil/five = 90,
+		/obj/item/stack/material/glass/five = 90,
 		/obj/item/computer_hardware/network_card/wired = 40,
 		/obj/item/computer_hardware/network_card/wired = 40,
 		/obj/item/computer_hardware/processor_unit = 40,
@@ -375,7 +375,7 @@
 	desc = "Despite being in pristine condition this console doesn't respond to anything, but looks like you can still salvage something from this."
 	icon_state = "os_console"
 	salvageable_parts = list(
-		/obj/item/stack/cable_coil{amount = 5} = 90,
+		/obj/item/stack/cable_coil/five = 90,
 		/obj/item/stock_parts/console_screen = 80,
 		/obj/item/stock_parts/capacitor = 60,
 		/obj/item/stock_parts/capacitor = 60,
@@ -390,7 +390,7 @@
 	name = "broken console"
 	icon_state = "os_console_broken"
 	salvageable_parts = list(
-		/obj/item/stack/cable_coil{amount = 5} = 90,
+		/obj/item/stack/cable_coil/five = 90,
 		/obj/item/stock_parts/console_screen = 80,
 		/obj/item/stock_parts/capacitor = 60,
 		/obj/item/stock_parts/capacitor = 60,
@@ -406,10 +406,10 @@
 	name = "broken slot machine"
 	icon_state = "slot1"
 	salvageable_parts = list(
-		/obj/item/stack/cable_coil{amount = 5} = 90,
+		/obj/item/stack/cable_coil/five = 90,
 		/obj/item/stock_parts/console_screen = 90,
-		/obj/item/stack/cable_coil{amount = 5} = 90,
-		/obj/item/stack/material/glass{amount = 5} = 90,
+		/obj/item/stack/cable_coil/five = 90,
+		/obj/item/stack/material/glass/five = 90,
 		/obj/item/stock_parts/capacitor = 60,
 		/obj/item/stock_parts/capacitor = 60,
 		/obj/item/computer_hardware/network_card/advanced = 40
@@ -419,10 +419,10 @@
 	name = "broken slot machine"
 	icon_state = "slot2"
 	salvageable_parts = list(
-		/obj/item/stack/cable_coil{amount = 5} = 90,
+		/obj/item/stack/cable_coil/five = 90,
 		/obj/item/stock_parts/console_screen = 90,
-		/obj/item/stack/cable_coil{amount = 5} = 90,
-		/obj/item/stack/material/glass{amount = 5} = 90,
+		/obj/item/stack/cable_coil/five = 90,
+		/obj/item/stack/material/glass/five = 90,
 		/obj/item/stock_parts/capacitor = 60,
 		/obj/item/stock_parts/capacitor = 60,
 		/obj/item/computer_hardware/network_card/advanced = 40

@@ -46,8 +46,6 @@
 	can_climb = TRUE
 	climbing_delay = 2.0
 
-	ID_provided = TRUE
-
 	catalogue_data = list(/datum/category_item/catalogue/fauna/catslug)
 	ai_holder_type = /datum/ai_holder/simple_mob/melee/evasive/catslug
 	say_list_type = /datum/say_list/catslug

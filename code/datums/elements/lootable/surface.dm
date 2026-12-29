@@ -147,9 +147,9 @@
 		/obj/item/stack/cable_coil/random,
 		/obj/random/tank,
 		/obj/random/tech_supply/component,
-		/obj/item/stack/material/steel{amount = 25},
-		/obj/item/stack/material/glass{amount = 10},
-		/obj/item/stack/material/plasteel{amount = 5},
+		/obj/item/stack/material/steel/twentyfive,
+		/obj/item/stack/material/glass/ten,
+		/obj/item/stack/material/plasteel/five,
 		/obj/item/cell,
 		/obj/item/material/shard
 		)

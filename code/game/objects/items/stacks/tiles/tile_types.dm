@@ -399,69 +399,154 @@
 	pickup_sound = 'sound/items/pickup/cloth.ogg'
 	resistance_flags = FLAMMABLE
 
+/obj/item/stack/tile/carpet/twenty
+	amount = 20
+	stacktype = /obj/item/stack/tile/carpet
+	build_type = /obj/item/stack/tile/carpet
+
 /obj/item/stack/tile/carpet/teal
 	desc = "A piece of teal carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-tealcarpet"
+
+/obj/item/stack/tile/carpet/teal/twenty
+	amount = 20
+	stacktype = /obj/item/stack/tile/carpet/teal
+	build_type = /obj/item/stack/tile/carpet/teal
 
 /obj/item/stack/tile/carpet/turcarpet
 	desc = "A piece of turqoise carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-turcarpet"
 
+/obj/item/stack/tile/carpet/turcarpet/twenty
+	amount = 20
+	stacktype = /obj/item/stack/tile/carpet/turcarpet
+	build_type = /obj/item/stack/tile/carpet/turcarpet
+
 /obj/item/stack/tile/carpet/bcarpet
 	desc = "A piece of black diamond-pattern carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-bcarpet"
+
+/obj/item/stack/tile/carpet/bcarpet/twenty
+	amount = 20
+	stacktype = /obj/item/stack/tile/carpet/bcarpet
+	build_type = /obj/item/stack/tile/carpet/bcarpet
 
 /obj/item/stack/tile/carpet/blucarpet
 	desc = "A piece of blue diamond-pattern carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-blucarpet"
 
+/obj/item/stack/tile/carpet/blucarpet/twenty
+	amount = 20
+	stacktype = /obj/item/stack/tile/carpet/blucarpet
+	build_type = /obj/item/stack/tile/carpet/blucarpet
+
 /obj/item/stack/tile/carpet/sblucarpet
 	desc = "A piece of silver-blue diamond-pattern carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-sblucarpet"
+
+/obj/item/stack/tile/carpet/sblucarpet/twenty
+	amount = 20
+	stacktype = /obj/item/stack/tile/carpet/sblucarpet
+	build_type = /obj/item/stack/tile/carpet/sblucarpet
 
 /obj/item/stack/tile/carpet/gaycarpet
 	desc = "A piece of pink diamond-pattern carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-gaycarpet"
 
+/obj/item/stack/tile/carpet/gaycarpet/twenty
+	amount = 20
+	stacktype = /obj/item/stack/tile/carpet/gaycarpet
+	build_type = /obj/item/stack/tile/carpet/gaycarpet
+
 /obj/item/stack/tile/carpet/purcarpet
 	desc = "A piece of purple diamond-pattern carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-purcarpet"
+
+/obj/item/stack/tile/carpet/purcarpet/twenty
+	amount = 20
+	stacktype = /obj/item/stack/tile/carpet/purcarpet
+	build_type = /obj/item/stack/tile/carpet/purcarpet
 
 /obj/item/stack/tile/carpet/oracarpet
 	desc = "A piece of orange diamond-pattern carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-oracarpet"
 
+/obj/item/stack/tile/carpet/oracarpet/twenty
+	amount = 20
+	stacktype = /obj/item/stack/tile/carpet/oracarpet
+	build_type = /obj/item/stack/tile/carpet/oracarpet
+
 /obj/item/stack/tile/carpet/brncarpet
 	desc = "A piece of brown ornate-pattern carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-brncarpet"
+
+/obj/item/stack/tile/carpet/brncarpet/twenty
+	amount = 20
+	stacktype = /obj/item/stack/tile/carpet/brncarpet
+	build_type = /obj/item/stack/tile/carpet/brncarpet
 
 /obj/item/stack/tile/carpet/blucarpet2
 	desc = "A piece of blue ornate-pattern carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-blucarpet2"
 
+/obj/item/stack/tile/carpet/blucarpet2/twenty
+	amount = 20
+	stacktype = /obj/item/stack/tile/carpet/blucarpet2
+	build_type = /obj/item/stack/tile/carpet/blucarpet2
+
 /obj/item/stack/tile/carpet/greencarpet
 	desc = "A piece of green ornate-pattern carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-greencarpet"
+
+/obj/item/stack/tile/carpet/greencarpet/twenty
+	amount = 20
+	stacktype = /obj/item/stack/tile/carpet/greencarpet
+	build_type = /obj/item/stack/tile/carpet/greencarpet
 
 /obj/item/stack/tile/carpet/purplecarpet
 	desc = "A piece of purple ornate-pattern carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-purplecarpet"
 
+/obj/item/stack/tile/carpet/purplecarpet/twenty
+	amount = 20
+	stacktype = /obj/item/stack/tile/carpet/purplecarpet
+	build_type = /obj/item/stack/tile/carpet/purplecarpet
+
 /obj/item/stack/tile/carpet/geo
 	icon_state = "tile-carpet-deco"
 	desc = "A piece of carpet with a gnarly geometric design. It is the same size as a normal floor tile!"
+
+/obj/item/stack/tile/carpet/geo/twenty
+	amount = 20
+	stacktype = /obj/item/stack/tile/carpet/geo
+	build_type = /obj/item/stack/tile/carpet/geo
 
 /obj/item/stack/tile/carpet/retro
 	icon_state = "tile-carpet-retro"
 	desc = "A piece of carpet with totally wicked blue space patterns. It is the same size as a normal floor tile!"
 
+/obj/item/stack/tile/carpet/retro/twenty
+	amount = 20
+	stacktype = /obj/item/stack/tile/carpet/retro
+	build_type = /obj/item/stack/tile/carpet/retro
+
 /obj/item/stack/tile/carpet/retro_red
 	icon_state = "tile-carpet-retro-red"
 	desc = "A piece of carpet with red-ical space patterns. It is the same size as a normal floor tile!"
 
+/obj/item/stack/tile/carpet/retro_red/twenty
+	amount = 20
+	stacktype = /obj/item/stack/tile/carpet/retro_red
+	build_type = /obj/item/stack/tile/carpet/retro_red
+
 /obj/item/stack/tile/carpet/happy
 	icon_state = "tile-carpet-happy"
 	desc = "A piece of carpet with happy patterns. It is the same size as a normal floor tile!"
+
+/obj/item/stack/tile/carpet/happy/twenty
+	amount = 20
+	stacktype = /obj/item/stack/tile/carpet/happy
+	build_type = /obj/item/stack/tile/carpet/happy
 
 /obj/item/stack/tile/floor
 	name = "floor tile"

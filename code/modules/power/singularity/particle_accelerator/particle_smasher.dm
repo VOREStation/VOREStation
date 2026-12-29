@@ -64,7 +64,7 @@
 		if(reagent_container)
 			to_chat(user, span_notice("\The [src] already has a container attached."))
 			return
-		if(isrobot(user) && istype(W.loc, /obj/item/gripper))
+		if(isrobot(user) && isgripper(W.loc))
 			var/obj/item/gripper/G = W.loc
 			G.drop_item()
 		else
@@ -90,8 +90,8 @@
 	else if(istype(W, /obj/item/card/id))
 		to_chat(user, span_notice("Swiping \the [W] on \the [src] doesn't seem to do anything..."))
 		return ..()
-	else if(((isrobot(user) && istype(W.loc, /obj/item/gripper)) || (!isrobot(user) && W.canremove)) && storage.len < max_storage)
-		if(isrobot(user) && istype(W.loc, /obj/item/gripper))
+	else if(((isrobot(user) && isgripper(W.loc)) || (!isrobot(user) && W.canremove)) && storage.len < max_storage)
+		if(isrobot(user) && isgripper(W.loc))
 			var/obj/item/gripper/G = W.loc
 			G.drop_item()
 		else

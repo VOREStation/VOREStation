@@ -59,10 +59,10 @@
 		var/turf/spot = pick(GLOB.recycler_vendor_locations)
 		forceMove(spot)
 		dir = SOUTH
-		log_admin("[src] has been placed at [loc], [x],[y],[z]")
-		testing("[src] has been placed at [loc], [x],[y],[z]")
+		log_admin("[src] has been placed at [AREACOORD(loc)]")
+		testing("[src] has been placed at [AREACOORD(loc)]")
 	else
-		log_and_message_admins("[src] tried to move itself, but there was nowhere for it to go! (<A href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[x];Y=[y];Z=[z]'>JMP</a>)", null)
+		log_and_message_admins("[src] tried to move itself, but there was nowhere for it to go! [ADMIN_COORDJMP(loc)]", null)
 
 
 

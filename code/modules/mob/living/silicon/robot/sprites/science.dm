@@ -264,7 +264,7 @@
 	has_vore_belly_resting_sprites = TRUE
 	belly_capacity_list = list("sleeper" = 3)
 	has_eye_light_sprites = TRUE
-	sprite_icon_state = "dullahanscience"
+	sprite_icon_state = "dullahan"
 	rest_sprite_options = list("Default", "Sit")
 	sprite_decals = list("decals")
 	icon_x = 64

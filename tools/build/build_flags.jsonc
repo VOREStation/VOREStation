@@ -1,0 +1,76 @@
+{
+	"$comment": "VOREStation build flags and presets",
+	"version": 1,
+	"categories": ["Map", "Testing", "Debugging", "Performance", "Misc"],
+	"flags": [
+		{
+			"id": "LOWMEMORYMODE",
+			"define": "LOWMEMORYMODE",
+			"label": "Low memory mode",
+			"category": "Performance",
+			"description": "Reduces memory usage during compilation and runtime.",
+		},
+		{
+			"id": "CITESTING",
+			"define": "CITESTING",
+			"label": "CI Testing",
+			"category": "Testing",
+			"description": "Enables VOREStation CI testing compilation options.",
+		},
+		{
+			"id": "USE_MAP_TETHER",
+			"define": "USE_MAP_TETHER",
+			"label": "Tether",
+			"category": "Map",
+			"description": "Compile with The Box Station map.",
+		},
+		{
+			"id": "USE_MAP_STELLARDELIGHT",
+			"define": "USE_MAP_STELLARDELIGHT",
+			"label": "Stellar Delight",
+			"category": "Map",
+			"description": "Compile with Stellar Delight.",
+		},
+		{
+			"id": "USE_MAP_GROUNDBASE",
+			"define": "USE_MAP_GROUNDBASE",
+			"label": "Groundbase",
+			"category": "Map",
+			"description": "Compile with Groundbase.",
+		},
+		{
+			"id": "USE_MAP_MINITEST",
+			"define": "USE_MAP_MINITEST",
+			"label": "Minitest",
+			"category": "Map",
+			"description": "Compile with Minitest.",
+		},
+	],
+	"presets": [
+		{
+			"id": "LOW_MEMORY",
+			"label": "Low memory mode",
+			"flags": ["LOWMEMORYMODE"],
+		},
+		{
+			"id": "FORCE_TETHER",
+			"label": "Force Tether",
+			"flags": ["LOWMEMORYMODE", "CITESTING", "USE_MAP_TETHER"],
+		},
+		{
+			"id": "FORCE_STELLARDELIGHT",
+			"label": "Force Stellar Delight",
+			"flags": ["LOWMEMORYMODE", "CITESTING", "USE_MAP_STELLARDELIGHT"],
+		},
+		{
+			"id": "FORCE_GROUNDBASE",
+			"label": "Force Groundbase",
+			"flags": ["LOWMEMORYMODE", "CITESTING", "USE_MAP_GROUNDBASE"],
+		},
+		{
+			"id": "FORCE_MINITEST",
+			"label": "Force Minitest",
+			"flags": ["LOWMEMORYMODE", "CITESTING", "USE_MAP_MINITEST"],
+		},
+	],
+}

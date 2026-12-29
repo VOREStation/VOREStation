@@ -1019,8 +1019,9 @@
 "de" = (
 /obj/machinery/door/airlock/glass_medical{
 	name = "Medical Bay";
-	req_access = list(160)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/event/trader,
 /turf/simulated/shuttle/floor{
 	icon_state = "floor7"
 	},
@@ -1611,10 +1612,12 @@
 /area/awaymission/zoo/tradeship)
 "eN" = (
 /obj/machinery/door/window/westright{
-	name = "Storefront";
-	req_access = list(160)
+	name = "Storefront"
 	},
 /obj/structure/table/marble,
+/obj/effect/mapping_helpers/airlock/access/all/event/trader{
+	apply_to_windoors = 1
+	},
 /turf/simulated/shuttle/floor/black,
 /area/awaymission/zoo/tradeship)
 "eO" = (
@@ -1668,7 +1671,10 @@
 /turf/simulated/shuttle/floor/black,
 /area/awaymission/zoo/tradeship)
 "eW" = (
-/obj/machinery/door/airlock/command,
+/obj/machinery/door/airlock/command{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/command/general,
 /turf/simulated/shuttle/floor/black,
 /area/awaymission/zoo/tradeship)
 "eX" = (
@@ -1695,11 +1701,13 @@
 /area/awaymission/zoo/tradeship)
 "fb" = (
 /obj/machinery/door/window/westleft{
-	name = "Storefront";
-	req_access = list(160)
+	name = "Storefront"
 	},
 /obj/structure/window/reinforced,
 /obj/structure/table/marble,
+/obj/effect/mapping_helpers/airlock/access/all/event/trader{
+	apply_to_windoors = 1
+	},
 /turf/simulated/shuttle/floor/black,
 /area/awaymission/zoo/tradeship)
 "fc" = (
@@ -1806,6 +1814,9 @@
 /area/awaymission/zoo/tradeship)
 "fr" = (
 /obj/machinery/door/window/westright,
+/obj/effect/mapping_helpers/airlock/access/all/event/trader{
+	apply_to_windoors = 1
+	},
 /turf/simulated/shuttle/floor/black,
 /area/awaymission/zoo/tradeship)
 "fs" = (
@@ -1931,8 +1942,9 @@
 "fO" = (
 /obj/machinery/door/airlock/glass_engineering{
 	name = "Engineering";
-	req_access = list(160)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/event/trader,
 /turf/simulated/shuttle/floor{
 	icon_state = "floor7"
 	},
@@ -3162,8 +3174,10 @@
 	intercept = 1
 	},
 /obj/machinery/door/window/northright{
-	name = "Telecoms Mainframe";
-	req_access = list(150)
+	name = "Telecoms Mainframe"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/shuttle/floor/darkred,
 /area/awaymission/zoo/syndieship)
@@ -7975,7 +7989,9 @@
 /turf/simulated/floor/tiled,
 /area/awaymission/zoo)
 "wj" = (
-/obj/machinery/door/window/brigdoor/southleft,
+/obj/machinery/door/window/brigdoor/southleft{
+	req_access = null
+	},
 /obj/structure/window/reinforced{
 	dir = 1;
 	health = 1e+006
@@ -7986,6 +8002,9 @@
 	},
 /obj/structure/table/rack,
 /obj/random/weapon,
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/zoo)
 "wk" = (
@@ -7997,8 +8016,13 @@
 	health = 1e+006
 	},
 /obj/structure/table/rack,
-/obj/machinery/door/window/brigdoor/southright,
+/obj/machinery/door/window/brigdoor/southright{
+	req_access = null
+	},
 /obj/random/weapon,
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/zoo)
 "wl" = (
@@ -8007,7 +8031,9 @@
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/zoo)
 "wm" = (
-/obj/machinery/door/window/brigdoor/southright,
+/obj/machinery/door/window/brigdoor/southright{
+	req_access = null
+	},
 /obj/structure/window/reinforced{
 	dir = 4
 	},
@@ -8017,6 +8043,9 @@
 	},
 /obj/structure/table/rack,
 /obj/random/weapon,
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/zoo)
 "wn" = (
@@ -8035,14 +8064,20 @@
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/zoo)
 "wq" = (
-/obj/machinery/door/airlock/glass_medical,
+/obj/machinery/door/airlock/glass_medical{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/medical/general,
 /turf/simulated/floor/tiled/white,
 /area/awaymission/zoo)
 "wr" = (
 /turf/simulated/floor/tiled/red,
 /area/awaymission/zoo)
 "ws" = (
-/obj/machinery/door/airlock/medical,
+/obj/machinery/door/airlock/medical{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/medical/general,
 /turf/simulated/floor/tiled/white,
 /area/awaymission/zoo)
 "wt" = (
@@ -8093,7 +8128,11 @@
 "wB" = (
 /obj/structure/table/steel_reinforced,
 /obj/machinery/door/window/brigdoor/northleft{
-	name = "lost and found"
+	name = "lost and found";
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/zoo)
@@ -8108,7 +8147,10 @@
 /turf/simulated/floor/tiled/white,
 /area/awaymission/zoo)
 "wE" = (
-/obj/machinery/door/airlock/command,
+/obj/machinery/door/airlock/command{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/command/general,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/zoo)
 "wF" = (
@@ -8137,8 +8179,10 @@
 /obj/machinery/door/airlock/security{
 	icon_state = "door_locked";
 	locked = 1;
-	name = "Security"
+	name = "Security";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/zoo)
 "wL" = (
@@ -8263,7 +8307,9 @@
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/zoo)
 "xf" = (
-/obj/machinery/door/window/brigdoor/northleft,
+/obj/machinery/door/window/brigdoor/northleft{
+	req_access = null
+	},
 /obj/structure/window/reinforced{
 	health = 1e+006
 	},
@@ -8273,10 +8319,15 @@
 	},
 /obj/structure/table/rack,
 /obj/random/ammo_all,
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/zoo)
 "xg" = (
-/obj/machinery/door/window/brigdoor/northright,
+/obj/machinery/door/window/brigdoor/northright{
+	req_access = null
+	},
 /obj/structure/window/reinforced{
 	dir = 4
 	},
@@ -8285,10 +8336,15 @@
 	},
 /obj/structure/table/rack,
 /obj/random/ammo_all,
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/zoo)
 "xh" = (
-/obj/machinery/door/window/brigdoor/northleft,
+/obj/machinery/door/window/brigdoor/northleft{
+	req_access = null
+	},
 /obj/structure/window/reinforced{
 	health = 1e+006
 	},
@@ -8298,10 +8354,15 @@
 	},
 /obj/structure/table/rack,
 /obj/random/weapon,
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/zoo)
 "xi" = (
-/obj/machinery/door/window/brigdoor/northright,
+/obj/machinery/door/window/brigdoor/northright{
+	req_access = null
+	},
 /obj/structure/window/reinforced{
 	dir = 4
 	},
@@ -8310,6 +8371,9 @@
 	},
 /obj/structure/table/rack,
 /obj/random/weapon,
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/zoo)
 "xj" = (

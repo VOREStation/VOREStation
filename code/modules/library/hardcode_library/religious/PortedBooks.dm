@@ -12,7 +12,6 @@ Category: Religion
 	desc = "A hardbound book titled \"A Basic Understanding of Zoroastrianism\" by Satrap."
 	description_info = "This book is titled \"A Basic Understanding of Zoroastrianism\" by Satrap. It covers the basics of Zoroastrianism -- an old religion originating on Earth -- as well as its influence on other religions."
 
-	title = "A Basic Understanding of Zoroastrianism"
 	icon_state = "triangulate"
 	origkey = "Schnayy"
 	author = "Satrap"
@@ -89,7 +88,6 @@ Category: Religion
 	desc = "A hardbound book titled \"The Way of the Bleeding Swan\" by Shra'ziir Krin Enai-Rinrijar."
 	description_info = "This book is titled \"The Way of the Bleeding Swan\" by Shra'ziir Krin Enai-Rinrijar. It appears religious in nature."
 
-	title = "The Way of the Bleeding Swan"
 	icon_state = "book"
 	origkey = "Schnayy"
 	author = "Shra'ziir Krin Enai-Rinrijar"
@@ -177,7 +175,6 @@ Category: Religion
 	desc = "A hardbound book titled \"The Sun Goddess of Korea\" as provided by the Earth Religion Preservation Team."
 	description_info = "This book is titled \"The Sun Goddess of Korea\" as provided by the Earth Religious Preservation Team. It covers the Korean sun goddess, Hae-soon."
 
-	title = "The Sun Goddess of Korea"
 	icon_state = "book3"
 	origkey = "Schnayy"
 	author = "Earth Religion Preservation"
@@ -214,7 +211,6 @@ Category: Religion
 	desc = "A hardbound book titled \"The Story of Lord Ganesha\" as provided by the Earth Religion Preservation Team."
 	description_info = "This book is titled \"The Story of Lord Ganesha\" as provided by the Earth Religion Preservation Team."
 
-	title = "The Story of Lord Ganesha"
 	icon_state = "book3"
 	origkey = "Schnayy"
 	author = "Earth Religion Preservation"
@@ -255,7 +251,6 @@ Category: Religion
 	desc = "A hardbound book titled \"The Story of Lord Ganesha\" as provided by the Earth Religion Preservation Team."
 	description_info = "This book is titled \"The Story of Lord Ganesha\" as provided by the Earth Religion Preservation Team."
 
-	title = "Feast of Kubera"
 	icon_state = "book3"
 	origkey = "Schnayy"
 	author = "Earth Religion Preservation"

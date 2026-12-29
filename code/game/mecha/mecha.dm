@@ -1,9 +1,3 @@
-#define MECHA_OPERATING     0
-#define MECHA_BOLTS_SECURED 1
-#define MECHA_PANEL_LOOSE   2
-#define MECHA_CELL_OPEN     3
-#define MECHA_CELL_OUT      4
-
 /obj/mecha
 	name = "Mecha"
 	desc = "Exosuit"
@@ -45,6 +39,7 @@
 	var/lights = 0
 	var/lights_power = 6
 	var/force = 0
+	var/trample_damage = 15
 	var/damage_type = BRUTE
 
 	var/mech_faction = null
@@ -919,7 +914,7 @@
 
 /obj/mecha/Bump(atom/obstacle)
 //	src.inertia_dir = null
-	if(istype(obstacle, /mob))//First we check if it is a mob. Mechs mostly shouln't go through them, even while phasing.
+	if(ismob(obstacle))//First we check if it is a mob. Mechs mostly shouln't go through them, even while phasing.
 		var/mob/M = obstacle
 		M.Move(get_step(obstacle,src.dir))
 	else if(phasing && get_charge()>=phasing_energy_drain)//Phazon check. This could use an improvement elsewhere.
@@ -927,13 +922,10 @@
 		phase()
 		. = ..(obstacle)
 		return
-	else if(istype(obstacle, /obj))//Then we check for regular obstacles.
+	else if(isobj(obstacle))//Then we check for regular obstacles.
 		var/obj/O = obstacle
 		if(istype(O, /obj/effect/portal))	//derpfix
-			src.anchored = 0				// Portals can only move unanchored objects.
 			O.Crossed(src)
-			spawn(0)//countering portal teleport spawn(0), hurr
-				src.anchored = 1
 		if(O.anchored)
 			obstacle.Bumped(src)
 		else
@@ -942,6 +934,36 @@
 	else//No idea when this triggers, so i won't touch it.
 		. = ..(obstacle)
 	return
+
+/obj/mecha/proc/trample(mob/living/M)
+	if(!CONFIG_GET(flag/allow_mech_trample))
+		return
+	if(!isliving(M))
+		return
+	if(occupant.a_intent != I_HURT)
+		return // Only while on harm intent.
+	if(trample_damage == 0)
+		return // No damage
+	if(ishuman(M))
+		var/mob/living/carbon/human/unfortunateLad = M
+		if(!unfortunateLad.lying)
+			return
+		src.visible_message(span_danger("\The [src] stomps \the [unfortunateLad]!"))
+		unfortunateLad.apply_damage(trample_damage, BRUTE)
+		add_attack_logs(occupant, unfortunateLad, "was trampled by [src] for [trample_damage]")
+		playsound(src, 'sound/weapons/heavysmash.ogg', 50, 1)
+		return
+
+	else if(isanimal(M))
+		var/mob/living/simple_mob/L = M
+		src.visible_message(span_danger("\The [src] stomps over \the [L]!"))
+		if(issmall(L) && (L.stat == DEAD))
+			L.gib()
+			playsound(src, 'sound/weapons/heavysmash.ogg', 50, 1)
+			return TRUE
+		L.apply_damage(trample_damage, BRUTE)
+		playsound(src, 'sound/weapons/heavysmash.ogg', 50, 1)
+		return TRUE
 
 /obj/mecha/proc/phase()	// Force the mecha to move forward by phasing.
 	set waitfor = FALSE
@@ -2927,9 +2949,3 @@
 	playsound(src, 'sound/effects/attackblob.ogg', 50, 1)
 
 	return ..()
-
-#undef MECHA_OPERATING
-#undef MECHA_BOLTS_SECURED
-#undef MECHA_PANEL_LOOSE
-#undef MECHA_CELL_OPEN
-#undef MECHA_CELL_OUT

@@ -216,7 +216,7 @@
 /datum/robot_sprite/dogborg/tall/mining/dullahanv3
 	name = "Dullahan mining v3"
 	sprite_icon = 'icons/mob/robot/dullahan/v3/mining.dmi'
-	sprite_icon_state = "dullahanmining"
+	sprite_icon_state = "dullahan"
 	has_eye_light_sprites = TRUE
 	has_rest_sprites = TRUE
 	has_vore_belly_sprites = TRUE

@@ -5,13 +5,14 @@
  */
 /obj/merge_conflict_marker
 	name = "Merge Conflict Marker - DO NOT USE"
-	icon = 'icons/turf/floors.dmi'
-	icon_state = ""
+	icon = 'icons/effects/mapping_helpers.dmi'
+	icon_state = "merge_conflict_marker"
 	desc = "If you are seeing this in-game: Yell at whoever made this mistake."
 
 ///We REALLY do not want un-addressed merge conflicts in maps for an inexhaustible list of reasons. This should help ensure that this will not be missed in case linters fail to catch it for any reason what-so-ever.
 /obj/merge_conflict_marker/Initialize(mapload)
 	. = ..()
 	var/msg = "HEY, LISTEN!!! Merge Conflict Marker detected at [COORD(src)]! Please manually address all potential merge conflicts!!!"
+	log_mapping(msg)
 	to_chat(world, span_warning("[msg]"))
 	CRASH(msg)

@@ -84,6 +84,8 @@ What is the naming convention for planes or layers?
 	#define STAIRS_LAYER			2.5 // Layer for stairs
 	#define HIDING_LAYER			2.6 // Layer at which mobs hide to be under things like tables
 	#define DOOR_OPEN_LAYER			2.7 // Under all objects if opened. 2.7 due to tables being at 2.6
+	#define DOOR_ACCESS_HELPER_LAYER 2.71 //keep this above OPEN_DOOR_LAYER, special layer used for /obj/effect/mapping_helpers/airlock/access
+	#define DOOR_HELPER_LAYER 2.72 //keep this above DOOR_ACCESS_HELPER_LAYER and OPEN_DOOR_LAYER since the others tend to have tiny sprites that tend to be covered up.
 	#define TABLE_LAYER				2.8 // Just under stuff that wants to be slightly below common objects.
 	#define PROJECTILE_HIT_THRESHOLD_LAYER 2.8
 	#define UNDER_JUNK_LAYER		2.9 // Things that want to be slightly below common objects

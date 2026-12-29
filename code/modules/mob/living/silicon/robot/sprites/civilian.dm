@@ -368,7 +368,7 @@
 /datum/robot_sprite/dogborg/tall/service/dullahanv3
 	name = "Dullahan v3"
 	sprite_icon = 'icons/mob/robot/dullahan/v3/service.dmi'
-	sprite_icon_state = "dullahanservice"
+	sprite_icon_state = "dullahan"
 	sprite_decals = list("decals")
 	has_eye_light_sprites = TRUE
 	has_rest_sprites = TRUE
@@ -383,7 +383,7 @@
 /datum/robot_sprite/dogborg/tall/service/dullahanv3/servicealt3
 	name = "Dullahan v3 matcha"
 	sprite_icon = 'icons/mob/robot/dullahan/v3/barista.dmi'
-	sprite_icon_state = "dullahanbarista"
+	sprite_icon_state = "dullahan"
 	sprite_decals = list("decals")
 	icon_x = 64
 	pixel_x = -16

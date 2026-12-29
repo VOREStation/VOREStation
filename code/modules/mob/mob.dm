@@ -26,7 +26,7 @@
 	QDEL_NULL(hud_used)
 	for(var/key in alerts) //clear out alerts
 		clear_alert(key)
-	QDEL_NULL_LIST(viruses)
+	QDEL_LIST(viruses)
 	if(pulling)
 		stop_pulling() //TG does this on atom/movable but our stop_pulling proc is here so whatever
 
@@ -34,7 +34,7 @@
 		QDEL_NULL(ability_master)
 
 	if(LAZYLEN(vore_organs))
-		QDEL_NULL_LIST(vore_organs)
+		QDEL_LIST(vore_organs)
 	if(vorePanel)
 		QDEL_NULL(vorePanel)
 
@@ -516,9 +516,7 @@
 		M.mind.reset()
 	return
 
-/client/verb/changes()
-	set name = "Changelog"
-	set category = "OOC.Resources"
+GAME_VERB(/client, changelog, "Changelog", "OOC.Resources")
 
 	if(!GLOB.changelog_tgui)
 		GLOB.changelog_tgui = new /datum/changelog()

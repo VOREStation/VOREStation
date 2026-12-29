@@ -89,7 +89,10 @@
 /turf/simulated/floor/plating/external/virgo3b,
 /area/submap/methlab)
 "hE" = (
-/obj/machinery/door/airlock/vault/bolted,
+/obj/machinery/door/airlock/vault/bolted{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/command/vault,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/submap/methlab)
 "hQ" = (

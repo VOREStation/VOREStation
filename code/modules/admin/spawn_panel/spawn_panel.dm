@@ -130,13 +130,13 @@
 		if("create-atom-action")
 			var/list/spawn_params = list(
 				"selected_atom" = selected_atom,
-				"offset" = params["offset"],
-				"atom_dir" = text2num(params["dir"]) || 1,
-				"atom_amount" = text2num(params["atom_amount"]) || 1,
-				"atom_name" = params["atom_name"],
-				"where_target_type" = params["where_target_type"] || WHERE_FLOOR_BELOW_MOB,
-				"atom_icon_size" = params["atom_icon_size"],
-				"offset_type" = params["offset_type"] || OFFSET_RELATIVE,
+				"offset" = offset,
+				"atom_dir" = atom_dir || 1,
+				"atom_amount" = atom_amount || 1,
+				"atom_name" = atom_name,
+				"where_target_type" = where_target_type || WHERE_FLOOR_BELOW_MOB,
+				"atom_icon_size" = atom_icon_size,
+				"offset_type" = offset_type || OFFSET_RELATIVE,
 				"apply_icon_override" = apply_icon_override,
 				)
 

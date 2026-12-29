@@ -36,7 +36,7 @@
 		else if(P.client || P.key)
 			to_chat(user, span_notice("You rename \the [P] to [label]."))
 			to_chat(P, span_notice("\The [user] renames you to [label]."))
-			P.custom_name = label
+			P.custom_name = html_decode(label)
 			P.SetName(P.custom_name)
 		else
 			to_chat(user, span_warning("\The [src] is inactive and cannot be renamed."))
@@ -58,7 +58,7 @@
 		if(!tray.mechanical)
 			to_chat(user, span_warning("How are you going to label that?"))
 			return
-		tray.labelled = label
+		tray.labelled = html_decode(label)
 		spawn(1)
 			tray.update_icon()
 

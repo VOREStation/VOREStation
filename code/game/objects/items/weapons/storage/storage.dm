@@ -285,7 +285,7 @@
 	if(box_catchers)
 		for(var/mob/M in is_seeing)
 			M.client?.screen -= box_catchers
-		QDEL_LIST_NULL(box_catchers)
+		QDEL_LAZYLIST(box_catchers)
 
 //This proc draws out the inventory and places the items on it. tx and ty are the upper left tile and mx, my are the bottm right.
 //The numbers are calculated from the bottom-left The bottom-left slot being 1,1.
@@ -360,7 +360,7 @@
 	var/stored_cap_width = 4 //length of sprite for start and end of the box representing the stored item
 	var/storage_width = min( round( 224 * max_storage_space/baseline_max_storage_space ,1) ,274) //length of sprite for the box representing total storage space
 
-	QDEL_LIST_NULL(storage_start.vis_contents)
+	QDEL_LAZYLIST(storage_start.vis_contents)
 
 	var/matrix/M = matrix()
 	M.Scale((storage_width-storage_cap_width*2+3)/32,1)

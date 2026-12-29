@@ -5,7 +5,7 @@
 
 # byond version
 export BYOND_MAJOR=516
-export BYOND_MINOR=1688
+export BYOND_MINOR=1689
 
 # Macro Count
 export MACRO_COUNT=7
@@ -14,19 +14,19 @@ export MACRO_COUNT=7
 export RUST_G_VERSION=7.1.0
 
 # Bun version
-export BUN_VERSION=1.4.4
+export BUN_VERSION=1.4.5
 
 # SpacemanDMM git tag
 export SPACEMAN_DMM_VERSION=suite-1.12
 
 # Python version for mapmerge and other tools
-export PYTHON_VERSION=3.13.9
+export PYTHON_VERSION=3.14.11
 
 #dreamluau repo
 export DREAMLUAU_REPO="tgstation/dreamluau"
 
 #dreamluau git tag
-export DREAMLUAU_VERSION=0.2.2
+export DREAMLUAU_VERSION=0.3.0
 
 #hypnagogic repo
 export CUTTER_REPO=spacestation13/hypnagogic

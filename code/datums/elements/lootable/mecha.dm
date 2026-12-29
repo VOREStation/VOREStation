@@ -20,7 +20,7 @@
 		/obj/effect/decal/remains/lizard,
 		/obj/effect/decal/remains/mouse,
 		/obj/effect/decal/remains/robot,
-		/obj/item/stack/material/steel{amount = 40}
+		/obj/item/stack/material/steel/forty
 		)
 
 	uncommon_loot = list(
@@ -45,9 +45,9 @@
 		/obj/item/stack/cable_coil/random,
 		/obj/random/tank,
 		/obj/random/tech_supply/component,
-		/obj/item/stack/material/steel{amount = 25},
-		/obj/item/stack/material/glass{amount = 10},
-		/obj/item/stack/material/plasteel{amount = 5},
+		/obj/item/stack/material/steel/twentyfive,
+		/obj/item/stack/material/glass/ten,
+		/obj/item/stack/material/plasteel/five,
 		/obj/item/mecha_parts/chassis/ripley,
 		/obj/item/mecha_parts/part/ripley_torso,
 		/obj/item/mecha_parts/part/ripley_left_arm,
@@ -80,9 +80,9 @@
 		/obj/item/stack/cable_coil/random,
 		/obj/random/tank,
 		/obj/random/tech_supply/component,
-		/obj/item/stack/material/steel{amount = 40},
-		/obj/item/stack/material/glass{amount = 20},
-		/obj/item/stack/material/plasteel{amount = 10},
+		/obj/item/stack/material/steel/forty,
+		/obj/item/stack/material/glass/twenty,
+		/obj/item/stack/material/plasteel/ten,
 		/obj/item/mecha_parts/chassis/ripley,
 		/obj/item/mecha_parts/part/ripley_torso,
 		/obj/item/mecha_parts/part/ripley_left_arm,
@@ -113,9 +113,9 @@
 		/obj/item/stack/cable_coil/random,
 		/obj/random/tank,
 		/obj/random/tech_supply/component,
-		/obj/item/stack/material/steel{amount = 25},
-		/obj/item/stack/material/glass{amount = 10},
-		/obj/item/stack/material/plasteel{amount = 5},
+		/obj/item/stack/material/steel/twentyfive,
+		/obj/item/stack/material/glass/ten,
+		/obj/item/stack/material/plasteel/five,
 		/obj/item/mecha_parts/chassis/odysseus,
 		/obj/item/mecha_parts/part/odysseus_head,
 		/obj/item/mecha_parts/part/odysseus_torso,
@@ -146,9 +146,9 @@
 		/obj/item/stack/cable_coil/random,
 		/obj/random/tank,
 		/obj/random/tech_supply/component,
-		/obj/item/stack/material/steel{amount = 25},
-		/obj/item/stack/material/glass{amount = 10},
-		/obj/item/stack/material/plasteel{amount = 5},
+		/obj/item/stack/material/steel/twentyfive,
+		/obj/item/stack/material/glass/ten,
+		/obj/item/stack/material/plasteel/five,
 		/obj/item/mecha_parts/chassis/gygax,
 		/obj/item/mecha_parts/part/gygax_head,
 		/obj/item/mecha_parts/part/gygax_torso,
@@ -184,9 +184,9 @@
 		/obj/item/stack/cable_coil/random,
 		/obj/random/tank,
 		/obj/random/tech_supply/component,
-		/obj/item/stack/material/steel{amount = 25},
-		/obj/item/stack/material/glass{amount = 10},
-		/obj/item/stack/material/plasteel{amount = 5},
+		/obj/item/stack/material/steel/twentyfive,
+		/obj/item/stack/material/glass/ten,
+		/obj/item/stack/material/plasteel/five,
 		/obj/item/mecha_parts/chassis/durand,
 		/obj/item/mecha_parts/part/durand_head,
 		/obj/item/mecha_parts/part/durand_torso,
@@ -219,8 +219,8 @@
 /datum/element/lootable/mecha/phazon
 	common_loot = list(
 		/obj/item/storage/toolbox/syndicate/powertools,
-		/obj/item/stack/material/plasteel{amount = 20},
-		/obj/item/stack/material/durasteel{amount = 10},
+		/obj/item/stack/material/plasteel/twenty,
+		/obj/item/stack/material/durasteel/ten,
 		/obj/item/mecha_parts/chassis/phazon,
 		/obj/item/mecha_parts/part/phazon_head,
 		/obj/item/mecha_parts/part/phazon_torso,
@@ -257,7 +257,7 @@
 		/obj/random/tech_supply/component,
 		/obj/random/tech_supply/component,
 		/obj/effect/decal/remains/mouse,
-		/obj/item/stack/material/steel{amount = 20}
+		/obj/item/stack/material/steel/twenty
 		)
 
 	uncommon_loot = list(

@@ -28,6 +28,7 @@ export const AppearanceChangerColors = (props) => {
     facial_hair_color,
     ears_color,
     ears2_color,
+    ears3_color,
     ears_alpha,
     secondary_ears_alpha,
     tail_color,
@@ -114,6 +115,12 @@ export const AppearanceChangerColors = (props) => {
               </Button>
             </Stack.Item>
             <Stack.Item>
+              <ColorBox color={ears3_color} mr={1} />
+              <Button onClick={() => act('ears3_color')}>
+                Change Ears Color (Tertiary)
+              </Button>
+            </Stack.Item>
+            <Stack.Item>
               Ears Alpha:{' '}
               <NumberInput
                 tickWhileDragging
@@ -134,7 +141,7 @@ export const AppearanceChangerColors = (props) => {
                     act('ears_secondary_color', { channel: index + 1 })
                   }
                 >
-                  Change Secondary Ears Color (
+                  Change Horns Color (
                   {SPRITE_ACCESSORY_COLOR_CHANNEL_NAMES[index]})
                 </Button>
               </Stack.Item>

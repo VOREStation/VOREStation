@@ -484,13 +484,13 @@
 	},
 /area/tcomsat)
 "bo" = (
+/obj/effect/mapping_helpers/airlock/access/all/command/minisat,
 /obj/structure/cable{
 	icon_state = "4-8";
 	pixel_x = 0
 	},
 /obj/machinery/door/airlock/hatch{
-	name = "Telecoms Control Room";
-	req_access = list(61)
+	name = "Telecoms Control Room"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9;
@@ -676,16 +676,15 @@
 /turf/simulated/floor,
 /area/tcommsat/computer)
 "bM" = (
+/obj/effect/mapping_helpers/airlock/access/all/command/minisat{
+	    apply_to_windoors = 1
+	},
 /obj/machinery/door/firedoor/border_only{
 	dir = 8;
 	name = "Firelock West"
 	},
-/obj/machinery/door/window/eastleft{
-	req_access = list(61)
-	},
-/obj/machinery/door/window/westleft{
-	req_access = list(61)
-	},
+/obj/machinery/door/window/eastleft,
+/obj/machinery/door/window/westleft,
 /turf/simulated/floor{
 	icon_state = "vault";
 	dir = 5
@@ -705,9 +704,9 @@
 /turf/simulated/wall/r_wall,
 /area/tcommsat/computer)
 "bP" = (
+/obj/effect/mapping_helpers/airlock/access/all/command/minisat,
 /obj/machinery/door/airlock/hatch{
-	name = "Telecoms Lounge";
-	req_access = list(61)
+	name = "Telecoms Lounge"
 	},
 /turf/simulated/floor{
 	icon_state = "vault";
@@ -805,9 +804,9 @@
 /turf/simulated/wall/r_wall,
 /area/tcommsat/chamber)
 "bX" = (
+/obj/effect/mapping_helpers/airlock/access/all/command/minisat,
 /obj/machinery/door/airlock/maintenance_hatch{
-	name = "Telecoms Server Access";
-	req_access = list(61)
+	name = "Telecoms Server Access"
 	},
 /turf/simulated/floor{
 	icon_state = "vault";
@@ -1453,12 +1452,12 @@
 	},
 /area/tcomsat)
 "dd" = (
+/obj/effect/mapping_helpers/airlock/access/all/command/minisat,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
 	},
 /obj/machinery/door/airlock/maintenance_hatch{
-	name = "Telecoms Storage";
-	req_access = list(61)
+	name = "Telecoms Storage"
 	},
 /turf/simulated/floor{
 	icon_state = "vault";
@@ -1941,12 +1940,12 @@
 	},
 /area/tcomsat)
 "dV" = (
+/obj/effect/mapping_helpers/airlock/access/all/command/minisat,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
 /obj/machinery/door/airlock/hatch{
-	name = "Telecoms West Wing";
-	req_access = list(61)
+	name = "Telecoms West Wing"
 	},
 /turf/simulated/floor{
 	icon_state = "vault";
@@ -2005,12 +2004,12 @@
 	},
 /area/tcomfoyer)
 "ed" = (
+/obj/effect/mapping_helpers/airlock/access/all/command/minisat,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
 /obj/machinery/door/airlock/hatch{
-	name = "Telecoms East Wing";
-	req_access = list(61)
+	name = "Telecoms East Wing"
 	},
 /turf/simulated/floor{
 	icon_state = "vault";
@@ -2110,12 +2109,12 @@
 /turf/simulated/wall/r_wall,
 /area/tcomfoyer)
 "eq" = (
+/obj/effect/mapping_helpers/airlock/access/all/command/minisat,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/hatch{
-	name = "Telecoms Satellite";
-	req_access = list(61)
+	name = "Telecoms Satellite"
 	},
 /turf/simulated/floor,
 /area/tcomfoyer)
@@ -2333,12 +2332,12 @@
 /turf/simulated/wall/r_wall,
 /area/tcommsat/entrance)
 "eL" = (
+/obj/effect/mapping_helpers/airlock/access/all/command/minisat,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/hatch{
-	name = "Telecoms Satellite";
-	req_access = list(61)
+	name = "Telecoms Satellite"
 	},
 /turf/simulated/floor,
 /area/tcommsat/entrance)
@@ -2453,14 +2452,14 @@
 /turf/simulated/floor,
 /area/tcommsat/entrance)
 "fc" = (
+/obj/effect/mapping_helpers/airlock/access/all/engineering/general,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/external,
 /obj/machinery/door/airlock/external{
 	frequency = 1381;
 	icon_state = "door_locked";
 	id_tag = "telecoms_outer";
 	locked = 1;
-	name = "External Access";
-	req_access = null;
-	req_access = list(10,13)
+	name = "External Access"
 	},
 /obj/machinery/access_button{
 	command = "cycle_interior";
@@ -2503,14 +2502,14 @@
 /turf/simulated/floor/plating,
 /area/tcommsat/entrance)
 "fe" = (
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /obj/machinery/door/airlock/external{
 	frequency = 1381;
 	icon_state = "door_locked";
 	id_tag = "telecoms_inner";
 	locked = 1;
 	name = "External Access";
-	req_access = null;
-	req_access = list(13)
+	req_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/visible{
 	dir = 4

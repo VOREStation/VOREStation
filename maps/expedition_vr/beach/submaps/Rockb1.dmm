@@ -208,7 +208,10 @@
 /turf/simulated/floor/tiled,
 /area/submap/Rockb1)
 "O" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled,
 /area/submap/Rockb1)
 "P" = (

@@ -547,7 +547,7 @@
 	if(T)
 		new spawner_type(T)
 		to_chat(user, span_cult("You shift \the [src] onto \the [T]."))
-		log_and_message_admins("has casted [src] at [T.x],[T.y],[T.z].")
+		log_and_message_admins("has casted [src] at [AREACOORD(T)].")
 		qdel(src)
 
 //Harvester Laser.

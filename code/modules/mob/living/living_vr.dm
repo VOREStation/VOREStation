@@ -29,8 +29,9 @@
 
 	if(usr != src)
 		return
-	var/new_metadata = strip_html_simple(tgui_input_text(src, "Enter any information you'd like others to see, such as Roleplay-preferences. This will not be saved permanently unless you click save in the OOC notes panel!", "Game Preference" , html_decode(ooc_notes), multiline = TRUE,  prevent_enter = TRUE))
+	var/new_metadata = strip_html_simple(tgui_input_text(src, "Enter any information you'd like others to see, such as Roleplay-preferences. This will not be saved permanently unless you click save in the OOC notes panel!", "Game Preference" , html_decode(ooc_notes), multiline = TRUE,  prevent_enter = TRUE, encode = FALSE))
 	if(new_metadata && CanUseTopic(src))
+		new_metadata = html_encode(new_metadata)
 		ooc_notes = new_metadata
 		client.prefs.update_preference_by_type(/datum/preference/text/living/ooc_notes, new_metadata)
 		to_chat(src, span_filter_notice("OOC notes updated. Don't forget to save!"))
@@ -42,8 +43,9 @@
 /mob/living/proc/set_metainfo_panel(mob/user)
 	if(user != src)
 		return
-	var/new_metadata = strip_html_simple(tgui_input_text(src, "Enter any information you'd like others to see, such as Roleplay-preferences. This will not be saved permanently unless you click save in the OOC notes panel!", "Game Preference" , html_decode(ooc_notes), multiline = TRUE,  prevent_enter = TRUE))
+	var/new_metadata = strip_html_simple(tgui_input_text(src, "Enter any information you'd like others to see, such as Roleplay-preferences. This will not be saved permanently unless you click save in the OOC notes panel!", "Game Preference" , html_decode(ooc_notes), multiline = TRUE,  prevent_enter = TRUE, encode = FALSE))
 	if(new_metadata && CanUseTopic(src))
+		new_metadata = html_encode(new_metadata)
 		ooc_notes = new_metadata
 		client.prefs.update_preference_by_type(/datum/preference/text/living/ooc_notes, new_metadata)
 		to_chat(src, span_filter_notice("OOC notes updated. Don't forget to save!"))
@@ -53,10 +55,11 @@
 /mob/living/proc/set_metainfo_likes(mob/user, reopen = TRUE)
 	if(user != src)
 		return
-	var/new_metadata = strip_html_simple(tgui_input_text(src, "Enter any information you'd like others to see relating to your LIKED roleplay preferences. This will not be saved permanently unless you click save in the OOC notes panel! Type \"!clear\" to empty.", "Game Preference" , html_decode(ooc_notes_likes), multiline = TRUE,  prevent_enter = TRUE))
+	var/new_metadata = strip_html_simple(tgui_input_text(src, "Enter any information you'd like others to see relating to your LIKED roleplay preferences. This will not be saved permanently unless you click save in the OOC notes panel! Type \"!clear\" to empty.", "Game Preference" , html_decode(ooc_notes_likes), multiline = TRUE,  prevent_enter = TRUE, encode = FALSE))
 	if(new_metadata && CanUseTopic(src))
 		if(new_metadata == "!clear")
 			new_metadata = ""
+		new_metadata = html_encode(new_metadata)
 		ooc_notes_likes = new_metadata
 		client.prefs.update_preference_by_type(/datum/preference/text/living/ooc_notes_likes, new_metadata)
 		to_chat(src, span_filter_notice("OOC note likes have been updated. Don't forget to save!"))
@@ -67,10 +70,11 @@
 /mob/living/proc/set_metainfo_dislikes(mob/user, reopen = TRUE)
 	if(user != src)
 		return
-	var/new_metadata = strip_html_simple(tgui_input_text(src, "Enter any information you'd like others to see relating to your DISLIKED roleplay preferences. This will not be saved permanently unless you click save in the OOC notes panel! Type \"!clear\" to empty.", "Game Preference" , html_decode(ooc_notes_dislikes), multiline = TRUE,  prevent_enter = TRUE))
+	var/new_metadata = strip_html_simple(tgui_input_text(src, "Enter any information you'd like others to see relating to your DISLIKED roleplay preferences. This will not be saved permanently unless you click save in the OOC notes panel! Type \"!clear\" to empty.", "Game Preference" , html_decode(ooc_notes_dislikes), multiline = TRUE,  prevent_enter = TRUE, encode = FALSE))
 	if(new_metadata && CanUseTopic(src))
 		if(new_metadata == "!clear")
 			new_metadata = ""
+		new_metadata = html_encode(new_metadata)
 		ooc_notes_dislikes = new_metadata
 		client.prefs.update_preference_by_type(/datum/preference/text/living/ooc_notes_dislikes, new_metadata)
 		to_chat(src, span_filter_notice("OOC note dislikes have been updated. Don't forget to save!"))
@@ -90,7 +94,7 @@
 /mob/living/proc/print_ooc_notes_chat(mob/user)
 	if(!ooc_notes)
 		return
-	var/msg = ooc_notes
+	var/msg = html_decode(ooc_notes)
 	if(ooc_notes_style && (ooc_notes_favs || ooc_notes_likes || ooc_notes_maybes || ooc_notes_dislikes) && !user.client?.prefs?.read_preference(/datum/preference/toggle/vchat_enable)) // Oldchat hates proper formatting
 		msg += "<br><br>"
 		msg += "<table><tr>"
@@ -106,33 +110,33 @@
 		if(ooc_notes_favs)
 			msg += "<td>"
 			for(var/line in splittext(ooc_notes_favs, "\n"))
-				msg += "\t[line]\n"
+				msg += "\t[html_decode(line)]\n"
 			msg += "</td>"
 		if(ooc_notes_likes)
 			msg += "<td>"
 			for(var/line in splittext(ooc_notes_likes, "\n"))
-				msg += "\t[line]\n"
+				msg += "\t[html_decode(line)]\n"
 			msg += "</td>"
 		if(ooc_notes_maybes)
 			msg += "<td>"
 			for(var/line in splittext(ooc_notes_maybes, "\n"))
-				msg += "\t[line]\n"
+				msg += "\t[html_decode(line)]\n"
 			msg += "</td>"
 		if(ooc_notes_dislikes)
 			msg += "<td>"
 			for(var/line in splittext(ooc_notes_dislikes, "\n"))
-				msg += "\t[line]\n"
+				msg += "\t[html_decode(line)]\n"
 			msg += "</td>"
 		msg += "</tr></table>"
 	else
 		if(ooc_notes_favs)
-			msg += "<br><br><b>[span_blue("FAVOURITES")]</b><br>[ooc_notes_favs]"
+			msg += "<br><br><b>[span_blue("FAVOURITES")]</b><br>[html_decode(ooc_notes_favs)]"
 		if(ooc_notes_likes)
-			msg += "<br><br><b>[span_green("LIKES")]</b><br>[ooc_notes_likes]"
+			msg += "<br><br><b>[span_green("LIKES")]</b><br>[html_decode(ooc_notes_likes)]"
 		if(ooc_notes_maybes)
-			msg += "<br><br><b>[span_yellow("MAYBES")]</b><br>[ooc_notes_maybes]"
+			msg += "<br><br><b>[span_yellow("MAYBES")]</b><br>[html_decode(ooc_notes_maybes)]"
 		if(ooc_notes_dislikes)
-			msg += "<br><br><b>[span_red("DISLIKES")]</b><br>[ooc_notes_dislikes]"
+			msg += "<br><br><b>[span_red("DISLIKES")]</b><br>[html_decode(ooc_notes_dislikes)]"
 	to_chat(user, span_chatexport("<b>[src]'s Metainfo:</b><br>[msg]"))
 
 /mob/living/verb/set_custom_link()

@@ -67,3 +67,24 @@
 //Turfmakers
 #define VIRGO2_SET_ATMOS	nitrogen=VIRGO2_MOL_N2;oxygen=VIRGO2_MOL_O2;carbon_dioxide=VIRGO2_MOL_CO2;phoron=VIRGO2_MOL_PHORON;temperature=VIRGO2_AVG_TEMP
 #define VIRGO2_TURF_CREATE(x)	x/virgo2/nitrogen=VIRGO2_MOL_N2;x/virgo2/oxygen=VIRGO2_MOL_O2;x/virgo2/carbon_dioxide=VIRGO2_MOL_CO2;x/virgo2/phoron=VIRGO2_MOL_PHORON;x/virgo2/temperature=VIRGO2_AVG_TEMP;x/virgo2/color="#eacd7c"
+
+//Atmosphere properties
+#define CRYOGAIA_ONE_ATMOSPHERE	101.13 //kPa
+#define CRYOGAIA_AVG_TEMP	233.15 //kelvin
+
+#define CRYOGAIA_PER_N2		0.24 //percent
+#define CRYOGAIA_PER_O2		0.72
+#define CRYOGAIA_PER_N2O	0.00
+#define CRYOGAIA_PER_CO2	0.04
+#define CRYOGAIA_PER_PHORON	0.00
+
+//Math only beyond this point
+#define CRYOGAIA_MOL_PER_TURF	(CRYOGAIA_ONE_ATMOSPHERE*CELL_VOLUME/(CRYOGAIA_AVG_TEMP*R_IDEAL_GAS_EQUATION))
+#define CRYOGAIA_MOL_N2			(CRYOGAIA_MOL_PER_TURF * CRYOGAIA_PER_N2)
+#define CRYOGAIA_MOL_O2			(CRYOGAIA_MOL_PER_TURF * CRYOGAIA_PER_O2)
+#define CRYOGAIA_MOL_N2O			(CRYOGAIA_MOL_PER_TURF * CRYOGAIA_PER_N2O)
+#define CRYOGAIA_MOL_CO2			(CRYOGAIA_MOL_PER_TURF * CRYOGAIA_PER_CO2)
+#define CRYOGAIA_MOL_PHORON		(CRYOGAIA_MOL_PER_TURF * CRYOGAIA_PER_PHORON)
+
+//Turfmakers
+// Not included! Used downstream with turfpacks

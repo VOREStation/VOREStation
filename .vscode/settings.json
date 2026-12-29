@@ -10,6 +10,14 @@
 	"editor.insertSpaces": false,
 	"git.branchProtection": ["master"],
 	"gitlens.advanced.blame.customArguments": ["-w"],
+	"json.schemas": [
+		{
+			"fileMatch": ["**/build_flags.jsonc"],
+			"schema": {
+				"allowTrailingCommas": true
+			}
+		}
+	],
 	"tgstationTestExplorer.project.resultsType": "json",
 	"[javascript][typescript][javascriptreact][typescriptreact][css][json][jsonc]": {
 		"editor.defaultFormatter": "biomejs.biome",
@@ -32,5 +40,8 @@
 	"dreammaker.autoUpdate": true,
 	"dreammaker.tickOnCreate": true,
 	"tgstationTestExplorer.project.DMEName": "vorestation.dme",
+	"ss13BuildFlags.baseTask": "Build All",
+	"ss13BuildFlags.configPath": "tools/build/build_flags.jsonc",
+	"ss13BuildFlags.injectionMode": "cli-args",
 	"js/ts.experimental.useTsgo": true
 }

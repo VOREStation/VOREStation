@@ -29,13 +29,13 @@
 		plantname = planttype
 
 	if(!plantname)
-		log_runtime("Plantname not provided and [src] requires it at [x],[y],[z]")
+		log_runtime("Plantname not provided and [src] requires it at [AREACOORD(loc)]")
 		return INITIALIZE_HINT_QDEL
 
 	seed = SSplants.seeds[plantname]
 
 	if(!seed)
-		log_runtime("Plant name '[plantname]' does not exist and [src] requires it at [x],[y],[z]")
+		log_runtime("Plant name '[plantname]' does not exist and [src] requires it at [AREACOORD(loc)]")
 		return INITIALIZE_HINT_QDEL
 
 	name = "[seed.seed_name]"

@@ -778,6 +778,7 @@
 	desc = "You're highly allergic to " + REAGENT_TRICORDRAZINE + " and " + REAGENT_TRICORLIDAZE + ", be sure to write that in your medical record! NB: By taking this trait, you acknowledge there is a significant risk your character may suffer a fatal reaction if exposed to this substance."
 	cost = -1
 	custom_only = FALSE
+	can_take = ORGANICS
 	var/medallergen = MEDALLERGEN_TRICORD
 
 	/* Lets show medical some mercy by not making these genes

@@ -131,7 +131,7 @@
 	return ..()
 
 /mob/living/simple_mob/shadekin/Destroy()
-	QDEL_LIST_NULL(shadekin_abilities)
+	QDEL_LIST(shadekin_abilities)
 	. = ..()
 
 /mob/living/simple_mob/shadekin/load_default_bellies()
@@ -243,7 +243,7 @@
 
 
 		if(!LAZYLEN(GLOB.latejoin_thedark))
-			log_and_message_admins("[src] died outside of the dark but there were no valid floors to warp to")
+			log_and_message_admins("[src] died outside of the dark but there were no valid floors to warp to at [AREACOORD(loc)]")
 			icon_state = ""
 			spawn(1 SECOND)
 				qdel(src) //Back from whence you came!

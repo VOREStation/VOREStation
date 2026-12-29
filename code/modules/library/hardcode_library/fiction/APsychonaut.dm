@@ -12,7 +12,6 @@ CATEGORY: Fiction
 	description_info = "This book is titled \"A Purrrrfect Man\" Karla. There's a blurb on the back: <br>\
 						A Tajaran woman and a Human man find warmth in each other to ward off the chill of Sif's night."
 
-	title = "A Purrrrfect Man"
 	icon_state = "book7"
 	origkey = "APsychonaut"
 	author = "Karla"

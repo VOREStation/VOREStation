@@ -1148,9 +1148,9 @@
 /area/redgate/structure/powered)
 "eQ" = (
 /obj/machinery/door/airlock/glass{
-	name = "Garden";
-	req_access = list(28)
+	name = "Garden"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/service/kitchen,
 /turf/simulated/floor/plating,
 /area/redgate/structure/powered)
 "eR" = (

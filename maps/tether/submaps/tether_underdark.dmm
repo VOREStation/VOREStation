@@ -166,7 +166,10 @@
 	},
 /area/mine/explored/underdark)
 "aC" = (
-/obj/machinery/door/airlock/maintenance/cargo,
+/obj/machinery/door/airlock/maintenance/cargo{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/supply/general,
 /turf/simulated/floor/virgo3b,
 /area/mine/explored/underdark)
 "aD" = (

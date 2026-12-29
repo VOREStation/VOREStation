@@ -73,12 +73,15 @@
 /turf/simulated/shuttle/plating,
 /area/submap/event_autonomous_drone/command)
 "jA" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/simple/visible{
 	dir = 4
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/shuttle/plating,
 /area/submap/event_autonomous_drone/command)
 "lB" = (
@@ -91,13 +94,10 @@
 /obj/machinery/atmospherics/portables_connector{
 	dir = 4
 	},
-/obj/machinery/door/window/southright{
-	req_one_access = list()
-	},
+/obj/machinery/door/window/southright,
 /obj/machinery/portable_atmospherics/canister/air,
 /obj/machinery/door/window/southright{
-	dir = 4;
-	req_one_access = list()
+	dir = 4
 	},
 /turf/simulated/shuttle/plating,
 /area/submap/event_autonomous_drone/command)
@@ -122,7 +122,10 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/firedoor,
-/obj/machinery/door/airlock/maintenance_hatch,
+/obj/machinery/door/airlock/maintenance_hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/shuttle/floor/yellow,
 /area/submap/event_autonomous_drone/engineering)
 "pO" = (
@@ -181,7 +184,9 @@
 /turf/simulated/shuttle/plating,
 /area/submap/event_autonomous_drone/command)
 "tC" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/effect/map_helper/airlock/sensor/ext_sensor,
 /obj/machinery/airlock_sensor/airlock_exterior/shuttle{
@@ -190,6 +195,7 @@
 	pixel_y = 26
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/shuttle/plating,
 /area/submap/event_autonomous_drone/command)
 "tF" = (
@@ -236,7 +242,10 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/visible/fuel,
 /obj/machinery/door/firedoor,
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/shuttle/plating,
 /area/submap/event_autonomous_drone/command)
 "Az" = (

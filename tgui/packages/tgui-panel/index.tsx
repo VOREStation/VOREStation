@@ -10,6 +10,7 @@ import './styles/themes/vchatlight.scss';
 import './styles/themes/vchatdark.scss';
 
 import { createRoot } from 'react-dom/client';
+import { createStackAugmentor, reportUncaughtError } from 'tgui/stack';
 import { setupGlobalEvents } from 'tgui-core/events';
 import { captureExternalLinks } from 'tgui-core/links';
 import { setupHotReloading } from 'tgui-dev-server/link/client';
@@ -18,7 +19,9 @@ import { bus } from './events/listeners';
 import { setupPanelFocusHacks } from './panelFocus';
 import { wsSend } from './websocket/helpers';
 
-const root = createRoot(document.getElementById('react-root')!);
+const root = createRoot(document.getElementById('react-root')!, {
+  onUncaughtError: reportUncaughtError,
+});
 
 function render(component: React.ReactElement) {
   root.render(component);
@@ -33,6 +36,8 @@ function setupApp() {
 
   // Force speechSynthesis to check the server for voices as soon as the chat loads, so it's ready for us
   window.speechSynthesis.getVoices();
+
+  window.__augmentStack__ = createStackAugmentor();
 
   setupGlobalEvents({
     ignoreWindowFocus: true,

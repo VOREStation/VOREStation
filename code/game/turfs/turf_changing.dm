@@ -40,11 +40,11 @@
 	var/obj/fire/old_fire = fire
 	var/old_lighting_corners_initialized = lighting_corners_initialised
 	var/old_dynamic_lighting = dynamic_lighting
-	var/old_lighting_object = lighting_object
-	var/old_lighting_corner_NE = lighting_corner_NE
-	var/old_lighting_corner_SE = lighting_corner_SE
-	var/old_lighting_corner_SW = lighting_corner_SW
-	var/old_lighting_corner_NW = lighting_corner_NW
+	var/datum/lighting_object/old_lighting_object = lighting_object
+	var/datum/lighting_corner/old_lighting_corner_NE = lighting_corner_NE
+	var/datum/lighting_corner/old_lighting_corner_SE = lighting_corner_SE
+	var/datum/lighting_corner/old_lighting_corner_SW = lighting_corner_SW
+	var/datum/lighting_corner/old_lighting_corner_NW = lighting_corner_NW
 	var/old_directional_opacity = directional_opacity
 	var/old_outdoors = outdoors
 	var/old_dangerous_objects = dangerous_objects
@@ -164,7 +164,8 @@
 					cur_turf.make_indoors()
 			while(isopenturf(cur_turf) && HasBelow(cur_turf.z))
 
-	if(old_shandler) old_shandler.holder_change()
+	if(old_shandler)
+		old_shandler.holder_change()
 	if(preserve_outdoors)
 		outdoors = old_outdoors
 

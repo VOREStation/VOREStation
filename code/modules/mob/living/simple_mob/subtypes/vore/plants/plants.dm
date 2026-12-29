@@ -36,7 +36,6 @@
 	vore_default_mode = DM_SELECT
 	vore_pounce_maxhealth = 1000
 	vore_bump_emote = "encloses on"
-	var/list/eaten_mobs = list()
 
 /mob/living/simple_mob/vore/mantrap/load_default_bellies()
 	. = ..()
@@ -67,19 +66,18 @@
 	vision_range = 1
 	wander = FALSE
 
-/mob/living/simple_mob/vore/mantrap/Crossed(atom/movable/AM) // Transplanting this from /mob/living/carbon/human/Crossed()
+/mob/living/simple_mob/vore/mantrap/Crossed(atom/movable/AM, oldloc) // Transplanting this from /mob/living/carbon/human/Crossed()
 	. = ..()
 	if(AM == src || AM.is_incorporeal()) // We're not going to run over ourselves or ghosts
 		return
 	if(src.stat)
 		return
+	if(!isturf(oldloc))
+		return
 	if(isliving(AM))
 		var/mob/living/L = AM
-		if(L in eaten_mobs)
-			return
 		if(L.devourable && L.allowmobvore && (src.vore_fullness < src.vore_capacity))
 			begin_instant_nom(src,L,src,src.vore_selected)
-			eaten_mobs += L
 
 
 ////////////////////////////PITCHER PLANT////////////////////////////////////////////////

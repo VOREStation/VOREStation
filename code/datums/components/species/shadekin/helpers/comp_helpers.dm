@@ -236,9 +236,7 @@
 	if(!T || !T.CanPass(owner,T))
 		return FALSE
 
-
-	log_admin("[key_name_admin(owner)] was stunned out of phase at [T.x],[T.y],[T.z] by [dephaser.name], last touched by [dephaser.forensic_data?.get_lastprint()].")
-	message_admins("[key_name_admin(owner)] was stunned out of phase at [T.x],[T.y],[T.z] by [dephaser.name], last touched by [dephaser.forensic_data?.get_lastprint()]. (<A href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[T.x];Y=[T.y];Z=[T.z]'>JMP</a>)", 1)
+	log_and_message_admins("was stunned out of phase at [ADMIN_COORDJMP(T)] by [dephaser.name], last touched by [dephaser.forensic_data?.get_lastprint()].", owner)
 	// start the dephase
 	owner.phase_in(T, src)
 	shadekin_adjust_energy(-20) // loss of energy for the interception

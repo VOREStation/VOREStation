@@ -545,3 +545,23 @@
 		RND_CATEGORY_COMPUTER + RND_SUBCATEGORY_MACHINE_ENGINEERING
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SCIENCE | DEPARTMENT_BITFLAG_ENGINEERING
+
+/datum/design_techweb/board/plantavator_storage_upper
+	SET_CIRCUIT_DESIGN_NAMEDESC("smartfridge smart plantavator - upper")
+	id = "plantavator_storage_upper_circuit"
+	build_path = /obj/item/circuitboard/smartfridge/plantavator
+
+	category = list(
+		RND_CATEGORY_COMPUTER + RND_SUBCATEGORY_MACHINE_ENGINEERING
+	)
+	departmental_flags = DEPARTMENT_BITFLAG_SCIENCE | DEPARTMENT_BITFLAG_ENGINEERING
+
+/datum/design_techweb/board/plantavator_storage_lower
+	SET_CIRCUIT_DESIGN_NAMEDESC("smartfridge smart plantavator - lower")
+	id = "plantavator_storage_lower_circuit"
+	build_path = /obj/item/circuitboard/smartfridge/plantavator/down
+
+	category = list(
+		RND_CATEGORY_COMPUTER + RND_SUBCATEGORY_MACHINE_ENGINEERING
+	)
+	departmental_flags = DEPARTMENT_BITFLAG_SCIENCE | DEPARTMENT_BITFLAG_ENGINEERING

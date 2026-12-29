@@ -502,6 +502,7 @@ Ignore_errors instructes mysql to continue inserting rows if some of them have e
 	SSdbcore.all_queries -= src
 	SSdbcore.queries_standby -= src
 	SSdbcore.queries_active -= src
+	LAZYREMOVE(SSdbcore.processing_queries, src)
 	return ..()
 
 /datum/db_query/CanProcCall(proc_name)

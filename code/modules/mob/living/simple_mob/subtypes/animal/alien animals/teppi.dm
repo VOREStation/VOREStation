@@ -922,7 +922,7 @@ GLOBAL_VAR_INIT(teppi_count, 0)	// How mant teppi DO we have?
 	vore_pounce_chance = 0
 	vis_height = 32
 	meat_amount = 2
-	loot_list = list()
+	loot_list = null
 	say_list_type = /datum/say_list/teppibaby
 
 

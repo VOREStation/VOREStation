@@ -432,7 +432,10 @@
 /turf/simulated/floor/outdoors/dirt,
 /area/submap/DogBase)
 "AJ" = (
-/obj/machinery/door/airlock/engineering,
+/obj/machinery/door/airlock/engineering{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/tiled,
 /area/submap/DogBase)
 "AY" = (
