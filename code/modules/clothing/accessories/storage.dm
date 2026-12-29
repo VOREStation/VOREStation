@@ -17,8 +17,8 @@
 	hold = new/obj/item/storage/internal(src)
 	hold.max_storage_space = slots * 2
 	hold.max_w_class = ITEMSIZE_SMALL
-	if (!hide_on_roll)
-		on_rolled["down"] = icon_state
+	if (on_rolled && !hide_on_roll)
+		on_rolled.Set("down", icon_state)
 
 /obj/item/clothing/accessory/storage/attack_hand(mob/user)
 	if (has_suit)	//if we are part of a suit

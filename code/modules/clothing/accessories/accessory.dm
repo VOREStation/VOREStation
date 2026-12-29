@@ -17,10 +17,14 @@
 	var/punch_force	= 0							// added melee damage
 	var/punch_damtype = BRUTE					// added melee damage type
 	var/concealed_holster = 0
-	var/list/on_rolled = list()					// Used when jumpsuit sleevels are rolled ("rolled" entry) or it's rolled down ("down"). Set to "none" to hide in those states.
+	var/datum/shared_list/on_rolled = null					// Used when jumpsuit sleevels are rolled ("rolled" entry) or it's rolled down ("down"). Set to "none" to hide in those states.
 	sprite_sheets = list(SPECIES_TESHARI = 'icons/inventory/accessory/mob_teshari.dmi') //Teshari can into webbing, too!
 	drop_sound = 'sound/items/drop/accessory.ogg'
 	pickup_sound = 'sound/items/pickup/accessory.ogg'
+
+/obj/item/clothing/accessory/Initialize(mapload)
+	on_rolled = SHAREDLIST(on_rolled)
+	. = ..()
 
 /obj/item/clothing/accessory/Destroy()
 	on_removed()
@@ -55,10 +59,13 @@
 
 	if(istype(loc,/obj/item/clothing/under))
 		var/obj/item/clothing/under/C = loc
-		if(on_rolled["down"] && C.rolled_down > 0)
-			tmp_icon_state = on_rolled["down"]
-		else if(on_rolled["rolled"] && C.rolled_sleeves > 0)
-			tmp_icon_state = on_rolled["rolled"]
+		var/list/rolled_states = on_rolled?.get_list()
+		if(!rolled_states)
+			rolled_states = list()
+		if(rolled_states["down"] && C.rolled_down > 0)
+			tmp_icon_state = rolled_states["down"]
+		else if(rolled_states["rolled"] && C.rolled_sleeves > 0)
+			tmp_icon_state = rolled_states["rolled"]
 
 	if(icon_override)
 		if(icon_exists(icon_override, "[tmp_icon_state]_mob"))
