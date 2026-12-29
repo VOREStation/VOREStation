@@ -32,6 +32,8 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 
 	// Byond gets upset about returning New()ed datums directly.
 	get_entry = new /datum/shared_list(input_list)
+	input_list.Cut()
+
 	return get_entry
 
 /////////////////////////////////////////////////////////////////////////////////////
