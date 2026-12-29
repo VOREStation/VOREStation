@@ -10,10 +10,11 @@
 
 /obj/item/storage/box/fluff/Initialize(mapload)
 	storage_slots = has_items.len
-	allowed = list()
+	var/list/prepare_allowed = list()
 	for(var/P in has_items)
-		allowed += P
+		prepare_allowed += P
 		new P(src)
+	allowed = SHAREDLIST(prepare_allowed)
 	. = ..()
 // END - DO NOT EDIT PROTOTYPE
 
