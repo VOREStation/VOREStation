@@ -82,6 +82,9 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 /// Adds an element or list to the content list by creating a new shared_list datum(or return an existing one if a matching list exists).
 /datum/shared_list/proc/Append(input)
 	RETURN_TYPE(/datum/shared_list)
+	if(istype(input, /datum/shared_list))
+		var/datum/shared_list/sl_input = input
+		input = sl_input.get_list()
 	if(!islist(input))
 		input = list(input)
 	var/list/appended = contents.Copy()
@@ -91,6 +94,9 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 /// Ors an element or list to the content list by creating a new shared_list datum(or return an existing one if a matching list exists).
 /datum/shared_list/proc/Merge(input)
 	RETURN_TYPE(/datum/shared_list)
+	if(istype(input, /datum/shared_list))
+		var/datum/shared_list/sl_input = input
+		input = sl_input.get_list()
 	if(!islist(input))
 		input = list(input)
 	var/list/mixed = contents.Copy()
@@ -100,6 +106,9 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 /// Remove an element or list from the content list by creating a new shared_list datum(or return an existing one if a matching list exists).
 /datum/shared_list/proc/Deduct(input)
 	RETURN_TYPE(/datum/shared_list)
+	if(istype(input, /datum/shared_list))
+		var/datum/shared_list/sl_input = input
+		input = sl_input.get_list()
 	if(!islist(input))
 		input = list(input)
 	var/list/deduct = contents.Copy()
