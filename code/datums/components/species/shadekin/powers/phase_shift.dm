@@ -88,7 +88,7 @@
 
 	if(!(SK.in_phase))
 		SK.shadekin_adjust_energy(-ability_cost)
-	playsound(src, SK.phase_noise, 75, 1)
+	playsound(src, SK.getPhaseSound(), 75, 1)
 
 	if(!T.CanPass(src,T) || loc != T)
 		to_chat(src,span_warning("You can't use that here!"))

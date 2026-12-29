@@ -39,6 +39,7 @@ export const ShadekinConfig = (props) => {
     extended_kin,
     nutrition_energy_conversion,
     hide_voice_in_phase,
+    phase_sound,
   } = data;
 
   const isSubtle =
@@ -160,6 +161,11 @@ export const ShadekinConfig = (props) => {
                   checked={hide_voice_in_phase}
                   onClick={() => act('toggle_voice')}
                 />
+              </LabeledList.Item>
+              <LabeledList.Item label="Phase Noise">
+                <Button onClick={() => act('phase_sound')}>
+                  {phase_sound}
+                </Button>
               </LabeledList.Item>
             </Section>
           </Stack.Item>
