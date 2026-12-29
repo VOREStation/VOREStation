@@ -275,6 +275,6 @@ GLOBAL_LIST_INIT(valid_random_lamias, list(
 	ai_holder_type = /datum/ai_holder/simple_mob/melee/evasive
 	preset_type = BELLY_PRESET_CAVE
 
-#define BELLY_PRESET_DEFAULT 0
-#define BELLY_PRESET_CAVE_ALBINO 1
-#define BELLY_PRESET_CAVE 2
+#undef BELLY_PRESET_DEFAULT
+#undef BELLY_PRESET_CAVE_ALBINO
+#undef BELLY_PRESET_CAVE
