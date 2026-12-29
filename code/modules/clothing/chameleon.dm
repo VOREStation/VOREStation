@@ -15,7 +15,7 @@
 
 	item_icons = copy.item_icons?.Copy()
 	item_state_slots = copy.item_state_slots?.Copy()
-	sprite_sheets = copy.sprite_sheets?.Copy()
+	sprite_sheets = copy.sprite_sheets
 	//copying sprite_sheets_obj should be unnecessary as chameleon items are not refittable.
 
 	return copy //for inheritance

@@ -14,7 +14,8 @@
 /obj/item/clothing/head/make_worn_icon(body_type,slot_name,inhands,default_icon,default_layer = 0,icon/clip_mask = null)
 	var/image/standing = ..()
 	if(light_on && slot_name == slot_head_str)
-		var/cache_key = "[light_overlay][LAZYACCESS(sprite_sheets, body_type) ? "_[body_type]" : ""]"
+		var/list/sprite_list = sprite_sheets?.get_list()
+		var/cache_key = "[light_overlay][LAZYACCESS(sprite_list, body_type) ? "_[body_type]" : ""]"
 		if(standing && GLOB.light_overlay_cache[cache_key])
 			standing.add_overlay(GLOB.light_overlay_cache[cache_key])
 	return standing

@@ -67,12 +67,13 @@
 		else if(rolled_states["rolled"] && C.rolled_sleeves > 0)
 			tmp_icon_state = rolled_states["rolled"]
 
+	var/list/sprite_list = sprite_sheets?.get_list()
 	if(icon_override)
 		if(icon_exists(icon_override, "[tmp_icon_state]_mob"))
 			tmp_icon_state = "[tmp_icon_state]_mob"
 		mob_overlay = image("icon" = icon_override, "icon_state" = "[tmp_icon_state]")
-	else if(H && LAZYACCESS(sprite_sheets, H.species.get_bodytype(H))) //Teshari can finally into webbing, too!
-		mob_overlay = image("icon" = sprite_sheets[H.species.get_bodytype(H)], "icon_state" = "[tmp_icon_state]")
+	else if(H && LAZYACCESS(sprite_list, H.species.get_bodytype(H))) //Teshari can finally into webbing, too!
+		mob_overlay = image("icon" = sprite_list[H.species.get_bodytype(H)], "icon_state" = "[tmp_icon_state]")
 	else
 		mob_overlay = image("icon" = INV_ACCESSORIES_DEF_ICON, "icon_state" = "[tmp_icon_state]")
 	if(addblends)
