@@ -35,7 +35,7 @@ BONUS
 		"Resistance 10" = "Occasionally causes coughing fits that stun the host.",
 		"Stage Speed 6" = "Increases cough frequency",
 		"Stealth 4" = "The symptom remains hidden until active.",
-		"Transmission 11" = "The hosts coughing will occasionally spread the virus."
+		"Transmission 8" = "The hosts coughing will occasionally spread the virus."
 	)
 
 	bodies = list("Cough")
@@ -58,7 +58,7 @@ BONUS
 			power = 2
 	if(A.stage_rate >= 6)
 		symptom_delay_max = 10
-	if(A.transmission >= 11)
+	if(A.transmission >= 8)
 		infective = TRUE
 
 /datum/symptom/cough/Activate(datum/disease/advance/A)

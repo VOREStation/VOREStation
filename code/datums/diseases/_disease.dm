@@ -197,7 +197,7 @@ GLOBAL_LIST_INIT(diseases, subtypesof(/datum/disease))
 /datum/disease/proc/Copy()
 	var/datum/disease/D = new type()
 	D.strain_data = strain_data.Copy()
-	D.virus_modifiers = virus_modifiers
+	D.virus_modifiers = virus_modifiers & ~(PROCESSING|HAS_TIMER)
 	return D
 
 /datum/disease/proc/GetDiseaseID()

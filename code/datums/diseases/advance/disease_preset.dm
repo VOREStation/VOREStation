@@ -35,6 +35,12 @@
 		symptoms += new guaranteed_symptom
 	if(!mute)
 		virus_modifiers |= IMMUTABLE
+	Refresh()
+	if(randomname)
+		var/datum/disease/advance/archived = GLOB.archive_diseases[GetDiseaseID()]
+		if(archived.name == DEVELOPER_WARNING_NAME)
+			AssignName(random_disease_name(infected))
+		name = archived.name
 	Finalize()
 
 	if(randomname)
@@ -76,6 +82,7 @@
 /datum/disease/advance/random/blob
 	name = "Blob Spores"
 	setsymptom = /datum/symptom/blobspores
+	randomname = FALSE
 
 // Cold
 

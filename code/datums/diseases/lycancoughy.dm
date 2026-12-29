@@ -3,6 +3,7 @@
 	medical_name = "Lycanthropic Hyperemesis"
 	form = "Infection"
 	max_stages = 4
+	stage_threshold = 75
 	spread_text = "On contact"
 	spread_flags = DISEASE_SPREAD_CONTACT | DISEASE_SPREAD_BLOOD | DISEASE_SPREAD_FLUIDS
 	cure_text = REAGENT_ETHANOL
