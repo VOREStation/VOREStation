@@ -72,7 +72,7 @@
 
 /mob/proc/load_default_bellies()
 	RETURN_TYPE(/obj/belly)
-	SHOULD_CALL_PARENT(FALSE)
+	SHOULD_NOT_CALL_PARENT(TRUE)
 	var/datum/belly_data/custom_data = new /datum/belly_data/placeholder(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data)
 	default_belly.immutable = FALSE
