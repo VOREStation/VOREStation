@@ -164,11 +164,11 @@
 		L.reagents.add_reagent(poison_type, poison_per_bite)
 
 /mob/living/simple_mob/vore/oregrub/load_default_bellies()
-	var/datum/vore_data/custom_data = new /datum/vore_data/basic/oregrub(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/oregrub(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 	return default_belly
 
 /mob/living/simple_mob/vore/oregrub/lava/load_default_bellies() // Should inherit everything from parent, and then change our belly fullscreen color.
-	var/datum/vore_data/custom_data = new /datum/vore_data/basic/oregrub/lava(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/oregrub/lava(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 	return default_belly

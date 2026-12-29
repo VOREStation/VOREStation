@@ -1,4 +1,4 @@
-/datum/vore_data/basic/lamia
+/datum/belly_data/basic/lamia
 	name = "Upper Stomach"
 	transferlocation = "Tail stomach"
 	digest_mode = DM_HOLD
@@ -45,7 +45,7 @@
 		"You were far too weak to continue resisting the lamia's %belly, you wanted to rest and nothing more. With no more strength and no fight to give, you submit to the burbling mirepit inside the lamia's %belly , feeling yourself sink below the surface suspended in that dense chyme while suffusing right into it, all those hot tingling sensations just a blurry afterthought as you're completely unmade."
 	)
 
-/datum/vore_data/basic/lamia_tail
+/datum/belly_data/basic/lamia_tail
 	name = "Tail stomach"
 	desc = "You slide out into the narrow, constricting tube of flesh that is the lamia's snake half, heated walls and strong muscles all around clinging to your form with every slither."
 	digest_mode = DM_HOLD
@@ -112,11 +112,11 @@
 		"You kicked, squirmed, twisted, rolled and voiced all your frustrations but none of them would stop %pred from digesting you completely, everything you were and could be reduced to a disgusting caloric sludge inside the lamia's %belly. None of your weak struggles from here on out mattered, you twitched and lurched- pushing your hands out weakly hoping someone could rescue you at this last moment but alas your strength failed and you were forced to become food, thoughts drifting off as your meaty self was squeezed and churned down totally after you lost consciousness."
 	)
 
-/datum/vore_data/basic/lamia_tail/New(mob/owner)
+/datum/belly_data/basic/lamia_tail/New(mob/owner)
 	return
 
-/datum/vore_data/basic/lamia/cave
+/datum/belly_data/basic/lamia/cave
 	transferchance = 75
 
-/datum/vore_data/basic/lamia_tail/albino_cave
+/datum/belly_data/basic/lamia_tail/albino_cave
 	transferchance = 10

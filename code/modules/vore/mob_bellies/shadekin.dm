@@ -1,4 +1,4 @@
-/datum/vore_data/basic/shadekin
+/datum/belly_data/basic/shadekin
 	escapechance = 25
 	igestchance = 0
 

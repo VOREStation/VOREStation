@@ -67,7 +67,7 @@
 	unacidable = TRUE
 
 /mob/living/simple_mob/vore/vore_hostile/abyss_lurker/load_default_bellies()
-	var/datum/vore_data/custom_data = new /datum/vore_data/basic/abyss_lurker(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/abyss_lurker(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 2 SECONDS, 2 SECONDS)
 	default_belly.escape_stun = 0.5 SECONDS
 	return default_belly
@@ -173,7 +173,7 @@
 	var/leap_sound = 'sound/weapons/spiderlunge.ogg'
 
 /mob/living/simple_mob/vore/vore_hostile/leaper/load_default_bellies()
-	var/datum/vore_data/custom_data = new /datum/vore_data/basic/leaper(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/leaper(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 1 SECOND, 1 SECOND)
 	default_belly.escape_stun = 0.3 SECONDS
 	return default_belly
@@ -276,7 +276,7 @@
 	unacidable = TRUE
 
 /mob/living/simple_mob/vore/vore_hostile/gelatinous_cube/load_default_bellies()
-	var/datum/vore_data/custom_data = new /datum/vore_data/basic/gelatinous_cube(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/gelatinous_cube(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 0 SECONDS, 0 SECONDS)
 	default_belly.escape_stun = 0.3 SECONDS
 	default_belly.belly_data.belly_fullscreen_color = color

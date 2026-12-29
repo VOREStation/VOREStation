@@ -131,7 +131,7 @@
 	. = ..()
 
 /mob/living/simple_mob/shadekin/load_default_bellies()
-	var/datum/vore_data/custom_data = new /datum/vore_data/basic/shadekin(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/shadekin(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 2 SECONDS, 2 SECONDS)
 	return default_belly
 

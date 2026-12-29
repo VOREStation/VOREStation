@@ -176,7 +176,7 @@ GLOBAL_VAR_INIT(moth_amount, 0)
 		glow_override = FALSE
 
 /mob/living/simple_mob/vore/solargrub/load_default_bellies()
-	var/datum/vore_data/custom_data = new /datum/vore_data/basic/solargrub(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/solargrub(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 	return default_belly
 

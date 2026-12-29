@@ -34,7 +34,7 @@
 	vore_bump_emote = "encloses on"
 
 /mob/living/simple_mob/vore/mantrap/load_default_bellies()
-	var/datum/vore_data/custom_data = new /datum/vore_data/basic/mantrap(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/mantrap(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 0.1 SECONDS, 0.1 SECONDS)
 	default_belly.escape_stun = 1 SECOND
 	return default_belly
@@ -110,7 +110,7 @@
 	projectilesound = 'sound/effects/slime_squish.ogg'
 
 /mob/living/simple_mob/vore/pitcher/load_default_bellies()
-	var/datum/vore_data/custom_data = new /datum/vore_data/basic/pitcher(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/pitcher(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 0.1 SECONDS, 0.1 SECONDS)
 	default_belly.escape_stun = 1 SECOND
 	return default_belly

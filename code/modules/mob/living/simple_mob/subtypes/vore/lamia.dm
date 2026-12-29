@@ -77,24 +77,24 @@
 /mob/living/simple_mob/vore/lamia/load_default_bellies()
 	switch(preset_type)
 		if(BELLY_PRESET_CAVE_ALBINO)
-			var/datum/vore_data/custom_data = new /datum/vore_data/basic/lamia/cave(src)
+			var/datum/belly_data/custom_data = new /datum/belly_data/basic/lamia/cave(src)
 			var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 
-			custom_data = new /datum/vore_data/basic/lamia_tail/albino_cave(src)
+			custom_data = new /datum/belly_data/basic/lamia_tail/albino_cave(src)
 			var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 			return default_belly
 		if(BELLY_PRESET_CAVE)
-			var/datum/vore_data/custom_data = new /datum/vore_data/basic/lamia/cave(src)
+			var/datum/belly_data/custom_data = new /datum/belly_data/basic/lamia/cave(src)
 			var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 
-			custom_data = new /datum/vore_data/basic/lamia_tail(src)
+			custom_data = new /datum/belly_data/basic/lamia_tail(src)
 			var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 			return default_belly
 
-	var/datum/vore_data/custom_data = new /datum/vore_data/basic/lamia(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/lamia(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 
-	custom_data = new /datum/vore_data/basic/lamia_tail(src)
+	custom_data = new /datum/belly_data/basic/lamia_tail(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 	return default_belly
 

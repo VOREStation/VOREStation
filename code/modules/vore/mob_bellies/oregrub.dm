@@ -1,4 +1,4 @@
-/datum/vore_data/basic/oregrub
+/datum/belly_data/basic/oregrub
 	desc = "Through either grave error, overwhelming willingness, or some other factor, you find yourself lodged halfway past the grub's mandibles. While it had initially hissed and chittered in glee at the prospect of a new meal, it is clearly more versed in crunching ores to feed off of; inch by inch, bit by bit, it undulates forth to slowly, noisily gulp you down its short esophagus... and right into its extra-cramped, surprisingly hot stomach. As the rest of you spills out into the plush-walled chamber, the grub's soft body bulges outwards here and there with your compressed figure. Before long, a thick slime oozes out from the surrounding stomach walls; only time will tell how effective it is on something fleshy like you, although given it's usual diet..."
 	vore_sound = "Tauric Swallow"
 	release_sound = "Pred Escape"
@@ -27,13 +27,13 @@
 			)
 		)
 
-/datum/vore_data/basic/oregrub/New(mob/owner)
+/datum/belly_data/basic/oregrub/New(mob/owner)
 	return
 
-/datum/vore_data/basic/oregrub/lava
+/datum/belly_data/basic/oregrub/lava
 	belly_fullscreen_color = "#cf741e"
 
-/datum/vore_data/basic/solargrub
+/datum/belly_data/basic/solargrub
 	desc = "Through either grave error, overwhelming willingness, or some other factor, you find yourself lodged halfway past the solargrub's mandibles. While it had initially hissed and chittered in glee at the prospect of a new meal, it is clearly more versed in suckling on power cables; inch by inch, bit by bit, it undulates forth to slowly, noisily gulp you down its short esophagus... and right into its extra-cramped, surprisingly hot stomach. As the rest of you spills out into the plush-walled chamber, the grub's soft body bulges outwards here and there with your compressed figure. Before long, a thick slime oozes out from the surrounding stomach walls; only time will tell how effective it is on something solid like you..."
 	vore_sound = "Tauric Swallow"
 	release_sound = "Pred Escape"
@@ -61,5 +61,5 @@
 			)
 		)
 
-/datum/vore_data/basic/solargrub/New(mob/owner)
+/datum/belly_data/basic/solargrub/New(mob/owner)
 	return

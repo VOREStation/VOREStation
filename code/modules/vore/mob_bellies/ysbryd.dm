@@ -1,4 +1,4 @@
-/datum/vore_data/basic/ysbryd
+/datum/belly_data/basic/ysbryd
 	desc = "The horrifying beast yawns it's skull maw wide before your face, unveiling a dark but surprisingly fleshy interior. Not that you have much time to appreciate it before your head is engulfed in the void, and dragged roughly into the depths beyond it. Before long, you're trapped in pitch darkness. Intense pressure binding you from every possible direction, fleshy walls grinding over your form. Despite this, it's quiet in here, uncomfortably so. No bodily functions can be heard, no groaning guts, merely the sound of your own body pressing against the stomach lining."
 	digest_mode = DM_SELECT
 	digest_brute = 3
@@ -27,5 +27,5 @@
 				)
 			)
 
-/datum/vore_data/basic/ysbryd/New(mob/owner)
+/datum/belly_data/basic/ysbryd/New(mob/owner)
 	return

@@ -229,7 +229,7 @@
 	RETURN_TYPE(/obj/belly)
 	SHOULD_CALL_PARENT(FALSE)
 	//A much more detailed version of the default /living implementation
-	var/datum/vore_data/custom_data = new /datum/vore_data/basic(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 	return default_belly
 

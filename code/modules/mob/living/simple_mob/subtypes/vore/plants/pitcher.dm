@@ -75,7 +75,7 @@ GLOBAL_LIST_INIT(pitcher_plant_lure_messages, list(
 /mob/living/simple_mob/vore/pitcher_plant/load_default_bellies()
 
 /mob/living/simple_mob/vore/pitcher/load_default_bellies()
-	var/datum/vore_data/custom_data = new /datum/vore_data/basic/pitcher_plant(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/pitcher_plant(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 0.3 SECONDS, 0.3 SECONDS) //3 deciseconds. This is intended to be nearly instant, e.g. victim trips and falls in.
 	return default_belly
 

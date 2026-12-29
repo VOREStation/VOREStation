@@ -85,7 +85,7 @@
 	vore_icons = SA_ICON_LIVING
 
 /mob/living/simple_mob/vore/woof/load_default_bellies()
-	var/datum/vore_data/custom_data = new /datum/vore_data/basic/woof(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/woof(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 	return default_belly
 

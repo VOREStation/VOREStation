@@ -1,4 +1,4 @@
-/datum/vore_data/basic/gelatinous_cube
+/datum/belly_data/basic/gelatinous_cube
 	name = "Interior"
 	desc = "An incredibly thick oozing slime surrounds you, filling in all the space around your form! It's hard to catch a breath here as the jiggling gel that makes up the body of the creature swiftly fills in the hole you made in its surface by entering. The gel is semi-transparent, and you can see your surroundings though its surface, and similarly you can be seen floating in the gel from the outside. When the cube moves, your whole body is wobbled along with it. There are clouds of still processing material floating all around you as the corrosive substance works on breaking everything down."
 	mode_flags = DM_FLAG_NUMBING
@@ -13,5 +13,5 @@
 	escapetime = 5 SECONDS
 	selective_preference = DM_DIGEST
 
-/datum/vore_data/basic/gelatinous_cube/New(mob/owner)
+/datum/belly_data/basic/gelatinous_cube/New(mob/owner)
 	return

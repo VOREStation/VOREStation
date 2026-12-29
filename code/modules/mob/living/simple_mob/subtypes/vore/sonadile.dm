@@ -42,7 +42,7 @@
 	vore_bump_emote = "pounces on"
 
 /mob/living/simple_mob/vore/sonadile/load_default_bellies()
-	var/datum/vore_data/custom_data = new /datum/vore_data/basic/sonadile(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/sonadile(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 5 SECONDS, 5 SECONDS)
 	default_belly.escape_stun = 0.5 SECONDS
 	return default_belly

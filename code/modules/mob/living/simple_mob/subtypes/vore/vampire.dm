@@ -53,7 +53,7 @@
 	emote_see = list("wafts about","licks their lips","flaps a bit")
 
 /mob/living/simple_mob/vore/vampire/load_default_bellies()
-	var/datum/vore_data/custom_data = new /datum/vore_data/basic/vampire(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/vampire(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 	default_belly.escape_stun = 0.5 SECONDS
 	return default_belly

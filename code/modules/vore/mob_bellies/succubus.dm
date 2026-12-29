@@ -1,4 +1,4 @@
-/datum/vore_data/basic/succubus
+/datum/belly_data/basic/succubus
 	desc = "You find yourself tightly compressed into the stomach of the succubus, with immense pressure squeezing down on you from every direction. The wrinkled walls of the gut knead over you, like a swelteringly hot, wet massage. You can feel movement from the outside, as though the demoness is running her hands over your form with delight. The world around you groans and gurgles, but the fluids that ooze into this place don't seem harmful, yet. Instead, you feel your very energy being steadily depleted, much to the joy of the woman who's claiming it all for herself."
 	mode_flags = DM_FLAG_THICKBELLY
 	belly_fullscreen = "VBO_fleshs"
@@ -12,10 +12,10 @@
 	selective_preference = DM_DIGEST
 	transferlocation_absorb = "Curves"
 
-/datum/vore_data/basic/succubus/New(mob/owner)
+/datum/belly_data/basic/succubus/New(mob/owner)
 	return
 
-/datum/vore_data/basic/succubus_curves
+/datum/belly_data/basic/succubus_curves
 	name = "Curves"
 	desc = "Your entire being is cast adrift, no longer tight as it was in the succubus's gut but still inexorably bound, a sensation of warmth surrounding your entire being - it's pleasantly comfortable, relaxing even, as though lulling you, tempting you into simply allowing yourself to drift off. It's difficult to focus on yourself at all, any sense of your own position having abandoned you - instead, you can simply feel an odd, gentle sensation of being occasionally rubbed, stroked, squeezed, your captor eager to enjoy her prize. Even trying to move seems to elicit a satisfied chuckle, almost as though she knows that, at least on some level, some part of you wanted to give yourself to her - and she seemingly has little intention of giving you back."
 	digest_mode = DM_HOLD // like, shes got you already, doesn't need to get you more
@@ -67,5 +67,5 @@
 			"Strain as you might, you can't keep up the effort long enough before you sink back into %pred's %belly."
 		)
 
-/datum/vore_data/basic/succubus_curves/New(mob/owner)
+/datum/belly_data/basic/succubus_curves/New(mob/owner)
 	return

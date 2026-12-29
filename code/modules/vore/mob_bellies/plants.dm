@@ -1,4 +1,4 @@
-/datum/vore_data/basic/mantrap
+/datum/belly_data/basic/mantrap
 	name = "Trap"
 	desc = "As you step onto the large leaves of the mantrap, they suddenly shoot up and snap shut around you, encasing you in a fleshy-feeling gut. The saw-toothed spikes around the edge of the leaves interlock with one another and exerts a tremendous pressure on your body. Copious volumes of fluids begin to seep in from the walls themselves, rapidly coating your body and pooling around you, all of your movements only seem to speed up this process..."
 	mode_flags = DM_FLAG_THICKBELLY
@@ -12,10 +12,10 @@
 	escapechance = 10
 	selective_preference = DM_SELECT
 
-/datum/vore_data/basic/mantrap/New()
+/datum/belly_data/basic/mantrap/New()
 	return
 
-/datum/vore_data/basic/pitcher
+/datum/belly_data/basic/pitcher
 	desc = "Walking a little too close to the pitcher plant, you trigger its trap mechanism and a tendril shoots out towards you. Wrapping around your body, you are rapidly dragged into the open mouth of the plant, stuffing your entire body into a fleshy, green stomach filled with a pool of some sort of tingling liquid. The lid of the plant slams down over the mouth, making it far more difficult to escape, all whilst that pool steadily seems to be filling up."
 	mode_flags = DM_FLAG_THICKBELLY
 	digest_mode = DM_SELECT
@@ -27,11 +27,11 @@
 	escapechance = 10
 	selective_preference = DM_SELECT
 
-/datum/vore_data/basic/pitcher/New()
+/datum/belly_data/basic/pitcher/New()
 	return
 
 // The vine event pitchers
-/datum/vore_data/basic/pitcher_plant
+/datum/belly_data/basic/pitcher_plant
 	name = "Pitcher"
 	desc	= "You leaned a little too close to the pitcher plant, stumbling over the lip and splashing into a puddle of liquid filling the bottom of the cramped pitcher. You squirm madly, righting yourself and scrabbling at the walls in vain as the slick surface offers no purchase. The dim light grows dark as the pitcher's cap lowers, silently sealing the exit. With a sinking feeling, you realize you won't be able to push the exit open even if you could somehow climb that high, leaving you helplessly trapped in the slick, tingling fluid. The ONLY POSSIBLE WAY OUT is if someone either kills this thing or lowers a lifeline down to help. Maybe some string, a wire, or a good rope would do the trick..."
 	digest_burn = 0.1 // Sloowwwwww churns
@@ -84,5 +84,5 @@
 		"%pred's stomach shifts and slushes as someone inside of it tries in vain to escape. It doesn't look like they can, though.",
 		"%pred seems unpertubed by the stubborn movement of its prey. They clearly aren't getting out on their own.")
 
-/datum/vore_data/basic/pitcher_plant/New()
+/datum/belly_data/basic/pitcher_plant/New()
 	return

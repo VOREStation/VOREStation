@@ -1,4 +1,4 @@
-/datum/vore_data/basic
+/datum/belly_data/basic
 	name = "Stomach"
 	desc = "Your surroundings are warm, soft, and slimy. Makes sense, considering you're inside "
 	digest_mode = DM_DIGEST
@@ -43,5 +43,5 @@
 	belly_fullscreen_color = "#823232"
 	belly_fullscreen_color2 = "#823232"
 
-/datum/vore_data/basic/New(mob/owner)
+/datum/belly_data/basic/New(mob/owner)
 	desc += "\the [owner]."

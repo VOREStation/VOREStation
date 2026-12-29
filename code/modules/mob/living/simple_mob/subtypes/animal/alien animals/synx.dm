@@ -154,7 +154,7 @@
 
 /mob/living/simple_mob/animal/synx/load_default_bellies()
 	//A much more detailed version of the default /living implementation
-	var/datum/vore_data/custom_data = new /datum/vore_data/basic/synx(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/synx(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 6 SECONDS, 6 SECONDS)
 	return default_belly
 
@@ -719,7 +719,7 @@
 	player_msg = "You aren't supposed to be in this. Wrong mob."
 
 /mob/living/simple_mob/animal/synx/ai/pet/holo/load_default_bellies()
-	var/datum/vore_data/custom_data = new /datum/vore_data/basic/synx/holo(src)
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/synx/holo(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 6 SECONDS, 6 SECONDS)
 	return default_belly
 

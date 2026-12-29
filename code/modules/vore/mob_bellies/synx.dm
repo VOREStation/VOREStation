@@ -1,4 +1,4 @@
-/datum/vore_data/basic/synx
+/datum/belly_data/basic/synx
 	desc = "You're pulled into the snug stomach of the synx. The walls knead weakly around you, coating you in thick, viscous fluids that cling to your body, that soon starts to tingle and burn..."
 	digest_mode = DM_HOLD
 	digest_burn = 1
@@ -27,9 +27,9 @@
 		"The synx lets out an audible belch, the last of your air going with it, and with a few audible crunches from the outside, the stomach claims you as food for the parasite."
 	)
 
-/datum/vore_data/basic/synx/New()
+/datum/belly_data/basic/synx/New()
 	return
 
-/datum/vore_data/basic/synx/holo
+/datum/belly_data/basic/synx/holo
 	digest_burn = 5
 	digest_brute = 5
