@@ -7,7 +7,7 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 /// Creates a shared_list datum that can be stored in a var for quick lookup. Do not qdel shared_list datums. They are global singletons stored in the shared_list_repository datum
 /proc/SHAREDLIST(list/input_list)
 	RETURN_TYPE(/datum/shared_list)
-	ASSERT(!length(input_list), "Lists with length of 0 cannot become shared lists.")
+	ASSERT(length(input_list), "Lists with length of 0 cannot become shared lists.")
 
 	var/hash = GLOB.shared_list_repository.create_hash(input_list)
 	var/datum/shared_list/get_entry = GLOB.shared_list_repository.find_shared_list(hash, length(input_list))
@@ -36,8 +36,8 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 
 /datum/shared_list_repository/proc/find_shared_list(hash, size)
 	RETURN_TYPE(/datum/shared_list)
-	ASSERT(!size, "Lists with length of 0 cannot become shared lists.")
-	ASSERT(!hash, "Invalid shared list hash: \"[hash]\".")
+	ASSERT(size, "Lists with length of 0 cannot become shared lists.")
+	ASSERT(hash, "Invalid shared list hash: \"[hash]\".")
 
 	var/alist/dict_len_list = all_shared_lists["[size]"]
 	if(!dict_len_list) // We have no lists of this size
@@ -45,8 +45,8 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 	return dict_len_list[hash]
 
 /datum/shared_list_repository/proc/inject_list(hash, size, datum/shared_list/data)
-	ASSERT(!size, "Lists with length of 0 cannot become shared lists.")
-	ASSERT(!hash, "Invalid shared list hash: \"[hash]\".")
+	ASSERT(size, "Lists with length of 0 cannot become shared lists.")
+	ASSERT(hash, "Invalid shared list hash: \"[hash]\".")
 
 	var/alist/dict_len_list = all_shared_lists["[size]"]
 	if(!dict_len_list) // We have no lists of this size
