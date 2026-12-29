@@ -157,15 +157,15 @@ GLOBAL_LIST_EMPTY(available_proteanshells)
 	laws = new /datum/ai_laws()
 	lawupdate = FALSE
 
-	SetName(proteanshell_name())
+	SetName(ProteanShellName())
 	GLOB.available_proteanshells += src
 
 // the shells name when nobody is piloting it, either the name it was built with or its module and number
-/mob/living/silicon/robot/proteanshell/proc/proteanshell_name()
+/mob/living/silicon/robot/proteanshell/proc/ProteanShellName()
 	return shell_given_name || "[modtype] Protean Shell [num2text(ident)]"
 
 // copy of the pilots ID access, or nothing if nobody is piloting
-/mob/living/silicon/robot/proteanshell/proc/proteanshell_access()
+/mob/living/silicon/robot/proteanshell/proc/ProteanShellAccess()
 	var/list/pilot_access = current_pilot?.owner?.GetAccess()
 	return pilot_access ? pilot_access.Copy() : list()
 
@@ -174,14 +174,14 @@ GLOBAL_LIST_EMPTY(available_proteanshells)
 	. = ..()
 
 	if(idcard)
-		idcard.access = proteanshell_access()
+		idcard.access = ProteanShellAccess()
 
 // after a module reset an empty shell gets its shell name back
 /mob/living/silicon/robot/proteanshell/module_reset(notify = TRUE)
 	. = ..()
 
 	if(!current_pilot)
-		SetName(proteanshell_name())
+		SetName(ProteanShellName())
 
 // only links to an AI once the law interface is open
 /mob/living/silicon/robot/proteanshell/connect_to_ai(mob/living/silicon/ai/AI)

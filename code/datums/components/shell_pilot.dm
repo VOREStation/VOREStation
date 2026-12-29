@@ -136,7 +136,7 @@ GLOBAL_LIST_INIT(protean_department_shells, list(
 	MovePilot(owner, target_shell)
 
 	target_shell.updatename()
-	target_shell.idcard.access = target_shell.proteanshell_access()
+	target_shell.idcard.access = target_shell.ProteanShellAccess()
 
 	owner.moveToNullspace()
 
@@ -150,9 +150,9 @@ GLOBAL_LIST_INIT(protean_department_shells, list(
 	GLOB.available_proteanshells += old_shell
 
 	old_shell.deployed = FALSE
-	old_shell.idcard.access = old_shell.proteanshell_access()
+	old_shell.idcard.access = old_shell.ProteanShellAccess()
 	remove_verb(old_shell, /mob/living/silicon/robot/proc/undeploy_act)
-	old_shell.SetName(old_shell.proteanshell_name())
+	old_shell.SetName(old_shell.ProteanShellName())
 	old_shell.update_icon()
 
 	return old_shell

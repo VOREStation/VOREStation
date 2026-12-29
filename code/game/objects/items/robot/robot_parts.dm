@@ -207,7 +207,7 @@
 			if(istype(O, /mob/living/silicon/robot/proteanshell))
 				var/mob/living/silicon/robot/proteanshell/new_shell = O
 				new_shell.shell_given_name = created_name
-				new_shell.SetName(new_shell.proteanshell_name())
+				new_shell.SetName(new_shell.ProteanShellName())
 
 			if(M.brainmob)
 				M.brainmob.mind.transfer_to(O)
