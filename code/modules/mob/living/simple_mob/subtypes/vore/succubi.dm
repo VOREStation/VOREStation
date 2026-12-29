@@ -58,7 +58,7 @@ GLOBAL_LIST_INIT(succubus_safewords, list(
 
 // Activate Noms!
 /mob/living/simple_mob/vore/succubus
-	vore_active = 1
+	vore_active = TRUE
 	vore_bump_chance = 100
 	vore_pounce_chance = 50
 	vore_standing_too = 1
@@ -76,7 +76,7 @@ GLOBAL_LIST_INIT(succubus_safewords, list(
 	default_belly.escape_stun = 0.5 SECONDS
 
 	custom_data = new /datum/belly_data/succubus_curves(src)
-	new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	new /obj/belly(src, custom_data)
 
 	return default_belly
 

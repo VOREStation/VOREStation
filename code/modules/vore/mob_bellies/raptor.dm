@@ -10,7 +10,6 @@
 	digest_burn = 2
 	digestchance = 50
 	escapechance = 5
-	escape_stun = 5
 	contamination_color = "grey"
 	contamination_flavor = "Wet"
 	emote_lists = list(

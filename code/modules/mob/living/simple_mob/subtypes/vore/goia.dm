@@ -40,7 +40,7 @@
 
 	color = null //color is selected when spawned
 
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 3
 	vore_icons = 0 //The icon system down there handles the vore belly
 	vore_pounce_chance = 35

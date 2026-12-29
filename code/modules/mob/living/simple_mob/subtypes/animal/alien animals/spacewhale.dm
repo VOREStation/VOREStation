@@ -36,7 +36,7 @@
 	var/restless = FALSE
 	var/post_restless_tired = 0
 
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 99
 	vore_bump_chance = 99
 	vore_pounce_chance = 99

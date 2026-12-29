@@ -49,7 +49,7 @@
 
 	vore_bump_chance = 25
 	vore_pounce_chance = 1000
-	vore_active = 1
+	vore_active = TRUE
 	vore_icons = 1
 	vore_icons = SA_ICON_LIVING
 	vore_capacity = 1

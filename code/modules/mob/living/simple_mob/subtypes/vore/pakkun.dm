@@ -32,7 +32,7 @@
 	meat_amount = 5
 	meat_type = /obj/item/reagent_containers/food/snacks/meat
 
-	vore_active = 1
+	vore_active = TRUE
 	vore_icons = SA_ICON_LIVING
 
 	harm_intent_damage = 3

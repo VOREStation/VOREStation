@@ -57,7 +57,7 @@
 /////////////////////////////////////// Vore stuff///////////////////////////////////////////
 
 	swallowTime = 4 SECONDS
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 1
 	vore_bump_chance = 1
 	vore_bump_emote	= "pounces on"

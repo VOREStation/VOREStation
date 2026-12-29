@@ -31,7 +31,7 @@
 
 	allow_mind_transfer = TRUE
 
-	vore_active = 1
+	vore_active = TRUE
 	vore_bump_chance = 10
 	vore_bump_emote	= "greedily leaps at"
 	vore_default_mode = DM_HOLD

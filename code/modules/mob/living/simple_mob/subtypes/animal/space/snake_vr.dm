@@ -49,7 +49,7 @@
 	ai_holder_type = /datum/ai_holder/simple_mob/passive
 
 
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 1
 	vore_default_mode = DM_DIGEST
 	vore_icons = SA_ICON_LIVING | SA_ICON_REST

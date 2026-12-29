@@ -46,7 +46,7 @@
 	var/cooperative = FALSE
 
 /mob/living/simple_mob/vore/aggressive/panther/thor
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 3
 	vore_pounce_chance = 100
 	vore_icons = SA_ICON_LIVING | SA_ICON_REST

@@ -149,7 +149,7 @@ GLOBAL_VAR_INIT(teppi_count, 0)	// How mant teppi DO we have?
 /////////////////////////////////////// Vore stuff///////////////////////////////////////////
 
 	swallowTime = 1 SECONDS
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 3
 	vore_bump_chance = 1
 	vore_bump_emote	= "greedily homms at"

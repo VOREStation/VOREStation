@@ -37,7 +37,7 @@
 	say_list_type = /datum/say_list/seagull
 	ai_holder_type = /datum/ai_holder/simple_mob/passive
 
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 5
 	vore_bump_chance = 25
 	vore_bump_emote	= "greedily dives at"

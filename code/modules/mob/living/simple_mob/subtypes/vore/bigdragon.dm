@@ -90,7 +90,7 @@ I think I covered everything.
 	buckle_lying = 0
 	vore_bump_chance = 50
 	vore_pounce_chance = 100
-	vore_active = 1
+	vore_active = TRUE
 	vore_icons = 2
 	vore_capacity = 2
 	vore_pounce_maxhealth = 125

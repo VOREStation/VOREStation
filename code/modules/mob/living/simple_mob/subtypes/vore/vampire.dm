@@ -40,7 +40,7 @@
 
 // Activate Noms!
 /mob/living/simple_mob/vore/vampire
-	vore_active = 1
+	vore_active = TRUE
 	vore_bump_chance = 10
 	vore_pounce_chance = 50
 	vore_standing_too = 1

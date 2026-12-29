@@ -59,7 +59,7 @@
 
 // Activate Noms!
 /mob/living/simple_mob/vore/fennec
-	vore_active = 1
+	vore_active = TRUE
 	vore_bump_chance = 10
 	vore_bump_emote	= "playfully lunges at"
 	vore_pounce_chance = 40

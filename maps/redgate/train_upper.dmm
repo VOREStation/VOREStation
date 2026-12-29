@@ -490,7 +490,7 @@
 /mob/living/simple_mob/animal/passive/bird/goldcrest{
 	name = "Aurelias";
 	size_multiplier = 0.5;
-	vore_active = 1;
+	vore_active = TRUE;
 	vore_bump_chance = 25
 	},
 /turf/simulated/shuttle/floor/white{

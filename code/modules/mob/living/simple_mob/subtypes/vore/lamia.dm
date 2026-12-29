@@ -31,7 +31,7 @@
 	faction = FACTION_LAMIA
 
 	// Vore tags
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 1
 	vore_capacity_ex = list("stomach" = 1, "tail" = 1)
 	vore_fullness_ex = list("stomach" = 0, "tail" = 0)
@@ -80,22 +80,22 @@
 			var/datum/belly_data/custom_data = new /datum/belly_data/basic/lamia/cave(src)
 			var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 
-			custom_data = new /datum/belly_data/basic/lamia_tail/albino_cave(src)
-			var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+			custom_data = new /datum/belly_data/lamia_tail/albino_cave(src)
+			new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 			return default_belly
 		if(BELLY_PRESET_CAVE)
 			var/datum/belly_data/custom_data = new /datum/belly_data/basic/lamia/cave(src)
 			var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 
-			custom_data = new /datum/belly_data/basic/lamia_tail(src)
-			var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+			custom_data = new /datum/belly_data/lamia_tail(src)
+			new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 			return default_belly
 
 	var/datum/belly_data/custom_data = new /datum/belly_data/basic/lamia(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 
-	custom_data = new /datum/belly_data/basic/lamia_tail(src)
-	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	custom_data = new /datum/belly_data/lamia_tail(src)
+	new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
 	return default_belly
 
 // FFTA Bra

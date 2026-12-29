@@ -35,7 +35,7 @@
 			"With a long and lazy stretch, the Scel causes the walls of its stomach to compress around their squirming meal, revealing the slowly digesting shape of someone!",
 			"The Scel's well-rounded belly bubbles and groans, making wet gurgling noises as it sloshes in its attempts to digest an uncooperative meal!"
 		)
-	B.struggle_messages_inside = list(
+	struggle_messages_inside = list(
 			"Your squirming and struggling just serves to kick the churning liquid around you in rough waves of digestive enzymes!",
 			"Your movements just prompt the strange creature shoves a tendril into their gut, causing the walls to compress into you and knocking you off balance.",
 			"You simply slide against the slick black flesh and splash back down into the neon-colored goop, doing little but to coat yourself in those roiling waves.",
@@ -43,7 +43,7 @@
 			"The belly doesn't react to your wriggling at all, with a constant stream of 'blurps', 'blorbles', and 'groans'. The noisy stomach compresses you from all angles as it works to digest you like everything else that enters this gut.",
 			"You shove at the pudgy walls with all your strength, almost catching a vague glimpse of the outside world, before the Scel clenches their stomach, sending you bounding back inside as the stomach sloshes."
 		)
-	B.examine_messages = list(
+	examine_messages = list(
 			"The belly of the creature sags outwards, pushing out against its flexible flesh. It rumbles contently..",
 			"The Scel looks quite content right now, with multiple black tendrils rubbing over the sloshing, groaning mass of its gut.",
 			"A soft belch escapes the jaws of the alien creature as its soft and lumpy belly works to digest its latest meal."

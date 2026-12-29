@@ -5,12 +5,12 @@
 /**
  * ## For anything that previously inhertited from: /mob/living/simple_mob/hostile/vore ##
  *
- *	vore_active = 1
+ *	vore_active = TRUE
  *	icon = 'icons/mob/vore.dmi'
  *
  * ## For anything that previously inhertied from: /mob/living/simple_mob/hostile/vore/large ##
  *
- *	vore_active = 1
+ *	vore_active = TRUE
  *	icon = 'icons/mob/vore64x64.dmi'
  *	old_x = -16
  *	old_y = -16
@@ -24,7 +24,7 @@
 //
 
 /mob/living/simple_mob/animal/space/alien
-	vore_active = 1
+	vore_active = TRUE
 	icon = 'icons/mob/vore.dmi'
 	icon_state = "xenohunter"
 	icon_living = "xenohunter"
@@ -36,7 +36,7 @@
 	response_harm = "hits"
 
 /mob/living/simple_mob/animal/space/alien/drone
-	vore_active = 1
+	vore_active = TRUE
 	icon = 'icons/mob/vore.dmi'
 	icon_state = "xenodrone"
 	icon_living = "xenodrone"
@@ -45,7 +45,7 @@
 	vore_icons = SA_ICON_LIVING
 
 /mob/living/simple_mob/animal/space/alien/sentinel
-	vore_active = 1
+	vore_active = TRUE
 	icon = 'icons/mob/vore.dmi'
 	icon_state = "xenosentinel"
 	icon_living = "xenosentinel"
@@ -54,7 +54,7 @@
 	vore_icons = SA_ICON_LIVING
 
 /mob/living/simple_mob/animal/space/alien/queen
-	vore_active = 1
+	vore_active = TRUE
 	icon = 'icons/mob/vore.dmi'
 	icon_state = "xenoqueen"
 	icon_living = "xenoqueen"
@@ -63,7 +63,7 @@
 	vore_icons = SA_ICON_LIVING
 
 /mob/living/simple_mob/animal/space/alien/queen/empress
-	vore_active = 1
+	vore_active = TRUE
 	icon = 'icons/mob/vore64x64.dmi'
 	icon_state = "queen_s"
 	icon_living = "queen_s"
@@ -88,7 +88,7 @@
 	vore_icons = 0 // NO VORE SPRITES
 
 /mob/living/simple_mob/animal/space/bear
-	vore_active = 1
+	vore_active = TRUE
 	icon = 'icons/mob/vore.dmi'
 	icon_state = "spacebear"
 	icon_living = "spacebear"
@@ -103,7 +103,7 @@
 	name = "Hudson"
 
 /mob/living/simple_mob/animal/space/bear/brown
-	vore_active = 1
+	vore_active = TRUE
 	icon = 'icons/mob/vore.dmi'
 	name = "brown bear"
 	icon_state = "brownbear"
@@ -121,7 +121,7 @@
 
 /* //VOREStation AI Temporary removal
 /mob/living/simple_mob/hostile/creature/vore
-	vore_active = 1
+	vore_active = TRUE
 	// NO VORE SPRITES
 	vore_capacity = 0
 	vore_pounce_chance = 0	// Only pounces if you're crit.
@@ -133,7 +133,7 @@
 */
 /*
 /mob/living/simple_mob/animal/space/mimic
-	vore_active = 1
+	vore_active = TRUE
 	// NO VORE SPRITES
 	vore_capacity = 0
 	vore_pounce_chance = 33
@@ -142,7 +142,7 @@
 	health = 60
 */
 /mob/living/simple_mob/animal/passive/cat
-	vore_active = 1
+	vore_active = TRUE
 	// NO VORE SPRITES
 	//specific_targets = 0 // Targeting UNLOCKED //VOREStation Removal - Incompatable
 	vore_max_size = RESIZE_TINY
@@ -188,7 +188,7 @@
 */
 
 /mob/living/simple_mob/animal/passive/fox
-	vore_active = 1
+	vore_active = TRUE
 	// NO VORE SPRITES
 	vore_max_size = RESIZE_TINY
 
@@ -200,7 +200,7 @@
 	vore_standing_too = TRUE // gonna get pounced
 
 /mob/living/simple_mob/animal/space/goose
-	vore_active = 1
+	vore_active = TRUE
 	// NO VORE SPRITES
 	vore_max_size = RESIZE_SMALL
 	response_help = "pets"
@@ -208,7 +208,7 @@
 	response_harm = "hits"
 
 /mob/living/simple_mob/animal/passive/penguin
-	vore_active = 1
+	vore_active = TRUE
 	// NO VORE SPRITES
 	vore_max_size = RESIZE_SMALL
 	response_help = "pets"
@@ -216,7 +216,7 @@
 	response_harm = "hits"
 
 /mob/living/simple_mob/hostile/carp/pike
-	vore_active = 1
+	vore_active = TRUE
 	// NO VORE SPRITES
 
 /mob/living/simple_mob/animal/space/carp/holographic

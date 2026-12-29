@@ -65,7 +65,7 @@
 
 	say_list_type = /datum/say_list/skeleton
 
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 1
 	vore_bump_chance = 5
 	vore_ignores_undigestable = 0

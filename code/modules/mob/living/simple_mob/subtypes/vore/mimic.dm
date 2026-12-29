@@ -122,7 +122,7 @@
 /mob/living/simple_mob/vore/aggressive/mimic
 	tt_desc = "Mimus vorare"
 	catalogue_data = list(/datum/category_item/catalogue/fauna/mimic)
-	vore_active = 1
+	vore_active = TRUE
 	vore_pounce_chance = 10
 	swallowTime = 3 SECONDS
 	vore_capacity = 1

@@ -52,7 +52,7 @@
 
 	ai_holder_type = /datum/ai_holder/simple_mob/say_aggro
 
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 1
 	vore_bump_chance = 50
 	vore_bump_emote	= "begins to absorb"
@@ -148,7 +148,7 @@
 
 	ai_holder_type = /datum/ai_holder/simple_mob/vore
 
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 2
 	vore_bump_chance = 75
 	vore_bump_emote	= "grabs ahold of"
@@ -260,7 +260,7 @@
 
 	ai_holder_type = /datum/ai_holder/simple_mob/vore
 
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 1
 	vore_bump_chance = 100
 	vore_bump_emote	= "begins to absorb"

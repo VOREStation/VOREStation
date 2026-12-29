@@ -52,7 +52,7 @@ They're also cool, and Rykka/Nyria wrote this uwu
 	attacktext = list("bit", "nipped", "chomped", "clawed", "scratched", "lewded")
 	attack_sound = 'sound/weapons/bite.ogg' // placeholder till I find a better bite
 
-	vore_active = 1 // nom settings. <3
+	vore_active = TRUE // nom settings. <3
 	vore_capacity = 3 // yeens can eat something like 85% of their weight in meat. nom~
 	vore_bump_chance = 25
 	vore_bump_emote = "nomfs!"

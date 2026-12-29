@@ -54,7 +54,7 @@
 
 	vore_bump_chance = 25
 	vore_pounce_chance = 50
-	vore_active = 1
+	vore_active = TRUE
 	vore_icons = SA_ICON_LIVING | SA_ICON_REST
 	vore_capacity = 1
 	vore_ignores_undigestable = TRUE

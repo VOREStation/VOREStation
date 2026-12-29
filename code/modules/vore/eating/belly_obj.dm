@@ -165,10 +165,6 @@
 			log_admin("[key_name(owner)]'s belly `[src]` moved from [old_loc] ([old_loc?.x],[old_loc?.y],[old_loc?.z]) to [loc] ([loc?.x],[loc?.y],[loc?.z]) while containing [key_name(L)].")
 			break
 
-/obj/belly/proc/set_name(new_name)
-	name = new_name
-	belly_data.name = name
-
 // Called whenever an atom enters this belly
 /obj/belly/Entered(atom/movable/thing, atom/OldLoc)
 	. = ..()
@@ -183,9 +179,9 @@
 			cycle_sloshed = TRUE
 	thing.belly_cycles = 0 //reset cycle count
 	if(istype(thing, /mob/observer)) //Ports CHOMPStation PR#3072
-		if(desc) //Ports CHOMPStation PR#4772
+		if(belly_data.desc) //Ports CHOMPStation PR#4772
 			//Allow ghosts see where they are if they're still getting squished along inside.
-			to_chat(thing, span_vnotice(span_bold("[belly_format_string(desc, thing)]")))
+			to_chat(thing, span_vnotice(span_bold("[belly_format_string(belly_data.desc, thing)]")))
 
 	if(OldLoc in contents)
 		return //Someone dropping something (or being stripdigested)
@@ -237,8 +233,8 @@
 		var/raw_desc //Let's use this to avoid needing to write the reformat code twice
 		if(belly_data.absorbed_desc && living_mob.absorbed)
 			raw_desc = belly_data.absorbed_desc
-		else if(desc)
-			raw_desc = desc
+		else if(belly_data.desc)
+			raw_desc = belly_data.desc
 
 		//Was there a description text? If so, it's time to format it!
 		if(raw_desc)
@@ -715,8 +711,8 @@
 	to_chat(M, span_vnotice(belly_format_string(belly_data.unabsorb_messages_prey, M, use_absorbed_count = TRUE)))
 	to_chat(owner, span_vnotice(belly_format_string(belly_data.unabsorb_messages_owner, M, use_absorbed_count = TRUE)))
 
-	if(desc)
-		to_chat(M, span_vnotice(span_bold("[belly_format_string(desc, M)]")))
+	if(belly_data.desc)
+		to_chat(M, span_vnotice(span_bold("[belly_format_string(belly_data.desc, M)]")))
 
 	//Update owner
 	owner.updateVRPanel()

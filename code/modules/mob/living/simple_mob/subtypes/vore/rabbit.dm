@@ -36,7 +36,7 @@
 	meat_type = /obj/item/reagent_containers/food/snacks/meat
 
 	// Vore vars
-	vore_active = 1
+	vore_active = TRUE
 	vore_bump_emote	= "playfully lunges at"
 	vore_pounce_chance = 40
 	vore_pounce_maxhealth = 100 // They won't pounce by default, as they're passive. This is just so the nom check succeeds. :u

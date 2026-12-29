@@ -41,7 +41,7 @@
 
 // Activate Noms!
 /mob/living/simple_mob/vore/sheep
-	vore_active = 1
+	vore_active = TRUE
 	vore_icons = SA_ICON_LIVING
 
 /mob/living/simple_mob/vore/sheep/Login()

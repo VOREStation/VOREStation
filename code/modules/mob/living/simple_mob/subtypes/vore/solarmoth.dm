@@ -161,7 +161,7 @@
 /mob/living/simple_mob/vore/solarmoth //active noms
 	vore_bump_chance = 50
 	vore_bump_emote = "applies minimal effort to try and slurp up"
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 1
 	vore_pounce_chance = 0 //moths only eat incapacitated targets. It's too lazy burning you to a crisp to try to pounce you
 	vore_default_mode = DM_DIGEST

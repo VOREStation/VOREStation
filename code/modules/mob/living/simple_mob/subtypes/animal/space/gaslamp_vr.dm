@@ -73,7 +73,7 @@ TODO: Make them light up and heat the air when exposed to oxygen.
 
 // Activate Noms!
 /mob/living/simple_mob/animal/passive/gaslamp
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 2
 	vore_bump_chance = 90 //they're frickin' jellyfish anenome filterfeeders, get tentacled
 	vore_bump_emote = "lazily wraps its tentacles around"

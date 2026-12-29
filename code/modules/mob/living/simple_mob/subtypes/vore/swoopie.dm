@@ -86,16 +86,16 @@
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 0.1 SECONDS, 0.1 SECONDS)
 
 	custom_data = new /datum/belly_data/swoopie_throat/hose_1(src)
-	new /obj/belly(src, custom_data, 0.1 SECONDS, 0.1 SECONDS)
+	new /obj/belly(src, custom_data)
 
 	custom_data = new /datum/belly_data/swoopie_throat/hose_2(src)
-	new /obj/belly(src, custom_data, 0.1 SECONDS, 0.1 SECONDS)
+	new /obj/belly(src, custom_data)
 
 	custom_data = new /datum/belly_data/swoopie_throat/hose_3(src)
-	new /obj/belly(src, custom_data, 0.1 SECONDS, 0.1 SECONDS)
+	new /obj/belly(src, custom_data)
 
 	custom_data = new /datum/belly_data/swoopie_throat/hose_4(src)
-	new /obj/belly(src, custom_data, 0.1 SECONDS, 0.1 SECONDS)
+	new /obj/belly(src, custom_data)
 
 	custom_data = new /datum/belly_data/swoopie_stomach(src)
 	new /obj/belly(src, custom_data)

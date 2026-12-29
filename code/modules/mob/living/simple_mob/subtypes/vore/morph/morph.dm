@@ -42,7 +42,7 @@
 	meat_amount = 0
 
 	showvoreprefs = 0
-	vore_active = 1
+	vore_active = TRUE
 	vore_default_mode = DM_HOLD
 
 

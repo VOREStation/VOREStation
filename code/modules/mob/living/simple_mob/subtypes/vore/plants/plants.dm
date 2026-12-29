@@ -25,7 +25,7 @@
 
 	vore_bump_chance = 100
 	vore_pounce_chance = 1000
-	vore_active = 1
+	vore_active = TRUE
 	vore_icons = 1
 	vore_icons = SA_ICON_LIVING | SA_ICON_REST
 	vore_capacity = 1
@@ -57,7 +57,7 @@
 		return
 	if(src.stat)
 		return
-	if(!isturf(oldloc))
+	if(oldloc == vore_selected)
 		return
 	if(isliving(AM))
 		var/mob/living/L = AM
@@ -94,7 +94,7 @@
 
 	vore_bump_chance = 100
 	vore_pounce_chance = 0
-	vore_active = 1
+	vore_active = TRUE
 	vore_icons = 1
 	vore_icons = SA_ICON_LIVING | SA_ICON_REST
 	vore_capacity = 1

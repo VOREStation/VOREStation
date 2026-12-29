@@ -60,7 +60,7 @@
 
 	vore_bump_chance = 60
 	vore_bump_emote = "applies minimal effort to try and slurp up"
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 1
 	vore_pounce_chance = 50 // Might seem unforgiving, but these guys run away from enemies, making them more of an environmental hazard than a real threat. You have to bump them.
 

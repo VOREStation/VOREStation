@@ -317,7 +317,7 @@
 	desc = "A giant rat that made it's nest in an abandoned genetics lab. This one seems fairly docile."
 	ai_holder_type = /datum/ai_holder/simple_mob/retaliate
 
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 1
 	vore_escape_chance = 20
 	swallowTime = 25

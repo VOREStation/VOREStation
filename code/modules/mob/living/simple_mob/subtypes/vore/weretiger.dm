@@ -36,7 +36,7 @@
 
 // Nomnomn
 /mob/living/simple_mob/vore/weretiger
-	vore_active = 1
+	vore_active = TRUE
 	vore_bump_chance = 10
 	vore_bump_emote	= "sneaks up on"
 	vore_pounce_chance = 50

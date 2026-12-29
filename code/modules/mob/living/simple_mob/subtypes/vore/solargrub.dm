@@ -129,7 +129,7 @@ GLOBAL_VAR_INIT(moth_amount, 0)
 /mob/living/simple_mob/vore/solargrub //active noms
 	vore_bump_chance = 50
 	vore_bump_emote = "applies minimal effort to try and slurp up"
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 1
 	vore_pounce_chance = 0 //grubs only eat incapacitated targets
 

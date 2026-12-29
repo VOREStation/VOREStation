@@ -111,7 +111,7 @@
 	attack_armor_type = "melee" //Default is melee but I'm stating this explicitly to make it more obvious to anybody reading this
 
 //Vore stuff//leaving most of this here even though its no going to be an AI controlled variant.
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 2
 	vore_pounce_chance = 50
 	vore_bump_chance = 10

@@ -46,7 +46,7 @@
 
 	vore_bump_chance = 100 //Always attempt a bump nom if possible...
 	vore_bump_emote = "knocks over and begins slowly engulfing"
-	vore_active = 1
+	vore_active = TRUE
 	vore_icons = 1
 	vore_capacity = 1
 	vore_pounce_chance = 100 //...while this should make bump noms always knock the target over. Passive AI meanwhile should mean this never affects combat since it doesn't fight back.

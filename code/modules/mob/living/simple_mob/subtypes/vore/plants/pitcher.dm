@@ -66,7 +66,7 @@ GLOBAL_LIST_INIT(pitcher_plant_lure_messages, list(
 /mob/living/simple_mob/vore/pitcher_plant //Putting vore variables separately because apparently that's tradition.
 	vore_bump_chance = 100
 	vore_bump_emote = "slurps up" //Not really a good way to make the grammar work with a passive vore plant.
-	vore_active = 1
+	vore_active = TRUE
 	vore_icons = 1
 	vore_capacity = 1
 	vore_pounce_chance = 5 // Either this makes mobs sometimes get eaten for attacking it or nothing happens and I don't know which it is.
