@@ -14,7 +14,7 @@
 	if(belly_data.displayed_message_flags & MS_FLAG_STRUGGLE_OUTSIDE)
 		resist_struggle_outside(living_prey)
 
-	if((belly_data.vore_sprite_flags & DM_FLAG_VORESPRITE_BELLY) && (owner.vore_capacity_ex[belly_data.belly_sprite_to_affect] >= 1) && !private_struggle && (resist_triggers_animation & SQUIRM_NORMAL)  && affects_vore_sprites)
+	if((belly_data.vore_sprite_flags & DM_FLAG_VORESPRITE_BELLY) && (owner.vore_capacity_ex[belly_data.belly_sprite_to_affect] >= 1) && !belly_data.private_struggle && (belly_data.resist_triggers_animation & SQUIRM_NORMAL)  && belly_data.affects_vore_sprites)
 		owner.vs_animate(belly_data.belly_sprite_to_affect)
 
 	if(!belly_data.private_struggle)
@@ -24,7 +24,7 @@
 		owner.emote("belch")
 
 	if(!belly_data.escapable) //If the stomach has escapable enabled.
-		var/struggle_user_message = span_valert(belly_format_string(struggle_messages_inside, living_prey))
+		var/struggle_user_message = span_valert(belly_format_string(belly_data.struggle_messages_inside, living_prey))
 		to_chat(living_prey, struggle_user_message)
 		return
 
@@ -68,12 +68,12 @@
 	var/escape_attempt_prey_message = span_vwarning(belly_format_string(belly_data.escape_attempt_messages_prey, living_prey))
 	var/escape_fail_owner_message = span_vwarning(belly_format_string(belly_data.escape_fail_messages_owner, living_prey))
 	var/escape_fail_prey_message = span_vnotice(belly_format_string(belly_data.escape_fail_messages_prey, living_prey))
-	escape_attempt_prey_message = span_vwarning("[escape_attempt_prey_message] (will take around [escapetime/10] seconds.)")
+	escape_attempt_prey_message = span_vwarning("[escape_attempt_prey_message] (will take around [belly_data.escapetime/10] seconds.)")
 	to_chat(living_prey, escape_attempt_prey_message)
 	to_chat(owner, escape_attempt_owner_message)
 
-	if(do_after(living_prey, escapetime, owner, target = src, timed_action_flags = IGNORE_INCAPACITATED))
-		if((owner.stat || escapable)) //Can still escape?
+	if(do_after(living_prey, belly_data.escapetime, owner, target = src, timed_action_flags = IGNORE_INCAPACITATED))
+		if((owner.stat || belly_data.escapable)) //Can still escape?
 			if(prey_item)
 				release_specific_contents(prey_item)
 				return
@@ -91,7 +91,7 @@
 
 /obj/belly/proc/resist_struggle_outside(mob/living/living_prey)
 	var/struggle_outer_message = span_valert(belly_format_string(belly_data.struggle_messages_outside, living_prey))
-	if(private_struggle)
+	if(belly_data.private_struggle)
 		to_chat(owner, struggle_outer_message)
 		return
 
@@ -120,8 +120,8 @@
 	var/escape_fail_prey_message = span_vnotice(belly_format_string(belly_data.escape_fail_messages_prey, living_prey))
 	to_chat(living_prey, escape_attempt_prey_message)
 	to_chat(owner, escape_attempt_owner_message)
-	if(do_after(living_prey, escapetime, target = src))
-		if(escapable && prey_item)
+	if(do_after(living_prey, belly_data.escapetime, target = src))
+		if(belly_data.escapable && prey_item)
 			var/escape_item_owner_message = span_vwarning(belly_format_string(belly_data.escape_item_messages_owner, living_prey, item = prey_item))
 			var/escape_item_prey_message = span_vwarning(belly_format_string(belly_data.escape_item_messages_prey, living_prey, item = prey_item))
 			var/escape_item_outside_message = span_vwarning(belly_format_string(belly_data.escape_item_messages_outside, living_prey, item = prey_item))
@@ -129,7 +129,7 @@
 			release_specific_contents(prey_item)
 			to_chat(living_prey, escape_item_prey_message)
 			to_chat(owner, escape_item_owner_message)
-			if(!private_struggle)
+			if(!belly_data.private_struggle)
 				for(var/mob/M in hearers(4, owner))
 					M.show_message(escape_item_outside_message, 2)
 			return TRUE
@@ -142,7 +142,7 @@
 			release_specific_contents(living_prey)
 			to_chat(living_prey, escape_prey_message)
 			to_chat(owner, escape_owner_message)
-			if(!private_struggle)
+			if(!belly_data.private_struggle)
 				for(var/mob/M in hearers(4, owner))
 					M.show_message(escape_outside_message, 2)
 			return TRUE
@@ -219,7 +219,7 @@
 
 	to_chat(living_prey, absorb_chance_prey_message)
 	to_chat(owner, absorb_chance_owner_message)
-	digest_mode = DM_ABSORB
+	belly_data.digest_mode = DM_ABSORB
 	return TRUE
 
 /obj/belly/proc/resist_check_digestchance(mob/living/living_prey)
@@ -230,7 +230,7 @@
 
 	to_chat(living_prey, digest_chance_prey_message)
 	to_chat(owner, digest_chance_owner_message)
-	digest_mode = DM_DIGEST
+	belly_data.digest_mode = DM_DIGEST
 	return TRUE
 
 /obj/belly/proc/resist_check_selectchance(mob/living/living_prey)
@@ -241,7 +241,7 @@
 
 	to_chat(living_prey, select_chance_prey_message)
 	to_chat(owner, select_chance_owner_message)
-	digest_mode = DM_SELECT
+	belly_data.digest_mode = DM_SELECT
 	return TRUE
 
 // Absorbed resist handling
@@ -257,7 +257,7 @@
 	if(!belly_data.private_struggle)
 		resist_play_sound()
 
-	if((belly_data.vore_sprite_flags & DM_FLAG_VORESPRITE_BELLY) && (owner.vore_capacity_ex[belly_sprite_to_affect] >= 1) && (resist_triggers_animation & SQUIRM_ABSORB) && belly_data.affects_vore_sprites)
+	if((belly_data.vore_sprite_flags & DM_FLAG_VORESPRITE_BELLY) && (owner.vore_capacity_ex[belly_data.belly_sprite_to_affect] >= 1) && (belly_data.resist_triggers_animation & SQUIRM_ABSORB) && belly_data.affects_vore_sprites)
 		owner.vs_animate(belly_data.belly_sprite_to_affect)
 
 	//absorb resists
@@ -285,7 +285,7 @@
 
 	to_chat(living_prey, escape_attempt_absorbed_prey_message)
 	to_chat(owner, escape_attempt_absorbed_owner_message)
-	if(do_after(living_prey, escapetime, target = src))
+	if(do_after(living_prey, belly_data.escapetime, target = src))
 		if((belly_data.escapable || owner.stat) && (living_prey.loc == src) && prob(belly_data.escapechance_absorbed)) //Does the escape attempt succeed?
 			var/escape_absorbed_owner_message = span_vwarning(belly_format_string(belly_data.escape_absorbed_messages_owner, living_prey))
 			var/escape_absorbed_prey_message = span_vwarning(belly_format_string(belly_data.escape_absorbed_messages_prey, living_prey))
@@ -294,7 +294,7 @@
 			release_specific_contents(living_prey)
 			to_chat(living_prey, escape_absorbed_prey_message)
 			to_chat(owner, escape_absorbed_owner_message)
-			if(!private_struggle)
+			if(!belly_data.private_struggle)
 				for(var/mob/M in hearers(4, owner))
 					M.show_message(escape_absorbed_outside_message, 2)
 			return TRUE

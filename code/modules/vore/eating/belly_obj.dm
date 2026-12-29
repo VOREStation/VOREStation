@@ -215,7 +215,7 @@
 		if(belly_data.special_entrance_sound) // Custom sound set by mob's init_vore or ingame varedits.
 			soundfile = belly_data.special_entrance_sound
 		if(soundfile)
-			playsound(src, soundfile, vol = sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = belly_data.noise_freq, preference = /datum/preference/toggle/eating_noises, volume_channel = VOLUME_CHANNEL_VORE)
+			playsound(src, soundfile, vol = belly_data.sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = belly_data.noise_freq, preference = /datum/preference/toggle/eating_noises, volume_channel = VOLUME_CHANNEL_VORE)
 			recent_sound = TRUE
 
 	if(reagents.total_volume >= 5 && !isliving(thing) && (belly_data.item_digest_mode == IM_DIGEST || belly_data.item_digest_mode == IM_DIGEST_PARALLEL))
@@ -560,11 +560,11 @@
 				var/obj/item/I = M.get_equipped_item(slot = slot)
 				if(I)
 					M.unEquip(I,force = TRUE)
-					if(contaminates)
+					if(belly_data.contaminates)
 						I.gurgle_contaminate(contents, contamination_flavor, contamination_color, src) //We do an initial contamination pass to get stuff like IDs wet.
-					if(item_digest_mode == IM_HOLD)
+					if(belly_data.item_digest_mode == IM_HOLD)
 						items_preserved |= I
-					else if(item_digest_mode == IM_DIGEST_FOOD && !(istype(I,/obj/item/reagent_containers/food) || istype(I,/obj/item/organ)))
+					else if(belly_data.item_digest_mode == IM_DIGEST_FOOD && !(istype(I,/obj/item/reagent_containers/food) || istype(I,/obj/item/organ)))
 						items_preserved |= I
 
 	//Reagent transfer
@@ -650,8 +650,8 @@
 		handle_absorb_langs(M, owner)
 		GLOB.prey_absorbed_roundstat++
 
-	to_chat(M, span_vnotice("[belly_format_string(absorb_messages_prey, M, use_absorbed_count = TRUE)]"))
-	to_chat(owner, span_vnotice("[belly_format_string(absorb_messages_owner, M, use_absorbed_count = TRUE)]"))
+	to_chat(M, span_vnotice("[belly_format_string(belly_data.absorb_messages_prey, M, use_absorbed_count = TRUE)]"))
+	to_chat(owner, span_vnotice("[belly_format_string(belly_data.absorb_messages_owner, M, use_absorbed_count = TRUE)]"))
 	if(M.noisy) //Mute drained absorbee hunger if enabled.
 		M.noisy = FALSE
 
@@ -687,23 +687,23 @@
 			if(Mm.absorbed)
 				absorb_living(Mm)
 
-	if(absorbed_desc)
+	if(belly_data.absorbed_desc)
 		//Replace placeholder vars
-		to_chat(M, span_vnotice(span_bold("[belly_format_string(absorbed_desc, M)]")))
+		to_chat(M, span_vnotice(span_bold("[belly_format_string(belly_data.absorbed_desc, M)]")))
 
 	//Update owner
 	owner.updateVRPanel()
 	owner.handle_belly_update()
 	// Finally, if they're to be sent to a special pudge belly, send them there
-	if(transferlocation_absorb)
+	if(belly_data.transferlocation_absorb)
 		var/obj/belly/dest_belly
 		for(var/obj/belly/B as anything in owner.vore_organs)
-			if(B.name == transferlocation_absorb)
+			if(B.name == belly_data.transferlocation_absorb)
 				dest_belly = B
 				break
 		if(!dest_belly)
 			to_chat(owner, span_vwarning("Something went wrong with your belly transfer settings. Your <b>[lowertext(name)]</b> has had its transfer location cleared as a precaution."))
-			transferlocation_absorb = null
+			belly_data.transferlocation_absorb = null
 			return
 
 		transfer_contents(M, dest_belly)
@@ -712,8 +712,8 @@
 /obj/belly/proc/unabsorb_living(mob/living/M)
 	M.absorbed = FALSE
 	handle_absorb_langs(M, owner)
-	to_chat(M, span_vnotice(belly_format_string(unabsorb_messages_prey, M, use_absorbed_count = TRUE)))
-	to_chat(owner, span_vnotice(belly_format_string(unabsorb_messages_owner, M, use_absorbed_count = TRUE)))
+	to_chat(M, span_vnotice(belly_format_string(belly_data.unabsorb_messages_prey, M, use_absorbed_count = TRUE)))
+	to_chat(owner, span_vnotice(belly_format_string(belly_data.unabsorb_messages_owner, M, use_absorbed_count = TRUE)))
 
 	if(desc)
 		to_chat(M, span_vnotice(span_bold("[belly_format_string(desc, M)]")))
@@ -737,7 +737,7 @@
 	if(digested == FALSE)
 		items_preserved |= item
 	else
-		owner_adjust_nutrition((nutrition_percent / 100) * 5 * digested)
+		owner_adjust_nutrition((belly_data.nutrition_percent / 100) * 5 * digested)
 		digested = TRUE
 	return digested
 
@@ -830,10 +830,10 @@
 	var/list/primary_bellies = list()
 	var/list/secondary_bellies = list()
 
-	var/list/primary_locations = autotransferextralocation.Copy()
-	primary_locations += autotransferlocation
-	var/list/secondary_locations = autotransferextralocation_secondary.Copy()
-	secondary_locations += autotransferlocation_secondary
+	var/list/primary_locations = belly_data.autotransferextralocation.Copy()
+	primary_locations += belly_data.autotransferlocation
+	var/list/secondary_locations = belly_data.autotransferextralocation_secondary.Copy()
+	secondary_locations += belly_data.autotransferlocation_secondary
 	for(var/obj/belly/B in owner.vore_organs)
 		if(B.name in primary_locations)
 			primary_bellies += B
@@ -851,16 +851,16 @@
 		return FALSE
 	var/obj/belly/dest_belly
 	if(length(transfer_locations["secondary"]))
-		if(autotransferlocation_secondary && prob(autotransferchance_secondary))
-			if(ismob(prey) && autotransfer_filter(prey, autotransfer_secondary_whitelist, autotransfer_secondary_blacklist))
+		if(belly_data.autotransferlocation_secondary && prob(belly_data.autotransferchance_secondary))
+			if(ismob(prey) && autotransfer_filter(prey, belly_data.autotransfer_secondary_whitelist, belly_data.autotransfer_secondary_blacklist))
 				dest_belly = pick(transfer_locations["secondary"])
-			if(isitem(prey) && autotransfer_filter(prey, autotransfer_secondary_whitelist_items, autotransfer_secondary_blacklist_items))
+			if(isitem(prey) && autotransfer_filter(prey, belly_data.autotransfer_secondary_whitelist_items, belly_data.autotransfer_secondary_blacklist_items))
 				dest_belly = pick(transfer_locations["secondary"])
 	if(length(transfer_locations["primary"]))
-		if(autotransferlocation && prob(autotransferchance))
-			if(ismob(prey) && autotransfer_filter(prey, autotransfer_whitelist, autotransfer_blacklist))
+		if(belly_data.autotransferlocation && prob(belly_data.autotransferchance))
+			if(ismob(prey) && autotransfer_filter(prey, belly_data.autotransfer_whitelist, belly_data.autotransfer_blacklist))
 				dest_belly = pick(transfer_locations["primary"])
-			if(isitem(prey) && autotransfer_filter(prey, autotransfer_whitelist_items, autotransfer_blacklist_items))
+			if(isitem(prey) && autotransfer_filter(prey, belly_data.autotransfer_whitelist_items, belly_data.autotransfer_blacklist_items))
 				dest_belly = pick(transfer_locations["primary"])
 	if(!dest_belly) // Didn't transfer, so wait before retrying
 		prey.belly_cycles = 0
@@ -870,11 +870,11 @@
 		var/autotransfer_prey_message
 		var/dest_belly_name = dest_belly.get_belly_name()
 		if(dest_belly.name == autotransferlocation)
-			autotransfer_owner_message = span_vwarning(belly_format_string(primary_autotransfer_messages_owner, prey, dest = dest_belly_name))
-			autotransfer_prey_message = span_vwarning(belly_format_string(primary_autotransfer_messages_prey, prey, dest = dest_belly_name))
+			autotransfer_owner_message = span_vwarning(belly_format_string(belly_data.primary_autotransfer_messages_owner, prey, dest = dest_belly_name))
+			autotransfer_prey_message = span_vwarning(belly_format_string(belly_data.primary_autotransfer_messages_prey, prey, dest = dest_belly_name))
 		else
-			autotransfer_owner_message =  span_vwarning(belly_format_string(secondary_autotransfer_messages_owner, prey, dest = dest_belly_name))
-			autotransfer_prey_message = span_vwarning(belly_format_string(secondary_autotransfer_messages_prey, prey, dest = dest_belly_name))
+			autotransfer_owner_message =  span_vwarning(belly_format_string(belly_data.secondary_autotransfer_messages_owner, prey, dest = dest_belly_name))
+			autotransfer_prey_message = span_vwarning(belly_format_string(belly_data.secondary_autotransfer_messages_prey, prey, dest = dest_belly_name))
 
 		to_chat(prey, autotransfer_prey_message)
 		if(entrance_logs)
@@ -1011,25 +1011,25 @@
 	return relay_resist(M)
 
 /obj/belly/proc/GetFullnessFromBelly()
-	if(!affects_vore_sprites)
+	if(!belly_data.affects_vore_sprites)
 		return 0
 	var/belly_fullness = 0
 	for(var/mob/living/M in src)
-		if(count_absorbed_prey_for_sprite || !M.absorbed)
+		if(belly_data.count_absorbed_prey_for_sprite || !M.absorbed)
 			var/fullness_to_add = M.size_multiplier
 			fullness_to_add *= M.mob_size / 20
 			if(M.absorbed)
-				fullness_to_add *= absorbed_multiplier
-			if(health_impacts_size)
+				fullness_to_add *= belly_data.absorbed_multiplier
+			if(belly_data.health_impacts_size)
 				if(ishuman(M))
 					fullness_to_add *= (M.health + 100) / (M.getMaxHealth() + 100)
 				else
 					fullness_to_add *= M.health / M.getMaxHealth()
 			if(fullness_to_add > 0)
 				belly_fullness += fullness_to_add
-	if(count_liquid_for_sprite)
+	if(belly_data.count_liquid_for_sprite)
 		belly_fullness += (reagents.total_volume / 100) * liquid_multiplier
-	if(count_items_for_sprite)
+	if(belly_data.count_items_for_sprite)
 		for(var/obj/item/I in src)
 			var/fullness_to_add = 0
 			if(I.w_class == ITEMSIZE_TINY)
@@ -1058,7 +1058,7 @@
 	w_class = ITEMSIZE_SMALL
 
 /obj/belly/proc/recycle(obj/item/O)
-	if(!recycling || (!LAZYLEN(O.matter) && !istype(O, /obj/item/ore)))
+	if(!belly_data.recycling || (!LAZYLEN(O.matter) && !istype(O, /obj/item/ore)))
 		return FALSE
 	if(istype(O, /obj/item/ore))
 		var/obj/item/ore/ore = O
@@ -1100,7 +1100,7 @@
 	return TRUE
 
 /obj/belly/proc/owner_adjust_nutrition(amount = 0)
-	if(storing_nutrition && amount > 0)
+	if(belly_data.storing_nutrition && amount > 0)
 		for(var/obj/item/reagent_containers/food/rawnutrition/R in contents)
 			if(istype(R))
 				R.stored_nutrition += amount
@@ -1164,7 +1164,7 @@
 	return belly_data.display_name ? lowertext(belly_data.display_name) : lowertext(belly_data.name)
 
 /obj/belly/proc/toggle_displayed_message_flags(flags_to_set)
-	displayed_message_flags ^= flags_to_set
+	belly_data.displayed_message_flags ^= flags_to_set
 
 #undef MAX_ENTRY_MESSAGES
 #undef ENTRY_MESSAGE_INTERVAL

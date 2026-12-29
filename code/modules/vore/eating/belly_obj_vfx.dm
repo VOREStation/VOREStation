@@ -62,8 +62,8 @@
 			if(!belly_data.mush_overlay)
 				overlay_image = get_mush_overlay(extra_mush_color, min(belly_data.custom_ingested_alpha, living_prey.max_voreoverlay_alpha), belly_data.max_ingested, ingested.total_volume)
 				fullscreen_overlay.add_overlay(overlay_image)
-		if(belly_data.show_liquids && living_prey.liquidbelly_visuals && belly_data.mush_overlay && (owner.nutrition > 0 || max_mush == 0 || min_mush > 0 || (LAZYLEN(contents) * item_mush_val) > 0))
-			overlay_image = get_mush_overlay(mush_color, min(mush_alpha, living_prey.max_voreoverlay_alpha), belly_data.max_mush, owner.nutrition + LAZYLEN(contents) * item_mush_val + extra_mush)
+		if(belly_data.show_liquids && living_prey.liquidbelly_visuals && belly_data.mush_overlay && (owner.nutrition > 0 || belly_data.max_mush == 0 || belly_data.min_mush > 0 || (LAZYLEN(contents) * belly_data.item_mush_val) > 0))
+			overlay_image = get_mush_overlay(belly_data.mush_color, min(belly_data.mush_alpha, living_prey.max_voreoverlay_alpha), belly_data.max_mush, owner.nutrition + LAZYLEN(contents) * belly_data.item_mush_val + extra_mush)
 			var/stored_y = overlay_image.pixel_y
 			fullscreen_overlay.add_overlay(overlay_image)
 			if(belly_data.metabolism_overlay && belly_data.metabolism_mush_ratio > 0 && extra_mush > 0)
@@ -99,7 +99,7 @@
 		if(!belly_data.mush_overlay)
 			overlay_image = get_mush_overlay(extra_mush_color, belly_data.custom_ingested_alpha, belly_data.max_ingested, ingested.total_volume)
 			fullscreen_overlay.add_overlay(overlay_image)
-	if(belly_data.show_liquids && living_prey.liquidbelly_visuals && mush_overlay && (owner.nutrition > 0 || max_mush == 0 || min_mush > 0 || (LAZYLEN(contents) * belly_data.item_mush_val) > 0))
+	if(belly_data.show_liquids && living_prey.liquidbelly_visuals && mush_overlay && (owner.nutrition > 0 || belly_data.max_mush == 0 || belly_data.min_mush > 0 || (LAZYLEN(contents) * belly_data.item_mush_val) > 0))
 		overlay_image = get_mush_overlay(belly_data.mush_color, belly_data.mush_alpha, belly_data.max_mush, owner.nutrition + LAZYLEN(contents) * belly_data.item_mush_val + extra_mush)
 		overlay_image.alpha = mush_alpha
 		var/stored_y = overlay_image.pixel_y

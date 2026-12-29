@@ -118,123 +118,123 @@ GLOBAL_LIST_INIT(vore_words_snake, list("snake","serpent","reptilian","noodle","
 	var/list/raw_messages
 	switch(type)
 		if(STRUGGLE_OUTSIDE)
-			raw_messages = struggle_messages_outside
+			raw_messages = belly_data.struggle_messages_outside
 		if(STRUGGLE_INSIDE)
-			raw_messages = struggle_messages_inside
+			raw_messages = belly_data.struggle_messages_inside
 		if(ABSORBED_STRUGGLE_OUSIDE)
-			raw_messages = absorbed_struggle_messages_outside
+			raw_messages = belly_data.absorbed_struggle_messages_outside
 		if(ABSORBED_STRUGGLE_INSIDE)
-			raw_messages = absorbed_struggle_messages_inside
+			raw_messages = belly_data.absorbed_struggle_messages_inside
 		if(ESCAPE_ATTEMPT_OWNER)
-			raw_messages = escape_attempt_messages_owner
+			raw_messages = belly_data.escape_attempt_messages_owner
 		if(ESCAPE_ATTEMPT_PREY)
-			raw_messages = escape_attempt_messages_prey
+			raw_messages = belly_data.escape_attempt_messages_prey
 		if(ESCAPE_OWNER)
-			raw_messages = escape_messages_owner
+			raw_messages = belly_data.escape_messages_owner
 		if(ESCAPE_PREY)
-			raw_messages = escape_messages_prey
+			raw_messages = belly_data.escape_messages_prey
 		if(ESCAPE_OUTSIDE)
-			raw_messages = escape_messages_outside
+			raw_messages = belly_data.escape_messages_outside
 		if(ESCAPE_ITEM_OWNER)
-			raw_messages = escape_item_messages_owner
+			raw_messages = belly_data.escape_item_messages_owner
 		if(ESCAPE_ITEM_PREY)
-			raw_messages = escape_item_messages_prey
+			raw_messages = belly_data.escape_item_messages_prey
 		if(ESCAPE_ITEM_OUTSIDE)
-			raw_messages = escape_item_messages_outside
+			raw_messages = belly_data.escape_item_messages_outside
 		if(ESCAPE_FAIL_OWNER)
-			raw_messages = escape_fail_messages_owner
+			raw_messages = belly_data.escape_fail_messages_owner
 		if(ESCAPE_FAIL_PREY)
-			raw_messages = escape_fail_messages_prey
+			raw_messages = belly_data.escape_fail_messages_prey
 		if(ABSORBED_ESCAPE_ATTEMPT_OWNER)
-			raw_messages = escape_attempt_absorbed_messages_owner
+			raw_messages = belly_data.escape_attempt_absorbed_messages_owner
 		if(ABSORBED_ESCAPE_ATTEMPT_PREY)
-			raw_messages = escape_attempt_absorbed_messages_prey
+			raw_messages = belly_data.escape_attempt_absorbed_messages_prey
 		if(ABSORBED_ESCAPE_OWNER)
-			raw_messages = escape_absorbed_messages_owner
+			raw_messages = belly_data.escape_absorbed_messages_owner
 		if(ABSORBED_ESCAPE_PREY)
-			raw_messages = escape_absorbed_messages_prey
+			raw_messages = belly_data.escape_absorbed_messages_prey
 		if(ABSORBED_ESCAPE_OUTSIDE)
-			raw_messages = escape_absorbed_messages_outside
+			raw_messages = belly_data.escape_absorbed_messages_outside
 		if(ABSORBED_ESCAPE_FAIL_OWNER)
-			raw_messages = escape_fail_absorbed_messages_owner
+			raw_messages = belly_data.escape_fail_absorbed_messages_owner
 		if(ABSORBED_ESCAPE_FAIL_PREY)
-			raw_messages = escape_fail_absorbed_messages_prey
+			raw_messages = belly_data.escape_fail_absorbed_messages_prey
 		if(PRIMARY_TRANSFER_OWNER)
-			raw_messages = primary_transfer_messages_owner
+			raw_messages = belly_data.primary_transfer_messages_owner
 		if(PRIMARY_TRANSFER_PREY)
-			raw_messages = primary_transfer_messages_prey
+			raw_messages = belly_data.primary_transfer_messages_prey
 		if(SECONDARY_TRANSFER_OWNER)
-			raw_messages = secondary_transfer_messages_owner
+			raw_messages = belly_data.secondary_transfer_messages_owner
 		if(SECONDARY_TRANSFER_PREY)
-			raw_messages = secondary_transfer_messages_prey
+			raw_messages = belly_data.secondary_transfer_messages_prey
 		if(PRIMARY_AUTO_TRANSFER_OWNER)
-			raw_messages = primary_autotransfer_messages_owner
+			raw_messages = belly_data.primary_autotransfer_messages_owner
 		if(PRIMARY_AUTO_TRANSFER_PREY)
-			raw_messages = primary_autotransfer_messages_prey
+			raw_messages = belly_data.primary_autotransfer_messages_prey
 		if(SECONDARY_AUTO_TRANSFER_OWNER)
-			raw_messages = secondary_autotransfer_messages_owner
+			raw_messages = belly_data.secondary_autotransfer_messages_owner
 		if(SECONDARY_AUTO_TRANSFER_PREY)
-			raw_messages = secondary_autotransfer_messages_prey
+			raw_messages = belly_data.secondary_autotransfer_messages_prey
 		if(DIGEST_CHANCE_OWNER)
-			raw_messages = digest_chance_messages_owner
+			raw_messages = belly_data.digest_chance_messages_owner
 		if(DIGEST_CHANCE_PREY)
-			raw_messages = digest_chance_messages_prey
+			raw_messages = belly_data.digest_chance_messages_prey
 		if(ABSORB_CHANCE_OWNER)
-			raw_messages = absorb_chance_messages_owner
+			raw_messages = belly_data.absorb_chance_messages_owner
 		if(ABSORB_CHANCE_PREY)
-			raw_messages = absorb_chance_messages_prey
+			raw_messages = belly_data.absorb_chance_messages_prey
 		if(DIGEST_OWNER)
-			raw_messages = digest_messages_owner
+			raw_messages = belly_data.digest_messages_owner
 		if(DIGEST_PREY)
-			raw_messages = digest_messages_prey
+			raw_messages = belly_data.digest_messages_prey
 		if(EXAMINES)
-			raw_messages = examine_messages
+			raw_messages = belly_data.examine_messages
 		if(EXAMINES_ABSORBED)
-			raw_messages = examine_messages_absorbed
+			raw_messages = belly_data.examine_messages_absorbed
 		if(ABSORB_OWNER)
-			raw_messages = absorb_messages_owner
+			raw_messages = belly_data.absorb_messages_owner
 		if(ABSORB_PREY)
-			raw_messages = absorb_messages_prey
+			raw_messages = belly_data.absorb_messages_prey
 		if(UNABSORBS_OWNER)
-			raw_messages = unabsorb_messages_owner
+			raw_messages = belly_data.unabsorb_messages_owner
 		if(UNABSORBS_PREY)
-			raw_messages = unabsorb_messages_prey
+			raw_messages = belly_data.unabsorb_messages_prey
 		if(BELLY_MODE_DIGEST)
-			raw_messages = emote_lists[DM_DIGEST]
+			raw_messages = belly_data.emote_lists[DM_DIGEST]
 		if(BELLY_MODE_HOLD)
-			raw_messages = emote_lists[DM_HOLD]
+			raw_messages = belly_data.emote_lists[DM_HOLD]
 		if(BELLY_MODE_HOLD_ABSORB)
-			raw_messages = emote_lists[DM_HOLD_ABSORBED]
+			raw_messages = belly_data.emote_lists[DM_HOLD_ABSORBED]
 		if(BELLY_MODE_ABSORB)
-			raw_messages = emote_lists[DM_ABSORB]
+			raw_messages = belly_data.emote_lists[DM_ABSORB]
 		if(BELLY_MODE_HEAL)
-			raw_messages = emote_lists[DM_HEAL]
+			raw_messages = belly_data.emote_lists[DM_HEAL]
 		if(BELLY_MODE_DRAIN)
-			raw_messages = emote_lists[DM_DRAIN]
+			raw_messages = belly_data.emote_lists[DM_DRAIN]
 		if(BELLY_MODE_STEAL)
-			raw_messages = emote_lists[DM_SIZE_STEAL]
+			raw_messages = belly_data.emote_lists[DM_SIZE_STEAL]
 		if(BELLY_MODE_EGG)
-			raw_messages = emote_lists[DM_EGG]
+			raw_messages = belly_data.emote_lists[DM_EGG]
 		if(BELLY_MODE_SHRINK)
-			raw_messages = emote_lists[DM_SHRINK]
+			raw_messages = belly_data.emote_lists[DM_SHRINK]
 		if(BELLY_MODE_GROW)
-			raw_messages = emote_lists[DM_GROW]
+			raw_messages = belly_data.emote_lists[DM_GROW]
 		if(BELLY_MODE_UNABSORB)
-			raw_messages = emote_lists[DM_UNABSORB]
+			raw_messages = belly_data.emote_lists[DM_UNABSORB]
 		if(BELLY_TRASH_EATER_IN)
-			raw_messages = trash_eater_in
+			raw_messages = belly_data.trash_eater_in
 		if(BELLY_TRASH_EATER_OUT)
-			raw_messages = trash_eater_out
+			raw_messages = belly_data.trash_eater_out
 		if(BELLY_LIQUID_MESSAGE1)
-			raw_messages = fullness1_messages
+			raw_messages = belly_data.fullness1_messages
 		if(BELLY_LIQUID_MESSAGE2)
-			raw_messages = fullness2_messages
+			raw_messages = belly_data.fullness2_messages
 		if(BELLY_LIQUID_MESSAGE3)
-			raw_messages = fullness3_messages
+			raw_messages = belly_data.fullness3_messages
 		if(BELLY_LIQUID_MESSAGE4)
-			raw_messages = fullness4_messages
+			raw_messages = belly_data.fullness4_messages
 		if(BELLY_LIQUID_MESSAGE5)
-			raw_messages = fullness5_messages
+			raw_messages = belly_data.fullness5_messages
 
 	var/messages = null
 	if(raw_messages)
@@ -292,120 +292,120 @@ GLOBAL_LIST_INIT(vore_words_snake, list("snake","serpent","reptilian","noodle","
 
 	switch(type)
 		if(STRUGGLE_OUTSIDE)
-			struggle_messages_outside = raw_list
+			belly_data.struggle_messages_outside = raw_list
 		if(STRUGGLE_INSIDE)
-			struggle_messages_inside = raw_list
+			belly_data.struggle_messages_inside = raw_list
 		if(ABSORBED_STRUGGLE_OUSIDE)
-			absorbed_struggle_messages_outside = raw_list
+			belly_data.absorbed_struggle_messages_outside = raw_list
 		if(ABSORBED_STRUGGLE_INSIDE)
-			absorbed_struggle_messages_inside = raw_list
+			belly_data.absorbed_struggle_messages_inside = raw_list
 		if(ESCAPE_ATTEMPT_OWNER)
-			escape_attempt_messages_owner = raw_list
+			belly_data.escape_attempt_messages_owner = raw_list
 		if(ESCAPE_ATTEMPT_PREY)
-			escape_attempt_messages_prey = raw_list
+			belly_data.escape_attempt_messages_prey = raw_list
 		if(ESCAPE_OWNER)
-			escape_messages_owner = raw_list
+			belly_data.escape_messages_owner = raw_list
 		if(ESCAPE_PREY)
-			escape_messages_prey = raw_list
+			belly_data.escape_messages_prey = raw_list
 		if(ESCAPE_OUTSIDE)
-			escape_messages_outside = raw_list
+			belly_data.escape_messages_outside = raw_list
 		if(ESCAPE_ITEM_OWNER)
-			escape_item_messages_owner = raw_list
+			belly_data.escape_item_messages_owner = raw_list
 		if(ESCAPE_ITEM_PREY)
-			escape_item_messages_prey = raw_list
+			belly_data.escape_item_messages_prey = raw_list
 		if(ESCAPE_ITEM_OUTSIDE)
-			escape_item_messages_outside = raw_list
+			belly_data.escape_item_messages_outside = raw_list
 		if(ESCAPE_FAIL_OWNER)
-			escape_fail_messages_owner = raw_list
+			belly_data.escape_fail_messages_owner = raw_list
 		if(ESCAPE_FAIL_PREY)
-			escape_fail_messages_prey = raw_list
+			belly_data.escape_fail_messages_prey = raw_list
 		if(ABSORBED_ESCAPE_ATTEMPT_OWNER)
-			escape_attempt_absorbed_messages_owner = raw_list
+			belly_data.escape_attempt_absorbed_messages_owner = raw_list
 		if(ABSORBED_ESCAPE_ATTEMPT_PREY)
-			escape_attempt_absorbed_messages_prey = raw_list
+			belly_data.escape_attempt_absorbed_messages_prey = raw_list
 		if(ABSORBED_ESCAPE_OWNER)
-			escape_absorbed_messages_owner = raw_list
+			belly_data.escape_absorbed_messages_owner = raw_list
 		if(ABSORBED_ESCAPE_PREY)
-			escape_absorbed_messages_prey = raw_list
+			belly_data.escape_absorbed_messages_prey = raw_list
 		if(ABSORBED_ESCAPE_OUTSIDE)
-			escape_absorbed_messages_outside = raw_list
+			belly_data.escape_absorbed_messages_outside = raw_list
 		if(ABSORBED_ESCAPE_FAIL_OWNER)
-			escape_fail_absorbed_messages_owner = raw_list
+			belly_data.escape_fail_absorbed_messages_owner = raw_list
 		if(ABSORBED_ESCAPE_FAIL_PREY)
-			escape_fail_absorbed_messages_prey = raw_list
+			belly_data.escape_fail_absorbed_messages_prey = raw_list
 		if(PRIMARY_TRANSFER_OWNER)
-			primary_transfer_messages_owner = raw_list
+			belly_data.primary_transfer_messages_owner = raw_list
 		if(PRIMARY_TRANSFER_PREY)
-			primary_transfer_messages_prey = raw_list
+			belly_data.primary_transfer_messages_prey = raw_list
 		if(SECONDARY_TRANSFER_OWNER)
-			secondary_transfer_messages_owner = raw_list
+			belly_data.secondary_transfer_messages_owner = raw_list
 		if(SECONDARY_TRANSFER_PREY)
-			secondary_transfer_messages_prey = raw_list
+			belly_data.secondary_transfer_messages_prey = raw_list
 		if(PRIMARY_AUTO_TRANSFER_OWNER)
-			primary_autotransfer_messages_owner = raw_list
+			belly_data.primary_autotransfer_messages_owner = raw_list
 		if(PRIMARY_AUTO_TRANSFER_PREY)
-			primary_autotransfer_messages_prey = raw_list
+			belly_data.primary_autotransfer_messages_prey = raw_list
 		if(SECONDARY_AUTO_TRANSFER_OWNER)
-			secondary_autotransfer_messages_owner = raw_list
+			belly_data.secondary_autotransfer_messages_owner = raw_list
 		if(SECONDARY_AUTO_TRANSFER_PREY)
-			secondary_autotransfer_messages_prey = raw_list
+			belly_data.secondary_autotransfer_messages_prey = raw_list
 		if(DIGEST_CHANCE_OWNER)
-			digest_chance_messages_owner = raw_list
+			belly_data.digest_chance_messages_owner = raw_list
 		if(DIGEST_CHANCE_PREY)
-			digest_chance_messages_prey = raw_list
+			belly_data.digest_chance_messages_prey = raw_list
 		if(ABSORB_CHANCE_OWNER)
-			absorb_chance_messages_owner = raw_list
+			belly_data.absorb_chance_messages_owner = raw_list
 		if(ABSORB_CHANCE_PREY)
-			absorb_chance_messages_prey = raw_list
+			belly_data.absorb_chance_messages_prey = raw_list
 		if(DIGEST_OWNER)
-			digest_messages_owner = raw_list
+			belly_data.digest_messages_owner = raw_list
 		if(DIGEST_PREY)
-			digest_messages_prey = raw_list
+			belly_data.digest_messages_prey = raw_list
 		if(ABSORB_OWNER)
-			absorb_messages_owner = raw_list
+			belly_data.absorb_messages_owner = raw_list
 		if(ABSORB_PREY)
-			absorb_messages_prey = raw_list
+			belly_data.absorb_messages_prey = raw_list
 		if(UNABSORBS_OWNER)
-			unabsorb_messages_owner = raw_list
+			belly_data.unabsorb_messages_owner = raw_list
 		if(UNABSORBS_PREY)
-			unabsorb_messages_prey = raw_list
+			belly_data.unabsorb_messages_prey = raw_list
 		if(EXAMINES)
-			examine_messages = raw_list
+			belly_data.examine_messages = raw_list
 		if(EXAMINES_ABSORBED)
-			examine_messages_absorbed = raw_list
+			belly_data.examine_messages_absorbed = raw_list
 		if(BELLY_MODE_DIGEST)
-			emote_lists[DM_DIGEST] = raw_list
+			belly_data.emote_lists[DM_DIGEST] = raw_list
 		if(BELLY_MODE_HOLD)
-			emote_lists[DM_HOLD] = raw_list
+			belly_data.emote_lists[DM_HOLD] = raw_list
 		if(BELLY_MODE_HOLD_ABSORB)
-			emote_lists[DM_HOLD_ABSORBED] = raw_list
+			belly_data.emote_lists[DM_HOLD_ABSORBED] = raw_list
 		if(BELLY_MODE_ABSORB)
-			emote_lists[DM_ABSORB] = raw_list
+			belly_data.emote_lists[DM_ABSORB] = raw_list
 		if(BELLY_MODE_HEAL)
-			emote_lists[DM_HEAL] = raw_list
+			belly_data.emote_lists[DM_HEAL] = raw_list
 		if(BELLY_MODE_DRAIN)
-			emote_lists[DM_DRAIN] = raw_list
+			belly_data.emote_lists[DM_DRAIN] = raw_list
 		if(BELLY_MODE_STEAL)
-			emote_lists[DM_SIZE_STEAL] = raw_list
+			belly_data.emote_lists[DM_SIZE_STEAL] = raw_list
 		if(BELLY_MODE_EGG)
-			emote_lists[DM_EGG] = raw_list
+			belly_data.emote_lists[DM_EGG] = raw_list
 		if(BELLY_MODE_SHRINK)
-			emote_lists[DM_SHRINK] = raw_list
+			belly_data.emote_lists[DM_SHRINK] = raw_list
 		if(BELLY_MODE_GROW)
-			emote_lists[DM_GROW] = raw_list
+			belly_data.emote_lists[DM_GROW] = raw_list
 		if(BELLY_MODE_UNABSORB)
-			emote_lists[DM_UNABSORB] = raw_list
+			belly_data.emote_lists[DM_UNABSORB] = raw_list
 		if(BELLY_TRASH_EATER_IN)
-			trash_eater_in = raw_list
+			belly_data.trash_eater_in = raw_list
 		if(BELLY_TRASH_EATER_OUT)
-			trash_eater_out = raw_list
+			belly_data.trash_eater_out = raw_list
 		if(BELLY_LIQUID_MESSAGE1)
-			fullness1_messages = raw_list
+			belly_data.fullness1_messages = raw_list
 		if(BELLY_LIQUID_MESSAGE2)
-			fullness2_messages = raw_list
+			belly_data.fullness2_messages = raw_list
 		if(BELLY_LIQUID_MESSAGE3)
-			fullness3_messages = raw_list
+			belly_data.fullness3_messages = raw_list
 		if(BELLY_LIQUID_MESSAGE4)
-			fullness4_messages = raw_list
+			belly_data.fullness4_messages = raw_list
 		if(BELLY_LIQUID_MESSAGE5)
-			fullness5_messages = raw_list
+			belly_data.fullness5_messages = raw_list
