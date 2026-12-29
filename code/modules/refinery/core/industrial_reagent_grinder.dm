@@ -77,7 +77,8 @@
 	// Needs to be sheet, ore, or grindable reagent containing things
 	if(istype(O,/obj/item/tool)) // Stops messages about the wrench being unsuitable to grind
 		return FALSE
-	if(!GLOB.sheet_reagents[O.type] && !GLOB.ore_reagents[O.type] && (!O.reagents || !O.reagents.total_volume))
+
+	if(!grind_atom_has_product(O))
 		to_chat(user, "\The [O] is not suitable for blending.")
 		return FALSE
 
@@ -130,7 +131,7 @@
 		return FALSE
 	if(ismob(AM) && !emagged) // To my knowledge, EMAGGED obj_flag isnt yet implemented, lol
 		return FALSE
-	if(!GLOB.sheet_reagents[AM.type] && !GLOB.ore_reagents[AM.type] && (!AM.reagents || !AM.reagents.total_volume))
+	if(!grind_atom_has_product(AM))
 		return FALSE
 	AM.forceMove(src)
 	holdingitems += AM
