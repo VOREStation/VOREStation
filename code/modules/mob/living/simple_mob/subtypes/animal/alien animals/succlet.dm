@@ -52,10 +52,7 @@
 	vore_active = TRUE
 	vore_capacity = 1
 	vore_bump_chance = 0
-	vore_default_mode = DM_SELECT
 	vore_icons = SA_ICON_LIVING
-	vore_stomach_name = "stummy"
-	vore_default_item_mode = IM_DIGEST
 
 	vore_taste = "some kind of snack from a distant unseen universe"
 	vore_smell = "some kind of snack from a distant unseen universe"
@@ -73,18 +70,9 @@
 	say_got_target = list("...")
 
 /mob/living/simple_mob/vore/alienanimals/succlet/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "stummy"
-	B.desc = "It's a star shaped stomach. A stummy, if you will. It's warm and soft, not unlike plush, but it's tight!"
-	B.mode_flags = DM_FLAG_THICKBELLY | DM_FLAG_NUMBING
-	B.digest_brute = 0
-	B.digest_burn = 0
-	B.digest_oxy = 12
-	B.digestchance = 0
-	B.absorbchance = 0
-	B.escapechance = 35
-	B.selective_preference = DM_ABSORB
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/succlet(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /mob/living/simple_mob/vore/alienanimals/succlet/checkMoveCooldown()
 	return FALSE

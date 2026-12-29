@@ -66,12 +66,7 @@
 	vore_capacity = 2
 	vore_bump_chance = 25
 	vore_ignores_undigestable = 0
-	vore_default_mode = DM_DRAIN
 	vore_icons = SA_ICON_LIVING
-	vore_stomach_name = "gastric sac"
-	vore_default_contamination_flavor = "Wet"
-	vore_default_contamination_color = "grey"
-	vore_default_item_mode = IM_DIGEST
 
 	var/flipped = FALSE
 	var/flip_cooldown = 0
@@ -84,16 +79,9 @@
 
 
 /mob/living/simple_mob/vore/alienanimals/startreader/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "gastric sac"
-	B.desc = "It's cramped and hot! You're forced into a small ball as your shape is squeezed into the slick, wet chamber. Despite being swallowed into the creature, you find that you actually stretch out of the top a ways, and can JUST BARELY wiggle around..."
-	B.mode_flags = 40
-	B.digest_brute = 0.5
-	B.digest_burn = 0.5
-	B.digestchance = 10
-	B.absorbchance = 0
-	B.escapechance = 15
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/startreader(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /datum/ai_holder/simple_mob/melee/startreader
 	hostile = TRUE

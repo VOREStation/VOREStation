@@ -6,6 +6,7 @@
 	escapechance = 100
 	escapetime = 30
 	fancy_vore = TRUE
+	contaminates = TRUE
 	contamination_color = "grey"
 	contamination_flavor = "Wet"
 	vore_verb = "slurp"

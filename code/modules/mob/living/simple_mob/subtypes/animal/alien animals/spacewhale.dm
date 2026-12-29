@@ -41,26 +41,16 @@
 	vore_bump_chance = 99
 	vore_pounce_chance = 99
 	vore_ignores_undigestable = 0
-	vore_default_mode = DM_DIGEST
 	vore_icons = SA_ICON_LIVING
-	vore_stomach_name = "stomach"
-	vore_default_contamination_flavor = "Wet"
-	vore_default_contamination_color = "grey"
-	vore_default_item_mode = IM_DIGEST
 	can_be_drop_prey = FALSE
 
 /datum/say_list/spacewhale
 	emote_see = list("ripples and flows", "flashes rhythmically","glows faintly","investigates something")
 
 /mob/living/simple_mob/vore/overmap/spacewhale/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "stomach"
-	B.desc = "It's warm and wet, makes sense, considering it's inside of a space whale. You should take a moment to reflect upon how you got here, and how you might avoid situations like this in the future, while this whale attempts to mercilessly destroy you through various gastric processes."
-	B.mode_flags = DM_FLAG_THICKBELLY | DM_FLAG_NUMBING
-	B.digest_brute = 50
-	B.digest_burn = 50
-	B.escapechance = 0
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/spacewhale(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /mob/living/simple_mob/vore/overmap/spacewhale/Initialize(mapload)
 	. = ..()

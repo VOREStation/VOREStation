@@ -8,6 +8,7 @@
 	mode_flags = DM_FLAG_NUMBING | DM_FLAG_THICKBELLY | DM_FLAG_AFFECTWORN
 	fancy_vore = TRUE
 	vore_verb = "slurp"
+	contaminates = TRUE
 	contamination_color = "grey"
 	contamination_flavor = "Wet"
 	belly_fullscreen_color = "#c47cb4"

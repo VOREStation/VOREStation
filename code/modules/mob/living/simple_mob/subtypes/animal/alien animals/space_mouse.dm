@@ -57,24 +57,12 @@
 	vore_capacity = 1
 	vore_bump_chance = 0
 	vore_ignores_undigestable = 0
-	vore_default_mode = DM_DRAIN
 	vore_icons = SA_ICON_LIVING
-	vore_stomach_name = "stomach"
-	vore_default_contamination_flavor = "Wet"
-	vore_default_contamination_color = "grey"
-	vore_default_item_mode = IM_DIGEST
 
 /mob/living/simple_mob/vore/alienanimals/dustjumper/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "stomach"
-	B.desc = "You've been packed into the impossibly tight stomach of the dust jumper!!! The broiling heat seeps into you while the walls churn in powerfully, forcing you to curl up in the darkness."
-	B.mode_flags = DM_FLAG_THICKBELLY | DM_FLAG_NUMBING
-	B.digest_brute = 0.5
-	B.digest_burn = 0.5
-	B.digestchance = 10
-	B.absorbchance = 0
-	B.escapechance = 25
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/dustjumper(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /mob/living/simple_mob/vore/alienanimals/dustjumper/Life()
 	. = ..()

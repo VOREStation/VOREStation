@@ -62,12 +62,7 @@
 	vore_capacity = 1
 	vore_bump_chance = 1
 	vore_ignores_undigestable = 0
-	vore_default_mode = DM_DIGEST
 	vore_icons = SA_ICON_LIVING
-	vore_stomach_name = "Stomach"
-	vore_default_contamination_flavor = "Wet"
-	vore_default_contamination_color = "grey"
-	vore_default_item_mode = IM_DIGEST
 
 /datum/say_list/catslug	//Quiet quiet, no noise! We speak in sign so only people with sign will understand our questions.
 	speak = list("Have any porl?", "What is that?", "Where is this?", "What are you doing?", "How did you get here?", "Don't go into the rain.")
@@ -77,16 +72,9 @@
 	say_got_target = list()
 
 /mob/living/simple_mob/vore/alienanimals/catslug/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "stomach"
-	B.desc = "The hot slick gut of a catslug!! Copious slime smears over you as you’re packed away into the gloom and oppressive humidity of this churning gastric sac. The pressure around you is intense, the squashy flesh bends and forms to your figure, clinging to you insistently! There’s basically no free space at all as your ears are filled with the slick slide of flesh against flesh and the burbling of gastric juices glooping all around you. The thumping of a heart booms from somewhere nearby, making everything pulse in against you in time with it! This is it! You’ve been devoured by a catslug!!!"
-	B.mode_flags = 40
-	B.digest_brute = 0.5
-	B.digest_burn = 0.5
-	B.digestchance = 10
-	B.absorbchance = 1
-	B.escapechance = 15
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/catslug(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /mob/living/simple_mob/vore/alienanimals/catslug/ventcrawl_get_item_whitelist()
 	return list(

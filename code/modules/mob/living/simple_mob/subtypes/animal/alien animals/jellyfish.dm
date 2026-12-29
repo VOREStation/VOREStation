@@ -72,12 +72,7 @@ GLOBAL_VAR_INIT(jellyfish_count, 0)
 	vore_capacity = 1
 	vore_bump_chance = 25
 	vore_ignores_undigestable = 0
-	vore_default_mode = DM_DRAIN
 	vore_icons = SA_ICON_LIVING
-	vore_stomach_name = "internal chamber"
-	vore_default_contamination_flavor = "Wet"
-	vore_default_contamination_color = "grey"
-	vore_default_item_mode = IM_DIGEST
 	can_be_drop_prey = FALSE
 
 	var/reproduction_cooldown = 0
@@ -97,17 +92,9 @@ GLOBAL_VAR_INIT(jellyfish_count, 0)
 
 
 /mob/living/simple_mob/vore/alienanimals/space_jellyfish/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "internal chamber"
-	B.desc = "It's smooth and translucent. You can see the world around you distort and wobble with the movement of the space jellyfish. It floats casually, while the delicate flesh seems to form to you. It's surprisingly cool, and flickers with its own light. You're on display for all to see, trapped within the confines of this strange space alien!"
-	B.mode_flags = 40
-	B.digest_brute = 0.5
-	B.digest_burn = 0.5
-	B.digestchance = 0
-	B.absorbchance = 0
-	B.escapechance = 15
-
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/space_jellyfish(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /mob/living/simple_mob/vore/alienanimals/space_jellyfish/apply_melee_effects(atom/A)
 	if(isliving(A))

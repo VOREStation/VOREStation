@@ -52,7 +52,6 @@
 
 	has_langs = list(LANGUAGE_ANIMAL, LANGUAGE_CANILUNZT, LANGUAGE_GALCOM)
 	say_list_type = /datum/say_list/softdog
-	swallowTime = 0.1 SECONDS
 
 /mob/living/simple_mob/vore/woof/Initialize(mapload)
 	. = ..()
@@ -86,7 +85,7 @@
 
 /mob/living/simple_mob/vore/woof/load_default_bellies()
 	var/datum/belly_data/custom_data = new /datum/belly_data/basic/woof(src)
-	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 0.1 SECONDS, 0.1 SECONDS)
 	return default_belly
 
 /obj/item/projectile/awoo_missile
@@ -113,9 +112,12 @@
 	faction = FACTION_THEATRE
 	gender = PLURAL
 	ai_holder_type = /datum/ai_holder/simple_mob/woof/cass
-	vore_digest_chance = 0
-	vore_escape_chance = 25
 	digestable = 0
+
+/mob/living/simple_mob/vore/woof/cass/load_default_bellies()
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/woof/cass(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 0.1 SECONDS, 0.1 SECONDS)
+	return default_belly
 
 /datum/ai_holder/simple_mob/woof/cass
 	retaliate = 0

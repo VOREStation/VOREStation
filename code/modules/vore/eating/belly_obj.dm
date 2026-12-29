@@ -126,9 +126,9 @@
 		immutable = TRUE // Mob default belly
 	else
 		belly_data = new()
-	if(mob_swallow_time)
+	if(isnum(mob_swallow_time))
 		nonhuman_prey_swallow_time = mob_swallow_time
-	if(human_swallow_time)
+	if(isnum(human_swallow_time))
 		human_prey_swallow_time = human_swallow_time
 	//If not, we're probably just in a prefs list or something.
 	if(ismob(loc))
@@ -164,6 +164,10 @@
 		if(L.ckey)
 			log_admin("[key_name(owner)]'s belly `[src]` moved from [old_loc] ([old_loc?.x],[old_loc?.y],[old_loc?.z]) to [loc] ([loc?.x],[loc?.y],[loc?.z]) while containing [key_name(L)].")
 			break
+
+/obj/belly/proc/set_name(new_name)
+	name = new_name
+	belly_data.name = name
 
 // Called whenever an atom enters this belly
 /obj/belly/Entered(atom/movable/thing, atom/OldLoc)

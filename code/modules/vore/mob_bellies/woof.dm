@@ -1,4 +1,3 @@
-
 /datum/belly_data/basic/woof
 	desc = "You have found yourself pumping on down, down, down into this extremely soft dog. The slick touches of pulsing walls roll over you in greedy fashion as you're swallowed away, the flesh forms to your figure as in an instant the world is replaced by the hot squeeze of canine gullet. And in another moment a heavy GLLRMMPTCH seals you away, the dog tossing its head eagerly, the way forward stretching to accommodate your shape as you are greedily guzzled down. The wrinkled, doughy walls pulse against you in time to the creature's steady heartbeat. The sounds of the outside world muffled into obscure tones as the wet, grumbling rolls of this soft creature's gut hold you, churning you tightly such that no part of you is spared from these gastric affections."
 
@@ -10,9 +9,10 @@
 	digest_burn = 0.05
 	mode_flags = DM_FLAG_THICKBELLY
 	belly_fullscreen = "a_tumby"
+	contaminates = TRUE
 	contamination_flavor = "Wet"
 	contamination_color = "grey"
-	item_digest_mode = DM_DIGEST
+	item_digest_mode = IM_DIGEST
 
 	emote_lists = list(
 			DM_HOLD = list(
@@ -69,3 +69,7 @@
 
 /datum/belly_data/basic/woof/New()
 	return
+
+/datum/belly_data/basic/woof/cass
+	digestchance = 0
+	escapechance = 20

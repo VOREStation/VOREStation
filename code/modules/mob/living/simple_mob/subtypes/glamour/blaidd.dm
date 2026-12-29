@@ -32,16 +32,12 @@
 	var/blaidd_invisibility
 
 	vore_bump_chance = 25
-	vore_digest_chance = 50
-	vore_escape_chance = 5
 	vore_pounce_chance = 100
 	vore_active = TRUE
 	vore_icons = 1
 	vore_icons = SA_ICON_LIVING | SA_ICON_REST
 	vore_capacity = 1
-	swallowTime = 50
 	vore_ignores_undigestable = TRUE
-	vore_default_mode = DM_SELECT
 	vore_pounce_maxhealth = 125
 	vore_bump_emote = "tries to devour"
 
@@ -55,32 +51,10 @@
 	movement_cooldown = -1
 
 /mob/living/simple_mob/vore/blaidd/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "stomach"
-	B.desc = "The canine pounces atop you and wastes now time in wrapping its jaws around your entire head. The beast is strong and determined, there is no wriggling out of it's iron grip. Within its maw, the tongue slathers canine drool across you, hot doglike breaths wash across your face, triangular teeth hold you firmly in place. It doesn't take long before the blaidd is gulping you down aggressively, like a big chunk of meat. The creature's stomach distends and hangs beneath it with your weight, swaying heavily not just with your movements, but every step from the wolf. Bound up uncomfortably tight in this sweltering, dark gut, movement is almost impossible and it's hard to tell which way is up."
-	B.vore_sound = "Tauric Swallow"
-	B.release_sound = "Pred Escape"
-	B.mode_flags = DM_FLAG_THICKBELLY
-	B.fancy_vore = 1
-	B.selective_preference = DM_DIGEST
-	B.vore_verb = "devour"
-	B.digest_brute = 1
-	B.digest_burn = 1
-	B.digest_oxy = 0
-	B.selectchance = 50
-	B.absorbchance = 0
-	B.escapechance = 10
-	B.escape_stun = 5
-	B.contamination_color = "grey"
-	B.contamination_flavor = "Wet"
-	B.emote_lists[DM_DIGEST] = list(
-		"The blaidd growls as the gut squeeze over your body, smearing caustic oozes into your form!",
-		"You are turned over and walls clench around you as the beast moves about, tossing more digestive juices over your body.",
-		"You can't make out any sound from the outside as the gut grumbled and reverberates over your body.",
-		"As the thinning air begins to make you feel dizzy, menacing bworps and grumbles fill that dark, constantly shifting organ!",
-		"The constant, rhythmic kneading and massaging starts to take its toll along with the muggy heat, making you feel weaker and weaker!",
-		"The blaidd presses its gut against the floor, giving you a full body crush deep within its gut. The strain on your body aids digestion, making you all the easier to work down.")
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/blaidd(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 5 SECONDS, 5 SECONDS)
+	default_belly.escape_stun = 0.5 SECONDS
+	return default_belly
 
 /datum/category_item/catalogue/fauna/blaidd
 	name = "Extra-Realspace Fauna - Blaidd"

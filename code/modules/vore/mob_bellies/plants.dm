@@ -44,6 +44,7 @@
 	fancy_vore = 1
 	vore_sound = "Squish2"
 	release_sound = "Pred Escape"
+	contaminates = TRUE
 	contamination_color = "purple"
 	contamination_flavor = "Wet"
 

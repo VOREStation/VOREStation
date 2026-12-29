@@ -2,6 +2,7 @@
 	autotransferchance = 50
 	autotransferwait = 150
 	fancy_vore = TRUE
+	contaminates = TRUE
 	contamination_color = "green"
 	contamination_flavor = "Wet"
 	vore_verb = "chomp"
