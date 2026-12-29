@@ -197,7 +197,7 @@
 			if(!isnum(new_max_ingested))
 				return FALSE
 			host.vore_selected.belly_data.max_ingested = CLAMP(new_max_ingested, 0, 6000)
-			host.vore_selected.belly_data.update_internal_overlay()
+			host.vore_selected.update_internal_overlay()
 			. = TRUE
 		if("b_custom_ingested_color")
 			var/newcolor = sanitize_hexcolor(lowertext(params["val"]))

@@ -20,7 +20,7 @@
 	if(!belly_data.private_struggle)
 		resist_play_sound()
 
-	if (prob(belchchance) && (belly_data.escapable != B_ESCAPABLE_INTENT || (living_prey.a_intent == I_HELP && belly_data.escapable == B_ESCAPABLE_INTENT)))
+	if (prob(belly_data.belchchance) && (belly_data.escapable != B_ESCAPABLE_INTENT || (living_prey.a_intent == I_HELP && belly_data.escapable == B_ESCAPABLE_INTENT)))
 		owner.emote("belch")
 
 	if(!belly_data.escapable) //If the stomach has escapable enabled.

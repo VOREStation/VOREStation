@@ -926,7 +926,7 @@
 			. = TRUE
 		if("b_resist_animation")
 			var/resist_mode = text2num(params["val"])
-			if(!(resist_mode in host.vore_selected.belly_data.resist_modes))
+			if(!(resist_mode in host.vore_selected.resist_modes))
 				return FALSE
 			host.vore_selected.belly_data.resist_triggers_animation = resist_mode
 			. = TRUE

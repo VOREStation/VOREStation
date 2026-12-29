@@ -1422,7 +1422,7 @@
 					user.custom_emote_vr(1, span_vnotice("[RTB.belly_data.reagent_transfer_verb] [RTB.belly_data.reagent_name] from [TG]'s [RTB.get_belly_name()] into their [TB.get_belly_name()]."))
 					add_attack_logs(user,TR,"Transfered [RTB.belly_data.reagent_name] from [TG]'s [RTB.belly_data.name] to [TR]'s [TB.belly_data.name]")	//Bonus for staff so they can see if people have abused transfer and done pref breaks
 				RTB.reagents.vore_trans_to_mob(TR, transfer_amount, CHEM_VORE, 1, 0, TB)
-				if(RTB.count_liquid_for_sprite || TB.count_liquid_for_sprite)
+				if(RTB.belly_data.count_liquid_for_sprite || TB.belly_data.count_liquid_for_sprite)
 					handle_belly_update()
 
 			else if(TR.receive_reagents == FALSE)
@@ -1446,9 +1446,9 @@
 
 				RTB.reagents.vore_trans_to_mob(TR, transfer_amount, CHEM_VORE, 1, 0, TB)
 				add_attack_logs(user,TR,"Transfered reagents from [TG]'s [RTB.belly_data.name] to [TR]'s [TB.belly_data.name]")	//Bonus for staff so they can see if people have abused transfer and done pref breaks
-				if(RTB.count_liquid_for_sprite)
+				if(RTB.belly_data.count_liquid_for_sprite)
 					handle_belly_update()
-				if(TB.count_liquid_for_sprite)
+				if(TB.belly_data.count_liquid_for_sprite)
 					TR.handle_belly_update()
 
 
@@ -1469,7 +1469,7 @@
 					user.custom_emote_vr(1, span_vnotice("[RTB.belly_data.reagent_transfer_verb] [RTB.belly_data.reagent_name] from [TG]'s [RTB.get_belly_name()] into their stomach."))
 				RTB.reagents.vore_trans_to_mob(TR, transfer_amount, CHEM_INGEST, 1, 0, null)
 				add_attack_logs(user,TR,"Transfered [RTB.belly_data.reagent_name] from [TG]'s [RTB.belly_data.name] to [TR]'s Stomach")
-				if(RTB.count_liquid_for_sprite)
+				if(RTB.belly_data.count_liquid_for_sprite)
 					handle_belly_update()
 
 			else if(TR.receive_reagents == FALSE)
@@ -1484,11 +1484,11 @@
 
 				RTB.reagents.vore_trans_to_mob(TR, transfer_amount, CHEM_INGEST, 1, 0, null)
 				add_attack_logs(user,TR,"Transfered [RTB.belly_data.reagent_name] from [TG]'s [RTB.belly_data.name] to [TR]'s Stomach")	//Bonus for staff so they can see if people have abused transfer and done pref breaks
-				if(RTB.count_liquid_for_sprite)
+				if(RTB.belly_data.count_liquid_for_sprite)
 					handle_belly_update()
 
 		if("Container")
-			if(RTB.reagentid == REAGENT_ID_STOMACID)
+			if(RTB.belly_data.reagentid == REAGENT_ID_STOMACID)
 				return
 			var/list/choices = list()
 			for(var/obj/item/reagent_containers/rc in view(1,user.loc))
@@ -1513,13 +1513,13 @@
 
 			RTB.reagents.vore_trans_to_con(T, transfer_amount, 1, 0)
 			add_attack_logs(user, T,"Transfered [RTB.belly_data.reagent_name] from [TG]'s [RTB.belly_data.name] to a [T]")	//Bonus for staff so they can see if people have abused transfer and done pref breaks
-			if(RTB.count_liquid_for_sprite)
+			if(RTB.belly_data.count_liquid_for_sprite)
 				handle_belly_update()
 		if("Floor")
-			if(RTB.reagentid == REAGENT_ID_WATER)
+			if(RTB.belly_data.reagentid == REAGENT_ID_WATER)
 				return
 			var/amount_removed = RTB.reagents.remove_any(transfer_amount)
-			if(RTB.count_liquid_for_sprite)
+			if(RTB.belly_data.count_liquid_for_sprite)
 				handle_belly_update()
 			var/puddle_amount = round(amount_removed/5)
 
@@ -1532,16 +1532,16 @@
 			else
 				user.custom_emote_vr(1, span_vnotice("spills [RTB.belly_data.reagent_name] from [TG]'s [RTB.get_belly_name()] onto the floor!"))
 
-			if (RTB.custom_reagentcolor)
-				new /obj/effect/decal/cleanable/blood/reagent(TG.loc, RTB.belly_data.reagent_name, RTB.custom_reagentcolor, RTB.reagentid, puddle_amount, user.ckey, TG.ckey)
+			if (RTB.belly_data.custom_reagentcolor)
+				new /obj/effect/decal/cleanable/blood/reagent(TG.loc, RTB.belly_data.reagent_name, RTB.belly_data.custom_reagentcolor, RTB.belly_data.reagentid, puddle_amount, user.ckey, TG.ckey)
 			else
-				new /obj/effect/decal/cleanable/blood/reagent(TG.loc, RTB.belly_data.reagent_name, RTB.reagentcolor, RTB.reagentid, puddle_amount, user.ckey, TG.ckey)
+				new /obj/effect/decal/cleanable/blood/reagent(TG.loc, RTB.belly_data.reagent_name, RTB.reagentcolor, RTB.belly_data.reagentid, puddle_amount, user.ckey, TG.ckey)
 
 			var/soundfile
-			if(!RTB.fancy_vore)
-				soundfile = GLOB.classic_release_sounds[RTB.release_sound]
+			if(!RTB.belly_data.fancy_vore)
+				soundfile = GLOB.classic_release_sounds[RTB.belly_data.release_sound]
 			else
-				soundfile = GLOB.fancy_release_sounds[RTB.release_sound]
+				soundfile = GLOB.fancy_release_sounds[RTB.belly_data.release_sound]
 			if(soundfile)
 				playsound(src, soundfile, vol = 100, vary = 1, falloff = VORE_SOUND_FALLOFF, preference = /datum/preference/toggle/eating_noises)
 

@@ -172,14 +172,14 @@
 			var/mob/living/target = pick(potentials)
 			if(can_phase_vore(src, target))
 				vore_selected.nom_atom(target)
-				to_chat(target, span_vwarning("\The [src] phases in around you, [vore_selected.vore_verb]ing you into their [vore_selected.get_belly_name()]!"))
-				to_chat(src, span_vwarning("You phase around [target], [vore_selected.vore_verb]ing them into your [vore_selected.get_belly_name()]!"))
+				to_chat(target, span_vwarning("\The [src] phases in around you, [vore_selected.belly_data.vore_verb]ing you into their [vore_selected.get_belly_name()]!"))
+				to_chat(src, span_vwarning("You phase around [target], [vore_selected.belly_data.vore_verb]ing them into your [vore_selected.get_belly_name()]!"))
 				our_prey = target
 			else if(can_phase_vore(target, src))
 				our_prey = src
 				target.vore_selected.nom_atom(src)
-				to_chat(target, span_vwarning("\The [src] phases into you, [target.vore_selected.vore_verb]ing them into your [target.vore_selected.get_belly_name()]!"))
-				to_chat(src, span_vwarning("You phase into [target], having them [target.vore_selected.vore_verb] you into their [target.vore_selected.get_belly_name()]!"))
+				to_chat(target, span_vwarning("\The [src] phases into you, [target.vore_selected.belly_data.vore_verb]ing them into your [target.vore_selected.get_belly_name()]!"))
+				to_chat(src, span_vwarning("You phase into [target], having them [target.vore_selected.belly_data.vore_verb] you into their [target.vore_selected.get_belly_name()]!"))
 			if(our_prey)
 				for(var/obj/item/flashlight/held_lights in our_prey.contents)
 					if(istype(held_lights,/obj/item/flashlight/glowstick) ||istype(held_lights,/obj/item/flashlight/flare) ) //No affecting glowsticks or flares...As funny as that is

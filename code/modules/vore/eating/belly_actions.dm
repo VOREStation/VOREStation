@@ -21,7 +21,7 @@
 	target.death()		// To make sure all on-death procs get properly called
 	if(target)
 		if(target.check_sound_preference(/datum/preference/toggle/digestion_noises))
-			if(!fancy_vore)
+			if(!belly_data.fancy_vore)
 				SEND_SOUND(target, sound(get_sfx("classic_death_sounds")))
 			else
 				SEND_SOUND(target, sound(get_sfx("fancy_death_prey")))

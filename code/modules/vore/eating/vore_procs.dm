@@ -146,7 +146,7 @@
 	if(!pred.slip_timer && !prey.slip_timer) //We only care about privacy preference if it's NOT a spontaneous vore.
 		switch(belly.belly_data.eating_privacy_local) //if("loud") case not added, as it would not modify message_range
 			if("default")
-				if(pred.belly_data.eating_privacy_global)
+				if(pred.eating_privacy_global)
 					message_range = 1
 			if("subtle")
 				message_range = 1

@@ -84,7 +84,7 @@ GLOBAL_LIST_INIT(digest_modes, list())
 	if(B.belly_data.slow_digestion)
 		damage_gain = damage_gain * 0.5
 	var/offset = (1 + ((L.weight - 137) / 137)) // 130 pounds = .95 140 pounds = 1.02
-	var/difference = B.belly_data.owner.size_multiplier / L.size_multiplier
+	var/difference = B.owner.size_multiplier / L.size_multiplier
 
 	if(B.belly_data.health_impacts_size)
 		B.owner.handle_belly_update()
@@ -218,7 +218,7 @@ GLOBAL_LIST_INIT(digest_modes, list())
 	else if(B.owner.nutrition > 90 && (L.nutrition <= 400))
 		B.owner.adjust_nutrition(-1)
 		L.adjust_nutrition(1)
-	if(B.health_impacts_size && needs_stomach_update)
+	if(B.belly_data.health_impacts_size && needs_stomach_update)
 		B.owner.handle_belly_update()
 	if(L.stat != oldstat)
 		return list("to_update" = TRUE)

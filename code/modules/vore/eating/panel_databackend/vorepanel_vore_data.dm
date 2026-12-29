@@ -19,7 +19,7 @@
 		if(full_data)
 			belly_data += list(
 				"selected" = (B == owner.vore_selected),
-				"digest_mode" = B.digest_mode,
+				"digest_mode" = B.belly_data.digest_mode,
 				"contents" = LAZYLEN(B.contents),
 				"prevent_saving" = B.prevent_saving
 			)
@@ -139,7 +139,7 @@
 			if(CONTROL_TAB)
 				var/list/addons = list()
 				var/list/vore_pref_type_list = list()
-				for(var/flag_name in selected.belly_data.mode_flag_list)
+				for(var/flag_name in selected.mode_flag_list)
 					UNTYPED_LIST_ADD(addons, list("label" = flag_name, "selection" = selected.belly_data.mode_flags & selected.mode_flag_list[flag_name]))
 				for(var/flag_name in GLOB.vore_pref_types)
 					UNTYPED_LIST_ADD(vore_pref_type_list, list("label" = flag_name, "selection" = selected.belly_data.vore_pref_type_flags & GLOB.vore_pref_types[flag_name]))
@@ -151,7 +151,7 @@
 					"vore_types" = vore_pref_type_list,
 					"name_length" = BELLIES_NAME_MAX,
 					"name_min" = BELLIES_NAME_MIN,
-					"mode_options" = selected.belly_data.digest_modes,
+					"mode_options" = selected.digest_modes,
 					"item_mode_options" = selected.item_digest_modes,
 				)
 				selected_list["belly_mode_data"] = belly_mode_data

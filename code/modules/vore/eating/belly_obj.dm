@@ -363,7 +363,7 @@
 	//Determines privacy
 	var/privacy_range = world.view
 	//var/privacy_volume = 100
-	switch(eating_privacy_local) //Third case of if("loud") not defined, as it'd just leave privacy_range and volume untouched
+	switch(belly_data.eating_privacy_local) //Third case of if("loud") not defined, as it'd just leave privacy_range and volume untouched
 		if("default")
 			if(owner.eating_privacy_global)
 				privacy_range = 1
@@ -374,14 +374,14 @@
 
 	//Print notifications/sound if necessary
 	if(!silent && count)
-		owner.visible_message(span_vnotice(span_green(span_bold("[owner] [release_verb] everything from their [lowertext(get_belly_name())]!"))), range = privacy_range)
+		owner.visible_message(span_vnotice(span_green(span_bold("[owner] [belly_data.release_verb] everything from their [get_belly_name()]!"))), range = privacy_range)
 		var/soundfile
-		if(!fancy_vore)
-			soundfile = GLOB.classic_release_sounds[release_sound]
+		if(!belly_data.fancy_vore)
+			soundfile = GLOB.classic_release_sounds[belly_data.release_sound]
 		else
-			soundfile = GLOB.fancy_release_sounds[release_sound]
+			soundfile = GLOB.fancy_release_sounds[belly_data.release_sound]
 		if(soundfile)
-			playsound(src, soundfile, vol = sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = noise_freq, preference = /datum/preference/toggle/eating_noises, volume_channel = VOLUME_CHANNEL_VORE)
+			playsound(src, soundfile, vol = belly_data.sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = belly_data.noise_freq, preference = /datum/preference/toggle/eating_noises, volume_channel = VOLUME_CHANNEL_VORE)
 
 	return count
 
@@ -449,7 +449,7 @@
 	//Determines privacy
 	var/privacy_range = world.view
 	//var/privacy_volume = 100
-	switch(eating_privacy_local) //Third case of if("loud") not defined, as it'd just leave privacy_range and volume untouched
+	switch(belly_data.eating_privacy_local) //Third case of if("loud") not defined, as it'd just leave privacy_range and volume untouched
 		if("default")
 			if(owner.eating_privacy_global)
 				privacy_range = 1
@@ -463,16 +463,16 @@
 		silent = TRUE
 	if(!silent)
 		if(isitem(M))
-			owner.visible_message(span_vnotice(span_green(span_bold(belly_format_string(trash_eater_out, M, item=M)))),range = privacy_range) //double dip. prey = item, item = prey. sanity check in case they use %prey in the message.
+			owner.visible_message(span_vnotice(span_green(span_bold(belly_format_string(belly_data.trash_eater_out, M, item=M)))),range = privacy_range) //double dip. prey = item, item = prey. sanity check in case they use %prey in the message.
 		else
-			owner.visible_message(span_vnotice(span_green(span_bold("[owner] [release_verb] [M] from their [lowertext(get_belly_name())]!"))),range = privacy_range)
+			owner.visible_message(span_vnotice(span_green(span_bold("[owner] [belly_data.release_verb] [M] from their [get_belly_name()]!"))),range = privacy_range)
 		var/soundfile
-		if(!fancy_vore)
-			soundfile = GLOB.classic_release_sounds[release_sound]
+		if(!belly_data.fancy_vore)
+			soundfile = GLOB.classic_release_sounds[belly_data.release_sound]
 		else
-			soundfile = GLOB.fancy_release_sounds[release_sound]
+			soundfile = GLOB.fancy_release_sounds[belly_data.release_sound]
 		if(soundfile)
-			playsound(src, soundfile, vol = sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = noise_freq, preference = /datum/preference/toggle/eating_noises, volume_channel = VOLUME_CHANNEL_VORE)
+			playsound(src, soundfile, vol = belly_data.sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = belly_data.noise_freq, preference = /datum/preference/toggle/eating_noises, volume_channel = VOLUME_CHANNEL_VORE)
 
 	if(!owner.ckey && escape_stun)
 		owner.Weaken(escape_stun)
@@ -487,7 +487,7 @@
 		var/mob/mob_prey = prey
 		if(owner.stat == DEAD)
 			return
-		if(!((mob_prey.vore_pref_type_flags & vore_pref_type_flags) == vore_pref_type_flags))
+		if(!((mob_prey.vore_pref_type_flags & belly_data.vore_pref_type_flags) == belly_data.vore_pref_type_flags))
 			to_chat(owner, span_vwarning("Vore type preferences do not align!"))
 			return
 		if(mob_prey.buckled)
@@ -561,7 +561,7 @@
 				if(I)
 					M.unEquip(I,force = TRUE)
 					if(belly_data.contaminates)
-						I.gurgle_contaminate(contents, contamination_flavor, contamination_color, src) //We do an initial contamination pass to get stuff like IDs wet.
+						I.gurgle_contaminate(contents, belly_data.contamination_flavor, belly_data.contamination_color, src) //We do an initial contamination pass to get stuff like IDs wet.
 					if(belly_data.item_digest_mode == IM_HOLD)
 						items_preserved |= I
 					else if(belly_data.item_digest_mode == IM_DIGEST_FOOD && !(istype(I,/obj/item/reagent_containers/food) || istype(I,/obj/item/organ)))
@@ -869,7 +869,7 @@
 		var/autotransfer_owner_message
 		var/autotransfer_prey_message
 		var/dest_belly_name = dest_belly.get_belly_name()
-		if(dest_belly.name == autotransferlocation)
+		if(dest_belly.name == belly_data.autotransferlocation)
 			autotransfer_owner_message = span_vwarning(belly_format_string(belly_data.primary_autotransfer_messages_owner, prey, dest = dest_belly_name))
 			autotransfer_prey_message = span_vwarning(belly_format_string(belly_data.primary_autotransfer_messages_prey, prey, dest = dest_belly_name))
 		else
@@ -877,7 +877,7 @@
 			autotransfer_prey_message = span_vwarning(belly_format_string(belly_data.secondary_autotransfer_messages_prey, prey, dest = dest_belly_name))
 
 		to_chat(prey, autotransfer_prey_message)
-		if(entrance_logs)
+		if(belly_data.entrance_logs)
 			to_chat(owner, autotransfer_owner_message)
 
 	transfer_contents(prey, dest_belly, TRUE)
@@ -1028,7 +1028,7 @@
 			if(fullness_to_add > 0)
 				belly_fullness += fullness_to_add
 	if(belly_data.count_liquid_for_sprite)
-		belly_fullness += (reagents.total_volume / 100) * liquid_multiplier
+		belly_fullness += (reagents.total_volume / 100) * belly_data.liquid_multiplier
 	if(belly_data.count_items_for_sprite)
 		for(var/obj/item/I in src)
 			var/fullness_to_add = 0
@@ -1045,8 +1045,8 @@
 			else
 				fullness_to_add = I.w_class
 			fullness_to_add /= 32
-			belly_fullness += fullness_to_add * item_multiplier
-	belly_fullness *= size_factor_for_sprite
+			belly_fullness += fullness_to_add * belly_data.item_multiplier
+	belly_fullness *= belly_data.size_factor_for_sprite
 	return belly_fullness
 
 /obj/item/debris_pack/digested

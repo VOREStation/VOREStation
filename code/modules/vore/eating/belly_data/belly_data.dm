@@ -206,7 +206,9 @@
 	/// What is shown when reagents are removed, doesn't need to be an actual reagent
 	var/reagent_name = REAGENT_WATER
 	/// Selected reagent's id, for use in puddle system currently
-	var/reagentid = REAGENT_WATER
+	var/reagentid = REAGENT_ID_WATER
+	/// Selected reagents for use in puddle system currently
+	var/reagent_chosen = REAGENT_WATER
 	/// Custom reagent color. Blank for normal reagent color
 	var/custom_reagentcolor
 	/// Custom reagent alpha. Blank for capacity based alpha
@@ -607,6 +609,7 @@
 		nameof(custom_ingested_color),
 		nameof(custom_ingested_alpha),
 		nameof(reagent_name),
+		nameof(reagentid),
 		nameof(reagent_chosen),
 		nameof(reagentcolor),
 		nameof(custom_reagentcolor),

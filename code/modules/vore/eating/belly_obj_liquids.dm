@@ -1,7 +1,7 @@
 ///////////////////// NUTRITION REAGENT PRODUCTION /////////////////
 
 /obj/belly/proc/HandleBellyReagents()
-	if(belly_data.show_liquids && reagentbellymode && reagent_mode_flags & DM_FLAG_REAGENTSNUTRI && reagents.total_volume < belly_data.custom_max_volume && !isnewplayer(owner))
+	if(belly_data.show_liquids && belly_data.reagentbellymode && belly_data.reagent_mode_flags & DM_FLAG_REAGENTSNUTRI && reagents.total_volume < belly_data.custom_max_volume && !isnewplayer(owner))
 		if(isrobot(owner))
 			var/mob/living/silicon/robot/R = owner
 			if(R.cell && R.cell.charge >= gen_cost*10 && gen_interval >= belly_data.gen_time)

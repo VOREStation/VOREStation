@@ -71,10 +71,10 @@ GLOBAL_LIST_INIT(vore_words_snake, list("snake","serpent","reptilian","noodle","
 // but can easily make the message vary based on how many people are inside, etc.
 // Returns a string which shoul be appended to the Examine output.
 /obj/belly/proc/get_examine_msg()
-	if(!(LAZYLEN(contents)) || !(LAZYLEN(examine_messages)))
+	if(!(LAZYLEN(contents)) || !(LAZYLEN(belly_data.examine_messages)))
 		return ""
 
-	var/raw_message = pick(examine_messages)
+	var/raw_message = pick(belly_data.examine_messages)
 	var/total_bulge = 0
 
 	var/list/vore_contents = list()
@@ -86,16 +86,16 @@ GLOBAL_LIST_INIT(vore_words_snake, list("snake","serpent","reptilian","noodle","
 		if(!P.absorbed) //This is required first, in case there's a person absorbed and not absorbed in a stomach.
 			total_bulge += P.size_multiplier
 
-	if(total_bulge < bulge_size || bulge_size == 0)
+	if(total_bulge < belly_data.bulge_size || belly_data.bulge_size == 0)
 		return ""
 
 	return(span_red(span_italics("[belly_format_string(raw_message, english_list(vore_contents))]")))
 
 /obj/belly/proc/get_examine_msg_absorbed()
-	if(!(LAZYLEN(contents)) || !(LAZYLEN(examine_messages_absorbed)) || !display_absorbed_examine)
+	if(!(LAZYLEN(contents)) || !(LAZYLEN(belly_data.examine_messages_absorbed)) || !belly_data.display_absorbed_examine)
 		return ""
 
-	var/raw_message = pick(examine_messages_absorbed)
+	var/raw_message = pick(belly_data.examine_messages_absorbed)
 
 	var/absorbed_count = 0
 	var/list/absorbed_victims = list()
