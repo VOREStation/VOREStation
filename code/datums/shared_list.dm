@@ -44,7 +44,7 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 		return null
 	return dict_len_list[hash]
 
-/datum/shared_list_repository/proc/inject_list(hash, size, /datum/shared_list/data)
+/datum/shared_list_repository/proc/inject_list(hash, size, datum/shared_list/data)
 	ASSERT(!size, "Lists with length of 0 cannot become shared lists.")
 	ASSERT(!hash, "Invalid shared list hash: \"[hash]\".")
 
