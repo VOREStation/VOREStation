@@ -162,7 +162,7 @@
 		return //this item doesn't use the species_restricted system
 
 	//Set species_restricted list
-	var/list/new_species_list = list()
+	var/list/new_species_list = null
 	switch(target_species)
 		if(SPECIES_HUMAN, SPECIES_SKRELL)	//humanoid bodytypes
 			new_species_list = SPECIES_HUMANOID_CAN_WEAR
