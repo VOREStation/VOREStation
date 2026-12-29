@@ -413,7 +413,6 @@
 	He seems curious but ready to flee"
 	icon_state = "soft"
 	eye_desc = "soft green eyes"
-//	vore_stomach_flavor = ""
 	player_msg = "You are Softpatch, you like things that are soft and are curious about the beings in realspace"
 
 //"Marr marr marr-marr maaarr marr?~ (Ever had your ass eaten by a shadekin before?~)" - Yrmir (Shadowfire117)

@@ -266,7 +266,6 @@
 	vore_bump_emote	= "begins to absorb"
 	vore_ignores_undigestable = 0
 	vore_icons = SA_ICON_LIVING
-	vore_default_item_mode = IM_DIGEST
 	vore_pounce_chance = 50
 	vore_pounce_cooldown = 10
 	vore_pounce_successrate	= 75

@@ -25,39 +25,23 @@
 	var/well_fed = 0
 
 	vore_bump_chance = 0
-	vore_digest_chance = 50
-	vore_escape_chance = 5
 	vore_pounce_chance = 1000
 	vore_active = 1
 	vore_icons = 1
 	vore_icons = SA_ICON_LIVING | SA_ICON_REST
 	vore_capacity = 1
-	swallowTime = 50
 	vore_ignores_undigestable = FALSE
-	vore_default_mode = DM_HOLD
 	vore_pounce_maxhealth = 1000
 	vore_bump_emote = "pounces on"
 
 /mob/living/simple_mob/vore/meowl/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "stomach"
-	B.desc = "The strange critter suddenly takes advantage of you being alone to pounce atop you and quickly engulf your head within its maw! Before you even have a chance to react, the world goes dark with the inside of the meowls mouth covering your face, a rough tounge lapping smearing wet hot slobber over you. The rest of the process is pretty quick as the cat-owl begins to gulp your head down through a surprisingly stretchy throat and along the tight, flexing tunnel of its gullet. Before long you are pushing face first into the creature's stomach, the wrinkled walls quickly beginning grind slick flesh across it like any other piece of food. The rest of your body soon follows into the increasingly tight space, forced to curl up over yourself as the stomach lining bears down on you from every angle. At first, the stomach itself seems rather inactive, happily just squeezing and massaging you as the meowl settles down to slowly enjoy their snack. Though, struggling might risk setting off the gut one way or another..."
-	B.mode_flags = DM_FLAG_THICKBELLY
-	B.belly_fullscreen = "VBO_fleshs"
-	B.digest_brute = 1
-	B.digest_burn = 1
-	B.digest_oxy = 1
-	B.selectchance = 25
-	B.digestchance = 0
-	B.absorbchance = 0
-	B.escapechance = 10
-	B.selective_preference = DM_DIGEST
-	B.escape_stun = 5
-	B.transferlocation_absorb = "chub"
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/meowl(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 5 SECONDS, 5 SECONDS)
+	default_belly.escape_stun = 0.5 SECONDS
+	return default_belly
 
 	var/obj/belly/chub = new /obj/belly(src)
-	chub.name = "chub"
+	chub.name = "Chub"
 	chub.desc = "Your body quickly begins to feel very... different? In fact, you can't really feel your body much at all any more, but you certainly still feel something. The pressure of the gut that was practically crushing you before is relieved, but somehow still present as though you were now on the other side of the interaction. Your being feels much more spread out and practically intertwined with the world around, that world being the meowl itself. The strange cat-owl's purring feels like it's reverberating throughout your entire form, whatever that might be. Every time the critter shakes to ruffle its feathers, you feel yourself shake with it. Even the creatures emotions feel tangible to you, as though you share themselves, and mostly they are ones of fullness and content."
 	chub.digest_mode = DM_HOLD // like, its got you already, doesn't need to get you more
 	chub.mode_flags = DM_FLAG_FORCEPSAY

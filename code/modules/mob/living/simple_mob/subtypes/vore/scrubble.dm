@@ -25,36 +25,22 @@
 	say_list_type = /datum/say_list/scrubble
 
 	vore_bump_chance = 25
-	vore_digest_chance = 50
-	vore_escape_chance = 5
 	vore_pounce_chance = 1000
 	vore_active = 1
 	vore_icons = 1
 	vore_icons = SA_ICON_LIVING | SA_ICON_REST
 	vore_capacity = 1
-	swallowTime = 50
 	vore_ignores_undigestable = TRUE
-	vore_default_mode = DM_DIGEST
 	vore_pounce_maxhealth = 1000
 	vore_bump_emote = "pounces on"
 	vore_pounce_falloff = 0 //Always eat someone at full health
 	vore_standing_too = 1
 
 /mob/living/simple_mob/vore/scrubble/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "stomach"
-	B.desc = "Despite the small size of the scrubble, it seems to have a lot of energy behind it. The critter dives atop you in a panic, its maw quickly engulfing your head as its paws flail scrabble against you, hot slobber slathering across your tightly trapped face. It takes a little repositioning to get itself in the right position, but soon the creature is gulping its way down your entire body. Somehow it manages to squeeze you completely into a gut that should rightly be far too small for anything but a mouse, bundling up your body into a tight ball as the walls around you clench in tightly to keep you nice and compact. The sounds of burbling and glorping echo through the intensely tight space as the stomach lining grinds in thick oozes against your skin, pressure so high that you can barely move a muscle."
-	B.mode_flags = DM_FLAG_THICKBELLY
-	B.belly_fullscreen = "VBO_fleshs"
-	B.digest_brute = 1
-	B.digest_burn = 1
-	B.digest_oxy = 0
-	B.digestchance = 100
-	B.absorbchance = 0
-	B.escapechance = 15
-	B.selective_preference = DM_DIGEST
-	B.escape_stun = 5
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/scrubble(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 5 SECONDS, 5 SECONDS)
+	default_belly.escape_stun = 0.5 SECONDS
+	return default_belly
 
 /datum/say_list/scrubble
 	emote_hear = list("yips","squeaks","chirps")

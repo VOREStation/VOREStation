@@ -15,7 +15,7 @@
 /datum/belly_data/basic/succubus/New(mob/owner)
 	return
 
-/datum/belly_data/basic/succubus_curves
+/datum/belly_data/succubus_curves
 	name = "Curves"
 	desc = "Your entire being is cast adrift, no longer tight as it was in the succubus's gut but still inexorably bound, a sensation of warmth surrounding your entire being - it's pleasantly comfortable, relaxing even, as though lulling you, tempting you into simply allowing yourself to drift off. It's difficult to focus on yourself at all, any sense of your own position having abandoned you - instead, you can simply feel an odd, gentle sensation of being occasionally rubbed, stroked, squeezed, your captor eager to enjoy her prize. Even trying to move seems to elicit a satisfied chuckle, almost as though she knows that, at least on some level, some part of you wanted to give yourself to her - and she seemingly has little intention of giving you back."
 	digest_mode = DM_HOLD // like, shes got you already, doesn't need to get you more
@@ -66,6 +66,3 @@
 			"Unfortunately, %pred seems to have absolutely no intention of letting you go, and your futile effort goes nowhere.",
 			"Strain as you might, you can't keep up the effort long enough before you sink back into %pred's %belly."
 		)
-
-/datum/belly_data/basic/succubus_curves/New(mob/owner)
-	return

@@ -40,7 +40,6 @@
 	vore_bump_emote	= "playfully lunges at"
 	vore_pounce_chance = 40
 	vore_pounce_maxhealth = 100 // They won't pounce by default, as they're passive. This is just so the nom check succeeds. :u
-	vore_default_mode = DM_HOLD
 	vore_icons = SA_ICON_LIVING
 
 	allow_mind_transfer = TRUE
@@ -94,16 +93,9 @@
 			PounceTarget(user, pounce_chance)
 
 /mob/living/simple_mob/vore/rabbit/load_default_bellies()
-	. = ..()
-
-	var/obj/belly/B = vore_selected
-	B.name = "stomach"
-	B.desc = "With a sudden pounce, the rabbit begins swallowing you down with ease! A pink maw and surprisingly unintimidating teeth give way to the thing's pink, tight throat, until you're crammed down inside it's gut! Unless you happen to be drastically smaller than it, the inside of this thing's gut is incredibly cramped, as the fleshy pink walls undulate over your form. It's clearly still able to move with you inside somehow, despite the tiny size of the thing, as gastric sounds flood your ears. You've been bested by a RABBIT of all things!"
-	B.vore_sound = "Tauric Swallow"
-	B.release_sound = "Pred Escape"
-	B.fancy_vore = TRUE
-	B.belly_fullscreen_color = "#b15aac"
-	B.belly_fullscreen = "VBOanim_belly1"
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/rabbit(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /datum/say_list/rabbit
 	speak = list("chrrrs.")

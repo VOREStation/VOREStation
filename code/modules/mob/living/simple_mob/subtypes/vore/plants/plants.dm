@@ -93,8 +93,6 @@
 	anchored = 1
 
 	vore_bump_chance = 100
-	vore_digest_chance = 50
-	vore_escape_chance = 5
 	vore_pounce_chance = 0
 	vore_active = 1
 	vore_icons = 1

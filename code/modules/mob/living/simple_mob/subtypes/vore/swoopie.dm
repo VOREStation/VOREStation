@@ -82,11 +82,8 @@
 	. = ..() //if not vaccable, just do what it normally does
 
 /mob/living/simple_mob/vore/aggressive/corrupthound/swoopie/load_default_bellies()
-	var/datum/belly_data/custom_data = new /datum/belly_data/swoopie_throat(src)
-	var/obj/belly/default_belly = new /obj/belly(src, custom_data)
-
-	custom_data = new /datum/belly_data/swoopie_throat/beak(src)
-	new /obj/belly(src, custom_data, 0.1 SECONDS, 0.1 SECONDS)
+	var/datum/belly_data/custom_data = new /datum/belly_data/swoopie_throat/beak(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 0.1 SECONDS, 0.1 SECONDS)
 
 	custom_data = new /datum/belly_data/swoopie_throat/hose_1(src)
 	new /obj/belly(src, custom_data, 0.1 SECONDS, 0.1 SECONDS)
@@ -101,7 +98,7 @@
 	new /obj/belly(src, custom_data, 0.1 SECONDS, 0.1 SECONDS)
 
 	custom_data = new /datum/belly_data/swoopie_stomach(src)
-	new /obj/belly(src, custom_data, 0.1 SECONDS, 0.1 SECONDS)
+	new /obj/belly(src, custom_data)
 
 	return default_belly
 
