@@ -80,7 +80,7 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 	GLOB.shared_list_repository.inject_list(hash, length(input), src) // Make a new hash entry
 
 /// Adds an element or list to the content list by creating a new shared_list datum(or return an existing one if a matching list exists).
-/datum/shared_list/Append(input)
+/datum/shared_list/proc/Append(input)
 	RETURN_TYPE(/datum/shared_list)
 	if(!islist(input))
 		input = list(input)
@@ -89,7 +89,7 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 	return SHAREDLIST(appended)
 
 /// Ors an element or list to the content list by creating a new shared_list datum(or return an existing one if a matching list exists).
-/datum/shared_list/Merge(input)
+/datum/shared_list/proc/Merge(input)
 	RETURN_TYPE(/datum/shared_list)
 	if(!islist(input))
 		input = list(input)
@@ -98,7 +98,7 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 	return SHAREDLIST(mixed)
 
 /// Remove an element or list from the content list by creating a new shared_list datum(or return an existing one if a matching list exists).
-/datum/shared_list/Deduct(input)
+/datum/shared_list/proc/Deduct(input)
 	RETURN_TYPE(/datum/shared_list)
 	if(!islist(input))
 		input = list(input)
