@@ -814,6 +814,7 @@
 
 /obj/belly/deserialize(list/data)
 	..()
+	belly_data.deserialize(data)
 	if(!SSchemistry.chemical_reagents[belly_data.reagentid])
 		to_chat(owner, span_warning("Belly reagent with ID \"[belly_data.reagentid]\" not found, please reselect your liquid reagent"))
 		belly_data.reagentid = REAGENT_ID_WATER

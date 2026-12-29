@@ -289,7 +289,7 @@
 			L.release_vore_contents(silent = TRUE)
 		QDEL_LIST(vore_organs)
 		for(var/entry in P.belly_prefs)
-			list_to_object(entry,src)
+			list_to_object(entry, src)
 		if(!length(vore_organs))
 			vore_selected = load_default_bellies()
 		else
