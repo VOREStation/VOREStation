@@ -10,7 +10,7 @@
 		if(GLOB.sheet_reagents[O.type])
 			var/obj/item/stack/stack = O
 			if(istype(stack))
-				var/list/sheet_components = GLOB.sheet_reagents[stack.type]
+				var/list/sheet_components = GLOB.sheet_reagents[stack.stacktype]
 				// Some stacks can be made into other stacks with a multiplier. This handles that.
 				var/remove_amount = stack.reagents_per_sheet()
 				var/amount_to_take = max(0,min(stack.get_amount(),round(remaining_volume/remove_amount)))
