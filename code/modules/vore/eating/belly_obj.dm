@@ -128,14 +128,14 @@
 		belly_data = new()
 	if(mob_swallow_time)
 		nonhuman_prey_swallow_time = mob_swallow_time
-	if(human_Swallow_time)
+	if(human_swallow_time)
 		human_prey_swallow_time = human_swallow_time
 	//If not, we're probably just in a prefs list or something.
 	if(ismob(loc))
 		owner = loc
 		owner.vore_organs += src
 		if(isliving(loc))
-			if(mode_flags & DM_FLAG_TURBOMODE)
+			if(belly_data.mode_flags & DM_FLAG_TURBOMODE)
 				START_PROCESSING(SSobj, src)
 			else
 				START_PROCESSING(SSbellies, src)
@@ -144,7 +144,7 @@
 	AddElement(/datum/element/empprotection, EMP_PROTECT_ALL)
 
 /obj/belly/Destroy()
-	if(mode_flags & DM_FLAG_TURBOMODE)
+	if(belly_data.mode_flags & DM_FLAG_TURBOMODE)
 		STOP_PROCESSING(SSobj, src)
 	else
 		STOP_PROCESSING(SSbellies, src)
@@ -179,7 +179,7 @@
 	if(owner && istype(owner.loc,/turf/simulated) && !cycle_sloshed && reagents.total_volume > 0)
 		var/S = pick(GLOB.slosh)
 		if(S)
-			playsound(owner.loc, S, sound_volume * (reagents.total_volume / 100), FALSE, frequency = noise_freq, preference = /datum/preference/toggle/digestion_noises)
+			playsound(owner.loc, S, belly_data.sound_volume * (reagents.total_volume / 100), FALSE, frequency = belly_data.noise_freq, preference = /datum/preference/toggle/digestion_noises)
 			cycle_sloshed = TRUE
 	thing.belly_cycles = 0 //reset cycle count
 	if(istype(thing, /mob/observer)) //Ports CHOMPStation PR#3072
@@ -193,7 +193,7 @@
 		return //Someone getting reformed most likely (And if not, uh... shouldn't happen anyways?)
 
 	//Generic entered message
-	if(!owner.mute_entry && entrance_logs)
+	if(!owner.mute_entry && belly_data.entrance_logs)
 		if(!istype(thing, /mob/observer))	//Don't have ghosts announce they're reentering the belly on death
 			if(world.time - last_transfer_log > ENTRY_MESSAGE_INTERVAL)
 				last_transfer_log = world.time
@@ -208,17 +208,17 @@
 	//Sound w/ antispam flag setting
 	if(belly_data.vore_sound && !recent_sound && !istype(thing, /mob/observer))
 		var/soundfile
-		if(!fancy_vore)
+		if(!belly_data.fancy_vore)
 			soundfile = GLOB.classic_vore_sounds[belly_data.vore_sound]
 		else
 			soundfile = GLOB.fancy_vore_sounds[belly_data.vore_sound]
 		if(belly_data.special_entrance_sound) // Custom sound set by mob's init_vore or ingame varedits.
 			soundfile = belly_data.special_entrance_sound
 		if(soundfile)
-			playsound(src, soundfile, vol = sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = noise_freq, preference = /datum/preference/toggle/eating_noises, volume_channel = VOLUME_CHANNEL_VORE)
+			playsound(src, soundfile, vol = sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = belly_data.noise_freq, preference = /datum/preference/toggle/eating_noises, volume_channel = VOLUME_CHANNEL_VORE)
 			recent_sound = TRUE
 
-	if(reagents.total_volume >= 5 && !isliving(thing) && (item_digest_mode == IM_DIGEST || item_digest_mode == IM_DIGEST_PARALLEL))
+	if(reagents.total_volume >= 5 && !isliving(thing) && (belly_data.item_digest_mode == IM_DIGEST || belly_data.item_digest_mode == IM_DIGEST_PARALLEL))
 		reagents.trans_to(thing, reagents.total_volume * 0.1, 1 / max(LAZYLEN(contents), 1), FALSE)
 	//Messages if it's a mob
 	// Include indirect viewers in seeing vorefx
@@ -235,8 +235,8 @@
 	for(var/mob/living/living_mob in startfx) // End of indirect vorefx changes
 		living_mob.updateVRPanel()
 		var/raw_desc //Let's use this to avoid needing to write the reformat code twice
-		if(absorbed_desc && living_mob.absorbed)
-			raw_desc = absorbed_desc
+		if(belly_data.absorbed_desc && living_mob.absorbed)
+			raw_desc = belly_data.absorbed_desc
 		else if(desc)
 			raw_desc = desc
 
@@ -246,7 +246,7 @@
 			to_chat(living_mob, span_vnotice(span_bold("[belly_format_string(raw_desc, living_mob)]")))
 
 		var/taste
-		if(can_taste && living_mob.loc == src && (taste = living_mob.get_taste_message(FALSE))) // Prevent indirect tasting
+		if(belly_data.can_taste && living_mob.loc == src && (taste = living_mob.get_taste_message(FALSE))) // Prevent indirect tasting
 			to_chat(owner, span_vnotice("[living_mob] tastes of [taste]."))
 		vore_fx(living_mob)
 		if(owner.previewing_belly == src)
@@ -255,11 +255,11 @@
 		if(living_mob.ai_holder)
 			living_mob.ai_holder.go_sleep()
 		if(reagents.total_volume >= 5)
-			if(digest_mode == DM_DIGEST && living_mob.digestable)
+			if(belly_data.digest_mode == DM_DIGEST && living_mob.digestable)
 				reagents.splash_mob(living_mob, reagents.total_volume * 0.1, FALSE)
 			if(reagents.has_reagent(REAGENT_ID_LUBE)) //Slip people on entry if we're full of lube. Teehee.
 				living_mob.slip(10, src, GALOSHES_DONT_HELP, 0, 0, FALSE)
-			to_chat(living_mob, span_vwarning(span_bold("You splash into a pool of [reagent_name]!")))
+			to_chat(living_mob, span_vwarning(span_bold("You splash into a pool of [belly_data.reagent_name]!")))
 	if(!isliving(thing) && belly_data.count_items_for_sprite) // If this is enabled also update fullness for non-living things
 		owner.handle_belly_update() // This is run whenever a belly's contents are changed.
 
@@ -271,7 +271,7 @@
 	thing.exit_belly(src) // atom movable proc, does nothing by default. Overridden in children for special behavior.
 	if(isbelly(thing.loc))
 		var/obj/belly/NB = thing.loc
-		if(belly_data.belly_data.count_items_for_sprite && !NB.belly_data.count_items_for_sprite)
+		if(belly_data.count_items_for_sprite && !NB.belly_data.count_items_for_sprite)
 			owner.handle_belly_update()
 		return
 
@@ -297,7 +297,7 @@
 			L.stop_sound_channel(CHANNEL_PREYLOOP) // This was on release_specific_contents proc, why is it not here on belly exit?
 	// End of indirect vorefx changes
 	if(isitem(thing) && !isbelly(thing.loc)) // Digest stage effects. Don't bother adding overlays to stuff that won't make it back out.
-		if(count_items_for_sprite) // If this is enabled also update fullness for non-living things
+		if(belly_data.count_items_for_sprite) // If this is enabled also update fullness for non-living things
 			owner.handle_belly_update() // This is run whenever a belly's contents are changed.
 		var/obj/item/I = thing
 		if(I.gurgled)

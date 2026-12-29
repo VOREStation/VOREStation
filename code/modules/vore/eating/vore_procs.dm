@@ -144,9 +144,9 @@
 /proc/get_vore_message_range(mob/living/user, mob/living/prey, mob/living/pred, obj/belly/belly)
 	var/message_range = world.view
 	if(!pred.slip_timer && !prey.slip_timer) //We only care about privacy preference if it's NOT a spontaneous vore.
-		switch(belly.eating_privacy_local) //if("loud") case not added, as it would not modify message_range
+		switch(belly.belly_data.eating_privacy_local) //if("loud") case not added, as it would not modify message_range
 			if("default")
-				if(pred.eating_privacy_global)
+				if(pred.belly_data.eating_privacy_global)
 					message_range = 1
 			if("subtle")
 				message_range = 1

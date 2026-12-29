@@ -63,7 +63,7 @@
 	else
 		var/confirm = tgui_alert(user, "This mob is currently set to process all stomach contents. Do you want to disable this?", "Disabling [name]'s Digestion", list("Disable", "Cancel"))
 		if(confirm == "Disable")
-			vore_selected.digest_mode = DM_HOLD
+			vore_selected.belly_data.digest_mode = DM_HOLD
 
 // Added as a verb in /mob/living/simple_mob/init_vore() if vore is enabled for this mob.
 /mob/living/simple_mob/proc/toggle_fancygurgle()

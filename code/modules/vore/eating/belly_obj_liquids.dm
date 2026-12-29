@@ -114,108 +114,108 @@
 	switch(reagent_chosen)
 		if(REAGENT_WATER)
 			generated_reagents = list(REAGENT_ID_WATER = 1)
-			if(reagent_name in our_reagents)
-				reagent_name = lowertext(REAGENT_WATER)
+			if(belly_data.reagent_name in our_reagents)
+				belly_data.reagent_name = lowertext(REAGENT_WATER)
 			gen_amount = 1
 			gen_cost = 1
-			reagentid = REAGENT_ID_WATER
+			belly_data.reagentid = REAGENT_ID_WATER
 			reagentcolor = "#0064C877"
 		if(REAGENT_MILK)
 			generated_reagents = list(REAGENT_ID_MILK = 1)
-			if(reagent_name in our_reagents)
-				reagent_name = lowertext(REAGENT_MILK)
+			if(belly_data.reagent_name in our_reagents)
+				belly_data.reagent_name = lowertext(REAGENT_MILK)
 			gen_amount = 1
 			gen_cost = 5
-			reagentid = REAGENT_ID_MILK
+			belly_data.reagentid = REAGENT_ID_MILK
 			reagentcolor = "#DFDFDF"
 		if(REAGENT_CREAM)
 			generated_reagents = list(REAGENT_ID_CREAM = 1)
-			if(reagent_name in our_reagents)
-				reagent_name = lowertext(REAGENT_CREAM)
+			if(belly_data.reagent_name in our_reagents)
+				belly_data.reagent_name = lowertext(REAGENT_CREAM)
 			gen_amount = 1
 			gen_cost = 5
-			reagentid = REAGENT_ID_CREAM
+			belly_data.reagentid = REAGENT_ID_CREAM
 			reagentcolor = "#DFD7AF"
 		if(REAGENT_HONEY)
 			generated_reagents = list(REAGENT_ID_HONEY = 1)
-			if(reagent_name in our_reagents)
-				reagent_name = lowertext(REAGENT_HONEY)
+			if(belly_data.reagent_name in our_reagents)
+				belly_data.reagent_name = lowertext(REAGENT_HONEY)
 			gen_amount = 1
 			gen_cost = 10
-			reagentid = REAGENT_ID_HONEY
+			belly_data.reagentid = REAGENT_ID_HONEY
 			reagentcolor = "#FFFF00"
 		if(REAGENT_CHERRYJELLY)	//Kinda WIP, allows slime like folks something to stuff others with, should make a generic jelly in future
 			generated_reagents = list(REAGENT_ID_CHERRYJELLY = 1)
-			if(reagent_name in our_reagents)
-				reagent_name = lowertext(REAGENT_CHERRYJELLY)
+			if(belly_data.reagent_name in our_reagents)
+				belly_data.reagent_name = lowertext(REAGENT_CHERRYJELLY)
 			gen_amount = 1
 			gen_cost = 10
-			reagentid = REAGENT_ID_CHERRYJELLY
+			belly_data.reagentid = REAGENT_ID_CHERRYJELLY
 			reagentcolor = "#801E28"
 		if(REAGENT_STOMACID)
 			generated_reagents = list(REAGENT_ID_STOMACID = 1)
-			if(reagent_name in our_reagents)
-				reagent_name = lowertext(REAGENT_STOMACID)
+			if(belly_data.reagent_name in our_reagents)
+				belly_data.reagent_name = lowertext(REAGENT_STOMACID)
 			gen_amount = 1
 			gen_cost = 1
-			reagentid = REAGENT_ID_STOMACID
+			belly_data.reagentid = REAGENT_ID_STOMACID
 			reagentcolor = "#664330"
 		if(REAGENT_DIETSTOMACID)
 			generated_reagents = list(REAGENT_ID_DIETSTOMACID = 1)
-			if(reagent_name in our_reagents)
-				reagent_name = lowertext(REAGENT_DIETSTOMACID)
+			if(belly_data.reagent_name in our_reagents)
+				belly_data.reagent_name = lowertext(REAGENT_DIETSTOMACID)
 			gen_amount = 1
 			gen_cost = 1
-			reagentid = REAGENT_ID_DIETSTOMACID
+			belly_data.reagentid = REAGENT_ID_DIETSTOMACID
 			reagentcolor = "#664330"
 		if(REAGENT_CLEANER)
 			generated_reagents = list(REAGENT_ID_CLEANER = 1)
-			if(reagent_name in our_reagents)
-				reagent_name = lowertext(REAGENT_CLEANER)
+			if(belly_data.reagent_name in our_reagents)
+				belly_data.reagent_name = lowertext(REAGENT_CLEANER)
 			gen_amount = 1
 			gen_cost = 10
-			reagentid = REAGENT_ID_CLEANER
+			belly_data.reagentid = REAGENT_ID_CLEANER
 			reagentcolor = "#A5F0EE"
 		if(REAGENT_LUBE)
 			generated_reagents = list(REAGENT_ID_LUBE = 1)
-			if(reagent_name in our_reagents)
-				reagent_name = lowertext(REAGENT_LUBE)
+			if(belly_data.reagent_name in our_reagents)
+				belly_data.reagent_name = lowertext(REAGENT_LUBE)
 			gen_amount = 1
 			gen_cost = 10
-			reagentid = REAGENT_ID_LUBE
+			belly_data.reagentid = REAGENT_ID_LUBE
 			reagentcolor = "#009CA8"
 		if(REAGENT_BIOMASS)
 			generated_reagents = list(REAGENT_ID_BIOMASS = 1)
-			if(reagent_name in our_reagents)
-				reagent_name = lowertext(REAGENT_BIOMASS)
+			if(belly_data.reagent_name in our_reagents)
+				belly_data.reagent_name = lowertext(REAGENT_BIOMASS)
 			gen_amount = 1
 			gen_cost = 10
-			reagentid = REAGENT_ID_BIOMASS
+			belly_data.reagentid = REAGENT_ID_BIOMASS
 			reagentcolor = "#DF9FBF"
 		if(REAGENT_CONCENTRATEDRADIUM)
 			generated_reagents = list(REAGENT_ID_CONCENTRATEDRADIUM = 1)
-			if(reagent_name in our_reagents)
-				reagent_name = lowertext(REAGENT_CONCENTRATEDRADIUM)
+			if(belly_data.reagent_name in our_reagents)
+				belly_data.reagent_name = lowertext(REAGENT_CONCENTRATEDRADIUM)
 			gen_amount = 1
 			gen_cost = 1
-			reagentid = REAGENT_ID_CONCENTRATEDRADIUM
+			belly_data.reagentid = REAGENT_ID_CONCENTRATEDRADIUM
 			reagentcolor = "#C7C7C7"
 		if(REAGENT_TRICORDRAZINE)
 			generated_reagents = list(REAGENT_ID_TRICORDRAZINE = 1)
-			if(reagent_name in our_reagents)
-				reagent_name = lowertext(REAGENT_TRICORDRAZINE)
+			if(belly_data.reagent_name in our_reagents)
+				belly_data.reagent_name = lowertext(REAGENT_TRICORDRAZINE)
 			gen_amount = 1
 			gen_cost = 10
-			reagentid = REAGENT_ID_TRICORDRAZINE
+			belly_data.reagentid = REAGENT_ID_TRICORDRAZINE
 			reagentcolor = "#8040FF"
 			is_beneficial = TRUE
 		if(REAGENT_ETHANOL)
 			generated_reagents = list(REAGENT_ID_ETHANOL = 1)
-			if(reagent_name in our_reagents)
-				reagent_name = lowertext(REAGENT_ETHANOL)
+			if(belly_data.reagent_name in our_reagents)
+				belly_data.reagent_name = lowertext(REAGENT_ETHANOL)
 			gen_amount = 1
 			gen_cost = 5
-			reagentid = REAGENT_ID_ETHANOL
+			belly_data.reagentid = REAGENT_ID_ETHANOL
 			reagentcolor = "#bfbfbf"
 
 
@@ -225,7 +225,7 @@
 // Returns a string which shoul be appended to the Examine output.
 // Yes I know it doesnt look great with 5 almost identical procs in a row, I didnt have a better idea at the time - Jack
 /obj/belly/proc/get_reagent_examine_msg1()
-	if(!fullness1_messages.len)
+	if(!belly_data.fullness1_messages.len)
 		return ""
 	var/formatted_message
 	var/raw_message = pick(fullness1_messages)
@@ -236,7 +236,7 @@
 	return(span_red("[formatted_message]<BR>"))
 
 /obj/belly/proc/get_reagent_examine_msg2()
-	if(!fullness1_messages.len)
+	if(!belly_data.fullness2_messages.len)
 		return ""
 	var/formatted_message
 	var/raw_message = pick(fullness2_messages)
@@ -247,7 +247,7 @@
 	return(span_red("[formatted_message]<BR>"))
 
 /obj/belly/proc/get_reagent_examine_msg3()
-	if(!fullness1_messages.len)
+	if(!belly_data.fullness3_messages.len)
 		return ""
 	var/formatted_message
 	var/raw_message = pick(fullness3_messages)
@@ -258,7 +258,7 @@
 	return(span_red("[formatted_message]<BR>"))
 
 /obj/belly/proc/get_reagent_examine_msg4()
-	if(!fullness1_messages.len)
+	if(!belly_data.fullness4_messages.len)
 		return ""
 	var/formatted_message
 	var/raw_message = pick(fullness4_messages)
@@ -269,7 +269,7 @@
 	return(span_red("[formatted_message]<BR>"))
 
 /obj/belly/proc/get_reagent_examine_msg5()
-	if(!fullness1_messages.len)
+	if(!belly_data.fullness5_messages.len)
 		return ""
 	var/formatted_message
 	var/raw_message = pick(fullness5_messages)

@@ -102,7 +102,7 @@
 		return null
 
 	var/list/abilities = list()
-	if(inside_belly.mode_flags & DM_FLAG_ABSORBEDVORE)
+	if(inside_belly.belly_data.mode_flags & DM_FLAG_ABSORBEDVORE)
 		UNTYPED_LIST_ADD(abilities, list("name" = "devour_as_absorbed", "available" = owner.absorbed))
 	return abilities
 
@@ -113,7 +113,7 @@
 	return list(
 		"active" = inside_belly.belly_data.escapable == B_ESCAPABLE_INTENT,
 		"current_intent" = owner.a_intent,
-		"help" = !!inside_belly.belchchance,
+		"help" = !!inside_belly.belly_data.belchchance,
 		"disarm" = (inside_belly.belly_data.transferchance && inside_belly.belly_data.transferlocation) || (inside_belly.belly_data.transferchance_secondary && inside_belly.belly_data.transferlocation_secondary),
 		"grab" = (inside_belly.belly_data.absorbchance && inside_belly.belly_data.digest_mode != DM_ABSORB) || (inside_belly.belly_data.digestchance && inside_belly.belly_data.digest_mode != DM_DIGEST) || (inside_belly.belly_data.selectchance && inside_belly.belly_data.digest_mode != DM_SELECT),
 		"harm" = !!inside_belly.belly_data.escapechance
@@ -151,8 +151,8 @@
 					"vore_types" = vore_pref_type_list,
 					"name_length" = BELLIES_NAME_MAX,
 					"name_min" = BELLIES_NAME_MIN,
-					"mode_options" = selected.belly_data.belly_data.digest_modes,
-					"item_mode_options" = selected.belly_data.item_digest_modes,
+					"mode_options" = selected.belly_data.digest_modes,
+					"item_mode_options" = selected.item_digest_modes,
 				)
 				selected_list["belly_mode_data"] = belly_mode_data
 
@@ -274,7 +274,7 @@
 					belly_fullscreens = icon_states_fast('icons/mob/vore_fullscreens/ui_lists/screen_full_vore.dmi') //Non colorable
 
 				var/list/vs_flags = list()
-				for(var/flag_name in selected.belly_data.vore_sprite_flag_list)
+				for(var/flag_name in selected.vore_sprite_flag_list)
 					UNTYPED_LIST_ADD(vs_flags, list("label" = flag_name, "selection" = selected.belly_data.vore_sprite_flags & selected.vore_sprite_flag_list[flag_name]))
 
 				var/datum/category_group/underwear/UWC = GLOB.global_underwear.categories_by_name[host.vore_selected.belly_data.undergarment_chosen]

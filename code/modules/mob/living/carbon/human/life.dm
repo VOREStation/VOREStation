@@ -871,7 +871,7 @@
 		else if(isbelly(loc))
 			var/obj/belly/b = loc
 			if(allowtemp)
-				loc_temp = b.bellytemperature
+				loc_temp = b.belly_data.bellytemperature
 			else
 				loc_temp = species.body_temperature //Should be safe for just about anyone
 		else
@@ -930,7 +930,7 @@
 					throw_alert("temp", /atom/movable/screen/alert/cold, COLD_ALERT_SEVERITY_LOW)
 			else
 				throw_alert("temp", /atom/movable/screen/alert/chilly, COLD_ALERT_SEVERITY_LOW)
-			if(digestable && b.temperature_damage)
+			if(digestable && b.belly_data.temperature_damage)
 				take_overall_damage(burn=cold_dam, used_weapon = "Low Body Temperature")
 		else clear_alert("temp")
 

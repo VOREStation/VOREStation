@@ -198,17 +198,17 @@ GLOBAL_LIST_INIT(pitcher_plant_lure_messages, list(
 			if(istype(L, /mob/living/carbon/human/monkey))
 				L.nutrition = 0 //No stuffing monkeys with protein shakes for massive nutrition.
 			if(!L.digestable)
-				vore_selected.digest_mode = DM_DRAIN
+				vore_selected.belly_data.digest_mode = DM_DRAIN
 				N = 1
 				hasindigestable = 1
 				continue
 			else
-				vore_selected.digest_mode = DM_DIGEST
+				vore_selected.belly_data.digest_mode = DM_DIGEST
 				N = 1
 				hasdigestable = 1
 				continue
 		if(hasdigestable && hasindigestable)
-			vore_selected.digest_mode = DM_DIGEST //Let's digest until we digest all the digestable prey, then move onto draining indigestable prey.
+			vore_selected.belly_data.digest_mode = DM_DIGEST //Let's digest until we digest all the digestable prey, then move onto draining indigestable prey.
 		if(!N)
 			vore_selected.release_all_contents() //If there's no prey, spit out everything.
 

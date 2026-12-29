@@ -7,7 +7,7 @@
 	/// Current mode the belly is set to from digest_modes (+transform_modes if human)
 	var/digest_mode = DM_HOLD
 	/// Simply drains the prey then does nothing.
-	var/drain_mode = DR_NORMAL
+	var/drainmode = DR_NORMAL
 	/// Optional display name
 	var/display_name = ""
 	/// If all options for messages are shown
@@ -206,7 +206,7 @@
 	/// What is shown when reagents are removed, doesn't need to be an actual reagent
 	var/reagent_name = REAGENT_WATER
 	/// Selected reagent's id, for use in puddle system currently
-	var/reagent_chosen = REAGENT_WATER
+	var/reagentid = REAGENT_WATER
 	/// Custom reagent color. Blank for normal reagent color
 	var/custom_reagentcolor
 	/// Custom reagent alpha. Blank for capacity based alpha
