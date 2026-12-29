@@ -229,7 +229,6 @@
 
 	return copy
 
-
 // (De)serialization for belly_data and bellies
 /datum/belly_data/serialize()
 	// we do not include a type header because of our unique serialization method
