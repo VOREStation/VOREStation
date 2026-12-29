@@ -118,29 +118,3 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 /datum/shared_list/proc/get_list()
 	RETURN_TYPE(/list)
 	return contents
-
-
-
-// Debugging
-/proc/test_shared_lists()
-	var/datum/shared_list_repository/debug_helper = GLOB.shared_list_repository // for easy debugger checking of global state
-
-	var/list/testa = list("A","B","C")
-	var/list/testb = list("A","B",3)
-	var/list/testc = list("A" = 10,"B" = 30, "C" = 1)
-
-	var/datum/shared_list/ls_a = SHAREDLIST(testa)
-	var/datum/shared_list/ls_b = SHAREDLIST(testb)
-	var/datum/shared_list/ls_c = SHAREDLIST(testc)
-
-	to_chat(world, "phase1")
-
-	ls_a = SHAREDLIST(testa)
-	ls_b = SHAREDLIST(testb)
-	ls_c = SHAREDLIST(testc)
-
-	to_chat(world, "phase2")
-
-	var/datum/shared_list/ls_q = ls_a.Append(ls_b)
-
-	to_chat(world, "phase3")
