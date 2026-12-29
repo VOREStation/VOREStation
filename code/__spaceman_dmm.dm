@@ -1,6 +1,6 @@
 /**
-* SpacemanDMM dreamchecker extensions for suite 1.7
-* <https://github.com/SpaceManiac/SpacemanDMM/tree/suite-1.7/src/dreamchecker>
+* SpacemanDMM dreamchecker extensions for suite 1.12
+* <https://github.com/SpaceManiac/SpacemanDMM/releases/tag/suite-1.12>
 */
 
 #ifdef SPACEMAN_DMM
