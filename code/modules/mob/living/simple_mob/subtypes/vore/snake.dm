@@ -57,13 +57,21 @@
 	can_be_drop_prey = FALSE
 	allow_mind_transfer = TRUE
 
-// Activate Noms!
-/mob/living/simple_mob/vore/aggressive/giant_snake
 	vore_active = TRUE
 	vore_pounce_chance = 25
 	vore_icons = SA_ICON_LIVING
 
 /mob/living/simple_mob/vore/aggressive/giant_snake/load_default_bellies()
 	var/datum/belly_data/custom_data = new /datum/belly_data/basic/giant_snake(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 2 SECONDS, 2 SECONDS) // Hungry little bastards.
+	return default_belly
+
+/mob/living/simple_mob/vore/aggressive/giant_snake/keeper
+	ai_holder_type = /datum/ai_holder/simple_mob/vore
+	vore_bump_chance = 50
+	vore_pounce_chance = 100
+
+/mob/living/simple_mob/vore/aggressive/giant_snake/keeper/load_default_bellies()
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/giant_snake/keeper(src)
 	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 2 SECONDS, 2 SECONDS) // Hungry little bastards.
 	return default_belly

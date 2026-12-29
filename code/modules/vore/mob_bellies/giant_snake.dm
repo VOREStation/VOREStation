@@ -22,3 +22,7 @@
 
 /datum/belly_data/basic/giant_snake/New(mob/owner)
 	return
+
+/datum/belly_data/basic/giant_snake/keeper
+	digest_mode = DM_HOLD
+	digestchance = 0
