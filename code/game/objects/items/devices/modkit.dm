@@ -40,8 +40,9 @@
 		to_chat(user, span_notice("[src] is unable to modify that."))
 		return
 
-	var/excluding = ("exclude" in I.species_restricted)
-	var/in_list = (target_species in I.species_restricted)
+	var/list/check_species_list = I.species_restricted?.get_list()
+	var/excluding = ("exclude" in check_species_list)
+	var/in_list = (target_species in check_species_list)
 	if (excluding ^ in_list)
 		to_chat(user, span_notice("[I] is already modified."))
 		return
