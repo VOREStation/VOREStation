@@ -1,8 +1,4 @@
 ///////////////////// Simple Animal /////////////////////
-/mob/living/simple_mob
-	var/swallowTime = (3 SECONDS)		//How long it takes to eat its prey in 1/10 of a second. The default is 3 seconds.
-	var/list/prey_excludes = null		//For excluding people from being eaten.
-
 /mob/living/simple_mob/insidePanel() //On-demand belly loading.
 	if(vore_active && !voremob_loaded)
 		init_vore(TRUE)
@@ -59,11 +55,11 @@
 		to_chat(user, span_warning("[src] isn't planning on eating anything much less digesting it."))
 		return
 
-	if(vore_selected.digest_mode == DM_HOLD)
+	if(vore_selected.belly_data.digest_mode == DM_HOLD)
 		var/confirm = tgui_alert(user, "Enabling digestion on [name] will cause it to digest all stomach contents. Using this to break OOC prefs is against the rules. Digestion will reset after 20 minutes.", "Enabling [name]'s Digestion", list("Enable", "Cancel"))
 		if(confirm == "Enable")
-			vore_selected.digest_mode = DM_DIGEST
-			addtimer(VARSET_CALLBACK(vore_selected, digest_mode, vore_default_mode), 20 MINUTES)
+			vore_selected.belly_data.digest_mode = DM_DIGEST
+			addtimer(VARSET_CALLBACK(vore_selected, digest_mode, initial(vore_selected.belly_data.digest_mode)), 20 MINUTES)
 	else
 		var/confirm = tgui_alert(user, "This mob is currently set to process all stomach contents. Do you want to disable this?", "Disabling [name]'s Digestion", list("Disable", "Cancel"))
 		if(confirm == "Disable")
@@ -82,8 +78,8 @@
 		to_chat(user, span_warning("[src] isn't vore capable."))
 		return
 
-	vore_selected.fancy_vore = !vore_selected.fancy_vore
-	to_chat(user, "[src] is now using [vore_selected.fancy_vore ? "Fancy" : "Classic"] vore sounds.")
+	vore_selected.belly_data.fancy_vore = !vore_selected.belly_data.fancy_vore
+	to_chat(user, "[src] is now using [vore_selected.belly_data.fancy_vore ? "Fancy" : "Classic"] vore sounds.")
 
 /mob/living/simple_mob/attackby(obj/item/O, mob/user)
 	if(istype(O, /obj/item/newspaper) && !(ckey || (ai_holder.hostile && faction != user.faction)) && isturf(user.loc))

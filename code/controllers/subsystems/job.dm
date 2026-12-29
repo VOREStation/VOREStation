@@ -756,9 +756,9 @@ SUBSYSTEM_DEF(job)
 				var/mob/living/pred = preds[index]
 				var/list/available_bellies = list()
 				for(var/obj/belly/current_belly in pred.vore_organs)
-					if(current_belly.vorespawn_blacklist)
+					if(current_belly.belly_data.vorespawn_blacklist)
 						continue
-					if(LAZYLEN(current_belly.vorespawn_whitelist) && !(spawn_client.ckey in current_belly.vorespawn_whitelist))
+					if(LAZYLEN(current_belly.belly_data.vorespawn_whitelist) && !(spawn_client.ckey in current_belly.belly_data.vorespawn_whitelist))
 						continue
 					available_bellies += current_belly
 				var/backup = tgui_alert(spawn_client, "Do you want a mind backup?", "Confirm", list("Yes", "No"))
@@ -767,9 +767,9 @@ SUBSYSTEM_DEF(job)
 				vore_spawn_gut = tgui_input_list(spawn_client, "Choose a Belly.", "Belly Spawnpoint", available_bellies)
 				if(!vore_spawn_gut)
 					return
-				if(vore_spawn_gut.vorespawn_absorbed & VS_FLAG_ABSORB_YES)
+				if(vore_spawn_gut.belly_data.vorespawn_absorbed & VS_FLAG_ABSORB_YES)
 					absorb_choice = TRUE
-					if(vore_spawn_gut.vorespawn_absorbed & VS_FLAG_ABSORB_PREY)
+					if(vore_spawn_gut.belly_data.vorespawn_absorbed & VS_FLAG_ABSORB_PREY)
 						if(tgui_alert(spawn_client, "Do you want to start absorbed into [pred]'s [vore_spawn_gut]?", "Confirm", list("Yes", "No")) != "Yes")
 							absorb_choice = FALSE
 					else if(tgui_alert(spawn_client, "[pred]'s [vore_spawn_gut] will start with you absorbed. Continue?", "Confirm", list("Yes", "No")) != "Yes")
@@ -815,7 +815,7 @@ SUBSYSTEM_DEF(job)
 				log_admin("[key_name(spawn_client)] has vore spawned into [key_name(pred)]")
 				message_admins("[key_name(spawn_client)] has vore spawned into [key_name(pred)]")
 				to_chat(spawn_client, span_notice("You have been spawned via vore. You are free to roleplay how you got there as you please, such as teleportation or having had already been there."))
-				if(vore_spawn_gut.entrance_logs)
+				if(vore_spawn_gut.belly_data.entrance_logs)
 					to_chat(pred, span_notice("Your prey has spawned via vore. You are free to roleplay this how you please, such as teleportation or having had already been there."))
 			else
 				to_chat(spawn_client, span_warning("No predators were available to accept you."))

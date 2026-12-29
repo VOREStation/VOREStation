@@ -337,16 +337,3 @@
 			owner.previewing_belly = null
 			return
 		vore_fx(owner)
-
-/obj/belly/deserialize(list/data)
-	..()
-	if(!SSchemistry.chemical_reagents[reagentid])
-		to_chat(owner, span_warning("Belly reagent with ID \"[reagentid]\" not found, please reselect your liquid reagent"))
-		reagentid = REAGENT_ID_WATER
-		generated_reagents = list(REAGENT_ID_WATER = 1)
-	STOP_PROCESSING(SSbellies, src)
-	STOP_PROCESSING(SSobj, src)
-	if(speedy_mob_processing)
-		START_PROCESSING(SSobj, src)
-	else
-		START_PROCESSING(SSbellies, src)

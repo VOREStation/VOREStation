@@ -98,60 +98,60 @@
 /datum/belly/proc/copy(obj/belly/new_belly)
 
 	//// Non-object variables
-	new_belly.name = name
-	new_belly.desc = inside_flavor
-	new_belly.vore_sound = vore_sound
-	new_belly.vore_verb = vore_verb
+	new_belly.belly_data.name = name
+	new_belly.belly_data.desc = inside_flavor
+	new_belly.belly_data.vore_sound = vore_sound
+	new_belly.belly_data.vore_verb = vore_verb
 	new_belly.human_prey_swallow_time = human_prey_swallow_time
 	new_belly.nonhuman_prey_swallow_time = nonhuman_prey_swallow_time
-	new_belly.emote_time = emoteTime
-	new_belly.nutrition_percent = nutrition_percent
-	new_belly.digest_brute = digest_brute
-	new_belly.digest_burn = digest_burn
-	new_belly.immutable = immutable
-	new_belly.can_taste = can_taste
-	new_belly.escapable = escapable
-	new_belly.escapetime = escapetime
-	new_belly.digestchance = digestchance
-	new_belly.absorbchance = absorbchance
-	new_belly.escapechance = escapechance
-	new_belly.transferchance = transferchance
-	new_belly.transferlocation = transferlocation
-	new_belly.bulge_size = bulge_size
-	new_belly.shrink_grow_size = shrink_grow_size
+	new_belly.belly_data.emote_time = emoteTime
+	new_belly.belly_data.nutrition_percent = nutrition_percent
+	new_belly.belly_data.digest_brute = digest_brute
+	new_belly.belly_data.digest_burn = digest_burn
+	new_belly.belly_data.immutable = immutable
+	new_belly.belly_data.can_taste = can_taste
+	new_belly.belly_data.escapable = escapable
+	new_belly.belly_data.escapetime = escapetime
+	new_belly.belly_data.digestchance = digestchance
+	new_belly.belly_data.absorbchance = absorbchance
+	new_belly.belly_data.escapechance = escapechance
+	new_belly.belly_data.transferchance = transferchance
+	new_belly.belly_data.transferlocation = transferlocation
+	new_belly.belly_data.bulge_size = bulge_size
+	new_belly.belly_data.shrink_grow_size = shrink_grow_size
 
 	//// Object-holding variables
 	//struggle_messages_outside - strings
-	new_belly.struggle_messages_outside.Cut()
+	new_belly.belly_data.struggle_messages_outside.Cut()
 	for(var/I in struggle_messages_outside)
-		new_belly.struggle_messages_outside += I
+		new_belly.belly_data.struggle_messages_outside += I
 
 	//struggle_messages_inside - strings
-	new_belly.struggle_messages_inside.Cut()
+	new_belly.belly_data.struggle_messages_inside.Cut()
 	for(var/I in struggle_messages_inside)
-		new_belly.struggle_messages_inside += I
+		new_belly.belly_data.struggle_messages_inside += I
 
 	//digest_messages_owner - strings
-	new_belly.digest_messages_owner.Cut()
+	new_belly.belly_data.digest_messages_owner.Cut()
 	for(var/I in digest_messages_owner)
-		new_belly.digest_messages_owner += I
+		new_belly.belly_data.digest_messages_owner += I
 
 	//digest_messages_prey - strings
-	new_belly.digest_messages_prey.Cut()
+	new_belly.belly_data.digest_messages_prey.Cut()
 	for(var/I in digest_messages_prey)
-		new_belly.digest_messages_prey += I
+		new_belly.belly_data.digest_messages_prey += I
 
 	//examine_messages - strings
-	new_belly.examine_messages.Cut()
+	new_belly.belly_data.examine_messages.Cut()
 	for(var/I in examine_messages)
-		new_belly.examine_messages += I
+		new_belly.belly_data.examine_messages += I
 
 	//emote_lists - index: digest mode, key: list of strings
-	new_belly.emote_lists.Cut()
+	new_belly.belly_data.emote_lists.Cut()
 	for(var/K in emote_lists)
-		new_belly.emote_lists[K] = list()
+		new_belly.belly_data.emote_lists[K] = list()
 		for(var/I in emote_lists[K])
-			new_belly.emote_lists[K] += I
+			new_belly.belly_data.emote_lists[K] += I
 
 	return new_belly
 

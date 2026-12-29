@@ -105,8 +105,8 @@
 				return
 		if(M.absorbed && isbelly(M.loc)) // If absorbed in a belly, check and apply absorbed rename if applicable.
 			var/obj/belly/B = M.loc
-			if(B.absorbedrename_enabled)
-				name_to_use = B.absorbedrename_name
+			if(B.belly_data.absorbedrename_enabled)
+				name_to_use = B.belly_data.absorbedrename_name
 				name_to_use = replacetext(name_to_use,"%pred", B.owner)
 				name_to_use = replacetext(name_to_use,"%belly", B.get_belly_name())
 				name_to_use = replacetext(name_to_use,"%prey", M.name)

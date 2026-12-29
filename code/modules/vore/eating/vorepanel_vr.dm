@@ -290,12 +290,12 @@
 				return TRUE
 
 			var/obj/belly/NB = new(host)
-			NB.name = new_name
+			NB.set_name(new_name)
 			host.vore_selected = NB
 			//Ensures that new stomachs that are made have the same silicon overlay pref as the first stomach.
 			if(LAZYLEN(host.vore_organs))
 				var/obj/belly/belly_to_check = host.vore_organs[1]
-				NB.silicon_belly_overlay_preference = belly_to_check.silicon_belly_overlay_preference
+				NB.belly_data.silicon_belly_overlay_preference = belly_to_check.belly_data.silicon_belly_overlay_preference
 			unsaved_changes = TRUE
 			return TRUE
 		if("importpanel")
@@ -1012,14 +1012,14 @@
 				return TRUE
 
 			var/obj/belly/TB = host.vore_selected
-			to_chat(user, span_vwarning("You begin to [lowertext(TB.vore_verb)] [M] into your [lowertext(TB.name)]!"))
-			to_chat(M,span_vwarning("[host] begins to [lowertext(TB.vore_verb)] you into their [lowertext(TB.name)]!"))
+			to_chat(user, span_vwarning("You begin to [lowertext(TB.belly_data.vore_verb)] [M] into your [lowertext(TB.name)]!"))
+			to_chat(M,span_vwarning("[host] begins to [lowertext(TB.belly_data.vore_verb)] you into their [lowertext(TB.name)]!"))
 			to_chat(OB.owner, span_vwarning("Someone inside you is eating someone else!"))
 
 			sleep(TB.nonhuman_prey_swallow_time) //Can't do after, in a stomach, weird things abound.
 			if((host in OB) && (M in OB)) //Make sure they're still here.
-				to_chat(user, span_vwarning("You manage to [lowertext(TB.vore_verb)] [M] into your [lowertext(TB.name)]!"))
-				to_chat(M,span_vwarning("[host] manages to [lowertext(TB.vore_verb)] you into their [lowertext(TB.name)]!"))
+				to_chat(user, span_vwarning("You manage to [lowertext(TB.belly_data.vore_verb)] [M] into your [lowertext(TB.name)]!"))
+				to_chat(M,span_vwarning("[host] manages to [lowertext(TB.belly_data.vore_verb)] you into their [lowertext(TB.name)]!"))
 				to_chat(OB.owner, span_vwarning("Someone inside you has eaten someone else!"))
 				if(M.absorbed)
 					M.absorbed = FALSE

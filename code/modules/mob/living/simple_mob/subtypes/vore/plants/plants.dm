@@ -24,35 +24,20 @@
 	anchored = 1
 
 	vore_bump_chance = 100
-	vore_digest_chance = 50
-	vore_escape_chance = 5
 	vore_pounce_chance = 1000
 	vore_active = 1
 	vore_icons = 1
 	vore_icons = SA_ICON_LIVING | SA_ICON_REST
 	vore_capacity = 1
-	swallowTime = 1
 	vore_ignores_undigestable = TRUE
-	vore_default_mode = DM_SELECT
 	vore_pounce_maxhealth = 1000
 	vore_bump_emote = "encloses on"
 
 /mob/living/simple_mob/vore/mantrap/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "trap"
-	B.desc = "As you step onto the large leaves of the mantrap, they suddenly shoot up and snap shut around you, encasing you in a fleshy-feeling gut. The saw-toothed spikes around the edge of the leaves interlock with one another and exerts a tremendous pressure on your body. Copious volumes of fluids begin to seep in from the walls themselves, rapidly coating your body and pooling around you, all of your movements only seem to speed up this process.."
-	B.mode_flags = DM_FLAG_THICKBELLY
-	B.belly_fullscreen = "VBO_maw26"
-	B.belly_fullscreen_color = "#02a802"
-	B.digest_brute = 2
-	B.digest_burn = 2
-	B.digest_oxy = 1
-	B.digestchance = 100
-	B.absorbchance = 0
-	B.escapechance = 10
-	B.selective_preference = DM_SELECT
-	B.escape_stun = 10
+	var/datum/vore_data/custom_data = new /datum/vore_data/basic/mantrap(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 0.1 SECONDS, 0.1 SECONDS)
+	default_belly.escape_stun = 1 SECOND
+	return default_belly
 
 /datum/category_item/catalogue/fauna/mantrap
 	name = "Extra-Realspace Flora - Mantrap"
@@ -115,9 +100,7 @@
 	vore_icons = 1
 	vore_icons = SA_ICON_LIVING | SA_ICON_REST
 	vore_capacity = 1
-	swallowTime = 1
 	vore_ignores_undigestable = TRUE
-	vore_default_mode = DM_SELECT
 	vore_pounce_maxhealth = 0
 	vore_bump_emote = "encloses on"
 
@@ -127,21 +110,10 @@
 	projectilesound = 'sound/effects/slime_squish.ogg'
 
 /mob/living/simple_mob/vore/pitcher/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "stomach"
-	B.desc = "Walking a little too close to the pitcher plant, you trigger its trap mechanism and a tendril shoots out towards you. Wrapping around your body, you are rapidly dragged into the open mouth of the plant, stuffing your entire body into a fleshy, green stomach filled with a pool of some sort of tingling liquid. The lid of the plant slams down over the mouth, making it far more difficult to escape, all whilst that pool steadily seems to be filling up."
-	B.mode_flags = DM_FLAG_THICKBELLY
-	B.belly_fullscreen = "VBOanim_belly3"
-	B.belly_fullscreen_color = "#02a802"
-	B.digest_brute = 1
-	B.digest_burn = 1
-	B.digest_oxy = 0
-	B.digestchance = 100
-	B.absorbchance = 0
-	B.escapechance = 10
-	B.selective_preference = DM_SELECT
-	B.escape_stun = 10
+	var/datum/vore_data/custom_data = new /datum/vore_data/basic/pitcher(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 0.1 SECONDS, 0.1 SECONDS)
+	default_belly.escape_stun = 1 SECOND
+	return default_belly
 
 /datum/category_item/catalogue/fauna/pitcher
 	name = "Extra-Realspace Flora - Titan Pitcher Plant"

@@ -46,7 +46,7 @@
 			var/total_volume = B.reagents.total_volume
 			vore_organs_reagents += total_volume
 
-			if(B.show_liquids && B.vorefootsteps_sounds && highest_vol < total_volume)
+			if(B.belly_data.show_liquids && B.belly_data.vorefootsteps_sounds && highest_vol < total_volume)
 				highest_vol = total_volume
 
 		if(highest_vol < 20)

@@ -13,116 +13,54 @@
 //
 
 /obj/belly
-	name = "belly"							// Name of this location
-	desc = "It's a belly! You're in it!"	// Flavor text description of inside sight/sound/smells/feels.
-	var/display_name = ""					// Optional display name
-	var/message_mode = FALSE				// If all options for messages are shown
-	var/vore_sound = "Gulp"					// Sound when ingesting someone
-	var/vore_verb = "ingest"				// Verb for eating with this in messages
-	var/release_verb = "expels"				// Verb for releasing something from a stomach
-	var/human_prey_swallow_time = 100		// Time in deciseconds to swallow /mob/living/carbon/human
-	var/nonhuman_prey_swallow_time = 30		// Time in deciseconds to swallow anything else
-	var/nutrition_percent = 100				// Nutritional percentage per tick in digestion mode
-	var/digest_max = 36						// maximum total damage across all types
-	var/digest_brute = 0.5					// Brute damage per tick in digestion mode
-	var/digest_burn = 0.5					// Burn damage per tick in digestion mode
-	var/digest_oxy = 0						// Oxy damage per tick in digestion mode
-	var/digest_tox = 0						// Toxins damage per tick in digestion mode
-	var/digest_clone = 0					// Clone damage per tick in digestion mode
-	var/immutable = FALSE					// Prevents this belly from being deleted
-	var/escapable = B_ESCAPABLE_NONE		// Belly can be resisted out of at any time
-	var/escapetime = 10 SECONDS				// Deciseconds, how long to escape this belly
-	var/selectchance = 0					// % Chance of stomach switching to selective mode if prey struggles
-	var/digestchance = 0					// % Chance of stomach beginning to digest if prey struggles
-	var/absorbchance = 0					// % Chance of stomach beginning to absorb if prey struggles
-	var/escapechance = 0 					// % Chance of prey beginning to escape if prey struggles.
-	var/escapechance_absorbed = 0			// % Chance of absorbed prey finishing an escape. Requires a successful escape roll against the above as well.
-	var/escape_stun = 0						// AI controlled mobs with a number here will be weakened by the provided var when someone escapes, to prevent endless nom loops
-	var/transferchance = 0 					// % Chance of prey being trasnsfered, goes from 0-100%
-	var/transferchance_secondary = 0 		// % Chance of prey being transfered to transferchance_secondary, also goes 0-100%
-	var/save_digest_mode = TRUE				// Whether this belly's digest mode persists across rounds
-	var/can_taste = FALSE					// If this belly prints the flavor of prey when it eats someone.
-	var/bulge_size = 0.25					// The minimum size the prey has to be in order to show up on examine.
-	var/display_absorbed_examine = FALSE	// Do we display absorption examine messages for this belly at all?
-	var/absorbed_desc						// Desc shown to absorbed prey. Defaults to regular if left empty.
-	var/shrink_grow_size = 1				// This horribly named variable determines the minimum/maximum size it will shrink/grow prey to.
-	var/transferlocation					// Location that the prey is released if they struggle and get dropped off.
-	var/transferlocation_secondary			// Secondary location that prey is released to.
-	var/transferlocation_absorb				// Location that prey is moved to if they get absorbed.
-	var/release_sound = "Splatter"			// Sound for letting someone out. Replaced from True/false
-	var/mode_flags = 0						// Stripping, numbing, etc.
-	var/fancy_vore = FALSE					// Using the new sounds?
-	var/is_wet = TRUE						// Is this belly's insides made of slimy parts?
-	var/wet_loop = TRUE						// Does the belly have a fleshy loop playing?
-	var/obj/item/storage/vore_egg/ownegg	// Is this belly creating an egg?
-	var/egg_type = "Egg"					// Default egg type and path.
-	var/egg_path = /obj/item/storage/vore_egg
-	var/egg_name = null						// Custom egg name
-	var/egg_size = 0						// Custom egg size
-	var/list/list/emote_lists = list()			// Idle emotes that happen on their own, depending on the bellymode. Contains lists of strings indexed by bellymode
-	var/emote_time = 60						// How long between stomach emotes at prey (in seconds)
-	var/emote_active = TRUE					// Are we even giving emotes out at all or not?
-	var/next_emote = 0						// When we're supposed to print our next emote, as a world.time
-	var/selective_preference = DM_DIGEST	// Which type of selective bellymode do we default to?
-	var/eating_privacy_local = "default"	//Overrides eating_privacy_global if not "default". Determines if attempt/success messages are subtle/loud
-	var/is_feedable = TRUE					// If this belly shows up in belly selections for others.
-	var/silicon_belly_overlay_preference = "Sleeper" //Selects between placing belly overlay in sleeper or normal vore mode. Exclusive
-	var/belly_mob_mult = 1					//Multiplier for how filling mob types are in borg bellies
-	var/belly_item_mult = 1 				//Multiplier for how filling items are in borg borg bellies. Items are also weighted on item size
-	var/belly_overall_mult = 1				//Multiplier applied ontop of any other specific multipliers
-	var/private_struggle = FALSE			// If struggles are made public or not
-	var/prevent_saving = FALSE				// Can this belly be saved? For special bellies that mobs and adminbus might have.
-	var/absorbedrename_enabled = FALSE		// If absorbed prey are renamed.
-	var/absorbedrename_name = "%pred's %belly"	// What absorbed prey are renamed to.
+	name = "Belly"
+	desc = "YOU SHOULD NOT SEE THIS MESSAGE. PLEASE REPORT TO THE DEVS WHERE AND HOW YOU SAW IT."
 
+	/// Prevents this belly from being deleted
+	var/tmp/immutable = FALSE
+	/// Has vorgan entrance made a wet slosh this cycle? Soundspam prevention for multiple items entered.
+	var/tmp/cycle_sloshed = FALSE
+	/// Process egg mode after 10 cycles.
+	var/tmp/egg_cycles = 0
+	/// AI controlled mobs with a number here will be weakened by the provided var when someone escapes, to prevent endless nom loops
+	var/tmp/escape_stun = 0
+	/// Selected reagent's color, for use in puddle system currently
+	var/reagentcolor = "#0064C877"
+	/// Normal color holder for ingested layer. Blended from existing reagent colors.
+	var/tmp/ingested_color = "#664330"
+	/// Sets a reagent as a beneficial one / healing reagents
+	var/tmp/is_beneficial = FALSE
+	/// Does not actually influence amount produced, but is used as a way to tell the system how much total reagent it has to take into account when filling a belly
+	var/tmp/gen_amount = 1
+	/// amount of nutrient taken from the host everytime nutrition is used to make reagents
+	var/tmp/gen_cost = 1
+	/// Interval in seconds for generating fluids, once it reaches the value of gen_time one cycle of reagents generation will occur
+	var/tmp/gen_interval = 0
+	/// Any number of reagents, the associated value is how many units are generated per process()
+	var/tmp/list/generated_reagents = list(REAGENT_ID_WATER = 1)
+	/// variable to store temporary nutrition gain from digestion and allow a seperate proc to ease up on the wall of code
+	var/tmp/digest_nutri_gain = 0
+	/// Prevent server message spam!
+	var/tmp/last_transfer_log = 0
+	/// Prevent server message spam!
+	var/tmp/next_transfer_log = 0
+	/// Entrance count before spawm
+	var/tmp/entrance_log_count = 0
+	/// When we're supposed to print our next emote, as a world.time
+	var/tmp/next_emote = 0
 
-	var/vore_sprite_flags = DM_FLAG_VORESPRITE_BELLY
-	var/tmp/static/list/vore_sprite_flag_list= list(
-		"Normal Belly Sprite" = DM_FLAG_VORESPRITE_BELLY,
-		//"Tail adjustment" = DM_FLAG_VORESPRITE_TAIL,
-		//"Marking addition" = DM_FLAG_VORESPRITE_MARKING
-		"Undergarment addition" = DM_FLAG_VORESPRITE_ARTICLE,
-		)
-	var/affects_vore_sprites = FALSE
-	var/count_absorbed_prey_for_sprite = TRUE
-	var/absorbed_multiplier = 1
-	var/count_liquid_for_sprite = FALSE
-	var/liquid_multiplier = 1
-	var/count_items_for_sprite = FALSE
-	var/item_multiplier = 1
-	var/health_impacts_size = TRUE
-	var/resist_triggers_animation = SQUIRM_NORMAL
-	var/tmp/static/list/resist_modes = list(SQUIRM_NONE,SQUIRM_NORMAL,SQUIRM_ABSORB,SQUIRM_BOTH)
-	var/size_factor_for_sprite = 1
-	var/belly_sprite_to_affect = "stomach"
-	var/datum/sprite_accessory/tail/tail_to_change_to = FALSE
-	var/tail_colouration = FALSE
-	var/tail_extra_overlay = FALSE
-	var/tail_extra_overlay2 = FALSE
-	var/undergarment_chosen = "Underwear, bottom"
-	var/undergarment_if_none
-	var/undergarment_color = COLOR_GRAY
+	var/tmp/prevent_saving = FALSE
 
-	// Generally just used by AI
-	var/autotransferchance = 0 				// % Chance of prey being autotransferred to transfer location
-	var/autotransferwait = 10 				// Time between trying to transfer.
-	var/autotransferlocation				// Place to send them
-	var/list/autotransferextralocation = list()	// List of extra places this could go
-	var/autotransfer_whitelist = 0			// Flags for what can be transferred to the primary location
-	var/autotransfer_blacklist = 2			// Flags for what can not be transferred to the primary location, defaults to Absorbed
-	var/autotransfer_whitelist_items = 0	// Flags for what can be transferred to the primary location
-	var/autotransfer_blacklist_items = 0	// Flags for what can not be transferred to the primary location
-	var/autotransferchance_secondary = 0 	// % Chance of prey being autotransferred to secondary transfer location
-	var/autotransferlocation_secondary		// Second place to send them
-	var/list/autotransferextralocation_secondary = list()	// List of extra places the secondary transfer could go
-	var/autotransfer_secondary_whitelist = 0// Flags for what can be transferred to the secondary location
-	var/autotransfer_secondary_blacklist = 2// Flags for what can not be transferred to the secondary location, defaults to Absorbed
-	var/autotransfer_secondary_whitelist_items = 0// Flags for what can be transferred to the secondary location
-	var/autotransfer_secondary_blacklist_items = 0// Flags for what can not be transferred to the secondary location
-	var/autotransfer_enabled = FALSE		// Player toggle
-	var/autotransfer_min_amount = 0			// Minimum amount of things to pass at once.
-	var/autotransfer_max_amount = 0			// Maximum amount of things to pass at once.
+	/// Time in deciseconds to swallow /mob/living/carbon/human
+	var/tmp/human_prey_swallow_time = 100
+	/// Time in deciseconds to swallow anything else
+	var/tmp/nonhuman_prey_swallow_time = 30
+
+	/// Holder that handles decode/encode/storage for our many many fields
+	var/datum/belly_data/belly_data
+
 	var/tmp/list/autotransfer_queue = list()// Reserve for above things.
+
 	//Auto-transfer flags for whitelist
 	var/tmp/static/list/autotransfer_flags_list = list(AT_CREATURES = AT_FLAG_CREATURES, AT_ABSORBED = AT_FLAG_ABSORBED, AT_CARBON = AT_FLAG_CARBON, AT_SILICON = AT_FLAG_SILICON, AT_MOBS = AT_FLAG_MOBS, AT_ANIMALS = AT_FLAG_ANIMALS, AT_MICE = AT_FLAG_MICE, AT_DEAD = AT_FLAG_DEAD, AT_OBSERVERS = AT_FLAG_OBSERVERS, AT_CANDIGEST = AT_FLAG_CANDIGEST, AT_CANABSORB = AT_FLAG_CANABSORB, AT_HEALTHY = AT_FLAG_HEALTHY)
 	var/tmp/static/list/autotransfer_flags_list_items = list(AT_ITEMS = AT_FLAG_ITEMS, AT_TRASH = AT_FLAG_TRASH, AT_EGGS = AT_FLAG_EGGS, AT_REMAINS = AT_FLAG_REMAINS, AT_INDIGESTIBLE = AT_FLAG_INDIGESTIBLE, AT_RECYCLABLE = AT_FLAG_RECYCLABLE, AT_ORES = AT_FLAG_ORES, AT_CLOTHES = AT_FLAG_CLOTHES, AT_FOOD = AT_FLAG_FOOD)
@@ -147,355 +85,53 @@
 	var/tmp/drainmode = DR_NORMAL				// Simply drains the prey then does nothing.
 	var/tmp/digested_prey_count = 0				// Amount of prey that have been digested
 
-	var/item_digest_mode = IM_DIGEST_FOOD	// Current item-related mode from item_digest_modes
-	var/contaminates = FALSE					// Whether the belly will contaminate stuff
-	var/contamination_flavor = "Generic"	// Determines descriptions of contaminated items
-	var/contamination_color = "green"		// Color of contamination overlay
-
-	// Lets you do a fullscreen overlay. Set to an icon_state string.
-	var/belly_fullscreen = ""
-	var/disable_hud = FALSE
-	var/colorization_enabled = TRUE
-	var/belly_fullscreen_color = "#823232"
-	var/belly_fullscreen_color2 = "#FFFFFF"
-	var/belly_fullscreen_color3 = "#823232"
-	var/belly_fullscreen_color4 = "#FFFFFF"
-	var/belly_fullscreen_alpha = 255
-
-	// Liquid belly vars
-	var/reagent_gen_cost_limit = 10			//Our lower percentage limit of nutrition / charge until which we produce liquids
-	var/reagentbellymode = FALSE			// Belly has abilities to make liquids from digested/absorbed/drained prey and/or nutrition
-	var/reagent_mode_flags = 0
-
 	var/tmp/static/list/reagent_mode_flag_list= list(
 		"Produce Liquids" = DM_FLAG_REAGENTSNUTRI,
 		"Digestion Liquids" = DM_FLAG_REAGENTSDIGEST,
 		"Absorption Liquids" = DM_FLAG_REAGENTSABSORB,
 		"Draining Liquids" = DM_FLAG_REAGENTSDRAIN
-		)
-
-	var/show_liquids = FALSE //Moved from vorepanel_ch to be a belly var
-	var/show_fullness_messages = FALSE //Moved from vorepanel_ch to be a belly var
-	var/liquid_overlay = TRUE						//Belly-specific liquid overlay toggle
-	var/max_liquid_level = 100						//Custom max level for liquid overlay
-	var/mush_overlay = FALSE						//Toggle for nutrition mush overlay
-	var/reagent_touches = TRUE						//If reagents touch and interact with things in belly
-	var/mush_color = "#664330"						//Nutrition mush overlay color
-	var/mush_alpha = 255							//Mush overlay transparency.
-	var/max_mush = 500								//How much nutrition for full mush overlay
-	var/min_mush = 0								//Manual setting for lowest mush level
-	var/item_mush_val = 0							//How much solid belly contents raise mush level per item
-	var/metabolism_overlay = FALSE					//Extra mush layer for ingested reagents currently in metabolism.
-	var/metabolism_mush_ratio = 15					//Metabolism reagent volume per unit compared to nutrition units.
-	var/max_ingested = 500							//How much metabolism content for full overlay.
-	var/ingested_color = "#664330"					//Normal color holder for ingested layer. Blended from existing reagent colors.
-	var/custom_ingested_color = null				//Custom color for ingested reagent layer.
-	var/custom_ingested_alpha = 255					//Custom alpha for ingested reagent layer if not using normal mush layer.
-
-	var/nutri_reagent_gen = FALSE					//if belly produces reagent over time using nutrition, needs to be optimized to use subsystem - Jack
-	var/is_beneficial = FALSE							//Sets a reagent as a beneficial one / healing reagents
-	var/list/generated_reagents = list(REAGENT_ID_WATER = 1) //Any number of reagents, the associated value is how many units are generated per process()
-	var/reagent_name = REAGENT_ID_WATER 						//What is shown when reagents are removed, doesn't need to be an actual reagent
-	var/reagentid = REAGENT_ID_WATER							//Selected reagent's id, for use in puddle system currently
-	var/reagentcolor = "#0064C877"					//Selected reagent's color, for use in puddle system currently
-	var/custom_reagentcolor							//Custom reagent color. Blank for normal reagent color
-	var/custom_reagentalpha							//Custom reagent alpha. Blank for capacity based alpha
-	var/gen_cost = 1 								//amount of nutrient taken from the host everytime nutrition is used to make reagents
-	var/gen_amount = 1							//Does not actually influence amount produced, but is used as a way to tell the system how much total reagent it has to take into account when filling a belly
-
-	var/gen_interval = 0							//Interval in seconds for generating fluids, once it reaches the value of gen_time one cycle of reagents generation will occur
-	var/gen_time = 5								//Time it takes in seconds to produce one cycle of reagents, technically add 1 second to it for the tick where the fluid is produced
-	var/gen_time_display = "1 hour"					//The displayed time it takes from a belly to go from 0 to 100
-	var/custom_max_volume = 100						//Variable for people to limit amount of liquid they can receive/produce in a belly
-	var/digest_nutri_gain = 0						//variable to store temporary nutrition gain from digestion and allow a seperate proc to ease up on the wall of code
-	var/reagent_transfer_verb = "injects"			//verb for transfer of reagent from a vore belly
-
-	var/vorefootsteps_sounds = FALSE				//If this belly can make sounds when someone walks around
-	var/liquid_fullness1_messages = FALSE
-	var/liquid_fullness2_messages = FALSE
-	var/liquid_fullness3_messages = FALSE
-	var/liquid_fullness4_messages = FALSE
-	var/liquid_fullness5_messages = FALSE
-	var/displayed_message_flags = ALL
-	var/vorespawn_blacklist = FALSE
-	var/vorespawn_whitelist = list()
-	var/vorespawn_absorbed = 0
-
-	var/list/fullness1_messages = list(
-		"%pred's %belly looks empty"
-		)
-	var/list/fullness2_messages = list(
-		"%pred's %belly looks filled"
-		)
-	var/list/fullness3_messages = list(
-		"%pred's %belly looks like it's full of liquid"
-		)
-	var/list/fullness4_messages = list(
-		"%pred's %belly is quite full!"
-		)
-	var/list/fullness5_messages = list(
-		"%pred's %belly is completely filled to it's limit!"
-		)
-
-	var/tmp/reagent_chosen = REAGENT_WATER				// variable for switch to figure out what to set variables when a certain reagent is selected
-	var/tmp/static/list/reagent_choices = list(		// List of reagents people can chose, maybe one day expand so it covers criterias like dogborgs who can make meds, booze, etc - Jack
-	REAGENT_WATER,
-	REAGENT_MILK,
-	REAGENT_CREAM,
-	REAGENT_HONEY,
-	REAGENT_CHERRYJELLY,
-	REAGENT_STOMACID,
-	REAGENT_DIETSTOMACID,
-	REAGENT_CLEANER,
-	REAGENT_LUBE,
-	REAGENT_BIOMASS,
-	REAGENT_CONCENTRATEDRADIUM,
-	REAGENT_TRICORDRAZINE,
-	REAGENT_ETHANOL
 	)
 
-	// Special var section
-	var/special_entrance_sound				// Mob specific custom entry sound set by mob's init_vore when applicable
-	var/slow_digestion = FALSE				// Gradual corpse digestion
-	var/slow_brutal = FALSE					// Gradual corpse digestion: Stumpy's Special
-	var/sound_volume = 100					// Volume knob.
-	var/speedy_mob_processing = FALSE		// Independent belly processing to utilize SSobj instead of SSbellies 3x speed.
-	var/cycle_sloshed = FALSE				// Has vorgan entrance made a wet slosh this cycle? Soundspam prevention for multiple items entered.
-	var/egg_cycles = 0						// Process egg mode after 10 cycles.
-	var/recycling = FALSE					// Recycling mode.
-	var/entrance_logs = TRUE				// Belly-specific entry message toggle.
-	var/noise_freq = 42500					// Tasty sound prefs.
-	var/item_digest_logs = FALSE			// Chat messages for digested items.
-	var/storing_nutrition = FALSE			// Storing gained nutrition as paste instead of absorbing it.
-	var/belchchance = 0						// % Chance of pred belching on prey struggle
+	var/tmp/static/list/reagent_choices = list(		// List of reagents people can chose, maybe one day expand so it covers criterias like dogborgs who can make meds, booze, etc - Jack
+		REAGENT_WATER,
+		REAGENT_MILK,
+		REAGENT_CREAM,
+		REAGENT_HONEY,
+		REAGENT_CHERRYJELLY,
+		REAGENT_STOMACID,
+		REAGENT_DIETSTOMACID,
+		REAGENT_CLEANER,
+		REAGENT_LUBE,
+		REAGENT_BIOMASS,
+		REAGENT_CONCENTRATEDRADIUM,
+		REAGENT_TRICORDRAZINE,
+		REAGENT_ETHANOL
+	)
 
 	var/list/belly_surrounding = list()		// A list of living mobs surrounded by this belly, including inside containers, food, on mobs, etc. Exclusing inside other bellies.
-	var/bellytemperature = T20C				// Temperature applied to humans in the belly.
-	var/temperature_damage = FALSE			// Does temperature damage prey?
-	var/last_transfer_log = 0				// Prevent server message spam!
-	var/next_transfer_log = 0				// Prevent server message spam!
-	var/entrance_log_count = 0				// Entrance count before spawm
-	var/vore_pref_type_flags = VORE_TYPE_FLAG_ORAL		// Vore type and special attributes for user flagging used for pref checking
+
 	flags = NOREACT|REMOTEVIEW_ON_ENTER		// We dont want bellies to start bubling nonstop due to people mixing when transfering and making different reagents
 
-//For serialization, keep this updated, required for bellies to save correctly.
-/obj/belly/vars_to_save()
-	var/list/saving = list(
-	"name",
-	"desc",
-	"display_name",
-	"vore_pref_type_flags",
-	"absorbed_desc",
-	"message_mode",
-	"vore_sound",
-	"vore_verb",
-	"release_verb",
-	"human_prey_swallow_time",
-	"nonhuman_prey_swallow_time",
-	"emote_time",
-	"nutrition_percent",
-	"digest_brute",
-	"digest_burn",
-	"digest_oxy",
-	"digest_tox",
-	"digest_clone",
-	"bellytemperature",
-	"temperature_damage",
-	"can_taste",
-	"escapable",
-	"escapetime",
-	"digestchance",
-	"absorbchance",
-	"escapechance",
-	"escapechance_absorbed",
-	"transferchance",
-	"transferchance_secondary",
-	"transferlocation",
-	"transferlocation_secondary",
-	"belchchance",
-	"bulge_size",
-	"display_absorbed_examine",
-	"shrink_grow_size",
-	"struggle_messages_outside",
-	"struggle_messages_inside",
-	"absorbed_struggle_messages_outside",
-	"absorbed_struggle_messages_inside",
-	"escape_attempt_messages_owner",
-	"escape_attempt_messages_prey",
-	"escape_messages_owner",
-	"escape_messages_prey",
-	"escape_messages_outside",
-	"escape_item_messages_owner",
-	"escape_item_messages_prey",
-	"escape_item_messages_outside",
-	"escape_fail_messages_owner",
-	"escape_fail_messages_prey",
-	"escape_attempt_absorbed_messages_owner",
-	"escape_attempt_absorbed_messages_prey",
-	"escape_absorbed_messages_owner",
-	"escape_absorbed_messages_prey",
-	"escape_absorbed_messages_outside",
-	"escape_fail_absorbed_messages_owner",
-	"escape_fail_absorbed_messages_prey",
-	"primary_transfer_messages_owner",
-	"primary_transfer_messages_prey",
-	"secondary_transfer_messages_owner",
-	"secondary_transfer_messages_prey",
-	"primary_autotransfer_messages_owner",
-	"primary_autotransfer_messages_prey",
-	"secondary_autotransfer_messages_owner",
-	"secondary_autotransfer_messages_prey",
-	"digest_chance_messages_owner",
-	"digest_chance_messages_prey",
-	"absorb_chance_messages_owner",
-	"absorb_chance_messages_prey",
-	"digest_messages_owner",
-	"digest_messages_prey",
-	"absorb_messages_owner",
-	"absorb_messages_prey",
-	"unabsorb_messages_owner",
-	"unabsorb_messages_prey",
-	"examine_messages",
-	"examine_messages_absorbed",
-	"emote_lists",
-	"emote_time",
-	"emote_active",
-	"selective_preference",
-	"mode_flags",
-	"item_digest_mode",
-	"contaminates",
-	"contamination_flavor",
-	"contamination_color",
-	"release_sound",
-	"fancy_vore",
-	"is_wet",
-	"wet_loop",
-	"belly_fullscreen",
-	"disable_hud",
-	"reagent_mode_flags",
-	"belly_fullscreen_color",
-	"belly_fullscreen_color2",
-	"belly_fullscreen_color3",
-	"belly_fullscreen_color4",
-	"belly_fullscreen_alpha",
-	"colorization_enabled",
-	"show_liquids",
-	"reagentbellymode",
-	"reagent_gen_cost_limit",
-	"liquid_fullness1_messages",
-	"liquid_fullness2_messages",
-	"liquid_fullness3_messages",
-	"liquid_fullness4_messages",
-	"liquid_fullness5_messages",
-	"reagent_name",
-	"reagent_chosen",
-	"reagentid",
-	"reagentcolor",
-	"liquid_overlay",
-	"max_liquid_level",
-	"reagent_touches",
-	"mush_overlay",
-	"mush_color",
-	"mush_alpha",
-	"max_mush",
-	"min_mush",
-	"item_mush_val",
-	"custom_reagentcolor",
-	"custom_reagentalpha",
-	"metabolism_overlay",
-	"metabolism_mush_ratio",
-	"max_ingested",
-	"custom_ingested_color",
-	"custom_ingested_alpha",
-	"gen_cost",
-	"gen_amount",
-	"gen_time",
-	"gen_time_display",
-	"reagent_transfer_verb",
-	"custom_max_volume",
-	"generated_reagents",
-	"vorefootsteps_sounds",
-	"fullness1_messages",
-	"fullness2_messages",
-	"fullness3_messages",
-	"fullness4_messages",
-	"fullness5_messages",
-	"displayed_message_flags",
-	"vorespawn_blacklist",
-	"vorespawn_whitelist",
-	"vorespawn_absorbed",
-	"absorbed_multiplier",
-	"count_liquid_for_sprite",
-	"liquid_multiplier",
-	"undergarment_chosen",
-	"undergarment_if_none",
-	"undergarment_color",
-	"autotransferchance",
-	"autotransferwait",
-	"autotransferlocation",
-	"autotransferextralocation",
-	"autotransfer_enabled",
-	"autotransferchance_secondary",
-	"autotransferextralocation_secondary",
-	"autotransferlocation_secondary",
-	"autotransfer_secondary_whitelist",
-	"autotransfer_secondary_blacklist",
-	"autotransfer_whitelist",
-	"autotransfer_blacklist",
-	"autotransfer_secondary_whitelist_items",
-	"autotransfer_secondary_blacklist_items",
-	"autotransfer_whitelist_items",
-	"autotransfer_blacklist_items",
-	"autotransfer_min_amount",
-	"autotransfer_max_amount",
-	"slow_digestion",
-	"slow_brutal",
-	"sound_volume",
-	"speedy_mob_processing",
-	"egg_name",
-	"egg_size",
-	"recycling",
-	"storing_nutrition",
-	"is_feedable",
-	"entrance_logs",
-	"noise_freq",
-	"private_struggle",
-	"absorbedrename_enabled",
-	"absorbedrename_name",
-	"item_digest_logs",
-	"show_fullness_messages",
-	"digest_max",
-	"egg_type",
-	"save_digest_mode",
-	"eating_privacy_local",
-	"silicon_belly_overlay_preference",
-	"belly_mob_mult",
-	"belly_item_mult",
-	"belly_overall_mult",
-	"drainmode",
-	"vore_sprite_flags",
-	"affects_vore_sprites",
-	"count_absorbed_prey_for_sprite",
-	"resist_triggers_animation",
-	"size_factor_for_sprite",
-	"belly_sprite_to_affect",
-	"health_impacts_size",
-	"count_items_for_sprite",
-	"item_multiplier",
-	"undergarment_chosen",
-	"undergarment_if_none",
-	"undergarment_color",
-	"trash_eater_in",
-	"trash_eater_out"
+	var/tmp/static/list/vore_sprite_flag_list= list(
+		"Normal Belly Sprite" = DM_FLAG_VORESPRITE_BELLY,
+		//"Tail adjustment" = DM_FLAG_VORESPRITE_TAIL,
+		//"Marking addition" = DM_FLAG_VORESPRITE_MARKING
+		"Undergarment addition" = DM_FLAG_VORESPRITE_ARTICLE,
 	)
 
-	if (save_digest_mode == 1)
-		saving += "digest_mode"
+	var/tmp/static/list/resist_modes = list(SQUIRM_NONE,SQUIRM_NORMAL,SQUIRM_ABSORB,SQUIRM_BOTH)
 
-	return ..() + saving
-
-/obj/belly/Initialize(mapload)
+/obj/belly/Initialize(mapload, datum/belly_data/mob_preset, mob_swallow_time, human_swallow_time)
 	. = ..()
+	if(mob_preset)
+		belly_data = mob_preset
+		name = mob_preset.name
+	else
+		belly_data = new()
+	if(mob_swallow_time)
+		nonhuman_prey_swallow_time = mob_swallow_time
+	if(human_Swallow_time)
+		human_prey_swallow_time = human_swallow_time
 	//If not, we're probably just in a prefs list or something.
 	if(ismob(loc))
 		owner = loc
@@ -530,6 +166,10 @@
 		if(L.ckey)
 			log_admin("[key_name(owner)]'s belly `[src]` moved from [old_loc] ([old_loc?.x],[old_loc?.y],[old_loc?.z]) to [loc] ([loc?.x],[loc?.y],[loc?.z]) while containing [key_name(L)].")
 			break
+
+/obj/belly/proc/set_name(new_name)
+	name = new_name
+	belly_data.name = name
 
 // Called whenever an atom enters this belly
 /obj/belly/Entered(atom/movable/thing, atom/OldLoc)
@@ -868,18 +508,18 @@
 // new procs for handling digestion damage as a total rather than per-type
 // Returns the current total digestion damage per tick of a belly.
 /obj/belly/proc/get_total_digestion_damage()
-	return (digest_brute + digest_burn + digest_oxy + digest_tox + digest_clone)
+	return (belly_data.digest_brute + belly_data.digest_burn + belly_data.digest_oxy + belly_data.digest_tox + belly_data.digest_clone)
 
 // Returns the remaining 'budget' of digestion damage between the current and the maximum.
 /obj/belly/proc/get_unused_digestion_damage()
-	return max(digest_max - get_total_digestion_damage(), 0)
+	return max(belly_data.digest_max - get_total_digestion_damage(), 0)
 
 /obj/belly/proc/set_zero_digestion_damage()
-	digest_brute = 0
-	digest_burn = 0
-	digest_oxy = 0
-	digest_tox = 0
-	digest_clone = 0
+	belly_data.digest_brute = 0
+	belly_data.digest_burn = 0
+	belly_data.digest_oxy = 0
+	belly_data.digest_tox = 0
+	belly_data.digest_clone = 0
 	return
 
 // Handle the death of a mob via digestion.
@@ -1366,373 +1006,7 @@
 // Needs to be updated for any var changes
 /obj/belly/proc/copy(mob/new_owner)
 	var/obj/belly/dupe = new /obj/belly(new_owner)
-
-	//// Non-object variables
-	dupe.name = name
-	dupe.desc = desc
-	dupe.display_name = display_name
-	dupe.vore_pref_type_flags = vore_pref_type_flags
-	dupe.message_mode = message_mode
-	dupe.absorbed_desc = absorbed_desc
-	dupe.vore_sound = vore_sound
-	dupe.vore_verb = vore_verb
-	dupe.release_verb = release_verb
-	dupe.human_prey_swallow_time = human_prey_swallow_time
-	dupe.nonhuman_prey_swallow_time = nonhuman_prey_swallow_time
-	dupe.emote_time = emote_time
-	dupe.nutrition_percent = nutrition_percent
-	dupe.digest_brute = digest_brute
-	dupe.digest_burn = digest_burn
-	dupe.digest_oxy = digest_oxy
-	dupe.digest_tox = digest_tox
-	dupe.digest_clone = digest_clone
-	dupe.bellytemperature = bellytemperature
-	dupe.temperature_damage = temperature_damage
-	dupe.immutable = immutable
-	dupe.can_taste = can_taste
-	dupe.escapable = escapable
-	dupe.escapetime = escapetime
-	dupe.digestchance = digestchance
-	dupe.absorbchance = absorbchance
-	dupe.escapechance = escapechance
-	dupe.escapechance_absorbed = escapechance_absorbed
-	dupe.transferchance = transferchance
-	dupe.transferchance_secondary = transferchance_secondary
-	dupe.transferlocation = transferlocation
-	dupe.transferlocation_secondary = transferlocation_secondary
-	dupe.bulge_size = bulge_size
-	dupe.shrink_grow_size = shrink_grow_size
-	dupe.mode_flags = mode_flags
-	dupe.item_digest_mode = item_digest_mode
-	dupe.contaminates = contaminates
-	dupe.contamination_flavor = contamination_flavor
-	dupe.contamination_color = contamination_color
-	dupe.release_sound = release_sound
-	dupe.fancy_vore = fancy_vore
-	dupe.is_wet = is_wet
-	dupe.wet_loop = wet_loop
-	dupe.reagent_mode_flags = reagent_mode_flags
-	dupe.belly_fullscreen_color = belly_fullscreen_color
-	dupe.belly_fullscreen_color2 = belly_fullscreen_color2
-	dupe.belly_fullscreen_color3 = belly_fullscreen_color3
-	dupe.belly_fullscreen_color4 = belly_fullscreen_color4
-	dupe.belly_fullscreen_alpha = belly_fullscreen_alpha
-	dupe.show_liquids = show_liquids
-	dupe.reagent_gen_cost_limit = reagent_gen_cost_limit
-	dupe.reagentbellymode = reagentbellymode
-	dupe.vorefootsteps_sounds = vorefootsteps_sounds
-	dupe.liquid_fullness1_messages = liquid_fullness1_messages
-	dupe.liquid_fullness2_messages = liquid_fullness2_messages
-	dupe.liquid_fullness3_messages = liquid_fullness3_messages
-	dupe.liquid_fullness4_messages = liquid_fullness4_messages
-	dupe.liquid_fullness5_messages = liquid_fullness5_messages
-	dupe.displayed_message_flags = displayed_message_flags
-	dupe.reagent_name = reagent_name
-	dupe.reagent_chosen = reagent_chosen
-	dupe.reagentid = reagentid
-	dupe.reagentcolor = reagentcolor
-	dupe.liquid_overlay = liquid_overlay
-	dupe.max_liquid_level = max_liquid_level
-	dupe.reagent_touches = reagent_touches
-	dupe.mush_overlay = mush_overlay
-	dupe.mush_color = mush_color
-	dupe.mush_alpha = mush_alpha
-	dupe.max_mush = max_mush
-	dupe.min_mush = min_mush
-	dupe.item_mush_val = item_mush_val
-	dupe.custom_reagentcolor = custom_reagentcolor
-	dupe.custom_reagentalpha = custom_reagentalpha
-	dupe.metabolism_overlay = metabolism_overlay
-	dupe.metabolism_mush_ratio = metabolism_mush_ratio
-	dupe.max_ingested = max_ingested
-	dupe.custom_ingested_color = custom_ingested_color
-	dupe.custom_ingested_alpha = custom_ingested_alpha
-	dupe.gen_cost = gen_cost
-	dupe.gen_amount = gen_amount
-	dupe.gen_time = gen_time
-	dupe.gen_time_display = gen_time_display
-	dupe.reagent_transfer_verb = reagent_transfer_verb
-	dupe.custom_max_volume = custom_max_volume
-	dupe.vorespawn_blacklist = vorespawn_blacklist
-	dupe.vorespawn_whitelist = vorespawn_whitelist
-	dupe.vorespawn_absorbed = vorespawn_absorbed
-	dupe.absorbed_multiplier = absorbed_multiplier
-	dupe.count_liquid_for_sprite = count_liquid_for_sprite
-	dupe.liquid_multiplier = liquid_multiplier
-	dupe.undergarment_chosen = undergarment_chosen
-	dupe.undergarment_if_none = undergarment_if_none
-	dupe.undergarment_color = undergarment_color
-	dupe.autotransferchance = autotransferchance
-	dupe.autotransferwait = autotransferwait
-	dupe.autotransferlocation = autotransferlocation
-	dupe.autotransfer_enabled = autotransfer_enabled
-	dupe.autotransferchance_secondary = autotransferchance_secondary
-	dupe.autotransferlocation_secondary = autotransferlocation_secondary
-	dupe.autotransfer_min_amount = autotransfer_min_amount
-	dupe.autotransfer_max_amount = autotransfer_max_amount
-	dupe.slow_digestion = slow_digestion
-	dupe.slow_brutal = slow_brutal
-	dupe.sound_volume = sound_volume
-	dupe.egg_name = egg_name
-	dupe.egg_size = egg_size
-	dupe.recycling = recycling
-	dupe.storing_nutrition = storing_nutrition
-	dupe.is_feedable = is_feedable
-	dupe.entrance_logs = entrance_logs
-	dupe.noise_freq = noise_freq
-	dupe.item_digest_logs = item_digest_logs
-	dupe.show_fullness_messages = show_fullness_messages
-	dupe.belchchance = belchchance
-	dupe.digest_max = digest_max
-	dupe.belly_fullscreen = belly_fullscreen
-	dupe.disable_hud = disable_hud
-	dupe.colorization_enabled = colorization_enabled
-	dupe.egg_type = egg_type
-	dupe.emote_time = emote_time
-	dupe.emote_active = emote_active
-	dupe.selective_preference = selective_preference
-	dupe.save_digest_mode = save_digest_mode
-	dupe.eating_privacy_local = eating_privacy_local
-	dupe.silicon_belly_overlay_preference = silicon_belly_overlay_preference
-	dupe.belly_mob_mult = belly_mob_mult
-	dupe.belly_item_mult = belly_item_mult
-	dupe.belly_overall_mult	= belly_overall_mult
-	dupe.vore_sprite_flags = vore_sprite_flags
-	dupe.affects_vore_sprites = affects_vore_sprites
-	dupe.count_absorbed_prey_for_sprite = count_absorbed_prey_for_sprite
-	dupe.resist_triggers_animation = resist_triggers_animation
-	dupe.size_factor_for_sprite = size_factor_for_sprite
-	dupe.belly_sprite_to_affect = belly_sprite_to_affect
-	dupe.health_impacts_size = health_impacts_size
-	dupe.count_items_for_sprite = count_items_for_sprite
-	dupe.item_multiplier = item_multiplier
-	dupe.undergarment_chosen = undergarment_chosen
-	dupe.undergarment_if_none = undergarment_if_none
-	dupe.undergarment_color = undergarment_color
-
-	//// Object-holding variables
-	//struggle_messages_outside - strings
-	dupe.struggle_messages_outside.Cut()
-	for(var/I in struggle_messages_outside)
-		dupe.struggle_messages_outside += I
-
-	//struggle_messages_inside - strings
-	dupe.struggle_messages_inside.Cut()
-	for(var/I in struggle_messages_inside)
-		dupe.struggle_messages_inside += I
-
-	//absorbed_struggle_messages_outside - strings
-	dupe.absorbed_struggle_messages_outside.Cut()
-	for(var/I in absorbed_struggle_messages_outside)
-		dupe.absorbed_struggle_messages_outside += I
-
-	//absorbed_struggle_messages_inside - strings
-	dupe.absorbed_struggle_messages_inside.Cut()
-	for(var/I in absorbed_struggle_messages_inside)
-		dupe.absorbed_struggle_messages_inside += I
-
-	//escape_attempt_messages_owner - strings
-	dupe.escape_attempt_messages_owner.Cut()
-	for(var/I in escape_attempt_messages_owner)
-		dupe.escape_attempt_messages_owner += I
-
-	//escape_attempt_messages_prey - strings
-	dupe.escape_attempt_messages_prey.Cut()
-	for(var/I in escape_attempt_messages_prey)
-		dupe.escape_attempt_messages_prey += I
-
-	//escape_messages_owner - strings
-	dupe.escape_messages_owner.Cut()
-	for(var/I in escape_messages_owner)
-		dupe.escape_messages_owner += I
-
-	//escape_messages_prey - strings
-	dupe.escape_messages_prey.Cut()
-	for(var/I in escape_messages_prey)
-		dupe.escape_messages_prey += I
-
-	//escape_messages_outside - strings
-	dupe.escape_messages_outside.Cut()
-	for(var/I in escape_messages_outside)
-		dupe.escape_messages_outside += I
-
-	//escape_item_messages_owner - strings
-	dupe.escape_item_messages_owner.Cut()
-	for(var/I in escape_item_messages_owner)
-		dupe.escape_item_messages_owner += I
-
-	//escape_item_messages_prey - strings
-	dupe.escape_item_messages_prey.Cut()
-	for(var/I in escape_item_messages_prey)
-		dupe.escape_item_messages_prey += I
-
-	//escape_item_messages_outside - strings
-	dupe.escape_item_messages_outside.Cut()
-	for(var/I in escape_item_messages_outside)
-		dupe.escape_item_messages_outside += I
-
-	//escape_fail_messages_owner - strings
-	dupe.escape_fail_messages_owner.Cut()
-	for(var/I in escape_fail_messages_owner)
-		dupe.escape_fail_messages_owner += I
-
-	//escape_fail_messages_prey - strings
-	dupe.escape_fail_messages_prey.Cut()
-	for(var/I in escape_fail_messages_prey)
-		dupe.escape_fail_messages_prey += I
-
-	//escape_attempt_absorbed_messages_owner - strings
-	dupe.escape_attempt_absorbed_messages_owner.Cut()
-	for(var/I in escape_attempt_absorbed_messages_owner)
-		dupe.escape_attempt_absorbed_messages_owner += I
-
-	//escape_attempt_absorbed_messages_prey - strings
-	dupe.escape_attempt_absorbed_messages_prey.Cut()
-	for(var/I in escape_attempt_absorbed_messages_prey)
-		dupe.escape_attempt_absorbed_messages_prey += I
-
-	//escape_absorbed_messages_owner - strings
-	dupe.escape_absorbed_messages_owner.Cut()
-	for(var/I in escape_absorbed_messages_owner)
-		dupe.escape_absorbed_messages_owner += I
-
-	//escape_absorbed_messages_prey - strings
-	dupe.escape_absorbed_messages_prey.Cut()
-	for(var/I in escape_absorbed_messages_prey)
-		dupe.escape_absorbed_messages_prey += I
-
-	//escape_absorbed_messages_outside - strings
-	dupe.escape_absorbed_messages_outside.Cut()
-	for(var/I in escape_absorbed_messages_outside)
-		dupe.escape_absorbed_messages_outside += I
-
-	//escape_fail_absorbed_messages_owner - strings
-	dupe.escape_fail_absorbed_messages_owner.Cut()
-	for(var/I in escape_fail_absorbed_messages_owner)
-		dupe.escape_fail_absorbed_messages_owner += I
-
-	//escape_fail_absorbed_messages_prey - strings
-	dupe.escape_fail_absorbed_messages_prey.Cut()
-	for(var/I in escape_fail_absorbed_messages_prey)
-		dupe.escape_fail_absorbed_messages_prey += I
-
-	//primary_transfer_messages_owner - strings
-	dupe.primary_transfer_messages_owner.Cut()
-	for(var/I in primary_transfer_messages_owner)
-		dupe.primary_transfer_messages_owner += I
-
-	//primary_transfer_messages_prey - strings
-	dupe.primary_transfer_messages_prey.Cut()
-	for(var/I in primary_transfer_messages_prey)
-		dupe.primary_transfer_messages_prey += I
-
-	//secondary_transfer_messages_owner - strings
-	dupe.secondary_transfer_messages_owner.Cut()
-	for(var/I in secondary_transfer_messages_owner)
-		dupe.secondary_transfer_messages_owner += I
-
-	//secondary_transfer_messages_prey - strings
-	dupe.secondary_transfer_messages_prey.Cut()
-	for(var/I in secondary_transfer_messages_prey)
-		dupe.secondary_transfer_messages_prey += I
-
-	//digest_chance_messages_owner - strings
-	dupe.digest_chance_messages_owner.Cut()
-	for(var/I in digest_chance_messages_owner)
-		dupe.digest_chance_messages_owner += I
-
-	//digest_chance_messages_prey - strings
-	dupe.digest_chance_messages_prey.Cut()
-	for(var/I in digest_chance_messages_prey)
-		dupe.digest_chance_messages_prey += I
-
-	//absorb_chance_messages_owner - strings
-	dupe.absorb_chance_messages_owner.Cut()
-	for(var/I in absorb_chance_messages_owner)
-		dupe.absorb_chance_messages_owner += I
-
-	//absorb_chance_messages_prey - strings
-	dupe.absorb_chance_messages_prey.Cut()
-	for(var/I in absorb_chance_messages_prey)
-		dupe.absorb_chance_messages_prey += I
-
-	//digest_messages_owner - strings
-	dupe.digest_messages_owner.Cut()
-	for(var/I in digest_messages_owner)
-		dupe.digest_messages_owner += I
-
-	//digest_messages_prey - strings
-	dupe.digest_messages_prey.Cut()
-	for(var/I in digest_messages_prey)
-		dupe.digest_messages_prey += I
-
-	//absorb_messages_owner - strings
-	dupe.absorb_messages_owner.Cut()
-	for(var/I in absorb_messages_owner)
-		dupe.absorb_messages_owner += I
-
-	//absorb_messages_prey - strings
-	dupe.absorb_messages_prey.Cut()
-	for(var/I in absorb_messages_prey)
-		dupe.absorb_messages_prey += I
-
-	//unabsorb_messages_owner - strings
-	dupe.unabsorb_messages_owner.Cut()
-	for(var/I in unabsorb_messages_owner)
-		dupe.unabsorb_messages_owner += I
-
-	//unabsorb_messages_prey - strings
-	dupe.unabsorb_messages_prey.Cut()
-	for(var/I in unabsorb_messages_prey)
-		dupe.unabsorb_messages_prey += I
-
-	//examine_messages - strings
-	dupe.examine_messages.Cut()
-	for(var/I in examine_messages)
-		dupe.examine_messages += I
-
-	//generated_reagents - strings
-	dupe.generated_reagents.Cut()
-	for(var/I in generated_reagents)
-		dupe.generated_reagents += I
-
-	//fullness1_messages - strings
-	dupe.fullness1_messages.Cut()
-	for(var/I in fullness1_messages)
-		dupe.fullness1_messages += I
-
-	//fullness2_messages - strings
-	dupe.fullness2_messages.Cut()
-	for(var/I in fullness2_messages)
-		dupe.fullness2_messages += I
-
-	//fullness3_messages - strings
-	dupe.fullness3_messages.Cut()
-	for(var/I in fullness3_messages)
-		dupe.fullness3_messages += I
-
-	//fullness4_messages - strings
-	dupe.fullness4_messages.Cut()
-	for(var/I in fullness4_messages)
-		dupe.fullness4_messages += I
-
-	//generated_reagents - strings
-	dupe.fullness5_messages.Cut()
-	for(var/I in fullness5_messages)
-		dupe.fullness5_messages += I
-
-	//examine_messages_absorbed - strings
-	dupe.examine_messages_absorbed.Cut()
-	for(var/I in examine_messages_absorbed)
-		dupe.examine_messages_absorbed += I
-
-	//emote_lists - index: digest mode, key: list of strings
-	dupe.emote_lists.Cut()
-	for(var/K in emote_lists)
-		dupe.emote_lists[K] = list()
-		for(var/I in emote_lists[K])
-			dupe.emote_lists[K] += I
-
+	dupe.belly_data = belly_data.clone()
 	return dupe
 
 /obj/belly/container_resist(mob/M)
@@ -1888,8 +1162,8 @@
 
 /obj/belly/proc/get_belly_name(original)
 	if(original)
-		return display_name ? display_name : name
-	return display_name ? lowertext(display_name) : lowertext(name)
+		return belly_data.display_name ? belly_data.display_name : belly_data.name
+	return belly_data.display_name ? lowertext(belly_data.display_name) : lowertext(belly_data.name)
 
 /obj/belly/proc/toggle_displayed_message_flags(flags_to_set)
 	displayed_message_flags ^= flags_to_set

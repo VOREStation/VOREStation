@@ -36,7 +36,7 @@
 	if(is_incorporeal())
 		name = real_name
 		for(var/obj/belly/B as anything in vore_organs)
-			B.escapable = initial(B.escapable)
+			B.belly_data.escapable = initial(B.belly_data.escapable)
 
 		cut_overlays()
 		alpha = initial(alpha)
@@ -60,7 +60,7 @@
 				var/mob/living/target = pick(potentials)
 				if(can_phase_vore(src, target))
 					vore_selected.nom_atom(target)
-					to_chat(target,span_vwarning("\The [src] phases in around you, [vore_selected.vore_verb]ing you into their [vore_selected.get_belly_name()]!"))
+					to_chat(target,span_vwarning("\The [src] phases in around you, [vore_selected.belly_data.vore_verb]ing you into their [vore_selected.get_belly_name()]!"))
 
 		// Do this after the potential vore, so we get the belly
 		update_icon()
@@ -145,7 +145,7 @@
 	name = "Something"
 
 	for(var/obj/belly/B as anything in vore_organs)
-		B.escapable = B_ESCAPABLE_NONE
+		B.belly_data.escapable = B_ESCAPABLE_NONE
 
 	cut_overlays()
 	flick("phaseout",src)
@@ -164,7 +164,7 @@
 	spawn(300)
 		name = real_name
 		for(var/obj/belly/B as anything in vore_organs)
-			B.escapable = initial(B.escapable)
+			B.belly_data.escapable = initial(B.belly_data.escapable)
 
 		cut_overlays()
 		alpha = initial(alpha)
@@ -201,7 +201,7 @@
 				var/mob/living/target = pick(potentials)
 				if(can_phase_vore(src, target))
 					vore_selected.nom_atom(target)
-					to_chat(target,span_vwarning("\The [src] phases in around you, [vore_selected.vore_verb]ing you into their [vore_selected.get_belly_name()]!"))
+					to_chat(target,span_vwarning("\The [src] phases in around you, [vore_selected.belly_data.vore_verb]ing you into their [vore_selected.get_belly_name()]!"))
 
 		// Do this after the potential vore, so we get the belly
 		update_icon()

@@ -118,12 +118,7 @@
 	vore_bump_emote = "Slowly wraps its tongue around, and slides its drooling maw over the head of"
 	vore_standing_too = 1 //I believe this lets it vore standing people, rather than only resting.
 	vore_ignores_undigestable = 0 //Synx don't care if you digest or not, you squirm fine either way.
-	vore_default_mode = DM_HOLD
-	vore_digest_chance = 45		// Chance to switch to digest mode if resisted
-	vore_absorb_chance = 0
-	vore_escape_chance = 10
 	vore_icons = SA_ICON_LIVING //no vore icons //TODO: Implement these, I have the sprites done but they're unnecessary for core function rn and I'd rather get this into a working state first -Azel
-	swallowTime = 6 SECONDS //Enter the eel you nerd
 
 //Shouldn't be affected by lack of atmos, it's a space eel. //nah lets give him some temperature
 
@@ -158,36 +153,13 @@
 	ai_holder_type = /datum/ai_holder/simple_mob/retaliate
 
 /mob/living/simple_mob/animal/synx/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	//B.human_prey_swallow_time = 6 SECONDS //doesnt work
-	//B.nonhuman_prey_swallow_time = 3 SECONDS //doesnt work
-	B.vore_verb = "swallow"
-	B.name = "stomach"
-	B.desc	= "You're pulled into the snug stomach of the synx. The walls knead weakly around you, coating you in thick, viscous fluids that cling to your body, that soon starts to tingle and burn..."
-	B.digest_burn = 1
-	B.digest_brute = 0
-	B.emote_lists[DM_HOLD] = list(
-	"The walls churn around you, soaking you in thick, smelling fluid as you're kneaded and rolled about in the surprisingly roomy, but still snug, space.",
-	"The unusually cool stomach rolls around you slowly and lazily, trying to almost knead you to sleep gently as the synx pulses around you.",
-	"The thick, viscous fluids cling to your body soaking in deep, giving you a full bath with the kneading of the walls helping to make sure you'll be smelling like synx stomach for days."
-	)
-	B.emote_lists[DM_DIGEST] = list(
-	"The stomach kneads roughly around you, squishing and molding to your shape, with the thick fluids clinging to your body and tingling, making it hard to breathe.",
-	"Firm churns of the stomach roll and knead you around, your body tingling as fur sizzles all around you, your body getting nice and tenderized for the stomach.",
-	"Your body tingles and the air smells strongly of acid, as the stomach churns around you firmly and slowly, eager to break you down.",
-	"You're jostled in the stomach as the synx lets out what can only described as an alien belch, the space around you getting even more snug as the thick acids rise further up your body."
-	)
-	B.digest_messages_prey = list(
-	"Your eyes grow heavy as the air grows thin in the stomach, the burning of the acids slowly putting you into a final slumber, adding you to the synx's hips and tail.",
-	"Slowly, the stinging and burning of the acids, and the constant churning is just too much, and with a few final clenches, your body is broken down into fuel for the synx.",
-	"The acids and fluids rise up above your head, quickly putting an end to your squirming and conciousness.. the stomach eager to break you down completely.",
-	"The synx lets out an audible belch, the last of your air going with it, and with a few audible crunches from the outside, the stomach claims you as food for the parasite."
-	)
-	B.mode_flags = DM_FLAG_NUMBING	//Prey are more docile when it doesn't hurt.
+	//A much more detailed version of the default /living implementation
+	var/datum/vore_data/custom_data = new /datum/vore_data/basic/synx(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 6 SECONDS, 6 SECONDS)
+	return default_belly
 
 /* //OC-insert mob removals. Commenting out instead of full removal as there's some good detail here.
-/mob/living/simple_mob/animal/synx/ai/pet/asteri/load_default_bellies()
+/mob/living/simple_mob/animal/synx/ai/pet/asteri/load_default_bellies() // NON FUNCTIONAL, LEGACY
 	. = ..()
 	var/obj/belly/B = vore_selected
 	B.desc    = "The synx eagerly swallows you, taking you from its gullet into its long, serpentine stomach. The internals around you greedily press into your from all sides, keeping you coated in a slick coat of numbing fluids..."
@@ -746,19 +718,10 @@
 	glow_toggle = 1
 	player_msg = "You aren't supposed to be in this. Wrong mob."
 
-/mob/living/simple_mob/animal/synx/ai/pet/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.vore_verb = "swallow"
-	B.digest_burn = 1
-	B.digest_brute = 0
-
 /mob/living/simple_mob/animal/synx/ai/pet/holo/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.vore_verb = "swallow"
-	B.digest_burn = 5
-	B.digest_brute = 5
+	var/datum/vore_data/custom_data = new /datum/vore_data/basic/synx/holo(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 6 SECONDS, 6 SECONDS)
+	return default_belly
 
 /mob/living/simple_mob/animal/synx/ai/pet
 	speak_chance = 2.0666
