@@ -38,7 +38,6 @@
 				"The stomach glorps and gurgles as it tries to work you into slop."
 			)
 		)
-	can_be_drop_pred = TRUE // Mobs will eat anyone that decides to drop/slip into them by default.
 	belly_fullscreen = "a_tumby"
 	belly_fullscreen_color = "#823232"
 	belly_fullscreen_color2 = "#823232"
