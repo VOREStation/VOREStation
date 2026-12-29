@@ -141,4 +141,4 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 
 /datum/shared_list/proc/get_list()
 	RETURN_TYPE(/list)
-	return contents
+	return contents.Copy()
