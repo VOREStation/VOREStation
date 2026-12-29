@@ -555,23 +555,3 @@
 	liquid_fullness3_messages = /datum/belly_data::fullness3_messages
 	liquid_fullness4_messages = /datum/belly_data::fullness4_messages
 	liquid_fullness5_messages = /datum/belly_data::fullness5_messages
-
-/obj/belly/serialize()
-	var/list/data = ..()
-	// for legacy savefile compat we have to flatten this out
-	data += belly_data.serialize()
-	return data
-
-/obj/belly/deserialize(list/data)
-	..()
-	belly_data.deserialize(data)
-	if(!SSchemistry.chemical_reagents[belly_data.reagentid])
-		to_chat(owner, span_warning("Belly reagent with ID \"[belly_data.reagentid]\" not found, please reselect your liquid reagent"))
-		belly_data.reagentid = REAGENT_ID_WATER
-		generated_reagents = list(REAGENT_ID_WATER = 1)
-	STOP_PROCESSING(SSbellies, src)
-	STOP_PROCESSING(SSobj, src)
-	if(belly_data.mode_flags & DM_FLAG_TURBOMODE)
-		START_PROCESSING(SSobj, src)
-	else
-		START_PROCESSING(SSbellies, src)
