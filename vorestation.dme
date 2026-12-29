@@ -5032,6 +5032,7 @@
 #include "code\modules\vore\eating\vore_vr.dm"
 #include "code\modules\vore\eating\vorepanel_vr.dm"
 #include "code\modules\vore\eating\belly_data\belly_data.dm"
+#include "code\modules\vore\eating\belly_data\serde.dm"
 #include "code\modules\vore\eating\panel_databackend\vorepanel_pref_data.dm"
 #include "code\modules\vore\eating\panel_databackend\vorepanel_set_attribute.dm"
 #include "code\modules\vore\eating\panel_databackend\vorepanel_set_liqattribute.dm"
