@@ -1,6 +1,6 @@
 /datum/belly_data/basic/shadekin
 	escapechance = 25
-	igestchance = 0
+	digestchance = 0
 
 	emote_lists = list(
 			DM_HOLD = list(
