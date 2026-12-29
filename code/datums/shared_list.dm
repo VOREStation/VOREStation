@@ -7,14 +7,21 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 /// Creates a shared_list datum that can be stored in a var for quick lookup. Do not qdel shared_list datums. They are global singletons stored in the shared_list_repository datum
 /proc/SHAREDLIST(list/input_list)
 	RETURN_TYPE(/datum/shared_list)
+
+	if(isnull(input_list))
+		return null
+	if(istype(input_list, /datum/shared_list))
+		return input_list
 	ASSERT(length(input_list), "Lists with length of 0 cannot become shared lists.")
 
+	// Check if we already have a sharedlist to return
 	var/hash = GLOB.shared_list_repository.create_hash(input_list)
 	var/datum/shared_list/get_entry = GLOB.shared_list_repository.find_shared_list(hash, length(input_list))
-	// Check if already exists
 	if(istype(get_entry))
 		return get_entry
-	get_entry = new /datum/shared_list(input_list) // Byond gets upset about returning New()ed datums directly.
+
+	// Byond gets upset about returning New()ed datums directly.
+	get_entry = new /datum/shared_list(input_list)
 	return get_entry
 
 /////////////////////////////////////////////////////////////////////////////////////

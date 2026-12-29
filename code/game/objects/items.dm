@@ -151,8 +151,7 @@
 /obj/item/Initialize(mapload)
 	. = ..()
 
-	if(islist(allowed))
-		allowed = SHAREDLIST(allowed)
+	allowed = SHAREDLIST(allowed)
 
 	for(var/path in actions_types)
 		add_item_action(path)
