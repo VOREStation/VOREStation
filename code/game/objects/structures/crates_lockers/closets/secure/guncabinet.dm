@@ -1,7 +1,7 @@
 /obj/structure/closet/secure_closet/guncabinet
 	name = "gun cabinet"
 	icon = 'icons/obj/guncabinet.dmi'
-	icon_state = "base"
+	icon_state = "baseold"
 	req_one_access = list(ACCESS_ARMORY)
 	closet_appearance = null
 

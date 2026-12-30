@@ -555,6 +555,26 @@
 /obj/item/clothing/accessory/armor/armorplate/explorer
 	overlay_type = "explorer"
 
+//makeshift
+/obj/item/clothing/suit/armor/material
+	overlay_type = "armor_blast"
+
+/obj/item/material/armor_plating
+	var/locker_class = EQUIP_CHEST
+	var/overlay_type = "armor_blast"
+
+/obj/item/clothing/accessory/material
+	var/locker_class = EQUIP_CHEST
+	var/overlay_type = "armor_blast"
+
+/obj/item/clothing/accessory/material/makeshift/armguards
+	locker_class = EQUIP_ARMS
+	overlay_type = "armguards_material"
+
+/obj/item/clothing/accessory/material/makeshift/legguards
+	locker_class = EQUIP_LEGS
+	overlay_type = "legguards_material"
+
 //vests
 /obj/item/clothing/suit/storage/vest/detective
 	overlay_type = "vestolive"
