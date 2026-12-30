@@ -110,6 +110,10 @@ GLOBAL_LIST_EMPTY(turf_edge_cache)
 		T.demote_to = mytype
 
 // This proc removes the topmost layer.
+/turf/proc/demote()
+	return
+
+// This proc removes the topmost layer.
 /turf/simulated/floor/outdoors/demote()
 	if(!demote_to)
 		return // Cannot demote further.
@@ -127,7 +131,6 @@ GLOBAL_LIST_EMPTY(turf_edge_cache)
 
 /turf/simulated/floor/outdoors/ex_act(severity)
 	switch(severity)
-		//VOREStation Edit - Outdoor turfs less explosion resistant
 		if(1)
 			if(prob(66))
 				ChangeTurf(get_base_turf_by_area(src))
@@ -138,7 +141,6 @@ GLOBAL_LIST_EMPTY(turf_edge_cache)
 				return
 			else if(prob(33))
 				demote()
-		//VOREStation Edit End
 		if(3)
 			if(prob(66))
 				return
