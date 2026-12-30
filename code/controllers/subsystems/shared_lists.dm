@@ -172,8 +172,8 @@ SUBSYSTEM_DEF(shared_lists)
 		return null
 
 	// Check if we already have a sharedlist to return
-	var/hash = GLOB.SSshared_lists.create_hash(input_list, FALSE)
-	var/datum/shared_list/get_entry = GLOB.SSshared_lists.find_shared_list(hash, length(input_list))
+	var/hash = SSshared_lists.create_hash(input_list, FALSE)
+	var/datum/shared_list/get_entry = SSshared_lists.find_shared_list(hash, length(input_list))
 	if(istype(get_entry))
 		return get_entry
 
