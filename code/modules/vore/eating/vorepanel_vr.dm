@@ -282,7 +282,7 @@
 			// else if(whatever) //Next test here.
 			else
 				for(var/obj/belly/B as anything in host.vore_organs)
-					if(lowertext(new_name) == lowertext(B.name))
+					if(lowertext(new_name) == lowertext(B.belly_data.name))
 						failure_msg = "No duplicate belly names, please."
 						break
 

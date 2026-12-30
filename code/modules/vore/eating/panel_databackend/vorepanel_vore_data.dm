@@ -12,7 +12,7 @@
 	for(var/obj/belly/B as anything in owner.vore_organs)
 		var/list/belly_data = list()
 		belly_data += list(
-			"name" = B.name,
+			"name" = B.belly_data.name,
 			"display_name" = B.belly_data.display_name,
 			"ref" = "\ref[B]"
 		)

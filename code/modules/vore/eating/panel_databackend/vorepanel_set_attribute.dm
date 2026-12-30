@@ -16,7 +16,7 @@
 					// Allow us to lowercase rename
 					if(B == host.vore_selected)
 						continue
-					if(lowertext(new_name) == lowertext(B.name))
+					if(lowertext(new_name) == lowertext(B.belly_data.name))
 						failure_msg = "No duplicate belly names, please."
 						break
 
