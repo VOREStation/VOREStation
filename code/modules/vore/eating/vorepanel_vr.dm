@@ -118,6 +118,7 @@
 	)
 	data["min_belly_name"] = BELLIES_NAME_MIN
 	data["max_belly_name"] = BELLIES_NAME_MAX
+	data["max_egg_cycles"] = BELLIES_MAX_CYCLES
 	preset_colors = user.read_preference(/datum/preference/text/preset_colors)
 
 	return data
@@ -1381,6 +1382,7 @@
 				process_options += "Absorb"
 
 			process_options += "Knockout" //Can't think of any mechanical prefs that would restrict this. Even if they are already asleep, you may want to make it permanent.
+			process_options += "Encase in Egg" // 🥚
 
 			if(process_options.len)
 				process_options += "Cancel"
@@ -1407,6 +1409,8 @@
 					return b.instant_absorb(user, ourtarget)
 				if("Knockout")
 					return b.instant_knockout(user, ourtarget)
+				if("Encase in Egg")
+					return b.instant_egg(user, ourtarget)
 				if("Cancel")
 					return FALSE
 		if("Health Check")

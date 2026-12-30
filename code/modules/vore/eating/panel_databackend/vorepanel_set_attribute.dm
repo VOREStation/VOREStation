@@ -128,6 +128,18 @@
 		if("b_storing_nutrition")
 			host.vore_selected.belly_data.storing_nutrition = !host.vore_selected.belly_data.storing_nutrition
 			. = TRUE
+		if("b_create_egg")
+			if(!TIMER_COOLDOWN_FINISHED(src, "egg_cooldown"))
+				to_chat(user, span_danger("Please wait 5 seconds before creating more eggs."))
+				return
+			TIMER_COOLDOWN_START(src, "egg_cooldown", 5 SECONDS)
+
+			var/obj/item/vore_egg/egg_in_progress = host.vore_selected.create_egg()
+			to_chat(host, span_notice("You feel [egg_in_progress] form in [host.vore_selected]."))
+			if(host != user)
+				to_chat(user, span_notice("[egg_in_progress] created in [host.vore_selected]."))
+
+			return TRUE
 		if(BELLY_DESCRIPTION_MESSAGE)
 			var/new_desc = html_encode(params["val"])
 

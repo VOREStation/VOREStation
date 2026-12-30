@@ -19,6 +19,7 @@ import { VoreSelectedBellyVisuals } from '../VoreSelectedBellyTabs/VoreSelectedB
 export const VoreSelectedBelly = (props: {
   bellyDropdownNames: DropdownEntry[];
   activeVoreTab: number;
+  max_egg_cycles: number;
   belly: SelectedData;
   show_pictures: BooleanLike;
   host_mobtype: HostMob;
@@ -32,6 +33,7 @@ export const VoreSelectedBelly = (props: {
     bellyDropdownNames,
     activeVoreTab,
     belly,
+    max_egg_cycles,
     show_pictures,
     host_mobtype,
     icon_overflow,
@@ -61,6 +63,7 @@ export const VoreSelectedBelly = (props: {
     <VoreSelectedBellyControls
       editMode={editMode}
       bellyDropdownNames={bellyDropdownNames}
+      max_egg_cycles={max_egg_cycles}
       belly_name={belly_name}
       display_name={display_name}
       bellyModeData={belly_mode_data}

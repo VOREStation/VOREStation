@@ -1,5 +1,24 @@
-//Item type vorepanel egg release containers.
+// Belly helpers
+/obj/belly/proc/create_egg(mob/user)
+	var/egg_path = /obj/item/storage/vore_egg
+	if(belly_data.egg_type in GLOB.tf_vore_egg_types)
+		egg_path = GLOB.tf_vore_egg_types[belly_data.egg_type]
 
+	var/obj/item/storage/vore_egg/egg_in_progress = new egg_path(src)
+
+	log_vore("Egg created by [key_name(user)] in [key_name(owner)]")
+	egg_in_progress.creator = "[key_name(owner)]"
+
+	if(belly_data.egg_name)
+		egg_in_progress.egg_name = belly_data.egg_name
+		egg_in_progress.name = belly_data.egg_name
+
+	if(belly_data.egg_size)
+		egg_in_progress.transform = egg_in_progress.transform.Scale(belly_data.egg_size, belly_data.egg_size)
+
+	return egg_in_progress
+
+//Item type vorepanel egg release containers.
 /obj/item/storage/vore_egg
 	name = "egg"
 	desc = "It's an egg; it's smooth to the touch." //This is the default egg.
@@ -14,19 +33,20 @@
 	show_messages = 0
 	allow_quick_empty = TRUE
 	use_sound = 'sound/items/drop/flesh.ogg'
+	var/creator
 	var/egg_name = null
 
 /obj/item/storage/vore_egg/Initialize(mapload)
 	. = ..()
 	randpixel_xy()
 
-/obj/item/storage/vore_egg/open(mob/user as mob)
+/obj/item/storage/vore_egg/open(mob/user)
 	if(isobserver(user))
 		return
 	icon_state = "[initial(icon_state)]_open"
 	..()
 
-/obj/item/storage/vore_egg/proc/hatch(mob/living/user as mob)
+/obj/item/storage/vore_egg/proc/hatch(mob/living/user)
 	visible_message(span_danger("\The [src] begins to shake as something pushes out from within!"))
 	animate_shake()
 	if(do_after(user, 5 SECONDS, target = src))

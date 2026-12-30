@@ -1,4 +1,12 @@
-GLOBAL_LIST_INIT(digest_modes, list())
+
+GLOBAL_LIST_INIT(digest_modes, init_digest_modes())
+
+/proc/init_digest_modes()
+	var/list/modes. = list()
+	for(var/T in typesof(/datum/digest_mode))
+		var/datum/digest_mode/DM = new T
+		modes[DM.id] = DM
+	return modes
 
 /datum/digest_mode
 	var/id = DM_HOLD
@@ -233,7 +241,7 @@ GLOBAL_LIST_INIT(digest_modes, list())
 	B.put_in_egg(H, 1)*/
 
 /datum/digest_mode/egg/handle_atoms(obj/belly/B, list/touchable_atoms)
-	if(B.egg_cycles < 10)
+	if(B.egg_cycles < BELLIES_MAX_CYCLES)
 		B.egg_cycles ++
 		return
 	B.egg_cycles = 0
@@ -263,6 +271,7 @@ GLOBAL_LIST_INIT(digest_modes, list())
 		if(B.belly_data.egg_type in GLOB.tf_vore_egg_types)
 			egg_path = GLOB.tf_vore_egg_types[B.belly_data.egg_type]
 		var/obj/item/storage/vore_egg/ownegg = new egg_path(B)
+		ownegg.creator = "[key_name(B.owner)]"
 		if(ownegg && B.belly_data.egg_name)
 			ownegg.egg_name = B.belly_data.egg_name
 			ownegg.name = B.belly_data.egg_name

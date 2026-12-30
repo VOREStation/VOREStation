@@ -147,6 +147,7 @@
 				var/list/belly_mode_data = list(
 					"mode" = selected.belly_data.digest_mode,
 					"item_mode" = selected.belly_data.item_digest_mode,
+					"egg_cycles" = selected.egg_cycles,
 					"addons" = addons,
 					"vore_types" = vore_pref_type_list,
 					"name_length" = BELLIES_NAME_MAX,
