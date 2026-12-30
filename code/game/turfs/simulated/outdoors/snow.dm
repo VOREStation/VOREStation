@@ -5,6 +5,7 @@
 	movement_cost = 2
 	initial_flooring = /datum/decl/flooring/snow
 	var/list/crossed_dirs = list()
+	demote_to = /turf/simulated/floor/outdoors/dirt
 
 
 /turf/simulated/floor/outdoors/snow/Entered(atom/A)

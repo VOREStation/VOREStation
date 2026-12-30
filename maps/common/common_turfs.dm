@@ -62,12 +62,6 @@ VIRGO3B_TURF_CREATE(/turf/simulated/floor/outdoors/dirt)
 	icon_state = "asteroid"
 
 VIRGO3B_TURF_CREATE(/turf/simulated/floor/outdoors/grass/sif)
-/turf/simulated/floor/outdoors/grass/sif
-	turf_layers = list(
-		/turf/simulated/floor/outdoors/rocks/virgo3b,
-		/turf/simulated/floor/outdoors/dirt/virgo3b
-		)
-
 VIRGO3B_TURF_CREATE(/turf/simulated/floor/outdoors/rocks)
 VIRGO3B_TURF_CREATE(/turf/simulated/floor/tiled/steel_dirty)
 VIRGO3B_TURF_CREATE(/turf/simulated/floor/water/indoors)

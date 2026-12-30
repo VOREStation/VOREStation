@@ -4,10 +4,7 @@
 	edge_blending_priority = 4
 	initial_flooring = /datum/decl/flooring/grass/outdoors // VOREStation Edit
 	flags = TURF_CAN_DIG_SHOVEL
-	turf_layers = list(
-		/turf/simulated/floor/outdoors/rocks,
-		/turf/simulated/floor/outdoors/dirt
-		)
+	demote_to = /turf/simulated/floor/outdoors/dirt
 	var/grass_chance = 20
 /*
 	var/animal_chance = 1
