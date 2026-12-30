@@ -364,7 +364,7 @@ GLOBAL_LIST_EMPTY(vending_products)
 		if(shock(user, 100))
 			return
 
-	if(tilted && !user.buckled && Adjacent(Adjacent(user)))
+	if(tilted && !user.buckled && Adjacent(user))
 		to_chat(user, span_notice("You begin righting [src]."))
 		if(do_after(user, 5 SECONDS, target = src))
 			untilt(user)
