@@ -984,8 +984,12 @@
 	var/mob/living/M = target
 	switch(intent)
 		if("Help Out") //Help the inside-mob out
-			if(host.stat || host.absorbed || M.absorbed)
+			if(host.stat || host.absorbed)
 				to_chat(user, span_warning("You can't do that in your state!"))
+				return TRUE
+
+			if(M.absorbed)
+				to_chat(user, span_warning("You can't help absorbed prey!"))
 				return TRUE
 
 			to_chat(user, span_vnotice("[span_green("You begin to push [M] to freedom!")]"))
@@ -1006,6 +1010,10 @@
 		if("Devour") //Eat the inside mob
 			if(host.absorbed || host.stat)
 				to_chat(user, span_warning("You can't do that in your state!"))
+				return TRUE
+
+			if(M.absorbed)
+				to_chat(user, span_warning("You can't devour absorbed prey!"))
 				return TRUE
 
 			if(!host.vore_selected)
