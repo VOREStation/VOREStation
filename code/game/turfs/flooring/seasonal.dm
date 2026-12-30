@@ -37,7 +37,6 @@ GLOBAL_VAR(world_time_day)
 	var/snow_chance = 10
 
 /turf/simulated/floor/outdoors/grass/seasonal/Initialize(mapload)
-	var/has_snow = FALSE
 	switch(GLOB.world_time_season)
 		if("spring")
 			tree_types = list(
@@ -76,6 +75,7 @@ GLOBAL_VAR(world_time_day)
 			)
 
 			grass_chance = 30
+			snow_chance = 0
 		if("summer")
 			tree_types = list(
 				/obj/structure/flora/tree/bigtree,
@@ -104,6 +104,7 @@ GLOBAL_VAR(world_time_day)
 				/obj/structure/flora/ausbushes/sparsegrass,
 				/obj/structure/flora/ausbushes/fullgrass
 			)
+			snow_chance = 0
 
 		if("autumn")
 			tree_types = list(
@@ -133,6 +134,7 @@ GLOBAL_VAR(world_time_day)
 
 			grass_chance = 10
 			animal_chance = 0.25
+			snow_chance = 0
 		if("winter")
 			grass_chance = 0
 			tree_types = list(
@@ -153,9 +155,8 @@ GLOBAL_VAR(world_time_day)
 				/mob/living/simple_mob/vore/squirrel = 20
 			)
 
-			if(mapload && prob(snow_chance))
-				has_snow = TRUE
-			else
+			if(!mapload)
+				snow_chance = 0
 				grass_types = list(
 					/obj/structure/flora/grass/both,
 					/obj/structure/flora/grass/brown,
@@ -168,9 +169,6 @@ GLOBAL_VAR(world_time_day)
 
 	. = ..()
 
-	if(has_snow)
-		return INITIALIZE_HINT_LATELOAD
-
 	if(tree_chance && prob(tree_chance) && !check_density())
 		var/tree_type = pickweight(tree_types)
 		new tree_type(src)
@@ -181,7 +179,8 @@ GLOBAL_VAR(world_time_day)
 
 /turf/simulated/floor/outdoors/grass/seasonal/LateInitialize()
 	. = ..()
-	chill()
+	if(prob(snow_chance))
+		chill()
 
 /turf/simulated/floor/outdoors/grass/seasonal/proc/update_desc()
 
