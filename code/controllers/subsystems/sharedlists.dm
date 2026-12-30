@@ -1,49 +1,14 @@
-GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
-
-/////////////////////////////////////////////////////////////////////////////////////
-// Helper proc, you should ALWAYS use this. Nothing else inside this file is intended to be used outside of it.
-/////////////////////////////////////////////////////////////////////////////////////
-
-/// Creates a shared_list datum that can be stored in a var for quick lookup. Do not qdel shared_list datums. They are global singletons stored in the shared_list_repository datum
-/proc/SHAREDLIST(list/input_list)
-	RETURN_TYPE(/datum/shared_list)
-
-	// Allow clean nullpassing
-	if(isnull(input_list))
-		return null
-
-	// We are already a shared list, don't bother
-	if(istype(input_list, /datum/shared_list))
-		return input_list
-
-	// Treat this like a list constructor if we're passing raw list contents
-	if(!islist(input_list))
-		input_list = args.Copy()
-
-	// We're not going to bother with empty lists. If you are passing one, you're not using this correctly.
-	if(!length(input_list))
-		return null
-
-	// Check if we already have a sharedlist to return
-	var/hash = GLOB.shared_list_repository.create_hash(input_list, FALSE)
-	var/datum/shared_list/get_entry = GLOB.shared_list_repository.find_shared_list(hash, length(input_list))
-	if(istype(get_entry))
-		return get_entry
-
-	// Byond gets upset about returning New()ed datums directly.
-	get_entry = new /datum/shared_list(input_list, FALSE)
-	input_list.Cut()
-
-	return get_entry
-
-/////////////////////////////////////////////////////////////////////////////////////
-// Shared List Repo
-/////////////////////////////////////////////////////////////////////////////////////
-/datum/shared_list_repository
+SUBSYSTEM_DEF(shared_lists)
+	name = "Shared Lists"
+	flags = SS_NO_INIT | SS_NO_FIRE
 	var/static/shared_list_count = 0
 	VAR_PRIVATE/alist/all_shared_lists = alist() // nested lists, first sorted by length, then hash to avoid searching the entire list at once
 
-/datum/shared_list_repository/proc/create_hash(list/input_list, unique_flag)
+/datum/controller/subsystem/shared_lists/stat_entry(msg)
+	msg = "L: [shared_list_count] | G: [length(all_shared_lists)]"
+	. = ..()
+
+/datum/controller/subsystem/shared_lists/create_hash(list/input_list, unique_flag)
 	// This is the slow part
 	var/str_con = "[length(input_list)]"
 	if(unique_flag) // This exists so that vv can still edit items with shared lists by flagging it as unique first
@@ -56,7 +21,7 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 			str_con += "_([data_or_key])[input_list[data_or_key]]"
 	return md5(str_con)
 
-/datum/shared_list_repository/proc/find_shared_list(hash, size)
+/datum/controller/subsystem/shared_lists/proc/find_shared_list(hash, size)
 	RETURN_TYPE(/datum/shared_list)
 	ASSERT(size, "Lists with length of 0 cannot become shared lists.")
 	ASSERT(hash, "Invalid shared list hash: \"[hash]\".")
@@ -66,7 +31,7 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 		return null
 	return dict_len_list[hash]
 
-/datum/shared_list_repository/proc/inject_list(hash, size, datum/shared_list/data)
+/datum/controller/subsystem/shared_lists/proc/inject_list(hash, size, datum/shared_list/data)
 	ASSERT(size, "Lists with length of 0 cannot become shared lists.")
 	ASSERT(hash, "Invalid shared list hash: \"[hash]\".")
 
@@ -85,7 +50,7 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 	dict_len_list[hash] = data
 	return data
 
-/datum/shared_list_repository/proc/destroy_list(hash, size)
+/datum/controller/subsystem/shared_lists/proc/destroy_list(hash, size)
 	var/alist/dict_len_list = all_shared_lists["[size]"]
 	if(!dict_len_list) // We have no lists of this size
 		return
@@ -93,20 +58,6 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 	if(!QDELETED(entry))
 		qdel(entry, TRUE)
 	dict_len_list -= hash
-
-// VV handling for event gremlins
-/datum/shared_list_repository/can_vv_get(var_name)
-	. = ..()
-
-/datum/shared_list_repository/vv_edit_var(var_name, var_value)
-	if(var_name == NAMEOF(src, shared_list_count))
-		return FALSE
-	if(var_name == NAMEOF(src, all_shared_lists))
-		return FALSE
-	return TRUE
-
-/datum/shared_list_repository/CanProcCall(procname)
-	return FALSE
 
 
 /////////////////////////////////////////////////////////////////////////////////////
@@ -121,15 +72,15 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 /datum/shared_list/New(list/input, make_unique = FALSE)
 	contents = input.Copy()
 	is_unique = make_unique
-	hash = GLOB.shared_list_repository.create_hash(contents, is_unique)
-	GLOB.shared_list_repository.inject_list(hash, length(input), src) // Make a new hash entry
-	GLOB.shared_list_repository.shared_list_count++
+	hash = SSshared_lists.create_hash(contents, is_unique)
+	SSshared_lists.inject_list(hash, length(input), src) // Make a new hash entry
+	SSshared_lists.shared_list_count++
 
 /datum/shared_list/Destroy(force)
 	. = ..()
 	if(force)
-		GLOB.shared_list_repository.destroy_list(hash, length(contents))
-		GLOB.shared_list_repository.shared_list_count--
+		SSshared_lists.destroy_list(hash, length(contents))
+		SSshared_lists.shared_list_count--
 		contents.Cut()
 		return
 	return QDEL_HINT_LETMELIVE
@@ -194,3 +145,40 @@ GLOBAL_DATUM_INIT(shared_list_repository, /datum/shared_list_repository, new)
 
 /datum/shared_list/CanProcCall(procname)
 	return is_unique
+
+
+/////////////////////////////////////////////////////////////////////////////////////
+// Helper proc, you should ALWAYS use this. Nothing else inside this file is intended to be used outside of it.
+/////////////////////////////////////////////////////////////////////////////////////
+
+/// Creates a shared_list datum that can be stored in a var for quick lookup. Do not qdel shared_list datums. They are global singletons stored in the shared_list_repository datum
+/proc/SHAREDLIST(list/input_list)
+	RETURN_TYPE(/datum/shared_list)
+
+	// Allow clean nullpassing
+	if(isnull(input_list))
+		return null
+
+	// We are already a shared list, don't bother
+	if(istype(input_list, /datum/shared_list))
+		return input_list
+
+	// Treat this like a list constructor if we're passing raw list contents
+	if(!islist(input_list))
+		input_list = args.Copy()
+
+	// We're not going to bother with empty lists. If you are passing one, you're not using this correctly.
+	if(!length(input_list))
+		return null
+
+	// Check if we already have a sharedlist to return
+	var/hash = SSshared_lists.create_hash(input_list, FALSE)
+	var/datum/shared_list/get_entry = SSshared_lists.find_shared_list(hash, length(input_list))
+	if(istype(get_entry))
+		return get_entry
+
+	// Byond gets upset about returning New()ed datums directly.
+	get_entry = new /datum/shared_list(input_list, FALSE)
+	input_list.Cut()
+
+	return get_entry
