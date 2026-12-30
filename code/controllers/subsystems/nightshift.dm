@@ -56,7 +56,7 @@ SUBSYSTEM_DEF(nightshift)
 
 /datum/controller/subsystem/nightshift/proc/update_nightshift(active, announce = TRUE, resumed = FALSE, forced = FALSE)
 	if(!resumed)
-		currentrun = GLOB.apcs
+		currentrun = GLOB.apcs.Copy()
 		nightshift_active = active
 		if(announce)
 			if (active)
