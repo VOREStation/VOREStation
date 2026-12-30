@@ -521,7 +521,7 @@
 				visible_message(span_danger("[src] severely damages [T]'s [T_ext.name]!"))
 			else if(B)
 				T_ext.forceMove(B)
-				visible_message(span_warning("[src] swallows [T]'s [T_ext.name] into their [lowertext(B.name)]!"))
+				visible_message(span_warning("[src] swallows [T]'s [T_ext.name] into their [B.get_belly_name()]!"))
 			else
 				T_ext.forceMove(T.loc)
 				visible_message(span_warning("[src] tears off [T]'s [T_ext.name]!"),span_warning("You tear off [T]'s [T_ext.name]!"))

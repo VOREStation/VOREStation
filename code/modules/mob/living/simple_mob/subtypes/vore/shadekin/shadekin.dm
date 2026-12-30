@@ -219,7 +219,7 @@
 			//Yay digestion... presumably...
 			var/obj/belly/belly = src.loc
 			add_attack_logs(belly.owner, src, "Digested in [lowertext(belly.name)]")
-			to_chat(belly.owner, span_notice("\The [src.name] suddenly vanishes within your [belly.name]"))
+			to_chat(belly.owner, span_notice("\The [src.name] suddenly vanishes within your [belly.get_belly_name()]"))
 			forceMove(pick(GLOB.latejoin_thedark))
 			flick("tp_in",src)
 			comp.respite_activating = FALSE

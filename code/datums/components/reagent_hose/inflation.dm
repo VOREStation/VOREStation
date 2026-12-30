@@ -25,7 +25,7 @@
 		if(CHEM_INGEST)
 			return "mouth"
 		if(CHEM_VORE)
-			return human_owner?.vore_selected?.name ? sanitize(human_owner.vore_selected.name) : "belly"
+			return human_owner?.vore_selected?.name ? human_owner.vore_selected.get_belly_name() : "belly"
 		if(CHEM_BLOOD)
 			return "bloodstream"
 	return "something"
@@ -51,7 +51,7 @@
 	// Check for destinations
 	var/list/options = list("Mouth")
 	if(human_owner.vore_selected)
-		options.Add("Belly ([sanitize(human_owner.vore_selected.name)])")
+		options.Add("Belly ([human_owner.vore_selected.get_belly_name()])")
 	if(!human_owner.isSynthetic()) // Results in a lot of bad behaviors...
 		options.Add("Bloodstream")
 
@@ -73,7 +73,7 @@
 		else
 			connection_mode = CHEM_VORE // Anything else is a vore belly name
 			if(human_owner.vore_selected)
-				feedback = sanitize(human_owner.vore_selected.name)
+				feedback = human_owner.vore_selected.get_belly_name()
 
 	// Display action
 	name = "[human_owner]'s [feedback]"
@@ -126,13 +126,13 @@
 							return
 			if(connection_mode == CHEM_VORE)
 				if(!human_owner.receive_reagents)
-					to_chat(human_owner, span_warning("You can't transfer reagents into your [sanitize(human_owner.vore_selected.name)], your prefs dont allow it!"))
+					to_chat(human_owner, span_warning("You can't transfer reagents into your [human_owner.vore_selected.get_belly_name()], your prefs dont allow it!"))
 					my_hose.disconnect() // Pop!
 					return
 		if(other.flow_direction == HOSE_INPUT || other.flow_direction == HOSE_NEUTRAL) // If filling mouth check prefs for belly fluid consumption.
 			if(connection_mode == CHEM_VORE)
 				if(!human_owner.give_reagents)
-					to_chat(human_owner, span_warning("You can't transfer reagents from your [sanitize(human_owner.vore_selected.name)], your prefs dont allow it!"))
+					to_chat(human_owner, span_warning("You can't transfer reagents from your [human_owner.vore_selected.get_belly_name()], your prefs dont allow it!"))
 					my_hose.disconnect() // Pop!
 					return
 

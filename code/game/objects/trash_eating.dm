@@ -156,7 +156,7 @@
 	to_chat(user, span_notice("You can taste the sweet flavor of digital friendship."))
 	if(pai && pai.client && isbelly(loc))
 		var/obj/belly/B = loc
-		to_chat(pai, span_boldnotice("[B.desc]"))
+		to_chat(pai, span_boldnotice("[B.belly_data.desc]"))
 
 // Book
 /obj/item/book/on_trash_eaten(mob/living/user, send_failure_message)

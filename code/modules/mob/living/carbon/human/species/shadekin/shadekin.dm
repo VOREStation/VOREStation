@@ -162,7 +162,7 @@
 			//Yay digestion... presumably...
 			var/obj/belly/belly = H.loc
 			add_attack_logs(belly.owner, H, "Digested in [lowertext(belly.name)]")
-			to_chat(belly.owner, span_notice("\The [H.name] suddenly vanishes within your [belly.name]"))
+			to_chat(belly.owner, span_notice("\The [H.name] suddenly vanishes within your [belly.get_belly_name()]"))
 			H.forceMove(pick(GLOB.latejoin_thedark))
 			if(SK.in_phase)
 				H.phase_shift()
