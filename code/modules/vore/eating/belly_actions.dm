@@ -68,6 +68,25 @@
 	absorb_living(target)
 	return TRUE
 
+/obj/belly/proc/instant_unabsorb(mob/user, mob/living/target)
+	if(tgui_alert(target, "\The [user] is attempting to instantly unabsorb you. Is this something you are okay with happening to you?","Instant Unabsorb", list("No", "Yes")) != "Yes")
+		to_chat(user, span_vwarning("\The [target] declined your unabsorb attempt."))
+		to_chat(target, span_vwarning("You declined the unabsorb attempt."))
+		return FALSE
+	if(target.loc != src)
+		to_chat(user, span_vwarning("\The [target] is no longer in \the [get_belly_name()]."))
+		return FALSE
+	// Instant option, this is fine to pass even if we don't use nutrition
+	if(isliving(user))
+		var/mob/living/l = user
+		if(l.nutrition >= 100)
+			l.adjust_nutrition(-100)
+	else if(isrobot(user))
+		var/mob/living/silicon/robot/robot_owner = user
+		robot_owner.cell_use_power(100)
+	unabsorb_living(target)
+	return TRUE
+
 /obj/belly/proc/instant_knockout(mob/user, mob/living/target)
 	if(tgui_alert(target, "\The [user] is attempting to instantly make you unconscious, you will be unable until ejected from the pred. Is this something you are okay with happening to you?","Instant Knockout", list("No", "Yes")) != "Yes")
 		to_chat(user, span_vwarning("\The [target] declined your knockout attempt."))

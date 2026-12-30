@@ -1374,15 +1374,20 @@
 			var/mob/living/ourtarget = target
 			var/list/process_options = list()
 
-			if(ourtarget.digestable)
-				process_options += "Digest"
-				process_options += "Break Bone"
+			if(ourtarget.absorbed)
+				process_options += "Unabsorb"
+				if(ourtarget.digestable)
+					process_options += "Digest"
+			else
+				if(ourtarget.digestable)
+					process_options += "Digest"
+					process_options += "Break Bone"
 
-			if(ourtarget.absorbable)
-				process_options += "Absorb"
+				if(ourtarget.absorbable)
+					process_options += "Absorb"
 
-			process_options += "Knockout" //Can't think of any mechanical prefs that would restrict this. Even if they are already asleep, you may want to make it permanent.
-			process_options += "Encase in Egg" // 🥚
+				process_options += "Knockout" //Can't think of any mechanical prefs that would restrict this. Even if they are already asleep, you may want to make it permanent.
+				process_options += "Encase in Egg" // 🥚
 
 			if(process_options.len)
 				process_options += "Cancel"
@@ -1406,6 +1411,8 @@
 				if("Break Bone")
 					return b.instant_break_bone(user, ourtarget)
 				if("Absorb")
+					return b.instant_unabsorb(user, ourtarget)
+				if("Unabsorb")
 					return b.instant_absorb(user, ourtarget)
 				if("Knockout")
 					return b.instant_knockout(user, ourtarget)
