@@ -2,7 +2,7 @@
 GLOBAL_LIST_INIT(digest_modes, init_digest_modes())
 
 /proc/init_digest_modes()
-	var/list/modes. = list()
+	var/list/modes = list()
 	for(var/T in typesof(/datum/digest_mode))
 		var/datum/digest_mode/DM = new T
 		modes[DM.id] = DM
