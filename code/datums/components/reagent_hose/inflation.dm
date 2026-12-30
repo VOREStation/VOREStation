@@ -25,7 +25,7 @@
 		if(CHEM_INGEST)
 			return "mouth"
 		if(CHEM_VORE)
-			return human_owner?.vore_selected?.name ? human_owner.vore_selected.get_belly_name() : "belly"
+			return human_owner?.vore_selected ? human_owner.vore_selected.get_belly_name() : "belly"
 		if(CHEM_BLOOD)
 			return "bloodstream"
 	return "something"
