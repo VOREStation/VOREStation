@@ -800,7 +800,7 @@
 			if(spont_belly_left)
 				spont_belly_name = spont_belly_left
 	for(var/obj/belly/lookup_belly in vore_organs)
-		if(lookup_belly.name == spont_belly_name)
+		if(lookup_belly.belly_data.name == spont_belly_name)
 			return lookup_belly
 	return vore_selected
 

@@ -39,7 +39,7 @@
 /obj/soulgem/serialize(list/data)
 	. = ..()
 	if(linked_belly)
-		.["linked_belly"] = linked_belly.name
+		.["linked_belly"] = linked_belly.belly_data.name
 
 // Store the vars_to_save into the save file
 /obj/soulgem/deserialize(list/data)
@@ -51,7 +51,7 @@
 
 /obj/soulgem/proc/apply_stored_belly(belly_string, skip_unreg = FALSE)
 	for(var/obj/belly in owner.vore_organs)
-		if(belly.name == belly_string)
+		if(belly.belly_data.name == belly_string)
 			update_linked_belly(belly, TRUE)
 			return TRUE
 	return FALSE

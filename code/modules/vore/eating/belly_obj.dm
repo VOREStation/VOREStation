@@ -698,7 +698,7 @@
 	if(belly_data.transferlocation_absorb)
 		var/obj/belly/dest_belly
 		for(var/obj/belly/B as anything in owner.vore_organs)
-			if(B.name == belly_data.transferlocation_absorb)
+			if(B.belly_data.name == belly_data.transferlocation_absorb)
 				dest_belly = B
 				break
 		if(!dest_belly)
@@ -835,9 +835,9 @@
 	var/list/secondary_locations = belly_data.autotransferextralocation_secondary.Copy()
 	secondary_locations += belly_data.autotransferlocation_secondary
 	for(var/obj/belly/B in owner.vore_organs)
-		if(B.name in primary_locations)
+		if(B.belly_data.name in primary_locations)
 			primary_bellies += B
-		if(B.name in secondary_locations)
+		if(B.belly_data.name in secondary_locations)
 			secondary_bellies += B
 
 	if(!length(primary_bellies) && !length(secondary_bellies))
@@ -869,7 +869,7 @@
 		var/autotransfer_owner_message
 		var/autotransfer_prey_message
 		var/dest_belly_name = dest_belly.get_belly_name()
-		if(dest_belly.name == belly_data.autotransferlocation)
+		if(dest_belly.belly_data.name == belly_data.autotransferlocation)
 			autotransfer_owner_message = span_vwarning(belly_format_string(belly_data.primary_autotransfer_messages_owner, prey, dest = dest_belly_name))
 			autotransfer_prey_message = span_vwarning(belly_format_string(belly_data.primary_autotransfer_messages_prey, prey, dest = dest_belly_name))
 		else

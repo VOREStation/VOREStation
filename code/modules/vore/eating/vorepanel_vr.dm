@@ -342,7 +342,7 @@
 			var/list/unsavable_bellies = list()
 			for(var/obj/belly/B in host.vore_organs)
 				if(B.prevent_saving)
-					unsavable_bellies += B.name
+					unsavable_bellies += B.belly_data.name
 			if(LAZYLEN(unsavable_bellies))
 				var/choice = tgui_alert(ui.user, "Warning: One or more of your vore organs are unsavable. Saving now will save every vore belly except \[[jointext(unsavable_bellies, ", ")]\]. Are you sure you want to save?", "WARNING!", list("No, abort!", "Yes, save."))
 				if(choice != "Yes, save.")

@@ -877,7 +877,7 @@
 			var/new_transferlocation = sanitize(belly_data["transferlocation"],MAX_MESSAGE_LEN,0,0,0)
 			if(new_transferlocation)
 				for(var/obj/belly/existing_belly in host.vore_organs)
-					if(existing_belly.name == new_transferlocation)
+					if(existing_belly.belly_data.name == new_transferlocation)
 						new_belly.belly_data.transferlocation = new_transferlocation
 						break
 				if(new_transferlocation in valid_names)
@@ -893,7 +893,7 @@
 			var/new_transferlocation_secondary = sanitize(belly_data["transferlocation_secondary"],MAX_MESSAGE_LEN,0,0,0)
 			if(new_transferlocation_secondary)
 				for(var/obj/belly/existing_belly in host.vore_organs)
-					if(existing_belly.name == new_transferlocation_secondary)
+					if(existing_belly.belly_data.name == new_transferlocation_secondary)
 						new_belly.belly_data.transferlocation_secondary = new_transferlocation_secondary
 						break
 				if(new_transferlocation_secondary in valid_names)
@@ -968,7 +968,7 @@
 			var/new_autotransferlocation = sanitize(belly_data["autotransferlocation"],MAX_MESSAGE_LEN,0,0,0)
 			if(new_autotransferlocation)
 				for(var/obj/belly/existing_belly in host.vore_organs)
-					if(existing_belly.name == new_autotransferlocation)
+					if(existing_belly.belly_data.name == new_autotransferlocation)
 						new_belly.belly_data.autotransferlocation = new_autotransferlocation
 						break
 				if(new_autotransferlocation in valid_names)
@@ -992,7 +992,7 @@
 			var/new_autotransferlocation_secondary = sanitize(belly_data["autotransferlocation_secondary"],MAX_MESSAGE_LEN,0,0,0)
 			if(new_autotransferlocation_secondary)
 				for(var/obj/belly/existing_belly in host.vore_organs)
-					if(existing_belly.name == new_autotransferlocation_secondary)
+					if(existing_belly.belly_data.name == new_autotransferlocation_secondary)
 						new_belly.belly_data.autotransferlocation_secondary = new_autotransferlocation_secondary
 						break
 				if(new_autotransferlocation_secondary in valid_names)

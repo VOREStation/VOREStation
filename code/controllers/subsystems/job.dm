@@ -1005,7 +1005,7 @@ SUBSYSTEM_DEF(job)
 	//We will return a list key'd by "turf" and "msg"
 	. = list("turf","msg", "voreny", "prey", "itemtf", "vorgans", "carrier") // Item TF spawnpoints, spawn as mob
 	if(vore_spawn_gut)
-		.["voreny"] = vore_spawn_gut
+		.["voreny"] = vore_spawn_gut.belly_data.name
 		.["absorb"] = absorb_choice
 	if(prey_to_nomph)
 		.["prey"] = prey_to_nomph	//We pass this on later to reverse the vorespawn in new_player.dm
