@@ -134,7 +134,7 @@
 				return
 			TIMER_COOLDOWN_START(src, "egg_cooldown", 5 SECONDS)
 
-			var/obj/item/vore_egg/egg_in_progress = host.vore_selected.create_egg()
+			var/obj/item/storage/vore_egg/egg_in_progress = host.vore_selected.create_egg()
 			to_chat(host, span_notice("You feel [egg_in_progress] form in [host.vore_selected]."))
 			if(host != user)
 				to_chat(user, span_notice("[egg_in_progress] created in [host.vore_selected]."))
