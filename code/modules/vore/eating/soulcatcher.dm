@@ -50,7 +50,7 @@
 	owner.recalculate_vis()
 
 /obj/soulgem/proc/apply_stored_belly(belly_string, skip_unreg = FALSE)
-	for(var/obj/belly in owner.vore_organs)
+	for(var/obj/belly/belly in owner.vore_organs)
 		if(belly.belly_data.name == belly_string)
 			update_linked_belly(belly, TRUE)
 			return TRUE
