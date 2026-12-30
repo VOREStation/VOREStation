@@ -246,9 +246,13 @@ GLOBAL_LIST_INIT(digest_modes, init_digest_modes())
 		return
 	B.egg_cycles = 0
 	var/list/egg_contents = list()
-	for(var/E in touchable_atoms)
+	for(var/atom/E in touchable_atoms)
 		if(istype(E, /mob/observer))
 			continue
+		if(isliving(E))
+			var/mob/living/living_prey = E
+			if(living_prey.absorbed)
+				continue
 		if(istype(E, /obj/item/storage/vore_egg)) // Don't egg other eggs.
 			var/obj/item/storage/vore_egg/EG = E
 			if(EG.egg_name != B.belly_data.egg_name)
