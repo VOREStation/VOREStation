@@ -153,7 +153,7 @@ GLOBAL_VAR(world_time_day)
 				/mob/living/simple_mob/vore/squirrel = 20
 			)
 
-			if(prob(snow_chance))
+			if(mapload && prob(snow_chance))
 				has_snow = TRUE
 			else
 				grass_types = list(
@@ -271,7 +271,7 @@ GLOBAL_VAR(world_time_day)
 	. = ..()
 	switch(GLOB.world_time_season)
 		if("winter")
-			if(prob(99))
+			if(mapload && prob(99))
 				return INITIALIZE_HINT_LATELOAD
 
 /turf/simulated/floor/water/seasonal/LateInitialize()
@@ -282,7 +282,7 @@ GLOBAL_VAR(world_time_day)
 	. = ..()
 	switch(GLOB.world_time_season)
 		if("winter")
-			if(prob(75))
+			if(mapload && prob(75))
 				return INITIALIZE_HINT_LATELOAD
 
 /turf/simulated/floor/water/deep/seasonal/LateInitialize()
