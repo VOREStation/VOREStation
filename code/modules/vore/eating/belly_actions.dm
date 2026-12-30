@@ -91,7 +91,7 @@
 
 	var/obj/item/storage/vore_egg/egg_in_progress = create_egg(owner)
 	target.forceMove(egg_in_progress)
-	to_chat(user, span_notice("You feel [egg_in_progress] form in [get_belly_name()]."))
+	to_chat(user, span_notice("You feel [egg_in_progress] form in your [get_belly_name()]."))
 	to_chat(target, span_notice("You feel [egg_in_progress] form around you."))
 
 	return TRUE
