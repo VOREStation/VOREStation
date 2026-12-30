@@ -97,9 +97,7 @@
 /obj/item/clothing/accessory/storage/knifeharness/Initialize(mapload)
 	. = ..()
 	hold.max_storage_space = ITEMSIZE_COST_SMALL * 2
-	hold.can_hold = list(/obj/item/material/knife/machete/hatchet/unathiknife,\
-	/obj/item/material/knife,\
-	/obj/item/material/knife/plastic)
+	hold.can_hold = SHAREDLIST(/obj/item/material/knife/machete/hatchet/unathiknife, /obj/item/material/knife, /obj/item/material/knife/plastic)
 
 	new /obj/item/material/knife/machete/hatchet/unathiknife(hold)
 	new /obj/item/material/knife/machete/hatchet/unathiknife(hold)
