@@ -702,7 +702,7 @@
 				dest_belly = B
 				break
 		if(!dest_belly)
-			to_chat(owner, span_vwarning("Something went wrong with your belly transfer settings. Your <b>[lowertext(name)]</b> has had its transfer location cleared as a precaution."))
+			to_chat(owner, span_vwarning("Something went wrong with your belly transfer settings. Your \"" + span_bold("[lowertext(belly_data.name)]") + "\" has had its transfer location cleared as a precaution."))
 			belly_data.transferlocation_absorb = null
 			return
 

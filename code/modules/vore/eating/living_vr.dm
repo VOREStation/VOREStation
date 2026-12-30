@@ -1355,7 +1355,7 @@
 	if(!RTB)
 		return FALSE
 
-	var/total_report = span_vnotice("[RTB] has [RTB.reagents.total_volume] units of liquid.")
+	var/total_report = span_vnotice("[RTB.get_belly_name()] has [RTB.reagents.total_volume] units of liquid.")
 	if(RTB.reagents.total_volume > 0)
 		for(var/datum/reagent/R in RTB.reagents.reagent_list)
 			total_report += "<br>"

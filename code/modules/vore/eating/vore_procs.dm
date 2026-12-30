@@ -91,7 +91,7 @@
 
 	// Inform Admins
 	if(pred == user)
-		add_attack_logs(pred, prey, "Eaten via [belly.name]")
+		add_attack_logs(pred, prey, "Eaten via [belly.belly_data.name]")
 	else
 		add_attack_logs(user, pred, "Forced to eat [key_name(prey)]")
 	return TRUE

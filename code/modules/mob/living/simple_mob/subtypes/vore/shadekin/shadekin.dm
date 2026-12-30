@@ -218,7 +218,7 @@
 		if(istype(src.loc, /obj/belly))
 			//Yay digestion... presumably...
 			var/obj/belly/belly = src.loc
-			add_attack_logs(belly.owner, src, "Digested in [lowertext(belly.name)]")
+			add_attack_logs(belly.owner, src, "Digested in [lowertext(belly.belly_data.name)]")
 			to_chat(belly.owner, span_notice("\The [src.name] suddenly vanishes within your [belly.get_belly_name()]"))
 			forceMove(pick(GLOB.latejoin_thedark))
 			flick("tp_in",src)
