@@ -8,7 +8,7 @@ SUBSYSTEM_DEF(shared_lists)
 	msg = "L: [shared_list_count] | G: [length(all_shared_lists)]"
 	. = ..()
 
-/datum/controller/subsystem/shared_lists/create_hash(list/input_list, unique_flag)
+/datum/controller/subsystem/shared_lists/proc/create_hash(list/input_list, unique_flag)
 	// This is the slow part
 	var/str_con = "[length(input_list)]"
 	if(unique_flag) // This exists so that vv can still edit items with shared lists by flagging it as unique first
@@ -172,8 +172,8 @@ SUBSYSTEM_DEF(shared_lists)
 		return null
 
 	// Check if we already have a sharedlist to return
-	var/hash = SSshared_lists.create_hash(input_list, FALSE)
-	var/datum/shared_list/get_entry = SSshared_lists.find_shared_list(hash, length(input_list))
+	var/hash = GLOB.SSshared_lists.create_hash(input_list, FALSE)
+	var/datum/shared_list/get_entry = GLOB.SSshared_lists.find_shared_list(hash, length(input_list))
 	if(istype(get_entry))
 		return get_entry
 
