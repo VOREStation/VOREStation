@@ -93,7 +93,6 @@
 	. = ..()
 
 /obj/item/storage/proc/create_backings()
-	var/created_something = FALSE
 	if(storage_slots)
 		if(!src.boxes)
 			src.boxes = new /atom/movable/screen/storage(  )
@@ -101,7 +100,6 @@
 			src.boxes.master_ref = WEAKREF(src)
 			src.boxes.icon_state = "block"
 			src.boxes.screen_loc = "7,7 to 10,8"
-			created_something = TRUE
 	else
 		if(!src.storage_start)
 			src.storage_start = new /atom/movable/screen/storage(  )
@@ -121,17 +119,12 @@
 			src.storage_end.master_ref = WEAKREF(src)
 			src.storage_end.icon_state = "storage_end"
 			src.storage_end.screen_loc = "7,7 to 10,8"
-			created_something = TRUE
 
 	if(!src.closer)
 		src.closer = new /atom/movable/screen/close(  )
 		src.closer.master_ref = WEAKREF(src)
 		src.closer.icon_state = "storage_close"
 		src.closer.hud_layerise()
-		created_something = TRUE
-
-	if(created_something)
-		orient2hud()
 
 /obj/item/storage/proc/remove_backings()
 	QDEL_NULL(storage_start)
@@ -228,6 +221,7 @@
 
 	user.s_active = src
 	LAZYDISTINCTADD(is_seeing,user)
+	orient2hud(user)
 
 /obj/item/storage/proc/hide_from(mob/user as mob)
 	var/client/C = user.client
@@ -262,7 +256,6 @@
 		if(isliving(user) && (!isbelly(B) || !(B.belly_data.mode_flags & DM_FLAG_MUFFLEITEMS)))
 			playsound(src, src.use_sound, 50, 0, -5)
 
-	orient2hud(user)
 	if(user.s_active)
 		user.s_active.close(user)
 	show_to(user)
