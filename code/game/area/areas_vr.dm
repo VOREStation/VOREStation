@@ -46,6 +46,7 @@
 	power_environ = FALSE
 	always_unpowered = FALSE
 	update_areasize()
+	requireAreaResort()
 
 /area/proc/update_areasize()
 	if(outdoors)
@@ -60,6 +61,7 @@
 	set_area_machinery(A, new_name, prevname)
 	A.name = new_name
 	A.update_areasize()
+	requireAreaResort() // area was renamed so names have to be resorted
 	return TRUE
 
 /area/proc/power_check()
