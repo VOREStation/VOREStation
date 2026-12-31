@@ -164,10 +164,13 @@ SUBSYSTEM_DEF(shared_lists)
 	VAR_PRIVATE/list/contents = list()
 
 // These are intended to be used in a CONST CONTEXT and either rarely, or never extended/changed during gameplay. It should only be done by init for collapsing many duplicated lists into the same sharedlist datum.
-/datum/shared_list/New(list/input, make_unique = FALSE)
+/datum/shared_list/New(list/input, precalculated_hash = null, make_unique = FALSE)
 	contents = input.Copy()
 	is_unique = make_unique
-	hash = SSshared_lists.create_hash(contents, is_unique)
+	if(precalculated_hash)
+		hash = precalculated_hash
+	else
+		hash = SSshared_lists.create_hash(contents, is_unique)
 	SSshared_lists.inject_list(hash, length(input), src) // Make a new hash entry
 	SSshared_lists.shared_list_count++
 
@@ -275,7 +278,7 @@ SUBSYSTEM_DEF(shared_lists)
 		return get_entry
 
 	// Byond gets upset about returning New()ed datums directly.
-	get_entry = new /datum/shared_list(input_list, FALSE)
+	get_entry = new /datum/shared_list(input_list, hash, FALSE)
 	STAT_STOP_STOPWATCH
 	STAT_LOG_ENTRY(SSshared_lists.stats, "[length(input_list)]_[hash]")
 	input_list.Cut()
