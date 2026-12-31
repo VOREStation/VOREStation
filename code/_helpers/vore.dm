@@ -85,12 +85,12 @@
 		return FALSE
 	return TRUE
 
-///Belly pref check used for utensils and the sort, prey must comply ok with the pred's belly.
+///Belly pref check used for utensils and the sort, prey must be consenting with the pred's belly.
 /proc/vore_types_align(mob/living/pred, mob/living/prey)
 	var/obj/belly/belly = pred.vore_selected
 	if(!belly) // nothing to compare against, the other checks deal with having no belly
 		return TRUE
-	return (prey.vore_pref_type_flags & belly.vore_pref_type_flags) == belly.vore_pref_type_flags
+	return (prey.vore_pref_type_flags & belly.belly_data.vore_pref_type_flags) == belly.belly_data.vore_pref_type_flags
 
 /// check each micro in our food/utensil for the pref check
 /obj/item/proc/get_held_micros()
