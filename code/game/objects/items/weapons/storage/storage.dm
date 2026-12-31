@@ -68,37 +68,6 @@
 	else
 		verbs -= /obj/item/storage/verb/toggle_gathering_mode
 
-	if(storage_slots)
-		src.boxes = new /atom/movable/screen/storage(  )
-		src.boxes.name = "storage"
-		src.boxes.master_ref = WEAKREF(src)
-		src.boxes.icon_state = "block"
-		src.boxes.screen_loc = "7,7 to 10,8"
-	else
-		src.storage_start = new /atom/movable/screen/storage(  )
-		src.storage_start.name = "storage"
-		src.storage_start.master_ref = WEAKREF(src)
-		src.storage_start.icon_state = "storage_start"
-		src.storage_start.screen_loc = "7,7 to 10,8"
-
-		src.storage_continue = new /atom/movable/screen/storage(  )
-		src.storage_continue.name = "storage"
-		src.storage_continue.master_ref = WEAKREF(src)
-		src.storage_continue.icon_state = "storage_continue"
-		src.storage_continue.screen_loc = "7,7 to 10,8"
-
-		src.storage_end = new /atom/movable/screen/storage(  )
-		src.storage_end.name = "storage"
-		src.storage_end.master_ref = WEAKREF(src)
-		src.storage_end.icon_state = "storage_end"
-		src.storage_end.screen_loc = "7,7 to 10,8"
-
-	src.closer = new /atom/movable/screen/close(  )
-	src.closer.master_ref = WEAKREF(src)
-	src.closer.icon_state = "storage_close"
-	src.closer.hud_layerise()
-	orient2hud()
-
 	if(LAZYLEN(starts_with) && !empty)
 		for(var/newtype in starts_with)
 			var/count = starts_with[newtype] || 1 //Could have left it blank.
@@ -115,17 +84,61 @@
 /obj/item/storage/Destroy()
 	close_all()
 	clear_slot_catchers()
-	QDEL_NULL(boxes)
-	QDEL_NULL(storage_start)
-	QDEL_NULL(storage_continue)
-	QDEL_NULL(storage_end)
-	QDEL_NULL(closer)
+	remove_backings()
 
 	if(ismob(loc))
 		var/mob/M = loc
 		M.remove_from_mob(src)
 
 	. = ..()
+
+/obj/item/storage/proc/create_backings()
+	var/created_something = FALSE
+	if(storage_slots)
+		if(!src.boxes)
+			src.boxes = new /atom/movable/screen/storage(  )
+			src.boxes.name = "storage"
+			src.boxes.master_ref = WEAKREF(src)
+			src.boxes.icon_state = "block"
+			src.boxes.screen_loc = "7,7 to 10,8"
+			created_something = TRUE
+	else
+		if(!src.storage_start)
+			src.storage_start = new /atom/movable/screen/storage(  )
+			src.storage_start.name = "storage"
+			src.storage_start.master_ref = WEAKREF(src)
+			src.storage_start.icon_state = "storage_start"
+			src.storage_start.screen_loc = "7,7 to 10,8"
+
+			src.storage_continue = new /atom/movable/screen/storage(  )
+			src.storage_continue.name = "storage"
+			src.storage_continue.master_ref = WEAKREF(src)
+			src.storage_continue.icon_state = "storage_continue"
+			src.storage_continue.screen_loc = "7,7 to 10,8"
+
+			src.storage_end = new /atom/movable/screen/storage(  )
+			src.storage_end.name = "storage"
+			src.storage_end.master_ref = WEAKREF(src)
+			src.storage_end.icon_state = "storage_end"
+			src.storage_end.screen_loc = "7,7 to 10,8"
+			created_something = TRUE
+
+	if(!src.closer)
+		src.closer = new /atom/movable/screen/close(  )
+		src.closer.master_ref = WEAKREF(src)
+		src.closer.icon_state = "storage_close"
+		src.closer.hud_layerise()
+		created_something = TRUE
+
+	if(created_something)
+		orient2hud()
+
+/obj/item/storage/proc/remove_backings()
+	QDEL_NULL(storage_start)
+	QDEL_NULL(storage_continue)
+	QDEL_NULL(storage_end)
+	QDEL_NULL(closer)
+	QDEL_NULL(boxes)
 
 /obj/item/storage/MouseDrop(obj/over_object as obj)
 	if(!canremove)
@@ -200,6 +213,7 @@
 	if(!C)
 		return
 
+	create_backings()
 	if(storage_slots)
 		C.screen += src.boxes
 		create_slot_catchers()
@@ -240,6 +254,7 @@
 
 	if(!LAZYLEN(is_seeing))
 		clear_slot_catchers()
+		remove_backings()
 
 /obj/item/storage/proc/open(mob/user as mob)
 	if (use_sound)
