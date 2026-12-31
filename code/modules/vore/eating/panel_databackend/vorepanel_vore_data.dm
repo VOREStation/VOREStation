@@ -370,7 +370,10 @@
 					info["stat"] = datarget.stat
 					if(datarget.absorbed)
 						info["absorbed"] = TRUE
-					info["damage"] = datarget.health / datarget.maxHealth
+					if(ishuman(datarget) || isrobot(datarget))
+						info["damage"] = ((datarget.health + datarget.getMaxHealth()) / (datarget.getMaxHealth() * 2))
+					else
+						info["damage"] = (datarget.health / datarget.getMaxHealth())
 					info["nutrition"] = datarget.nutrition
 				else if(isitem(O))
 					var/obj/item/our_item = O

@@ -4,4 +4,4 @@
 //
 
 /area/submap/pa_room
-	name = "Particle Accelerator Room"
+	name = "\improper Particle Accelerator Room"

@@ -10,11 +10,11 @@ ADMIN_VERB(dsay, R_HOLDER, "Dsay", "Speak to the dead.", ADMIN_CATEGORY_CHAT)
 
 	var/stafftype = uppertext(user.holder.rank_names())
 
-	msg = sanitize(msg)
-	log_admin("DSAY: [key_name(user)] : [msg]")
-
-	if (!msg)
+	msg = copytext_char(msg, 1, MAX_MESSAGE_LEN)
+	if(!msg)
 		return
+
+	log_admin("DSAY: [key_name(user)] : [msg]")
 
 	say_dead_direct(span_name("[stafftype]([user.holder.fakekey ? user.holder.fakekey : user.key])") + " says, " + span_message("\"[msg]\""))
 

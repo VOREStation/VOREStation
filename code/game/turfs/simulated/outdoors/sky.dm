@@ -11,10 +11,13 @@
 	carbon_dioxide = 0
 	nitrogen = 0
 	phoron = 0
+	var/sky_color_override = null
 
 /turf/simulated/sky/Initialize(mapload, color = "#FFFFFF")
 	. = ..()
 	//SSplanets.addTurf(src)    VOREStation edit - Handled by parent
+	if(sky_color_override)
+		color = sky_color_override
 	set_light(2, 2, color)
 
 /turf/simulated/sky/north
@@ -45,3 +48,14 @@
 
 /turf/simulated/sky/moving/west
 	dir = WEST
+
+
+// Borealis2
+/turf/simulated/sky/borealis2
+	sky_color_override = "#E0FFFF"
+
+/turf/simulated/sky/snowscroll
+	name = "snow transit"
+	icon = 'icons/turf/transit_vr.dmi'
+	icon_state = "snow_ns"
+	sky_color_override = "#E0FFFF"

@@ -301,9 +301,10 @@ export const VoreContentsPanel = (props: {
                             <ProgressBar
                               value={thing.damage}
                               ranges={{
-                                bad: [0, 0.2],
-                                average: [0.2, 0.8],
-                                good: [0.8, 1],
+                                bad: [-Infinity, 0.25],
+                                average: [0.25, 0.5],
+                                yellow: [0.5, 0.75],
+                                good: [0.75, Infinity],
                               }}
                             />
                           </Stack.Item>
