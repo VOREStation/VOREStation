@@ -125,8 +125,8 @@
 
 	for(var/obj/belly/B as anything in M.vore_organs)
 
-		if(B.digest_mode == DM_ABSORB) //Turn off absorbing on bellies
-			B.digest_mode = DM_HOLD
+		if(B.belly_data.digest_mode == DM_ABSORB) //Turn off absorbing on bellies
+			B.belly_data.digest_mode = DM_HOLD
 
 		for(var/mob/living/P in B)
 			if(!P.absorbed)
@@ -135,7 +135,7 @@
 			else if(prob(1))
 				playsound(M, 'sound/vore/schlorp.ogg', 50, 1)
 				P.absorbed = 0
-				M.visible_message(span_infoplain(span_green(span_bold("Something spills into [M]'s [lowertext(B.name)]!"))))
+				M.visible_message(span_infoplain(span_green(span_bold("Something spills into [M]'s [B.get_belly_name()]!"))))
 
 ////////////////////////// TF Drugs //////////////////////////
 

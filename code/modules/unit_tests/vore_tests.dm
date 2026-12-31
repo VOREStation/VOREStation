@@ -92,7 +92,7 @@
 
 	TEST_ASSERT(prey.loc == pred.vore_selected, "Prey not inside predator belly")
 
-	pred.vore_selected.digest_mode = DM_DIGEST
+	pred.vore_selected.belly_data.digest_mode = DM_DIGEST
 
 	var/start_damage = prey.getBruteLoss() + prey.getFireLoss()
 	var/end_tick = pred.life_tick + 10

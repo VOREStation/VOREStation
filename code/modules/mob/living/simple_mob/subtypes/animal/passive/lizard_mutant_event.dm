@@ -16,8 +16,8 @@
 
 	if(istype(loc,/obj/belly))
 		var/obj/belly/B = loc
-		B.owner.visible_message(span_boldwarning("Something grows inside [B.owner]'s [lowertext(B.name)]!"))
-		to_chat(B.owner, span_warning("\The [src] suddenly evolves inside your [lowertext(B.name)]!"))
+		B.owner.visible_message(span_boldwarning("Something grows inside [B.owner]'s [B.get_belly_name()]!"))
+		to_chat(B.owner, span_warning("\The [src] suddenly evolves inside your [B.get_belly_name()]!"))
 		B.release_specific_contents(src, TRUE)
 		B.nom_atom(bigger, null)
 		qdel(src)

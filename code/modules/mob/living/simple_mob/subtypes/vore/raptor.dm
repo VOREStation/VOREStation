@@ -53,15 +53,11 @@
 /mob/living/simple_mob/vore/raptor
 
 	vore_bump_chance = 25
-	vore_digest_chance = 5
-	vore_escape_chance = 5
 	vore_pounce_chance = 50
-	vore_active = 1
+	vore_active = TRUE
 	vore_icons = SA_ICON_LIVING | SA_ICON_REST
 	vore_capacity = 1
-	swallowTime = 50
 	vore_ignores_undigestable = TRUE
-	vore_default_mode = DM_DIGEST
 	vore_pounce_maxhealth = 125
 	vore_bump_emote = "tries to snap up"
 
@@ -83,32 +79,10 @@
 	movement_cooldown = -1
 
 /mob/living/simple_mob/vore/raptor/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "stomach"
-	B.desc = "The raptor pounces atop you, pinning you under sharp taloned feet, a heavy weight on your chest. Unable to do much more than look up at the reptilian face, looking back down at you with a curious bird-like expression, you're helpless in the moment. With little more warning, the jaws lunge open and dive down towards your head. Engulfing you in the wet maw, tongue pushing against your face, a cage of jagged teeth hold you in place. Pulling you upwards roughly, the creature begins to chomp it's way down your body, and you're steadily transferred down the rippling, tight tunnel of its gullet. The beast throws its head backwards, sending you spiralling down toward's its stomach, where you land with a wet splash. The walls of the gut immediately clamp down on you, wrinkled flesh grinding the gastric slurry of acids and enzymes into your trapped form. A cacophony of bodily functions, groans, gurgles and heart beats overwhelm your hearing. This creature's body has clearly decided you're little more than meat to it now."
-	B.vore_sound = "Tauric Swallow"
-	B.release_sound = "Pred Escape"
-	B.mode_flags = DM_FLAG_THICKBELLY
-	B.fancy_vore = 1
-	B.selective_preference = DM_DIGEST
-	B.vore_verb = "devour"
-	B.digest_brute = 3
-	B.digest_burn = 2
-	B.digest_oxy = 0
-	B.digestchance = 50
-	B.absorbchance = 0
-	B.escapechance = 5
-	B.escape_stun = 5
-	B.contamination_color = "grey"
-	B.contamination_flavor = "Wet"
-	B.emote_lists[DM_DIGEST] = list(
-		"The raptor growls in annoyance before clenching those wrinkled walls tight against your form, grinding away at you!",
-		"As the beast wanders about, you're forced to slip and slide around amidst a pool of thick digestive goop, sinking briefly into the thick, heavy walls!",
-		"You can barely hear the drake let out a pleased rumble as its stomach eagerly gurgles around its newfound meal!",
-		"As the thinning air begins to make you feel dizzy, menacing bworps and grumbles fill that dark, constantly shifting organ!",
-		"The constant, rhythmic kneading and massaging starts to take its toll along with the muggy heat, making you feel weaker and weaker!",
-		"The raptor happily wanders around while digesting its meal, almost like it is trying to show off the hanging gut you've given it. Not like it made much of a difference on his already borderline obese form anyway~")
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/raptor(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 5 SECONDS, 5 SECONDS)
+	default_belly.escape_stun = 0.5 SECONDS
+	return default_belly
 
 /mob/living/simple_mob/vore/raptor/adjust_nutrition()
 	..()

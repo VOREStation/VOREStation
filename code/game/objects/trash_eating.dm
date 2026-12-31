@@ -108,7 +108,7 @@
 	updateVRPanel()
 	log_admin("VORE: [src] used Eat Trash to swallow [item_to_eat].")
 	item_to_eat.after_trash_eaten(src)
-	visible_message(span_vwarning(src.vore_selected.belly_format_string(src.vore_selected.trash_eater_in, item_to_eat, item=item_to_eat)))
+	visible_message(span_vwarning(src.vore_selected.belly_format_string(src.vore_selected.belly_data.trash_eater_in, item_to_eat, item=item_to_eat)))
 	return TRUE
 
 /mob/living/proc/toggle_trash_catching() //Ported from chompstation
@@ -156,7 +156,7 @@
 	to_chat(user, span_notice("You can taste the sweet flavor of digital friendship."))
 	if(pai && pai.client && isbelly(loc))
 		var/obj/belly/B = loc
-		to_chat(pai, span_boldnotice("[B.desc]"))
+		to_chat(pai, span_boldnotice("[B.belly_data.desc]"))
 
 // Book
 /obj/item/book/on_trash_eaten(mob/living/user, send_failure_message)

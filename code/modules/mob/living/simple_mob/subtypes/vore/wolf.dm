@@ -44,14 +44,9 @@
 	pain_emote_3p = list("yelps", "whines", "barks", "growls")
 
 /mob/living/simple_mob/vore/wolf/load_default_bellies()
-	. = ..()
-
-	var/obj/belly/B = vore_selected
-	B.vore_sound = "Tauric Swallow"
-	B.release_sound = "Pred Escape"
-	B.fancy_vore = 1
-	B.belly_fullscreen_color = "#c47cb4"
-	B.belly_fullscreen = "VBOanim_belly1"
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/wolf(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 // Space edition, stronger and bitier
 /mob/living/simple_mob/vore/wolf/space
@@ -173,14 +168,13 @@
 
 	vore_bump_chance = 100
 	vore_bump_emote = "clamps down on with iron jaws"
-	vore_default_contamination_color = "purple"
-	vore_default_contamination_flavor = "Acrid"
-	vore_digest_chance = 85
-	vore_escape_chance = 5
 	vore_pounce_chance = 100
 	vore_pounce_maxhealth = 100
-	vore_stomach_name = "Gut"
-	vore_stomach_flavor = "A black-and-purple veined gut, pulsing warmly around you. Loud gurgles sound around you as the gut squishes inwards and attempts to crush you - Rykka seems intent on digesting you, like the meat you are."
+
+/mob/living/simple_mob/vore/wolf/direwolf/rykka/load_default_bellies()
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/wolf/rykka(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /mob/living/simple_mob/vore/wolf/direwolf/andrews
 	name = "andrewsarchus"

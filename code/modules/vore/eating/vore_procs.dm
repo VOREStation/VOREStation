@@ -91,7 +91,7 @@
 
 	// Inform Admins
 	if(pred == user)
-		add_attack_logs(pred, prey, "Eaten via [belly.name]")
+		add_attack_logs(pred, prey, "Eaten via [belly.belly_data.name]")
 	else
 		add_attack_logs(user, pred, "Forced to eat [key_name(prey)]")
 	return TRUE
@@ -112,9 +112,9 @@
 	else if(pred.slip_timer)
 		success_msg = span_vwarning("[prey] suddenly slips inside of [pred]'s [lowertext(belly.get_belly_name())] as [pred] slides into them!")
 	else if(user == pred) //Feeding someone to yourself
-		success_msg = span_vwarning("[pred] manages to [lowertext(belly.vore_verb)] [prey] into their [lowertext(belly.get_belly_name())]!")
+		success_msg = span_vwarning("[pred] manages to [lowertext(belly.belly_data.vore_verb)] [prey] into their [lowertext(belly.get_belly_name())]!")
 	else //Feeding someone to another person
-		success_msg = span_vwarning("[user] manages to make [pred] [lowertext(belly.vore_verb)] [prey] into their [lowertext(belly.get_belly_name())]!")
+		success_msg = span_vwarning("[user] manages to make [pred] [lowertext(belly.belly_data.vore_verb)] [prey] into their [lowertext(belly.get_belly_name())]!")
 	return success_msg
 
 /**
@@ -131,9 +131,9 @@
 	else if(pred.slip_timer)
 		attempt_msg = span_vwarning("It seems like [prey] is gonna end up inside [pred]'s [lowertext(belly.get_belly_name())] as [pred] comes sliding over!")
 	else if(user == pred) //Feeding someone to yourself
-		attempt_msg = span_vwarning("[pred] is attempting to [lowertext(belly.vore_verb)] [prey] into their [lowertext(belly.get_belly_name())]!")
+		attempt_msg = span_vwarning("[pred] is attempting to [lowertext(belly.belly_data.vore_verb)] [prey] into their [lowertext(belly.get_belly_name())]!")
 	else //Feeding someone to another person
-		attempt_msg = span_vwarning("[user] is attempting to make [pred] [lowertext(belly.vore_verb)] [prey] into their [lowertext(belly.get_belly_name())]!")
+		attempt_msg = span_vwarning("[user] is attempting to make [pred] [lowertext(belly.belly_data.vore_verb)] [prey] into their [lowertext(belly.get_belly_name())]!")
 	return attempt_msg
 
 /**
@@ -144,7 +144,7 @@
 /proc/get_vore_message_range(mob/living/user, mob/living/prey, mob/living/pred, obj/belly/belly)
 	var/message_range = world.view
 	if(!pred.slip_timer && !prey.slip_timer) //We only care about privacy preference if it's NOT a spontaneous vore.
-		switch(belly.eating_privacy_local) //if("loud") case not added, as it would not modify message_range
+		switch(belly.belly_data.eating_privacy_local) //if("loud") case not added, as it would not modify message_range
 			if("default")
 				if(pred.eating_privacy_global)
 					message_range = 1
@@ -162,12 +162,12 @@
 /proc/vore_sanity_checks(mob/living/user, mob/living/prey, mob/living/pred, obj/belly/belly)
 	//Sanity
 	if(!user || !prey || !pred || !istype(belly) || !(belly in pred.vore_organs))
-		log_vore("[user] attempted to feed [prey] to [pred], via [belly ? lowertext(belly.name) : "*null*"] but it went wrong.")
+		log_vore("[user] attempted to feed [prey] to [pred], via [belly ? lowertext(belly.belly_data.name) : "*null*"] but it went wrong.")
 		return FALSE
 	if(pred == prey)
 		return FALSE
 
-	if(!((prey.vore_pref_type_flags & belly.vore_pref_type_flags) == belly.vore_pref_type_flags))
+	if(!((prey.vore_pref_type_flags & belly.belly_data.vore_pref_type_flags) == belly.belly_data.vore_pref_type_flags))
 		to_chat(user, span_vwarning("Vore type preferences do not align!"))
 		return FALSE
 

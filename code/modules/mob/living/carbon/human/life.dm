@@ -871,7 +871,7 @@
 		else if(isbelly(loc))
 			var/obj/belly/b = loc
 			if(allowtemp)
-				loc_temp = b.bellytemperature
+				loc_temp = b.belly_data.bellytemperature
 			else
 				loc_temp = species.body_temperature //Should be safe for just about anyone
 		else
@@ -898,11 +898,11 @@
 
 	if(isbelly(loc) && allowtemp)
 		var/obj/belly/b = loc
-		if(b.bellytemperature >= species.heat_discomfort_level) //A bit more easily triggered than normal, intentionally
+		if(b.belly_data.bellytemperature >= species.heat_discomfort_level) //A bit more easily triggered than normal, intentionally
 			var/burn_dam = 0
-			if(b.bellytemperature >= species.heat_level_1)
-				if(b.bellytemperature >= species.heat_level_2)
-					if(b.bellytemperature >= species.heat_level_3)
+			if(b.belly_data.bellytemperature >= species.heat_level_1)
+				if(b.belly_data.bellytemperature >= species.heat_level_2)
+					if(b.belly_data.bellytemperature >= species.heat_level_3)
 						burn_dam = HEAT_DAMAGE_LEVEL_3
 						throw_alert("temp", /atom/movable/screen/alert/hot, HOT_ALERT_SEVERITY_MAX)
 					else
@@ -913,13 +913,13 @@
 					throw_alert("temp", /atom/movable/screen/alert/hot, HOT_ALERT_SEVERITY_LOW)
 			else
 				throw_alert("temp", /atom/movable/screen/alert/warm, HOT_ALERT_SEVERITY_LOW)
-			if(digestable && b.temperature_damage)
+			if(digestable && b.belly_data.temperature_damage)
 				take_overall_damage(burn=burn_dam, used_weapon = "High Body Temperature")
-		else if(b.bellytemperature <= species.cold_discomfort_level)
+		else if(b.belly_data.bellytemperature <= species.cold_discomfort_level)
 			var/cold_dam = 0
-			if(b.bellytemperature <= species.cold_level_1)
-				if(b.bellytemperature <= species.cold_level_2)
-					if(b.bellytemperature <= species.cold_level_3)
+			if(b.belly_data.bellytemperature <= species.cold_level_1)
+				if(b.belly_data.bellytemperature <= species.cold_level_2)
+					if(b.belly_data.bellytemperature <= species.cold_level_3)
 						cold_dam = COLD_DAMAGE_LEVEL_3
 						throw_alert("temp", /atom/movable/screen/alert/cold, COLD_ALERT_SEVERITY_MAX)
 					else
@@ -930,7 +930,7 @@
 					throw_alert("temp", /atom/movable/screen/alert/cold, COLD_ALERT_SEVERITY_LOW)
 			else
 				throw_alert("temp", /atom/movable/screen/alert/chilly, COLD_ALERT_SEVERITY_LOW)
-			if(digestable && b.temperature_damage)
+			if(digestable && b.belly_data.temperature_damage)
 				take_overall_damage(burn=cold_dam, used_weapon = "Low Body Temperature")
 		else clear_alert("temp")
 
