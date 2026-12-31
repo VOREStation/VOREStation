@@ -52,8 +52,9 @@
 
 		//determine icon state to use
 		var/t_state
-		if(LAZYACCESS(r_hand.item_state_slots, slot_r_hand_str))
-			t_state = r_hand.item_state_slots[slot_r_hand_str]
+		var/list/item_state_list = r_hand.item_state_slots?.get_list()
+		if(LAZYACCESS(item_state_list, slot_r_hand_str))
+			t_state = item_state_list[slot_r_hand_str]
 		else if(r_hand.item_state)
 			t_state = r_hand.item_state
 		else
@@ -61,8 +62,9 @@
 
 		//determine icon to use
 		var/icon/t_icon
-		if(LAZYACCESS(r_hand.item_icons, slot_r_hand_str))
-			t_icon = r_hand.item_icons[slot_r_hand_str]
+		var/list/item_icons_list = r_hand.item_icons?.get_list()
+		if(LAZYACCESS(item_icons_list, slot_r_hand_str))
+			t_icon = item_icons_list[slot_r_hand_str]
 		else if(r_hand.icon_override)
 			t_state += "_r"
 			t_icon = r_hand.icon_override
@@ -89,8 +91,9 @@
 
 		//determine icon state to use
 		var/t_state
-		if(LAZYACCESS(l_hand.item_state_slots, slot_l_hand_str))
-			t_state = l_hand.item_state_slots[slot_l_hand_str]
+		var/list/item_state_list = l_hand.item_state_slots?.get_list()
+		if(LAZYACCESS(item_state_list, slot_l_hand_str))
+			t_state = item_state_list[slot_l_hand_str]
 		else if(l_hand.item_state)
 			t_state = l_hand.item_state
 		else
@@ -98,8 +101,9 @@
 
 		//determine icon to use
 		var/icon/t_icon
-		if(LAZYACCESS(l_hand.item_icons, slot_l_hand_str))
-			t_icon = l_hand.item_icons[slot_l_hand_str]
+		var/list/item_icons_list = l_hand.item_icons?.get_list()
+		if(LAZYACCESS(item_icons_list, slot_l_hand_str))
+			t_icon = item_icons_list[slot_l_hand_str]
 		else if(l_hand.icon_override)
 			t_state += "_l"
 			t_icon = l_hand.icon_override

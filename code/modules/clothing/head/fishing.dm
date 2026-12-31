@@ -150,4 +150,4 @@
 
 	//finally, take our hat size and pick the icon accordingly
 	icon_state = "[colourtype]soft[hatsize]"
-	item_state_slots = list(slot_r_hand_str = "[colourtype]soft", slot_l_hand_str = "[colourtype]soft", slot_head_str = "[colourtype]soft[hatsize]")
+	item_state_slots = SHAREDLIST(list(slot_r_hand_str = "[colourtype]soft", slot_l_hand_str = "[colourtype]soft", slot_head_str = "[colourtype]soft[hatsize]"))

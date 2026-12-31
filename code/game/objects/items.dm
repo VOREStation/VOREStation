@@ -69,12 +69,12 @@
 
 	//** These specify item/icon overrides for _slots_
 
-	var/list/item_state_slots //overrides the default item_state for particular slots.
+	var/datum/shared_list/item_state_slots //overrides the default item_state for particular slots.
 
 	// Used to specify the icon file to be used when the item is worn. If not set the default icon for that slot will be used.
 	// If icon_override or sprite_sheets are set they will take precendence over this, assuming they apply to the slot in question.
 	// Only slot_l_hand/slot_r_hand are implemented at the moment. Others to be implemented as needed.
-	var/list/item_icons
+	var/datum/shared_list/item_icons
 
 	//** These specify item/icon overrides for _species_
 
@@ -151,6 +151,9 @@
 /obj/item/Initialize(mapload)
 	. = ..()
 
+	// Converts these to shared lists, massively cuts down on memory while still allowing for lists in the item defines
+	item_icons = SHAREDLIST(item_icons)
+	item_state_slots = SHAREDLIST(item_state_slots)
 	allowed = SHAREDLIST(allowed)
 	sprite_sheets = SHAREDLIST(sprite_sheets)
 	sprite_sheets_obj = SHAREDLIST(sprite_sheets_obj)
@@ -991,8 +994,9 @@ GLOBAL_LIST_EMPTY(blood_overlays_by_type)
 
 
 	//3: slot-specific sprite sheets
-	if(LAZYLEN(item_icons))
-		var/sheet = item_icons[slot_name]
+	var/list/item_icon_list = item_icons?.get_list()
+	if(LAZYLEN(item_icon_list))
+		var/sheet = item_icon_list[slot_name]
 		if(sheet)
 			/* //Alerts that we are equipping an item that has no item_state for the slot-specific icon sheet. Commented out because it's not really too important.
 			if(!icon_exists(sheet, icon_state))
@@ -1023,8 +1027,9 @@ GLOBAL_LIST_EMPTY(blood_overlays_by_type)
 /obj/item/proc/get_worn_icon_state(slot_name)
 
 	//1: slot-specific sprite sheets
-	if(LAZYLEN(item_state_slots))
-		var/state = item_state_slots[slot_name]
+	var/list/item_state_list = item_state_slots?.get_list()
+	if(LAZYLEN(item_state_list))
+		var/state = item_state_list[slot_name]
 		if(state)
 			return state
 

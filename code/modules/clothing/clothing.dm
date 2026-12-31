@@ -1183,7 +1183,7 @@
 /obj/item/clothing/under/Initialize(mapload)
 	. = ..()
 	if(worn_state)
-		LAZYSET(item_state_slots, slot_w_uniform_str, worn_state)
+		item_state_slots = item_state_slots.Set(slot_w_uniform_str, worn_state)
 	else
 		worn_state = icon_state
 
@@ -1225,12 +1225,13 @@
 
 	var/icon/under_icon
 	var/list/sprite_list = sprite_sheets?.get_list()
+	var/list/item_icons_list = item_icons?.get_list()
 	if(icon_override && rolled_down_icon_override)
 		under_icon = icon_override
 	else if(H && LAZYACCESS(sprite_list, H.species.get_bodytype(H)))
 		under_icon = sprite_list[H.species.get_bodytype(H)]
-	else if(LAZYACCESS(item_icons, slot_w_uniform_str))
-		under_icon = item_icons[slot_w_uniform_str]
+	else if(LAZYACCESS(item_icons_list, slot_w_uniform_str))
+		under_icon = item_icons_list[slot_w_uniform_str]
 	else if (icon_exists(rolled_down_icon, worn_state))
 		under_icon = rolled_down_icon
 
@@ -1249,12 +1250,13 @@
 
 	var/icon/under_icon
 	var/list/sprite_list = sprite_sheets?.get_list()
+	var/list/item_icons_list = item_icons?.get_list()
 	if(icon_override && rolled_sleeves_icon_override)
 		under_icon = icon_override
 	else if(H && LAZYACCESS(sprite_list, H.species.get_bodytype(H)))
 		under_icon = sprite_list[H.species.get_bodytype(H)]
-	else if(LAZYACCESS(item_icons, slot_w_uniform_str))
-		under_icon = item_icons[slot_w_uniform_str]
+	else if(LAZYACCESS(item_icons_list, slot_w_uniform_str))
+		under_icon = item_icons_list[slot_w_uniform_str]
 	else if (icon_exists(rolled_down_sleeves_icon, worn_state))
 		under_icon = rolled_down_sleeves_icon
 	else
@@ -1365,9 +1367,9 @@
 		cold_protection &= ~(UPPER_TORSO|ARMS)
 		if(icon_exists(rolled_down_icon, worn_state))
 			icon_override = rolled_down_icon
-			LAZYSET(item_state_slots, slot_w_uniform_str, worn_state)
+			item_state_slots = item_state_slots.Set(slot_w_uniform_str, worn_state)
 		else
-			LAZYSET(item_state_slots, slot_w_uniform_str, "[worn_state]_d")
+			item_state_slots = item_state_slots.Set(slot_w_uniform_str, "[worn_state]_d")
 
 		to_chat(usr, span_notice("You roll down your [src]."))
 	else
@@ -1376,7 +1378,7 @@
 		cold_protection = initial(heat_protection)
 		if(icon_override == rolled_down_icon)
 			icon_override = initial(icon_override)
-		LAZYSET(item_state_slots, slot_w_uniform_str, worn_state)
+		item_state_slots = item_state_slots.Set(slot_w_uniform_str, worn_state)
 		to_chat(usr, span_notice("You roll up your [src]."))
 	update_clothing_icon()
 
@@ -1402,9 +1404,9 @@
 		cold_protection &= ~(ARMS)
 		if(icon_exists(rolled_down_sleeves_icon, worn_state))
 			icon_override = rolled_down_sleeves_icon
-			LAZYSET(item_state_slots, slot_w_uniform_str, worn_state)
+			item_state_slots = item_state_slots.Set(slot_w_uniform_str, worn_state)
 		else
-			LAZYSET(item_state_slots, slot_w_uniform_str, "[worn_state]_r")
+			item_state_slots = item_state_slots.Set(slot_w_uniform_str, "[worn_state]_r")
 		to_chat(usr, span_notice("You roll up your [src]'s sleeves."))
 	else
 		body_parts_covered = initial(body_parts_covered)
@@ -1412,7 +1414,7 @@
 		cold_protection = initial(heat_protection)
 		if(icon_override == rolled_down_sleeves_icon)
 			icon_override = initial(icon_override)
-		LAZYSET(item_state_slots, slot_w_uniform_str, worn_state)
+		item_state_slots = item_state_slots.Set(slot_w_uniform_str, worn_state)
 		to_chat(usr, span_notice("You roll down your [src]'s sleeves."))
 	update_clothing_icon()
 

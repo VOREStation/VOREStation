@@ -141,11 +141,11 @@
 			icon = 'icons/obj/pda_wrist.dmi'
 			model_name = "Omnitech K100 Personal Data Assistant"
 			item_state = icon_state
-			item_icons = list(
+			item_icons = SHAREDLIST(list(
 				slot_belt_str = 'icons/mob/pda_wrist.dmi',
 				slot_wear_id_str = 'icons/mob/pda_wrist.dmi',
 				slot_gloves_str = 'icons/mob/pda_wrist.dmi'
-			)
+			))
 			desc = "A portable microcomputer by Thinktronic Systems, LTD. This model is a wrist-bound version."
 			slot_flags = SLOT_ID | SLOT_BELT | SLOT_GLOVES
 			sprite_sheets = list(

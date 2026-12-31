@@ -23,7 +23,7 @@ GLOBAL_LIST_EMPTY(suit_cycler_emagged)
 	helmet.icon = tmp.icon
 	helmet.icon_state = tmp.icon_state
 	helmet.item_state = tmp.item_state
-	helmet.item_state_slots = tmp.item_state_slots?.Copy()
+	helmet.item_state_slots = tmp.item_state_slots
 	helmet.sprite_sheets = tmp.sprite_sheets
 	helmet.sprite_sheets_obj = tmp.sprite_sheets_obj
 	helmet.default_worn_icon = tmp.default_worn_icon
@@ -38,7 +38,7 @@ GLOBAL_LIST_EMPTY(suit_cycler_emagged)
 	suit.icon = tmp.icon
 	suit.icon_state = tmp.icon_state
 	suit.item_state = tmp.item_state
-	suit.item_state_slots = tmp.item_state_slots?.Copy()
+	suit.item_state_slots = tmp.item_state_slots
 	suit.sprite_sheets = tmp.sprite_sheets
 	suit.sprite_sheets_obj = tmp.sprite_sheets_obj
 	suit.default_worn_icon = tmp.default_worn_icon
