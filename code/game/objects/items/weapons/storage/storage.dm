@@ -368,6 +368,9 @@
 	var/stored_cap_width = 4 //length of sprite for start and end of the box representing the stored item
 	var/storage_width = min( round( 224 * max_storage_space/baseline_max_storage_space ,1) ,274) //length of sprite for the box representing total storage space
 
+	if(!storage_start) // Hud not open so don't bother
+		return
+
 	QDEL_LAZYLIST(storage_start.vis_contents)
 
 	var/matrix/M = matrix()
