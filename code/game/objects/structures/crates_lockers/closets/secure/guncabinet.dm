@@ -13,26 +13,6 @@
 	..()
 	update_icon()
 
-/obj/structure/closet/secure_closet/guncabinet/open(mob/user) //Don't dump everything to the floor, why would this be a good idea?
-	if(opened)
-		return FALSE
-	if(!can_open())
-		return FALSE
-	opened = TRUE
-	playsound(src, open_sound, 15, 1, -3)
-	update_icon()
-	return TRUE
-
-/obj/structure/closet/secure_closet/guncabinet/close(mob/user) //Don't auto scoop
-	if(!opened)
-		return FALSE
-	if(!can_close())
-		return FALSE
-	opened = FALSE
-	playsound(src, close_sound, 15, 1, -3)
-	update_icon()
-	return TRUE
-
 /obj/structure/closet/secure_closet/guncabinet/update_icon()
 	cut_overlays()
 	if(opened)
