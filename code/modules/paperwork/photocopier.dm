@@ -22,15 +22,15 @@
 	. = ..()
 	default_apply_parts()
 
-/obj/machinery/photocopier/examine(mob/user as mob)
+/obj/machinery/photocopier/examine(mob/user)
 	. = ..()
 	if(Adjacent(user))
 		. += span_notice("The screen shows there's [toner ? "[toner]" : "no"] toner left in the printer.")
 
-/obj/machinery/photocopier/attack_ai(mob/user as mob)
+/obj/machinery/photocopier/attack_ai(mob/user)
 	return attack_hand(user)
 
-/obj/machinery/photocopier/attack_hand(mob/user as mob)
+/obj/machinery/photocopier/attack_hand(mob/user)
 	tgui_interact(user)
 
 /obj/machinery/photocopier/tgui_interact(mob/user, datum/tgui/ui, datum/tgui/parent_ui)
@@ -140,7 +140,7 @@
 		use_power(active_power_usage)
 	copying = FALSE
 
-/obj/machinery/photocopier/attackby(obj/item/O as obj, mob/user as mob)
+/obj/machinery/photocopier/attackby(obj/item/O, mob/user)
 	if(istype(O, /obj/item/paper) || istype(O, /obj/item/photo) || istype(O, /obj/item/paper_bundle))
 		if(!copyitem)
 			user.drop_item()
