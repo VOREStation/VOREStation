@@ -146,7 +146,7 @@ ADMIN_VERB(Getkey, R_ADMIN|R_MOD|R_DEBUG|R_EVENT, "Get Key",  "Key to teleport."
 	admin_ticket_log(selected_mob, msg)
 	selected_mob.on_mob_jump()
 	selected_mob.reset_perspective(selected_mob) // Force reset to self before teleport
-	selected_mob.forceMove(get_turf(user))
+	selected_mob.forceMove(get_turf(user.mob))
 	feedback_add_details("admin_verb","GK") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/proc/sendmob()
