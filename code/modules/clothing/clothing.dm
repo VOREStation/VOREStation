@@ -1183,7 +1183,7 @@
 /obj/item/clothing/under/Initialize(mapload)
 	. = ..()
 	if(worn_state)
-		item_state_slots = item_state_slots.Set(slot_w_uniform_str, worn_state)
+		item_state_slots = item_state_slots?.Set(slot_w_uniform_str, worn_state)
 	else
 		worn_state = icon_state
 
