@@ -2,17 +2,18 @@ SUBSYSTEM_DEF(shared_lists)
 	name = "Shared Lists"
 	flags = SS_NO_INIT | SS_NO_FIRE
 	var/static/shared_list_count = 0
+	var/static/all_potential_lists_made = 0
 	VAR_PRIVATE/alist/all_shared_lists = alist() // nested lists, first sorted by length, then hash to avoid searching the entire list at once
 
 /datum/controller/subsystem/shared_lists/stat_entry(msg)
-	msg = "L: [shared_list_count] | G: [length(all_shared_lists)]"
+	msg = "L: [shared_list_count] | G: [length(all_shared_lists)] | Sv: [all_potential_lists_made]"
 	. = ..()
 
 /datum/controller/subsystem/shared_lists/proc/create_hash(list/input_list, unique_flag)
 	// This is the slow part
 	var/str_con = "[length(input_list)]"
 	if(unique_flag) // This exists so that vv can still edit items with shared lists by flagging it as unique first
-		str_con = "_|[world.time]x[shared_list_count]|"
+		str_con = "_|[world.time]x[all_potential_lists_made]|"
 	for(var/index = 1 to length(input_list))
 		var/data_or_key = input_list[index]
 		if(!input_list[data_or_key])
@@ -172,6 +173,7 @@ SUBSYSTEM_DEF(shared_lists)
 		return null
 
 	// Check if we already have a sharedlist to return
+	SSshared_lists.all_potential_lists_made++
 	var/hash = SSshared_lists.create_hash(input_list, FALSE)
 	var/datum/shared_list/get_entry = SSshared_lists.find_shared_list(hash, length(input_list))
 	if(istype(get_entry))
