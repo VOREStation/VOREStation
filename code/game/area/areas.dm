@@ -520,37 +520,40 @@ GLOBAL_LIST_EMPTY(forced_ambiance_list)
 
 /*Adding a wizard area teleport list because motherfucking lag -- Urist*/
 /*I am far too lazy to make it a proper list of areas so I'll just make it run the usual telepot routine at the start of the game*/
-GLOBAL_LIST_EMPTY(teleportlocs)
+GLOBAL_LIST_INIT(teleportlocs, setupTeleportLocs())
 
-/hook/startup/proc/setupTeleportLocs()
+/proc/setupTeleportLocs()
+	var/list/teleportlocs = list()
 	for(var/area/AR in world)
-		if(istype(AR, /area/shuttle) || istype(AR, /area/syndicate_station) || istype(AR, /area/wizard_station)) continue
-		if(GLOB.teleportlocs.Find(AR.name)) continue
+		if(istype(AR, /area/shuttle) || istype(AR, /area/syndicate_station) || istype(AR, /area/wizard_station))
+			continue
+		var/real_name = "\The [AR]"
+		if(teleportlocs.Find(real_name))
+			continue
 		var/turf/picked = pick(get_area_turfs(AR.type))
 		if (picked.z in using_map.station_levels)
-			GLOB.teleportlocs += AR.name
-			GLOB.teleportlocs[AR.name] = AR
+			teleportlocs += real_name
+			teleportlocs[real_name] = AR
 
-	GLOB.teleportlocs = sortAssoc(GLOB.teleportlocs)
+	return sortAssoc(teleportlocs)
 
-	return 1
+GLOBAL_LIST_INIT(ghostteleportlocs, setupGhostTeleportLocs())
 
-GLOBAL_LIST_EMPTY(ghostteleportlocs)
-
-/hook/startup/proc/setupGhostTeleportLocs()
+/proc/setupGhostTeleportLocs()
+	var/list/ghostteleportlocs = list()
 	for(var/area/AR in world)
-		if(GLOB.ghostteleportlocs.Find(AR.name)) continue
+		var/real_name = "\The [AR]"
+		if(ghostteleportlocs.Find(real_name))
+			continue
 		if(istype(AR, /area/aisat) || istype(AR, /area/derelict) || istype(AR, /area/tdome) || istype(AR, /area/shuttle/specops/centcom))
-			GLOB.ghostteleportlocs += AR.name
-			GLOB.ghostteleportlocs[AR.name] = AR
+			ghostteleportlocs += real_name
+			ghostteleportlocs[real_name] = AR
 		var/turf/picked = pick(get_area_turfs(AR.type))
 		if (picked.z in using_map.player_levels)
-			GLOB.ghostteleportlocs += AR.name
-			GLOB.ghostteleportlocs[AR.name] = AR
+			ghostteleportlocs += real_name
+			ghostteleportlocs[real_name] = AR
 
-	GLOB.ghostteleportlocs = sortAssoc(GLOB.ghostteleportlocs)
-
-	return 1
+	return sortAssoc(ghostteleportlocs)
 
 /area/proc/get_name()
 	if(flag_check(AREA_SECRET_NAME))

@@ -186,3 +186,34 @@
   Will:
   - bugfix: Welding material shards back into sheets no longer places the sheet inside
       the mob's body if done in hand
+2026-12-24:
+  Kashargul:
+  - bugfix: two missing vr pref sets in the vorepanel
+2026-12-25:
+  Kashargul:
+  - refactor: moves old byond UIs to tgui
+  - bugfix: double encode for pda notes
+  Will:
+  - code_imp: Upported many yawnwider files to virgo
+2026-12-26:
+  Kashargul:
+  - qol: block posts the holiday messages
+2026-12-27:
+  ItsSelis:
+  - bugfix: Toggle Build Mode Self no longer pulls up a long list of all mobs
+  - bugfix: Over sanitation of some verbs have been reduced (asay, msay, esay, mentorsay,
+      aooc, dsay, entity narrate)
+  - code_imp: More refs are being cleared on client destroy and check for persistent_client
+  Kashargul:
+  - bugfix: some gripper handling issues introduced with the simply casino handling
+      fix
+2026-12-28:
+  Kashargul:
+  - bugfix: vorepanel no longer updating after auto update false was fixed
+  - bugfix: robot message spam in bellies
+  - bugfix: healthbars relying to legacy health
+  Will:
+  - bugfix: snow covered plating, and snowdrift plating now actually counts as plating.
+2026-12-30:
+  Kashargul:
+  - bugfix: missing copy in nightshift subsystem
