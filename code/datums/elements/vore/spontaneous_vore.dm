@@ -106,7 +106,7 @@
 			if(!destination_belly)
 				return
 			destination_belly.nom_atom(thrown_mob) //Eat them!!!
-			source.visible_message(span_vwarning("[thrown_mob] is thrown right into [source]'s [lowertext(destination_belly.name)]!"))
+			source.visible_message(span_vwarning("[thrown_mob] is thrown right into [source]'s [destination_belly.get_belly_name()]!"))
 			source.on_throw_vore_special(TRUE, thrown_mob)
 
 			if(thrower)
@@ -121,7 +121,7 @@
 			var/obj/belly/destination_belly = thrown_mob.get_current_spont_belly(source)
 			if(!destination_belly)
 				return
-			source.visible_message(span_vwarning("[source] suddenly slips inside of [thrown_mob]'s [lowertext(destination_belly.name)] as [thrown_mob] flies into them!"))
+			source.visible_message(span_vwarning("[source] suddenly slips inside of [thrown_mob]'s [destination_belly.get_belly_name()] as [thrown_mob] flies into them!"))
 			destination_belly.nom_atom(source) //Eat them!!!
 			if(source.loc != thrown_mob.vore_selected)
 				source.forceMove(thrown_mob.vore_selected) //Double check. Should never happen but...Weirder things have happened!

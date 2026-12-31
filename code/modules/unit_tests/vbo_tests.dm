@@ -17,7 +17,7 @@
 		var/mob/living/simple_mob/test_mob = new test_path()
 		test_mob.init_vore(TRUE)
 		for(var/obj/belly/mob_belly in test_mob.vore_organs)
-			var/test_fullscreen = mob_belly.belly_fullscreen
+			var/test_fullscreen = mob_belly.belly_data.belly_fullscreen
 			if(!length(test_fullscreen))
 				continue
 			var/datum/belly_overlays/test_overlay = text2path("/datum/belly_overlays/[lowertext(test_fullscreen)]")

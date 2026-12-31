@@ -42,9 +42,7 @@
 	meat_amount = 0
 
 	showvoreprefs = 0
-	vore_active = 1
-	vore_default_mode = DM_HOLD
-
+	vore_active = TRUE
 
 	var/morphed = FALSE
 	var/tooltip = TRUE
@@ -72,6 +70,11 @@
 /mob/living/simple_mob/vore/morph/Destroy()
 	form = null
 	return ..()
+
+/mob/living/simple_mob/vore/morph/load_default_bellies()
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/morph(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /mob/living/simple_mob/vore/morph/proc/allowed(atom/movable/A)
 	return !is_type_in_typecache(A, blacklist_typecache) && (isobj(A) || ismob(A))
@@ -221,7 +224,7 @@
 						if(target.buckled)
 							target.buckled.unbuckle_mob(target, force = TRUE)
 						vore_selected.nom_atom(target)
-						to_chat(target,span_vwarning("\The [src] quickly engulfs you, [vore_selected.vore_verb]ing you into their [vore_selected.get_belly_name()]!"))
+						to_chat(target,span_vwarning("\The [src] quickly engulfs you, [vore_selected.belly_data.vore_verb]ing you into their [vore_selected.get_belly_name()]!"))
 	else
 		..()
 

@@ -65,7 +65,7 @@
 	icon_dead = "polarbear-dead"
 	icon_gib = "bear-gib"
 	vore_icons = SA_ICON_LIVING
-	vore_active = 1
+	vore_active = TRUE
 	say_list_type = /datum/say_list/polar_bear
 
 	faction = FACTION_POLAR

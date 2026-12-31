@@ -25,7 +25,7 @@
 		return
 
 	// Autotransfer count moved here.
-	if(autotransfer_enabled)
+	if(belly_data.autotransfer_enabled)
 		var/list/autotransferables = list()
 		var/list/transfer_bellies = compile_autotransfer_bellies()
 		if(transfer_bellies)
@@ -33,18 +33,18 @@
 				if(!M || !M.autotransferable)
 					continue
 				// If the prey can't pass the filter of at least one transfer location, skip it
-				if(ismob(M) && !(autotransfer_filter(M, autotransfer_secondary_whitelist, autotransfer_secondary_blacklist) || autotransfer_filter(M, autotransfer_whitelist, autotransfer_blacklist))) continue
-				if(isitem(M) && !(autotransfer_filter(M, autotransfer_secondary_whitelist_items, autotransfer_secondary_blacklist_items) || autotransfer_filter(M, autotransfer_whitelist_items, autotransfer_blacklist_items))) continue
+				if(ismob(M) && !(autotransfer_filter(M, belly_data.autotransfer_secondary_whitelist, belly_data.autotransfer_secondary_blacklist) || autotransfer_filter(M, belly_data.autotransfer_whitelist, belly_data.autotransfer_blacklist))) continue
+				if(isitem(M) && !(autotransfer_filter(M, belly_data.autotransfer_secondary_whitelist_items, belly_data.autotransfer_secondary_blacklist_items) || autotransfer_filter(M, belly_data.autotransfer_whitelist_items, belly_data.autotransfer_blacklist_items))) continue
 				M.belly_cycles++
-				if(M.belly_cycles < autotransferwait / 60)
+				if(M.belly_cycles < belly_data.autotransferwait / 60)
 					continue
 				autotransferables += M
-			if(LAZYLEN(autotransferables) >= autotransfer_min_amount)
+			if(LAZYLEN(autotransferables) >= belly_data.autotransfer_min_amount)
 				var/tally = 0
 				for(var/atom/movable/M in autotransferables)
 					if(check_autotransfer(M, transfer_bellies))
 						tally++
-					if(autotransfer_max_amount > 0 && tally >= autotransfer_max_amount)
+					if(belly_data.autotransfer_max_amount > 0 && tally >= belly_data.autotransfer_max_amount)
 						break
 				for(var/obj/belly/transfer_belly in (transfer_bellies["primary"] + transfer_bellies["secondary"]))
 					transfer_belly.handle_visual_update()
@@ -57,11 +57,11 @@
 	var/list/touchable_atoms = contents - items_preserved
 	for(var/mob/observer/G in touchable_atoms) // don't bother trying to process ghosts.
 		touchable_atoms -= G
-	var/datum/digest_mode/DM = GLOB.digest_modes["[digest_mode]"]
+	var/datum/digest_mode/DM = GLOB.digest_modes["[belly_data.digest_mode]"]
 	if(!DM)
-		log_runtime("Digest mode [digest_mode] didn't exist in the digest_modes list!!")
+		log_runtime("Digest mode [belly_data.digest_mode] didn't exist in the digest_modes list!!")
 		return FALSE
-	if(digest_mode == DM_EGG)
+	if(belly_data.digest_mode == DM_EGG)
 		prey_loop() //Apparently on Egg mode the sound loop never played before? Just slapping this here to fix that
 		if(DM.handle_atoms(src, contents))
 			updateVRPanels()
@@ -73,7 +73,7 @@
 	var/digestion_noise_chance = 0
 	var/sound/prey_digest
 	var/sound/pred_digest
-	if(!fancy_vore)
+	if(!belly_data.fancy_vore)
 		prey_digest = sound(get_sfx("classic_digestion_sounds"))
 		pred_digest = sound(get_sfx("classic_digestion_sounds"))
 	else
@@ -118,10 +118,10 @@
 				if(!M.check_sound_preference(/datum/preference/toggle/digestion_noises))
 					continue
 				if(isturf(M.loc) || (M.loc != src)) //to avoid people on the inside getting the outside sounds and their direct sounds + built in sound pref check
-					if(fancy_vore)
-						M.playsound_local(get_turf(owner), play_sound, vol = sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = noise_freq)
+					if(belly_data.fancy_vore)
+						M.playsound_local(get_turf(owner), play_sound, vol = belly_data.sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = belly_data.noise_freq)
 					else
-						M.playsound_local(get_turf(owner), play_sound, vol = sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = noise_freq)
+						M.playsound_local(get_turf(owner), play_sound, vol = belly_data.sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = belly_data.noise_freq)
 				//these are all external sound triggers now, so it's ok.
 		return
 
@@ -145,31 +145,31 @@
 			if(!M.check_sound_preference(/datum/preference/toggle/digestion_noises))
 				continue
 			if(isturf(M.loc) || (M.loc != src)) //to avoid people on the inside getting the outside sounds and their direct sounds + built in sound pref check
-				if(fancy_vore)
-					M.playsound_local(get_turf(owner), play_sound, vol = sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = noise_freq)
+				if(belly_data.fancy_vore)
+					M.playsound_local(get_turf(owner), play_sound, vol = belly_data.sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = belly_data.noise_freq)
 				else
-					M.playsound_local(get_turf(owner), play_sound, vol = sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = noise_freq)
+					M.playsound_local(get_turf(owner), play_sound, vol = belly_data.sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = belly_data.noise_freq)
 				//these are all external sound triggers now, so it's ok.
 
-	if(emote_active)
+	if(belly_data.emote_active)
 		// emote_lists can be = ""
 		var/list/EL
-		if(islist(emote_lists))
-			EL = emote_lists[digest_mode]
+		if(islist(belly_data.emote_lists))
+			EL = belly_data.emote_lists[belly_data.digest_mode]
 
-		if((LAZYLEN(EL) || LAZYLEN(emote_lists[DM_HOLD_ABSORBED]) || (digest_mode == DM_DIGEST && LAZYLEN(emote_lists[DM_HOLD])) || (digest_mode == DM_SELECT && (LAZYLEN(emote_lists[DM_HOLD])||LAZYLEN(emote_lists[DM_DIGEST])||LAZYLEN(emote_lists[DM_ABSORB])) )) && next_emote <= world.time)
-			next_emote = world.time + (emote_time SECONDS)
+		if((LAZYLEN(EL) || LAZYLEN(belly_data.emote_lists[DM_HOLD_ABSORBED]) || (belly_data.digest_mode == DM_DIGEST && LAZYLEN(belly_data.emote_lists[DM_HOLD])) || (belly_data.digest_mode == DM_SELECT && (LAZYLEN(belly_data.emote_lists[DM_HOLD])||LAZYLEN(belly_data.emote_lists[DM_DIGEST])||LAZYLEN(belly_data.emote_lists[DM_ABSORB])) )) && next_emote <= world.time)
+			next_emote = world.time + (belly_data.emote_time SECONDS)
 			for(var/mob/living/M in contents)
 				if(M.absorbed)
-					EL = emote_lists[DM_HOLD_ABSORBED]
+					EL = belly_data.emote_lists[DM_HOLD_ABSORBED]
 					if(LAZYLEN(EL))
 						to_chat(M, span_vnotice(belly_format_string(EL, M, use_absorbed_count = TRUE)))
 				else
-					if (digest_mode == DM_SELECT)
+					if (belly_data.digest_mode == DM_SELECT)
 						var/datum/digest_mode/selective/DM_S = GLOB.digest_modes[DM_SELECT]
-						EL = emote_lists[DM_S.get_selective_mode(src, M)]
-					else if(digest_mode == DM_DIGEST && !M.digestable)
-						EL = emote_lists[DM_HOLD]					// Use Hold's emote list if we're indigestible
+						EL = belly_data.emote_lists[DM_S.get_selective_mode(src, M)]
+					else if(belly_data.digest_mode == DM_DIGEST && !M.digestable)
+						EL = belly_data.emote_lists[DM_HOLD]					// Use Hold's emote list if we're indigestible
 
 					if(LAZYLEN(EL))
 						to_chat(M, span_vnotice(belly_format_string(EL, M)))
@@ -194,21 +194,21 @@
 				L.Weaken(5)
 
 			//Thickbelly flag
-			if((mode_flags & DM_FLAG_THICKBELLY) && !L.muffled)
+			if((belly_data.mode_flags & DM_FLAG_THICKBELLY) && !L.muffled)
 				L.muffled = TRUE
 			//Fix muffled sometimes being sticky.
-			else if(!(mode_flags & DM_FLAG_THICKBELLY) && L.muffled)
+			else if(!(belly_data.mode_flags & DM_FLAG_THICKBELLY) && L.muffled)
 				L.muffled = FALSE
 
 			//Force psay
-			if((mode_flags & DM_FLAG_FORCEPSAY) && !L.forced_psay && L.absorbed)
+			if((belly_data.mode_flags & DM_FLAG_FORCEPSAY) && !L.forced_psay && L.absorbed)
 				L.forced_psay = TRUE
 			//Fix forcepsay sometimes being sticky.
-			else if(!(mode_flags & DM_FLAG_FORCEPSAY) && L.forced_psay)
+			else if(!(belly_data.mode_flags & DM_FLAG_FORCEPSAY) && L.forced_psay)
 				L.forced_psay = FALSE
 
 			// Wet flag
-			if(mode_flags & DM_FLAG_WETTENS)
+			if(belly_data.mode_flags & DM_FLAG_WETTENS)
 				L.set_wet_stacks(20)
 
 			//Handle 'human'
@@ -216,19 +216,19 @@
 				var/mob/living/carbon/human/H = L
 
 				//Numbing flag
-				if(mode_flags & DM_FLAG_NUMBING)
+				if(belly_data.mode_flags & DM_FLAG_NUMBING)
 					if(H.bloodstr.get_reagent_amount(REAGENT_ID_NUMBENZYME) < 2)
 						H.bloodstr.add_reagent(REAGENT_ID_NUMBENZYME,4)
 
 				//Worn items flag
-				if((mode_flags & DM_FLAG_AFFECTWORN) && H.contaminate_pref)
+				if((belly_data.mode_flags & DM_FLAG_AFFECTWORN) && H.contaminate_pref)
 					for(var/slot in slots)
 						var/obj/item/I = H.get_equipped_item(slot = slot)
 						if(I && I.canremove)
 							touchable_atoms |= I
 
 				//Stripping flag
-				if((mode_flags & DM_FLAG_STRIPPING) && H.strip_pref) //Stripping pref check
+				if((belly_data.mode_flags & DM_FLAG_STRIPPING) && H.strip_pref) //Stripping pref check
 					for(var/slot in slots)
 						var/obj/item/I = H.get_equipped_item(slot = slot)
 						if(!I || I.flags & NOSTRIP)
@@ -242,7 +242,7 @@
 	for(var/A in touchable_atoms) //List updated for worn items.
 		//Handle stray items
 		if(isitem(A))
-			if(item_digest_mode == IM_DIGEST_PARALLEL)
+			if(belly_data.item_digest_mode == IM_DIGEST_PARALLEL)
 				var/touchable_amount = touchable_atoms.len
 				did_an_item = handle_digesting_item(A, touchable_amount)
 			else if(!did_an_item)
@@ -251,7 +251,7 @@
 				to_update = TRUE
 
 			//Less often than with normal digestion
-			if((item_digest_mode == IM_DIGEST_FOOD || item_digest_mode == IM_DIGEST || item_digest_mode == IM_DIGEST_PARALLEL) && prob(25))
+			if((belly_data.item_digest_mode == IM_DIGEST_FOOD || belly_data.item_digest_mode == IM_DIGEST || belly_data.item_digest_mode == IM_DIGEST_PARALLEL) && prob(25))
 				// This is a little weird, but the point of it is that we don't want to repeat code
 				// but we also want the prob(25) chance to run for -every- item we look at, not just once
 				// More gurgles the better~
@@ -274,19 +274,19 @@
 		// We don't want the sounds to overlap, but we do want them to steadily replay.
 		// We also don't want the sounds to play if the pred hasn't marked this belly as fleshy, or doesn't
 		// have the right sounds to play.
-		if(is_wet && wet_loop && (world.time > M.next_preyloop)) //Removed isbelly(M.loc) as some viewers might be indirectly in the belly
+		if(belly_data.is_wet && belly_data.wet_loop && (world.time > M.next_preyloop)) //Removed isbelly(M.loc) as some viewers might be indirectly in the belly
 			M.stop_sound_channel(CHANNEL_PREYLOOP)
 			var/sound/preyloop = sound('sound/vore/sunesound/prey/loop.ogg')
-			M.playsound_local(get_turf(src), preyloop, 80, 0, channel = CHANNEL_PREYLOOP, frequency = noise_freq)
+			M.playsound_local(get_turf(src), preyloop, 80, 0, channel = CHANNEL_PREYLOOP, frequency = belly_data.noise_freq)
 			M.next_preyloop = (world.time + (52 SECONDS))
 
 /obj/belly/proc/handle_digesting_item(obj/item/I, touchable_amount)
 	var/did_an_item = FALSE
 	// We always contaminate IDs.
-	if(contaminates || istype(I, /obj/item/card/id))
-		I.gurgle_contaminate(src, contamination_flavor, contamination_color, src)
+	if(belly_data.contaminates || istype(I, /obj/item/card/id))
+		I.gurgle_contaminate(src, belly_data.contamination_flavor, belly_data.contamination_color, src)
 
-	switch(item_digest_mode)
+	switch(belly_data.item_digest_mode)
 		if(IM_HOLD)
 			items_preserved |= I
 		if(IM_DIGEST_FOOD)
@@ -303,7 +303,7 @@
 	return did_an_item
 
 /obj/belly/proc/handle_digestion_death(mob/living/M, instant = FALSE)
-	if(!instant && slow_digestion) // Gradual corpse digestion
+	if(!instant && belly_data.slow_digestion) // Gradual corpse digestion
 		if(!M.digestion_in_progress)
 			M.digestion_in_progress = TRUE
 			if(M.health > -36 || (ishuman(M) && M.health > -136))
@@ -311,7 +311,7 @@
 		if(M.health < M.getMaxHealth() * -1) //Siplemobs etc
 			if(ishuman(M))
 				if(M.health < (M.getMaxHealth() * -1) -100) //Spacemans can go much deeper. Jank but maxHealth*-2 doesn't work with flat standard -100hp death threshold.
-					if(slow_brutal)
+					if(belly_data.slow_brutal)
 						var/mob/living/carbon/human/P = M
 						var/vitals_only = TRUE
 						for(var/obj/item/organ/external/E in P.organs)
@@ -332,8 +332,8 @@
 				M.digestion_in_progress = FALSE
 		if(M.digestion_in_progress)
 			return
-	var/digest_alert_owner = span_vnotice(belly_format_string(digest_messages_owner, M))
-	var/digest_alert_prey = span_vnotice(belly_format_string(digest_messages_prey, M))
+	var/digest_alert_owner = span_vnotice(belly_format_string(belly_data.digest_messages_owner, M))
+	var/digest_alert_prey = span_vnotice(belly_format_string(belly_data.digest_messages_prey, M))
 	var/compensation = M.getMaxHealth() / 5 //Dead body bonus.
 	if(ishuman(M))
 		compensation += M.getOxyLoss() //How much of the prey's damage was caused by passive crit oxyloss to compensate the lost nutrition.
@@ -351,41 +351,41 @@
 	var/personal_nutrition_modifier = M.get_digestion_nutrition_modifier()
 	var/pred_digestion_efficiency = owner.get_digestion_efficiency_modifier()
 
-	if(ishuman(M) && (mode_flags & DM_FLAG_SPARELIMB) && M.digest_leave_remains)
+	if(ishuman(M) && (belly_data.mode_flags & DM_FLAG_SPARELIMB) && M.digest_leave_remains)
 		var/mob/living/carbon/human/H = M
 		var/list/detachable_limbs = H.get_modular_limbs(return_first_found = FALSE, validate_proc = /obj/item/organ/external/proc/can_remove_modular_limb)
 		for(var/obj/item/organ/external/E in detachable_limbs)
 			if(H.species.name != SPECIES_PROTEAN)
 				E.removed(H)
 				E.dropInto(src)
-	if((mode_flags & DM_FLAG_LEAVEREMAINS) && M.digest_leave_remains)
+	if((belly_data.mode_flags & DM_FLAG_LEAVEREMAINS) && M.digest_leave_remains)
 		handle_remains_leaving(M)
 	digestion_death(M)
-	if(show_liquids && reagent_mode_flags & DM_FLAG_REAGENTSDIGEST && reagents.total_volume < reagents.maximum_volume) // digestion producing reagents
-		owner_adjust_nutrition((nutrition_percent / 100) * compensation * 3 * personal_nutrition_modifier)
+	if(belly_data.show_liquids && belly_data.reagent_mode_flags & DM_FLAG_REAGENTSDIGEST && reagents.total_volume < reagents.maximum_volume) // digestion producing reagents
+		owner_adjust_nutrition((belly_data.nutrition_percent / 100) * compensation * 3 * personal_nutrition_modifier)
 		GenerateBellyReagents_digested()
 	else
-		owner_adjust_nutrition((nutrition_percent / 100) * compensation * 4.5 * personal_nutrition_modifier * pred_digestion_efficiency)
+		owner_adjust_nutrition((belly_data.nutrition_percent / 100) * compensation * 4.5 * personal_nutrition_modifier * pred_digestion_efficiency)
 
 /obj/belly/proc/steal_nutrition(mob/living/L)
 	if(L.nutrition <= 110)
-		if(drainmode == DR_SLEEP && ishuman(L)) //Slowly put prey to sleep
+		if(belly_data.drainmode == DR_SLEEP && ishuman(L)) //Slowly put prey to sleep
 			if(L.tiredness <= 105)
 				L.tiredness = (L.tiredness + 6)
 			if(L.tiredness <= 90 && L.tiredness >= 75)
 				to_chat(L, span_warning("You are about to fall unconscious!"))
 				to_chat(owner, span_warning("[L] is about to fall unconscious!"))
-		if(drainmode == DR_FAKE && ishuman(L)) //Slowly bring prey to the edge of sleep without crossing it
+		if(belly_data.drainmode == DR_FAKE && ishuman(L)) //Slowly bring prey to the edge of sleep without crossing it
 			if(L.tiredness <= 93)
 				L.tiredness = (L.tiredness + 6)
-		if(drainmode == DR_WEIGHT && ishuman(L)) //Slowly drain your prey's weight and add it to your own
+		if(belly_data.drainmode == DR_WEIGHT && ishuman(L)) //Slowly drain your prey's weight and add it to your own
 			if(L.weight > 70)
 				L.weight -= (0.01 * L.weight_loss)
 				owner.weight += (0.01 * L.weight_loss) //intentionally dependant on the prey's weight loss ratio rather than the preds weight gain to keep them in pace with one another.
 	if(L.nutrition >= 100)
 		var/oldnutrition = (L.nutrition * 0.05)
 		L.nutrition = (L.nutrition * 0.95)
-		if(show_liquids && reagent_mode_flags & DM_FLAG_REAGENTSDRAIN && reagents.total_volume < reagents.maximum_volume)   // draining reagent production //Added to this proc now since it's used for draining
+		if(belly_data.show_liquids && belly_data.reagent_mode_flags & DM_FLAG_REAGENTSDRAIN && reagents.total_volume < reagents.maximum_volume)   // draining reagent production //Added to this proc now since it's used for draining
 			owner_adjust_nutrition(oldnutrition * 0.75) //keeping the price static, due to how much nutrition can flunctuate
 			GenerateBellyReagents_absorbing() //Dont need unique proc so far
 		else

@@ -27,8 +27,8 @@
 		vore_light_states[b_class] = 2
 		for (var/belly in vore_organs)
 			var/obj/belly/B = belly
-			if(b_class == "sleeper" && (B.silicon_belly_overlay_preference == "Vorebelly" || B.silicon_belly_overlay_preference == "Both") || b_class != "sleeper")
-				if(B.digest_mode != DM_DIGEST || B.belly_sprite_to_affect != b_class || !B.contents.len)
+			if(b_class == "sleeper" && (B.belly_data.silicon_belly_overlay_preference == "Vorebelly" || B.belly_data.silicon_belly_overlay_preference == "Both") || b_class != "sleeper")
+				if(B.belly_data.digest_mode != DM_DIGEST || B.belly_data.belly_sprite_to_affect != b_class || !B.contents.len)
 					continue
 				for(var/contents in B.contents)
 					if(isliving(contents))
@@ -38,7 +38,7 @@
 /mob/living/silicon/robot/vs_animate(belly_class)
 	if(!sprite_datum.has_vore_struggle_sprite)
 		return
-	if(belly_class == "sleeper" && sleeper_state == 0 && vore_selected.silicon_belly_overlay_preference == "Sleeper")
+	if(belly_class == "sleeper" && sleeper_state == 0 && vore_selected.belly_data.silicon_belly_overlay_preference == "Sleeper")
 		return
 	var/vs_fullness = vore_fullness_ex[belly_class]
 	if(resting)

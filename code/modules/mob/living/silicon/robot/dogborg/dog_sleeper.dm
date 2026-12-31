@@ -199,7 +199,7 @@
 /obj/item/dogborg/sleeper/proc/ingest_living(mob/living/victim, obj/belly/belly, mob/living/silicon/robot/hound)
 	if (victim.devourable && is_vore_predator(hound))
 		belly.nom_atom(victim, hound)
-		add_attack_logs(hound, victim, "Eaten via [belly.name]")
+		add_attack_logs(hound, victim, "Eaten via [belly.belly_data.name]")
 		return TRUE
 	return FALSE
 

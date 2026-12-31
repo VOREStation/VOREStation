@@ -210,7 +210,7 @@
 						return ITEM_INTERACT_FAILURE
 
 				if(swallow_whole)
-					user.balloon_alert_visible("[user] attempts to make [human_eater] consume [src] whole into their [belly_target].")
+					user.balloon_alert_visible("[user] attempts to make [human_eater] consume [src] whole into their [belly_target.get_belly_name()].")
 				else
 					user.balloon_alert_visible("[user] attempts to feed [human_eater] [src].")
 
@@ -228,9 +228,9 @@
 					return ITEM_INTERACT_FAILURE			// Just in case we lost belly mid-feed
 
 				if(swallow_whole)
-					add_attack_logs(user, human_eater,"Whole-fed with [src.name] containing [reagentlist(src)] into [belly_target]", admin_notify = FALSE)
-					user.visible_message("[user] successfully forces [src] into [human_eater]'s [belly_target].")
-					user.balloon_alert_visible("forces [src] into [human_eater]'s [belly_target]")
+					add_attack_logs(user, human_eater,"Whole-fed with [src.name] containing [reagentlist(src)] into [belly_target.belly_data.name]", admin_notify = FALSE)
+					user.visible_message("[user] successfully forces [src] into [human_eater]'s [belly_target.get_belly_name()].")
+					user.balloon_alert_visible("forces [src] into [human_eater]'s [belly_target.get_belly_name()]")
 				else
 					add_attack_logs(user, human_eater,"Fed with [src.name] containing [reagentlist(src)]", admin_notify = FALSE)
 					user.visible_message("[user] feeds [human_eater] [src].")

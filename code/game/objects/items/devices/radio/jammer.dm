@@ -116,7 +116,7 @@
 	while(current.loc)
 		if(isbelly(current.loc))
 			var/obj/belly/B = current.loc
-			if(B.mode_flags & DM_FLAG_JAMSENSORS)
+			if(B.belly_data.mode_flags & DM_FLAG_JAMSENSORS)
 				return TRUE
 		current = current.loc
 	return FALSE

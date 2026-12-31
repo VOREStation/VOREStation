@@ -28,13 +28,11 @@
 
 // Activate Noms!
 /mob/living/simple_mob/vore/bat
-	vore_active = 1
+	vore_active = TRUE
 	vore_bump_chance = 50
 	vore_pounce_chance = 50
 	vore_standing_too = 1
 	vore_ignores_undigestable = 0
-	vore_default_mode = DM_DRAIN // They just want to drain you!
-	vore_digest_chance = 25 // But don't you dare try to escape...
 	vore_icons = SA_ICON_LIVING | SA_ICON_REST
 
 /datum/say_list/bat
@@ -43,17 +41,7 @@
 	emote_see = list("flaps","grooms itself")
 
 /mob/living/simple_mob/vore/bat/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "stomach"
-	B.desc = "The giant bat has managed to swallow you alive, which is particularly impressive given that it's still a rather small creature. It's belly bulges out as you're squeezed into the oppressively tight stomach, and it lands to manage the weight, wings curling over your form beneath. The body groans under your strain, burbling and growling as it gets to work on it's feed. However, at least for now, it seems to do you no physical harm. Instead, the damp walls that squelch across your body try to leech out your energy through some less direct means."
-	B.mode_flags = DM_FLAG_THICKBELLY
-	B.belly_fullscreen = "VBO_fleshs"
-	B.digest_brute = 2
-	B.digest_burn = 2
-	B.digest_oxy = 1
-	B.digestchance = 25
-	B.absorbchance = 0
-	B.escapechance = 15
-	B.selective_preference = DM_DRAIN
-	B.escape_stun = 5
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/bat(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	default_belly.escape_stun = 0.5 SECONDS
+	return default_belly
