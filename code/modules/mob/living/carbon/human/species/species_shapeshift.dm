@@ -92,7 +92,7 @@ GLOBAL_LIST_EMPTY(wrapped_species_by_ref)
 			continue
 		if(gender == FEMALE && S.gender == MALE)
 			continue
-		if(!(species.get_bodytype(src) in S.species_allowed))
+		if(!(species.get_bodytype(src) in S.species_allowed?.get_list()))
 			continue
 		if(!S.can_be_selected && (!client || !check_rights_for(client, R_HOLDER)))
 			continue
@@ -105,7 +105,7 @@ GLOBAL_LIST_EMPTY(wrapped_species_by_ref)
 			continue
 		if(gender == FEMALE && S.gender == MALE)
 			continue
-		if(!(species.get_bodytype(src) in S.species_allowed))
+		if(!(species.get_bodytype(src) in S.species_allowed?.get_list()))
 			continue
 		if(!S.can_be_selected && (!client || !check_rights_for(client, R_HOLDER)))
 			continue

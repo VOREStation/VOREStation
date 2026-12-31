@@ -59,7 +59,8 @@
 			continue
 		if(instance.ckeys_allowed && (!client || !(client.ckey in instance.ckeys_allowed)))
 			continue
-		if(instance.species_allowed && (!pref_species || !(pref_species in instance.species_allowed)) && (!client || !check_rights_for(client, R_ADMIN | R_EVENT | R_FUN)) && (!custom_base || !(custom_base in instance.species_allowed)))
+		var/list/allowed_species_list = instance.species_allowed?.get_list()
+		if(allowed_species_list && (!pref_species || !(pref_species in allowed_species_list)) && (!client || !check_rights_for(client, R_ADMIN | R_EVENT | R_FUN)) && (!custom_base || !(custom_base in allowed_species_list)))
 			continue
 		if(!instance.can_be_selected && (!client || !check_rights_for(client, R_HOLDER)))
 			continue

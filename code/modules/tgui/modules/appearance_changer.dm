@@ -1002,7 +1002,8 @@
 /datum/tgui_module/appearance_changer/proc/can_use_sprite(datum/sprite_accessory/X, mob/living/carbon/human/target, mob/user)
 	if(X.name == DEVELOPER_WARNING_NAME)
 		return FALSE
-	if(!isnull(X.species_allowed) && !(target.species.name in X.species_allowed) && (!istype(target.species, /datum/species/custom))) // Letting custom species access wings/ears/tails.
+	var/list/allowed_species_list = X.species_allowed?.get_list()
+	if(!isnull(allowed_species_list) && !(target.species.name in allowed_species_list) && (!istype(target.species, /datum/species/custom))) // Letting custom species access wings/ears/tails.
 		return FALSE
 	if(!X.can_be_selected && (!user || !check_rights_for(user.client, R_HOLDER))) //So staff can quickly change people's appearance for events.
 		return FALSE

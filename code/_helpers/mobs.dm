@@ -47,7 +47,7 @@
 			continue
 		if(S.name == DEVELOPER_WARNING_NAME)
 			continue
-		if(!(species in S.species_allowed))
+		if(!(species in S.species_allowed?.get_list()))
 			continue
 		if(!S.can_be_selected)
 			continue
@@ -70,7 +70,7 @@
 			continue
 		if(S.name == DEVELOPER_WARNING_NAME)
 			continue
-		if(!(species in S.species_allowed))
+		if(!(species in S.species_allowed?.get_list()))
 			continue
 		if(!S.can_be_selected)
 			continue
