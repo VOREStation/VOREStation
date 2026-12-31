@@ -227,7 +227,8 @@
 		var/mob/living/silicon/robot/R = user
 		if(R.module?.modules)
 			for(var/obj/item/gripper/G in R.module.modules)
-				var/list/gripper_can_hold = G.can_hold?.get_list()
+				var/datum/shared_list/shared_grip = G.can_hold
+				var/list/gripper_can_hold = shared_grip?.get_list()
 				if(is_type_in_list(src,gripper_can_hold))
 					borg = span_boldnotice("\The [G]") + span_notice(" can hold this.")
 					break
