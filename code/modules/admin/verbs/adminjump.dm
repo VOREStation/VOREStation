@@ -4,43 +4,35 @@
 /mob/observer/dead/on_mob_jump()
 	following = null
 
-ADMIN_VERB(Jump, R_ADMIN|R_MOD|R_DEBUG|R_EVENT, "Jump to Area", "Area to jump to.", ADMIN_CATEGORY_GAME)
+ADMIN_VERB(jump_to_area, R_ADMIN|R_MOD|R_DEBUG|R_EVENT, "Jump to Area", "Jumps to the specified area.", ADMIN_CATEGORY_GAME)
 	VERB_ARG_TYPED(areaname, VERB_ARG_TYPE_AREA, VERB_ARG_SOURCE_WORLD, /area)
 
 	if(!CONFIG_GET(flag/allow_admin_jump))
 		tgui_alert_async(user, "Admin jumping disabled")
 		return
 
-	var/area/target_area
-
-	if(areaname)
-		target_area = return_sorted_areas()[areaname]
-	else
-		target_area = return_sorted_areas()[tgui_input_list(user, "Pick an area:", "Jump to Area", return_sorted_areas())]
-
-	if(!target_area)
-		return
-
 	user.mob.on_mob_jump()
 	user.mob.reset_perspective(user.mob)
-	var/turf/target = pick(get_area_turfs(target_area))
+	var/turf/target = pick(get_area_turfs(areaname))
 	if(!target)
-		to_chat(user, span_warning("Selected area [target_area] has no turfs!"))
+		to_chat(user, span_warning("Selected area [areaname] has no turfs!"))
 		return
 	user.mob.forceMove(target)
-	log_and_message_admins("jumped to [target_area]", user)
+	log_and_message_admins("jumped to [areaname]", user)
 	feedback_add_details("admin_verb","JA") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 ADMIN_VERB_AND_CONTEXT_MENU(jumptoturf, R_ADMIN|R_MOD|R_DEBUG|R_EVENT, "Jump to Turf", "Jump to a specific turf in the game.", ADMIN_CATEGORY_GAME, /turf)
 	VERB_ARG_TYPED(T, VERB_ARG_TYPE_TURF, VERB_ARG_SOURCE_WORLD, /turf)
-	if(CONFIG_GET(flag/allow_admin_jump))
-		log_and_message_admins("jumped to [T.x],[T.y],[T.z] in [T.loc]", user)
-		user.mob.on_mob_jump()
-		user.mob.reset_perspective(user)
-		user.mob.forceMove(T)
-		feedback_add_details("admin_verb","JT") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
+
+	if(!CONFIG_GET(flag/allow_admin_jump))
+		tgui_alert_async(user, "Admin jumping disabled")
 		return
-	tgui_alert_async(user, "Admin jumping disabled")
+
+	user.mob.on_mob_jump()
+	user.mob.reset_perspective(user)
+	user.mob.forceMove(T)
+	log_and_message_admins("jumped to [T.x],[T.y],[T.z] in [T.loc]", user)
+	feedback_add_details("admin_verb","JT") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /// Verb wrapper around do_jumptomob()
 ADMIN_VERB_AND_CONTEXT_MENU(jumptomob, R_ADMIN|R_MOD|R_DEBUG|R_EVENT, "Jump to Mob", "Jump to the selected mob.", ADMIN_CATEGORY_GAME, /mob)
@@ -154,7 +146,7 @@ ADMIN_VERB(Getkey, R_ADMIN|R_MOD|R_DEBUG|R_EVENT, "Get Key",  "Key to teleport."
 	admin_ticket_log(selected_mob, msg)
 	selected_mob.on_mob_jump()
 	selected_mob.reset_perspective(selected_mob) // Force reset to self before teleport
-	selected_mob.forceMove(get_turf(user))
+	selected_mob.forceMove(get_turf(user.mob))
 	feedback_add_details("admin_verb","GK") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/proc/sendmob()

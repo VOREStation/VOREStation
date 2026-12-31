@@ -94,7 +94,7 @@
 	if(arg_type & VERB_ARG_TYPE_MOB)
 		return GLOB.mob_list
 	if(arg_type & VERB_ARG_TYPE_AREA)
-		return get_sorted_areas()
+		return getSortedAreas()
 	if(arg_type & VERB_ARG_TYPE_TURF)
 		var/list/turfs = list()
 		if(viewer.mob)
