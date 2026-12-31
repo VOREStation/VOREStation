@@ -23,6 +23,10 @@
 
 /obj/item/storage/backpack/equipped(mob/user, slot)
 	if (slot == slot_back && src.use_sound)
+		if(isbelly(user.loc))
+			var/obj/belly/B = user.loc
+			if(B.belly_data.mode_flags & DM_FLAG_MUFFLEITEMS)
+				return
 		playsound(src, src.use_sound, 50, 1, -5)
 	..(user, slot)
 
