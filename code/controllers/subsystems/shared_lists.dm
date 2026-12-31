@@ -81,9 +81,19 @@
 SUBSYSTEM_DEF(shared_lists)
 	name = "Shared Lists"
 	flags = SS_NO_INIT | SS_NO_FIRE
+	var/list/stats
 	var/static/shared_list_count = 0
 	var/static/all_potential_lists_made = 0
 	VAR_PRIVATE/alist/all_shared_lists = alist() // nested lists, first sorted by length, then hash to avoid searching the entire list at once
+
+/datum/controller/subsystem/shared_lists/PreInit()
+	stats = list()
+
+/datum/controller/subsystem/shared_lists/Shutdown()
+	WRITE_LOG("[GLOB.log_directory]-sharedlist.log", render_stats(stats))
+
+/datum/controller/subsystem/shared_lists/Recover()
+	stats = SSshared_lists.stats
 
 /datum/controller/subsystem/shared_lists/stat_entry(msg)
 	msg = "L: [shared_list_count] | G: [length(all_shared_lists)] | Sv: [all_potential_lists_made]"
@@ -256,6 +266,7 @@ SUBSYSTEM_DEF(shared_lists)
 	if(!length(input_list))
 		return null
 
+	STAT_START_STOPWATCH
 	// Check if we already have a sharedlist to return
 	SSshared_lists.all_potential_lists_made++
 	var/hash = SSshared_lists.create_hash(input_list, FALSE)
@@ -265,6 +276,8 @@ SUBSYSTEM_DEF(shared_lists)
 
 	// Byond gets upset about returning New()ed datums directly.
 	get_entry = new /datum/shared_list(input_list, FALSE)
+	STAT_STOP_STOPWATCH
+	STAT_LOG_ENTRY(SSshared_lists.stats, "[length(input_list)]_[hash]")
 	input_list.Cut()
 
 	return get_entry
