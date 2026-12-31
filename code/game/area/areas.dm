@@ -602,7 +602,7 @@ GLOBAL_DATUM(spoiler_obfuscation_image, /image)
 /area/Destroy()
 	if(GLOB.areas_by_type[type] == src)
 		GLOB.areas_by_type[type] = null
-	//this is not initialized until get_sorted_areas() is called so we have to do a null check
+	//this is not initialized until getSortedAreas() is called so we have to do a null check
 	if(!isnull(GLOB.sortedAreas))
 		GLOB.sortedAreas -= src
 	//just for sanity sake cause why not
