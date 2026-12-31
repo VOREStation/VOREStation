@@ -1,5 +1,0 @@
-author: "ItsSelis"
-delete-after: True
-changes:
-  - bugfix: "Fixes the \"Jump to area\" verb by actually populating the sorted areas list"
-  - code_imp: "Removed a few underscores from procs"
