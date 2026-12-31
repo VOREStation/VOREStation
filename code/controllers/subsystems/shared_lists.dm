@@ -9,6 +9,7 @@ SUBSYSTEM_DEF(shared_lists)
 	msg = "L: [shared_list_count] | G: [length(all_shared_lists)] | Sv: [all_potential_lists_made]"
 	. = ..()
 
+/// This is the most expensive proc here. Any optimizations to the hashing will easily impact performance. As this gets run atleast 50k times during init to collapse all the duplicate lists together into around 400ish shared list datums. The compression is wild, but at an init cost...
 /datum/controller/subsystem/shared_lists/proc/create_hash(list/input_list, unique_flag)
 	// This is the slow part
 	var/str_con = "[length(input_list)]"
