@@ -148,10 +148,10 @@
 			))
 			desc = "A portable microcomputer by Thinktronic Systems, LTD. This model is a wrist-bound version."
 			slot_flags = SLOT_ID | SLOT_BELT | SLOT_GLOVES
-			sprite_sheets = list(
+			sprite_sheets = SHAREDLIST(list(
 				SPECIES_TESHARI = 'icons/mob/species/teshari/pda_wrist.dmi',
 				SPECIES_VR_TESHARI = 'icons/mob/species/teshari/pda_wrist.dmi',
-			)
+			))
 		if(7)
 			icon = 'icons/obj/pda_slider.dmi'			//VOREStation edit
 			model_name = "Slider® Personal Data Assistant"
