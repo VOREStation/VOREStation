@@ -262,7 +262,7 @@ SUBSYSTEM_DEF(shared_lists)
 		return input_list
 
 	// Treat this like a list constructor if we're passing raw list contents
-	if(!islist(input_list))
+	if(!islist(input_list) && !isalist(input_list))
 		input_list = args.Copy()
 
 	// We're not going to bother with empty lists. If you are passing one, you're not using this correctly.
