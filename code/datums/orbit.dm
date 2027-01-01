@@ -69,8 +69,8 @@
 			continue
 		OO.Check(targetloc, checked_already)
 
-/atom/movable/var/datum/orbit/orbiting = null
-/atom/var/list/orbiters = null
+/atom/movable/var/tmp/datum/orbit/orbiting = null
+/atom/var/tmp/list/orbiters = null
 
 //A: atom to orbit
 //radius: range to orbit at, radius of the circle formed by orbiting (in pixels)

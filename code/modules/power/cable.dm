@@ -47,17 +47,17 @@ GLOBAL_LIST_INIT(possible_cable_coil_colours, list(
 	level = 1
 	anchored =TRUE
 	unacidable = TRUE
-	var/datum/powernet/powernet
+	var/tmp/datum/powernet/powernet
 	name = "power cable"
 	desc = "A flexible superconducting cable for heavy-duty power transfer."
 	icon = 'icons/obj/power_cond_white.dmi'
 	icon_state = "0-1"
-	var/d1 = 0
-	var/d2 = 1
+	var/tmp/d1 = 0
+	var/tmp/d2 = 1
 	plane = PLATING_PLANE
 	layer = WIRES_LAYER
 	color = COLOR_RED
-	var/obj/machinery/power/breakerbox/breaker_box
+	var/tmp/obj/machinery/power/breakerbox/breaker_box
 	var/broken = FALSE
 
 /obj/structure/cable/drain_power(drain_check, surge, amount = 0)

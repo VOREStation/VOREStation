@@ -1,8 +1,8 @@
-/turf/simulated/var/datum/zone/zone
-/turf/simulated/var/open_directions
+/turf/simulated/var/tmp/datum/zone/zone
+/turf/simulated/var/tmp/open_directions
 
-/turf/var/needs_air_update = 0
-/turf/var/datum/gas_mixture/air
+/turf/var/tmp/needs_air_update = 0
+/turf/var/tmp/datum/gas_mixture/air
 
 /turf/simulated/proc/update_graphic(list/graphic_add = null, list/graphic_remove = null)
 	if(LAZYLEN(graphic_add))

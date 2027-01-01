@@ -1,12 +1,12 @@
 /area
-	var/enter_message
-	var/exit_message
-	var/turf/ceiling_type
+	var/tmp/enter_message
+	var/tmp/exit_message
+	var/tmp/turf/ceiling_type
 
 	// Size of the area in open turfs, only calculated for indoors areas.
-	var/areasize = 0
+	var/tmp/areasize = 0
 
-	var/no_comms = FALSE	//When true, blocks radios from working in the area
+	var/tmp/no_comms = FALSE	//When true, blocks radios from working in the area
 
 /area/Entered(atom/movable/AM, oldLoc)
 	. = ..()

@@ -7,9 +7,9 @@
 	var/digest_leave_remains = FALSE	// Will this mob leave bones/skull/etc after the melty demise?
 	var/allowmobvore = TRUE				// Will simplemobs attempt to eat the mob?
 	var/allowtemp = TRUE				// Can they be affected by belly temperature?
-	var/obj/belly/vore_selected			// Default to no vore capability.
-	var/list/vore_organs = list()		// List of vore containers inside a mob
-	var/absorbed = FALSE				// If a mob is absorbed into another
+	var/tmp/obj/belly/vore_selected			// Default to no vore capability.
+	var/tmp/list/vore_organs = list()		// List of vore containers inside a mob
+	var/tmp/absorbed = FALSE				// If a mob is absorbed into another
 	var/vore_taste = null				// What the character tastes like
 	var/vore_smell = null				// What the character smells like
 	var/noisy = FALSE					// Toggle audible hunger.
@@ -19,11 +19,11 @@
 	var/drop_vore = TRUE
 	var/throw_vore = TRUE
 	var/food_vore = TRUE
-	var/obj/belly/spont_belly_front = null
-	var/obj/belly/spont_belly_rear = null
-	var/obj/belly/spont_belly_left = null
-	var/obj/belly/spont_belly_right = null
-	var/consume_liquid_belly = FALSE	//starting off because if someone is into that, they'll toggle it first time they get the error. Otherway around would be more pref breaky.
+	var/tmp/obj/belly/spont_belly_front = null
+	var/tmp/obj/belly/spont_belly_rear = null
+	var/tmp/obj/belly/spont_belly_left = null
+	var/tmp/obj/belly/spont_belly_right = null
+	var/tmp/consume_liquid_belly = FALSE	//starting off because if someone is into that, they'll toggle it first time they get the error. Otherway around would be more pref breaky.
 	var/digest_pain = TRUE
 	var/can_be_drop_prey = FALSE
 	var/can_be_drop_pred = FALSE
@@ -38,7 +38,7 @@
 	var/allow_mimicry = TRUE 	// Allows mimicking their character
 	var/allow_mind_transfer = FALSE			//Allows ones mind to be taken over or swapped
 	var/nutrition_message_visible = TRUE
-	var/list/nutrition_messages = list(
+	var/tmp/list/nutrition_messages = list(
 							"They are starving! You can hear their stomach snarling from across the room!",
 							"They are extremely hungry. A deep growl occasionally rumbles from their empty stomach.",
 							"",
@@ -50,7 +50,7 @@
 							"They are so absolutely stuffed that you aren't sure how it's possible for them to move. They can't seem to swell any bigger. The surface of their belly looks sorely strained!",
 							"They are utterly filled to the point where it's hard to even imagine them moving, much less comprehend it when they do. Their gut is swollen to monumental sizes and amount of food they consumed must be insane.")
 	var/weight_message_visible = TRUE
-	var/list/weight_messages = list(
+	var/tmp/list/weight_messages = list(
 							"They are terribly lithe and frail!",
 							"They have a very slender frame.",
 							"They have a lightweight, athletic build.",
@@ -62,22 +62,22 @@
 							"They are incredibly obese. Their massive potbelly sags over their waistline while their fat ass would probably require two chairs to sit down comfortably!",
 							"They are so morbidly obese, you wonder how they can even stand, let alone waddle around the station. They can't get any fatter without being immobilized.")
 
-	var/vore_capacity = 0				// Maximum capacity, -1 for unlimited
-	var/vore_capacity_ex = list("stomach" = 0) //expanded list of capacities
-	var/vore_fullness = 0				// How "full" the belly is (controls icons)
-	var/list/vore_fullness_ex = list("stomach" = 0) // Expanded list of fullness
-	var/belly_size_multiplier = 1
-	var/vore_sprite_multiply = list("stomach" = FALSE, "taur belly" = FALSE)
-	var/vore_sprite_color = list("stomach" = "#000", "taur belly" = "#000")
+	var/tmp/vore_capacity = 0				// Maximum capacity, -1 for unlimited
+	var/tmp/vore_capacity_ex = list("stomach" = 0) //expanded list of capacities
+	var/tmp/vore_fullness = 0				// How "full" the belly is (controls icons)
+	var/tmp/list/vore_fullness_ex = list("stomach" = 0) // Expanded list of fullness
+	var/tmp/belly_size_multiplier = 1
+	var/tmp/vore_sprite_multiply = list("stomach" = FALSE, "taur belly" = FALSE)
+	var/tmp/vore_sprite_color = list("stomach" = "#000", "taur belly" = "#000")
 
-	var/list/vore_icon_bellies = list("stomach")
-	var/updating_fullness = FALSE
-	var/obj/belly/previewing_belly
+	var/tmp/list/vore_icon_bellies = list("stomach")
+	var/tmp/updating_fullness = FALSE
+	var/tmp/obj/belly/previewing_belly
 
-	var/vore_icons = 0					// Bitfield for which fields we have vore icons for.
-	var/vore_eyes = FALSE				// For mobs with fullness specific eye overlays.
+	var/tmp/vore_icons = 0					// Bitfield for which fields we have vore icons for.
+	var/tmp/vore_eyes = FALSE				// For mobs with fullness specific eye overlays.
 
-	var/obj/soulgem/soulgem				// Soulcatcher. Needs to be up-ported sometime.
+	var/tmp/obj/soulgem/soulgem				// Soulcatcher. Needs to be up-ported sometime.
 
 	var/receive_reagents = FALSE			//Pref for people to avoid others transfering reagents into them.
 	var/give_reagents = FALSE				//Pref for people to avoid others taking reagents from them.
@@ -94,16 +94,16 @@
 	var/no_latejoin_prey_warning_time = 15	//Time until accepting pred
 	var/no_latejoin_vore_warning_persists = FALSE	//Do we save it?
 	var/no_latejoin_prey_warning_persists = FALSE	//Do we save it?
-	var/belly_rub_target = null
+	var/tmp/belly_rub_target = null
 	var/soulcatcher_pref_flags = NONE			//Default disabled
 	var/persistend_edit_mode = FALSE
 	var/vore_pref_type_flags = ALL // Set to all by default to allow mobs to be devoured in all ways. Players should adjust to their liking
 
 	var/voice_freq = 42500	// Preference for character voice frequency
 	var/emote_sound_mode = EMOTE_SOUND_VOICE_FREQ
-	var/list/voice_sounds_list = list()	// The sound list containing our voice sounds!
+	var/tmp/list/voice_sounds_list = list()	// The sound list containing our voice sounds!
 	var/enabled = TRUE //Pauses a mob if disabled (Prevents life ticks from happening)
-	var/died_in_vr = FALSE //For virtual reality sleepers
-	var/last_move_time = 0 //For movement smoothing
+	var/tmp/died_in_vr = FALSE //For virtual reality sleepers
+	var/tmp/last_move_time = 0 //For movement smoothing
 
-	var/max_voreoverlay_alpha = 255
+	var/tmp/max_voreoverlay_alpha = 255

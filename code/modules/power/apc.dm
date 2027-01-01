@@ -103,15 +103,15 @@ GLOBAL_LIST_EMPTY(apcs)
 	blocks_emissive = EMISSIVE_BLOCK_NONE
 	vis_flags = VIS_HIDE // They have an emissive that looks bad in openspace due to their wall-mounted nature
 	flags = WALL_ITEM
-	var/area/area
-	var/areastring = null
-	var/obj/item/cell/cell
+	var/tmp/area/area
+	var/tmp/areastring = null
+	var/tmp/obj/item/cell/cell
 	var/chargelevel = 0.0005  // Cap for how fast APC cells charge, as a percentage-per-tick (0.01 means cellcharge is capped to 1% per second)
 	var/start_charge = 90				// initial cell charge %
 	var/cell_type = /obj/item/cell/apc
 	var/opened = 0 //0=closed, 1=opened, 2=cover removed
 	var/shorted = 0
-	var/grid_check = FALSE
+	var/tmp/grid_check = FALSE
 	var/lighting = POWERCHAN_ON_AUTO
 	var/equipment = POWERCHAN_ON_AUTO
 	var/environ = POWERCHAN_ON_AUTO
@@ -122,34 +122,34 @@ GLOBAL_LIST_EMPTY(apcs)
 	var/locked = 1
 	var/coverlocked = 1
 	var/aidisabled = 0
-	var/obj/machinery/power/terminal/terminal = null
-	var/lastused_light = 0
-	var/lastused_equip = 0
-	var/lastused_environ = 0
-	var/lastused_charging = 0
-	var/lastused_total = 0
-	var/main_status = APC_EXTERNAL_POWER_NOTCONNECTED
-	var/mob/living/silicon/ai/hacker = null // Malfunction var. If set AI hacked the APC and has full control.
-	var/wiresexposed = FALSE
+	var/tmp/obj/machinery/power/terminal/terminal = null
+	var/tmp/lastused_light = 0
+	var/tmp/lastused_equip = 0
+	var/tmp/lastused_environ = 0
+	var/tmp/lastused_charging = 0
+	var/tmp/lastused_total = 0
+	var/tmp/main_status = APC_EXTERNAL_POWER_NOTCONNECTED
+	var/tmp/mob/living/silicon/ai/hacker = null // Malfunction var. If set AI hacked the APC and has full control.
+	var/tmp/wiresexposed = FALSE
 	powernet = 0		// set so that APCs aren't found as powernet nodes //Hackish, Horrible, was like this before I changed it :(
 	var/debug= 0
-	var/autoflag= 0		// 0 = off, 1= eqp and lights off, 2 = eqp off, 3 = all on.
-	var/has_electronics = APC_HAS_ELECTRONICS_NONE // 0 - none, 1 - plugged in, 2 - secured by screwdriver
+	var/tmp/autoflag= 0		// 0 = off, 1= eqp and lights off, 2 = eqp off, 3 = all on.
+	var/tmp/has_electronics = APC_HAS_ELECTRONICS_NONE // 0 - none, 1 - plugged in, 2 - secured by screwdriver
 	var/beenhit = 0 // used for counting how many times it has been hit, used for Aliens at the moment
 	var/longtermpower = 10
 	var/emergency_lights = FALSE
-	var/update_state = -1
-	var/update_overlay = -1
+	var/tmp/update_state = -1
+	var/tmp/update_overlay = -1
 	var/is_critical = 0
 	var/global/status_overlays = 0
-	var/failure_timer = 0
-	var/force_update = 0
-	var/updating_icon = 0
+	var/tmp/failure_timer = 0
+	var/tmp/force_update = 0
+	var/tmp/updating_icon = 0
 	var/alarms_hidden = FALSE //If power alarms from this APC are visible on consoles
 
 	var/nightshift_lights = FALSE
 	var/nightshift_setting = NIGHTSHIFT_AUTO
-	var/last_nightshift_switch = 0
+	var/tmp/last_nightshift_switch = 0
 
 /obj/machinery/power/apc/connect_to_network()
 	//Override because the APC does not directly connect to the network; it goes through a terminal.

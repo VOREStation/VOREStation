@@ -1,5 +1,5 @@
 /atom
-	var/list/observer_events
+	var/tmp/list/observer_events
 
 /atom/Destroy()
 	var/list/destroy_listeners = get_listener_list_from_event(OBSERVER_EVENT_DESTROY)

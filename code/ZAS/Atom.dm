@@ -1,7 +1,7 @@
 
 
-/atom/var/pressure_resistance = ONE_ATMOSPHERE
-/atom/var/can_atmos_pass = ATMOS_PASS_YES
+/atom/var/tmp/pressure_resistance = ONE_ATMOSPHERE
+/atom/var/tmp/can_atmos_pass = ATMOS_PASS_YES
 
 // Purpose: Determines if airflow is allowed between T and loc.
 // Called by: Airflow.

@@ -8,23 +8,23 @@
 	unacidable = TRUE //To avoid the pilot-deleting shit that came with mechas
 	layer = MOB_LAYER
 	//var/can_move = 1
-	var/mob/living/carbon/occupant = null
+	var/tmp/mob/living/carbon/occupant = null
 	//var/step_in = 10 //make a step in step_in/10 sec.
 	//var/dir_in = 2//What direction will the mech face when entered/powered on? Defaults to South.
 	//var/step_energy_drain = 10
 	var/health = 300 //health is health
 	//var/deflect_chance = 10 //chance to deflect the incoming projectiles, hits, or lesser the effect of ex_act.
 	//the values in this list show how much damage will pass through, not how much will be absorbed.
-	var/list/damage_absorption = list("brute"=0.8,"fire"=1.2,"bullet"=0.9,"laser"=1,"energy"=1,"bomb"=1)
-	var/obj/item/cell/cell //Our power source
+	var/tmp/list/damage_absorption = list("brute"=0.8,"fire"=1.2,"bullet"=0.9,"laser"=1,"energy"=1,"bomb"=1)
+	var/tmp/obj/item/cell/cell //Our power source
 	var/state = 0
-	var/list/log = list()
-	var/last_message = 0
+	var/tmp/list/log = list()
+	var/tmp/last_message = 0
 	var/add_req_access = 1
 	var/maint_access = 1
 	//var/dna	//dna-locking the mech
-	var/list/proc_res = list() //stores proc owners, like proc_res["functionname"] = owner reference
-	var/datum/effect/effect/system/spark_spread/spark_system
+	var/tmp/list/proc_res = list() //stores proc owners, like proc_res["functionname"] = owner reference
+	var/tmp/datum/effect/effect/system/spark_spread/spark_system
 	var/lights = 0
 	var/lights_power = 6
 
@@ -35,19 +35,19 @@
 	//var/datum/gas_mixture/cabin_air
 	//var/obj/machinery/atmospherics/portables_connector/connected_port = null
 
-	var/obj/item/radio/radio = null
+	var/tmp/obj/item/radio/radio = null
 
 	var/max_temperature = 2500
 	//var/internal_damage_threshold = 50 //health percentage below which internal damage is possible
-	var/internal_damage = 0 //contains bitflags
+	var/tmp/internal_damage = 0 //contains bitflags
 
 	var/list/operation_req_access = list()//required access level for mecha operation
 	var/list/internals_req_access = list(ACCESS_ENGINE,ACCESS_ROBOTICS)//required access level to open cell compartment
 
 	var/wreckage
 
-	var/list/equipment = list()
-	var/obj/selected
+	var/tmp/list/equipment = list()
+	var/tmp/obj/selected
 	//var/max_equip = 3
 
 

@@ -3,14 +3,14 @@
 	w_class = ITEMSIZE_NO_CONTAINER
 	blocks_emissive = EMISSIVE_BLOCK_GENERIC
 
-	var/breakable
-	var/parts
-	var/block_turf_edges = FALSE // If true, turf edge icons will not be made on the turf this occupies.
+	var/tmp/breakable
+	var/tmp/parts
+	var/tmp/block_turf_edges = FALSE // If true, turf edge icons will not be made on the turf this occupies.
 
-	var/list/connections
-	var/list/other_connections
-	var/list/blend_objects = newlist() // Objects which to blend with
-	var/list/noblend_objects = newlist() //Objects to avoid blending with (such as children of listed blend objects.
+	var/tmp/list/connections
+	var/tmp/list/other_connections
+	var/tmp/list/blend_objects = list() // Objects which to blend with
+	var/tmp/list/noblend_objects = list() //Objects to avoid blending with (such as children of listed blend objects.
 
 /obj/structure/Destroy()
 	if(parts)

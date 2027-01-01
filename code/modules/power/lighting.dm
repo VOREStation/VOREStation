@@ -202,7 +202,7 @@ GLOBAL_LIST_EMPTY(light_type_cache)
 /obj/machinery/light
 	name = "light fixture"
 	icon = 'icons/obj/lighting.dmi'
-	var/base_state = "tube"		// base description and icon_state
+	var/tmp/base_state = "tube"		// base description and icon_state
 	icon_state = "tube1"
 	desc = "A lighting fixture."
 	anchored = TRUE
@@ -212,26 +212,26 @@ GLOBAL_LIST_EMPTY(light_type_cache)
 	idle_power_usage = 2
 	active_power_usage = 10
 	power_channel = LIGHT //Lights are calc'd via area so they dont need to be in the machine list
-	var/obj/item/light/installed_light //What light is currently in the socket! Updated in new()
+	var/tmp/obj/item/light/installed_light //What light is currently in the socket! Updated in new()
 	var/on = 0					// 1 if on, 0 if off
 	var/brightness_range
 	var/brightness_power
 	var/brightness_color
 	var/status = LIGHT_OK		// LIGHT_OK, _EMPTY, _BURNED or _BROKEN
-	var/flickering = 0
-	var/light_type = /obj/item/light/tube		// the type of light item
-	var/construct_type = /obj/machinery/light_construct
-	var/switchcount = 0			// count of number of times switched on/off
+	var/tmp/flickering = 0
+	var/tmp/light_type = /obj/item/light/tube		// the type of light item
+	var/tmp/construct_type = /obj/machinery/light_construct
+	var/tmp/switchcount = 0			// count of number of times switched on/off
 								// this is used to calc the probability the light burns out
 
 	var/rigged = 0				// true if rigged to explode
-	var/needsound = FALSE		// Flag to prevent playing turn-on sound multiple times, and from playing at roundstart
-	var/shows_alerts = TRUE		// Flag for if this fixture should show alerts.  Make sure icon states exist!
-	var/current_alert = null	// Which alert are we showing right now?
+	var/tmp/needsound = FALSE		// Flag to prevent playing turn-on sound multiple times, and from playing at roundstart
+	var/tmp/shows_alerts = TRUE		// Flag for if this fixture should show alerts.  Make sure icon states exist!
+	var/tmp/current_alert = null	// Which alert are we showing right now?
 
 	var/auto_flicker = FALSE // If true, will constantly flicker, so long as someone is around to see it (otherwise its a waste of CPU).
 
-	var/obj/item/cell/emergency_light/cell
+	var/tmp/obj/item/cell/emergency_light/cell
 	var/start_with_cell = TRUE	// if true, this fixture generates a very weak cell at roundstart
 
 	var/emergency_mode = FALSE	// if true, the light is in emergency mode

@@ -1,9 +1,9 @@
 /atom
-	var/catalogue_delay = 5 SECONDS // How long it take to scan.
+	var/tmp/catalogue_delay = 5 SECONDS // How long it take to scan.
 	// List of types of /datum/category_item/catalogue that should be 'unlocked' when scanned by a Cataloguer.
 	// It is null by default to save memory by not having everything hold onto empty lists. Use macros like LAZYLEN() to check.
 	// Also you should use get_catalogue_data() to access this instead of doing so directly, so special behavior can be enabled.
-	var/list/catalogue_data = null
+	var/tmp/list/catalogue_data = null
 
 /mob
 	catalogue_delay = 10 SECONDS

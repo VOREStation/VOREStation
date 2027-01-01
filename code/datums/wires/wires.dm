@@ -4,24 +4,24 @@
 	/// TRUE if the wires will be different every time a new wire datum is created.
 	var/randomize = FALSE
 	/// The atom the wires belong too. For example: an airlock.
-	var/atom/holder
+	var/tmp/atom/holder
 	/// The holder type; used to make sure that the holder is the correct type.
-	var/holder_type
+	var/tmp/holder_type
 	/// The display name for the TGUI window. For example, given the var is "APC"...
 	/// When the TGUI window is opened, "wires" will be appended to it's title, and it would become "APC wires".
 	var/proper_name = "Unknown"
 	/// The template to use for TGUI.
-	var/tgui_template = "Wires"
+	var/tmp/tgui_template = "Wires"
 	/// The total number of wires that our holder atom has.
-	var/wire_count = NONE
+	var/tmp/wire_count = NONE
 	/// A list of all wires. For a list of valid wires defines that can go here, see `code/__DEFINES/wires.dm`
-	var/list/wires
+	var/tmp/list/wires
 	/// A list of all cut wires. The same values that can go into `wires` will get added and removed from this list.
-	var/list/cut_wires
+	var/tmp/list/cut_wires
 	/// An associative list with the wire color as the key, and the wire define as the value.
-	var/list/colors
+	var/tmp/list/colors
 	/// An associative list of signalers attached to the wires. The wire color is the key, and the signaler object reference is the value.
-	var/list/assemblies
+	var/tmp/list/assemblies
 	/// Admin var to disable seeing wire descriptions
 	var/force_hide_wires = FALSE
 

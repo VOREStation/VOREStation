@@ -22,12 +22,12 @@
 
 //all air alarms in area are connected via freq 1439
 /area
-	var/datum/weakref/main_air_alarm // The air alarm currently managing the others in the area, settings changes go to this one and propogate
-	var/list/air_vent_names = list()
-	var/list/air_scrub_names = list()
-	var/list/air_vent_info = list()
-	var/list/air_scrub_info = list()
-	var/list/air_alarms = list()
+	var/tmp/datum/weakref/main_air_alarm // The air alarm currently managing the others in the area, settings changes go to this one and propogate
+	var/tmp/list/air_vent_names = list()
+	var/tmp/list/air_scrub_names = list()
+	var/tmp/list/air_vent_info = list()
+	var/tmp/list/air_scrub_info = list()
+	var/tmp/list/air_alarms = list()
 
 /area/proc/elect_main_air_alarm(exclude_self = FALSE)
 	// loop through all sensors to update the area's sensor list as well

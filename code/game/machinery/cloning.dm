@@ -35,17 +35,17 @@
 	icon = 'icons/obj/cloning.dmi'
 	icon_state = "pod_0"
 	req_access = list(ACCESS_GENETICS) // For premature unlocking.
-	VAR_PRIVATE/datum/weakref/weakref_occupant = null
+	VAR_PRIVATE/tmp/datum/weakref/weakref_occupant = null
 	var/heal_level = 20				// The clone is released once its health reaches this level.
 	var/heal_rate = 1
 	var/locked = 0
-	var/obj/machinery/computer/cloning/connected = null //So we remember the connected clone machine.
+	var/tmp/obj/machinery/computer/cloning/connected = null //So we remember the connected clone machine.
 	var/mess = 0					// Need to clean out it if it's full of exploded clone.
-	var/attempting = 0				// One clone attempt at a time thanks
-	var/eject_wait = 0				// Don't eject them as soon as they are created fuckkk
+	var/tmp/attempting = 0				// One clone attempt at a time thanks
+	var/tmp/eject_wait = 0				// Don't eject them as soon as they are created fuckkk
 
-	var/list/containers = list()	// Beakers for our liquid biomass
-	var/container_limit = 3			// How many beakers can the machine hold?
+	var/tmp/list/containers = list()	// Beakers for our liquid biomass
+	var/tmp/container_limit = 3			// How many beakers can the machine hold?
 
 	var/speed_coeff
 	var/efficiency

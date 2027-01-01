@@ -151,11 +151,11 @@
 
 /////////////////////
 /atom/
-	var/datum/component/orbiter/orbiters
+	var/tmp/datum/component/orbiter/orbiters
 
 /atom/movable
-	var/datum/component/orbiter/orbiting
-	var/atom/orbit_target
+	var/tmp/datum/component/orbiter/orbiting
+	var/tmp/atom/orbit_target
 
 /atom/movable/proc/orbit(atom/A, radius = 10, clockwise = FALSE, rotation_speed = 20, rotation_segments = 36, pre_rotation = TRUE)
 	if(!istype(A) || !get_turf(A) || A == src)

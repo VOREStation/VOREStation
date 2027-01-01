@@ -4,7 +4,7 @@
 
 /area
 	// Turrets use this list to see if individual power/lethal settings are allowed
-	var/list/turret_controls = list()
+	var/tmp/list/turret_controls = list()
 
 /obj/machinery/turretid
 	name = "turret control panel"
@@ -19,7 +19,7 @@
 	var/lethal = FALSE
 	var/lethal_is_configurable = TRUE
 	var/locked = TRUE
-	var/area/control_area //can be area name, path or nothing.
+	var/tmp/area/control_area //can be area name, path or nothing.
 
 	var/targetting_is_configurable = TRUE // if false, you cannot change who this turret attacks via its UI
 	var/check_arrest = TRUE	//checks if the perp is set to arrest

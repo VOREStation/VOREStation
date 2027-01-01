@@ -302,8 +302,8 @@
 	var/blur_amount
 	var/confuse_amount
 
-	VAR_PRIVATE/datum/weakref/weakref_occupant = null
-	var/connected = null
+	VAR_PRIVATE/tmp/datum/weakref/weakref_occupant = null
+	var/tmp/connected = null
 
 	var/sleevecards = 2
 

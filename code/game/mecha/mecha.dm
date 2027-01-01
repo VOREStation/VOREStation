@@ -11,11 +11,11 @@
 	layer = MOB_LAYER					//Icon draw layer
 	infra_luminosity = 15				//Byond implementation is bugged.
 	var/initial_icon = null				//Mech type for resetting icon. Only used for reskinning kits (see custom items)
-	var/can_move = 1
-	var/mob/living/carbon/occupant = null
+	var/tmp/can_move = 1
+	var/tmp/mob/living/carbon/occupant = null
 
-	var/step_in = 10					//Make a step in step_in/10 sec.
-	var/encumbrance_gap = 1			//How many points of slowdown are negated from equipment? Added to the mech's base step_in.
+	var/tmp/step_in = 10					//Make a step in step_in/10 sec.
+	var/tmp/encumbrance_gap = 1			//How many points of slowdown are negated from equipment? Added to the mech's base step_in.
 
 	var/dir_in = 2						//What direction will the mech face when entered/powered on? Defaults to South.
 	var/step_energy_drain = 10
@@ -27,15 +27,15 @@
 	var/minimum_penetration = 15		//Incoming damage won't be fully applied if you don't have at least 20. Almost all AP clears this.
 	var/fail_penetration_value = 0.66	//By how much failing to penetrate reduces your shit. 66% by default. 100dmg = 66dmg if failed pen
 
-	var/obj/item/cell/cell
-	var/state = MECHA_OPERATING
-	var/list/log = list()
-	var/last_message = 0
+	var/tmp/obj/item/cell/cell
+	var/tmp/state = MECHA_OPERATING
+	var/tmp/list/log = list()
+	var/tmp/last_message = 0
 	var/add_req_access = 1
 	var/maint_access = 1
-	var/dna								//Dna-locking the mech
-	var/list/proc_res = list() 			//Stores proc owners, like proc_res["functionname"] = owner reference
-	var/datum/effect/effect/system/spark_spread/spark_system
+	var/tmp/dna								//Dna-locking the mech
+	var/tmp/list/proc_res = list() 			//Stores proc owners, like proc_res["functionname"] = owner reference
+	var/tmp/datum/effect/effect/system/spark_spread/spark_system
 	var/lights = 0
 	var/lights_power = 6
 	var/force = 0
@@ -45,45 +45,45 @@
 	var/mech_faction = null
 	var/firstactivation = 0 			//It's simple. If it's 0, no one entered it yet. Otherwise someone entered it at least once.
 
-	var/stomp_sound = 'sound/mecha/mechstep.ogg'
-	var/swivel_sound = 'sound/mecha/mechturn.ogg'
+	var/tmp/stomp_sound = 'sound/mecha/mechstep.ogg'
+	var/tmp/swivel_sound = 'sound/mecha/mechturn.ogg'
 
 	//inner atmos
-	var/use_internal_tank = 0
-	var/internal_tank_valve = ONE_ATMOSPHERE
-	var/obj/machinery/portable_atmospherics/canister/internal_tank
-	var/datum/gas_mixture/cabin_air
-	var/obj/machinery/atmospherics/portables_connector/connected_port = null
+	var/tmp/use_internal_tank = 0
+	var/tmp/internal_tank_valve = ONE_ATMOSPHERE
+	var/tmp/obj/machinery/portable_atmospherics/canister/internal_tank
+	var/tmp/datum/gas_mixture/cabin_air
+	var/tmp/obj/machinery/atmospherics/portables_connector/connected_port = null
 
-	var/obj/item/radio/radio = null
+	var/tmp/obj/item/radio/radio = null
 
 	var/max_temperature = 25000			//Kelvin values.
 	var/internal_damage_threshold = 33	//Health percentage below which internal damage is possible
 	var/internal_damage_minimum = 15	//At least this much damage to trigger some real bad hurt.
-	var/internal_damage = 0 			//Contains bitflags
+	var/tmp/internal_damage = 0 			//Contains bitflags
 
 	var/list/operation_req_access = list()								//Required access level for mecha operation
 	var/list/internals_req_access = list(ACCESS_ENGINE,ACCESS_ROBOTICS)	//Required access level to open cell compartment
 
 	var/wreckage
 
-	var/list/equipment = list()		//This lists holds what stuff you bolted onto your baby ride
-	var/obj/item/mecha_parts/mecha_equipment/selected
+	var/tmp/list/equipment = list()		//This lists holds what stuff you bolted onto your baby ride
+	var/tmp/obj/item/mecha_parts/mecha_equipment/selected
 	var/max_equip = 2
 
 	// What direction to float in, if inertial movement is active.
-	var/float_direction = 0
+	var/tmp/float_direction = 0
 	// Process() iterator count.
-	var/process_ticks = 0
+	var/tmp/process_ticks = 0
 	// These control what toggleable processes are executed within process().
-	var/current_processes = MECHA_PROC_INT_TEMP
+	var/tmp/current_processes = MECHA_PROC_INT_TEMP
 
 //mechaequipt2 stuffs
-	var/list/hull_equipment = list()
-	var/list/weapon_equipment = list()
-	var/list/utility_equipment = list()
-	var/list/universal_equipment = list()
-	var/list/special_equipment = list()
+	var/tmp/list/hull_equipment = list()
+	var/tmp/list/weapon_equipment = list()
+	var/tmp/list/utility_equipment = list()
+	var/tmp/list/universal_equipment = list()
+	var/tmp/list/special_equipment = list()
 	var/max_hull_equip = 2
 	var/max_weapon_equip = 2
 	var/max_utility_equip = 2
@@ -93,14 +93,14 @@
 	var/list/starting_equipment = null	// List containing starting tools.
 
 // Mech Components, similar to Cyborg, but Bigger.
-	var/list/internal_components = list(
+	var/tmp/list/internal_components = list(
 		MECH_HULL = null,
 		MECH_ACTUATOR = null,
 		MECH_ARMOR = null,
 		MECH_GAS = null,
 		MECH_ELECTRIC = null
 		)
-	var/list/starting_components = list(
+	var/tmp/list/starting_components = list(
 		/obj/item/mecha_parts/component/hull,
 		/obj/item/mecha_parts/component/actuator,
 		/obj/item/mecha_parts/component/armor,
@@ -109,7 +109,7 @@
 		)
 
 //Working exosuit vars
-	var/list/cargo = list()
+	var/tmp/list/cargo = list()
 	var/cargo_capacity = 3
 
 	var/static/image/radial_image_eject = image(icon = 'icons/mob/radial.dmi', icon_state = "radial_eject")
@@ -118,63 +118,63 @@
 	var/static/image/radial_image_statpanel = image(icon = 'icons/mob/radial.dmi', icon_state = "radial_examine2")
 
 //Mech actions
-	var/datum/mini_hud/mech/minihud //VOREStation Edit
-	var/strafing = 0 				//Are we strafing or not?
+	var/tmp/datum/mini_hud/mech/minihud //VOREStation Edit
+	var/tmp/strafing = 0 				//Are we strafing or not?
 
-	var/defence_mode_possible = 0 	//Can we even use defence mode? This is used to assign it to mechs and check for verbs.
-	var/defence_mode = 0 			//Are we in defence mode
-	var/defence_deflect = 35		//How much it deflect
+	var/tmp/defence_mode_possible = 0 	//Can we even use defence mode? This is used to assign it to mechs and check for verbs.
+	var/tmp/defence_mode = 0 			//Are we in defence mode
+	var/tmp/defence_deflect = 35		//How much it deflect
 
-	var/overload_possible = 0 		//Same as above. Don't forget to GRANT the verb&actions if you want everything to work proper.
-	var/overload = 0 				//Are our legs overloaded
-	var/overload_coeff = 1			//How much extra energy you use when use the L E G
+	var/tmp/overload_possible = 0 		//Same as above. Don't forget to GRANT the verb&actions if you want everything to work proper.
+	var/tmp/overload = 0 				//Are our legs overloaded
+	var/tmp/overload_coeff = 1			//How much extra energy you use when use the L E G
 
-	var/zoom = 0
-	var/zoom_possible = 0
+	var/tmp/zoom = 0
+	var/tmp/zoom_possible = 0
 
-	var/thrusters = 0
-	var/thrusters_possible = 0
+	var/tmp/thrusters = 0
+	var/tmp/thrusters_possible = 0
 
-	var/phasing = 0					//Are we currently phasing
-	var/phasing_possible = 0		//This is to allow phasing.
-	var/can_phase = TRUE			//This is an internal check during the relevant procs.
-	var/phasing_energy_drain = 200
+	var/tmp/phasing = 0					//Are we currently phasing
+	var/tmp/phasing_possible = 0		//This is to allow phasing.
+	var/tmp/can_phase = TRUE			//This is an internal check during the relevant procs.
+	var/tmp/phasing_energy_drain = 200
 
-	var/switch_dmg_type_possible = 0	//Can you switch damage type? It is mostly for the Phazon and its children.
+	var/tmp/switch_dmg_type_possible = 0	//Can you switch damage type? It is mostly for the Phazon and its children.
 
-	var/smoke_possible = 0
-	var/smoke_reserve = 5			//How many shots you have. Might make a reload later on. MIGHT.
-	var/smoke_ready = 1				//This is a check for the whether or not the cooldown is ongoing.
-	var/smoke_cooldown = 100		//How long you have between uses.
-	var/datum/effect/effect/system/smoke_spread/smoke_system
+	var/tmp/smoke_possible = 0
+	var/tmp/smoke_reserve = 5			//How many shots you have. Might make a reload later on. MIGHT.
+	var/tmp/smoke_ready = 1				//This is a check for the whether or not the cooldown is ongoing.
+	var/tmp/smoke_cooldown = 100		//How long you have between uses.
+	var/tmp/datum/effect/effect/system/smoke_spread/smoke_system
 
-	var/cloak_possible = FALSE		// Can this exosuit innately cloak?
+	var/tmp/cloak_possible = FALSE		// Can this exosuit innately cloak?
 
 ////All of those are for the HUD buttons in the top left. See Grant and Remove procs in mecha_actions.
 
-	var/datum/action/innate/mecha/mech_eject/eject_action
-	var/datum/action/innate/mecha/mech_toggle_internals/internals_action
-	var/datum/action/innate/mecha/mech_toggle_lights/lights_action
-	var/datum/action/innate/mecha/mech_view_stats/stats_action
-	var/datum/action/innate/mecha/strafe/strafing_action
+	var/tmp/datum/action/innate/mecha/mech_eject/eject_action
+	var/tmp/datum/action/innate/mecha/mech_toggle_internals/internals_action
+	var/tmp/datum/action/innate/mecha/mech_toggle_lights/lights_action
+	var/tmp/datum/action/innate/mecha/mech_view_stats/stats_action
+	var/tmp/datum/action/innate/mecha/strafe/strafing_action
 
-	var/datum/action/innate/mecha/mech_defence_mode/defence_action
-	var/datum/action/innate/mecha/mech_overload_mode/overload_action
-	var/datum/action/innate/mecha/mech_smoke/smoke_action
-	var/datum/action/innate/mecha/mech_zoom/zoom_action
-	var/datum/action/innate/mecha/mech_toggle_thrusters/thrusters_action
-	var/datum/action/innate/mecha/mech_cycle_equip/cycle_action
-	var/datum/action/innate/mecha/mech_switch_damtype/switch_damtype_action
-	var/datum/action/innate/mecha/mech_toggle_phasing/phasing_action
-	var/datum/action/innate/mecha/mech_toggle_cloaking/cloak_action
+	var/tmp/datum/action/innate/mecha/mech_defence_mode/defence_action
+	var/tmp/datum/action/innate/mecha/mech_overload_mode/overload_action
+	var/tmp/datum/action/innate/mecha/mech_smoke/smoke_action
+	var/tmp/datum/action/innate/mecha/mech_zoom/zoom_action
+	var/tmp/datum/action/innate/mecha/mech_toggle_thrusters/thrusters_action
+	var/tmp/datum/action/innate/mecha/mech_cycle_equip/cycle_action
+	var/tmp/datum/action/innate/mecha/mech_switch_damtype/switch_damtype_action
+	var/tmp/datum/action/innate/mecha/mech_toggle_phasing/phasing_action
+	var/tmp/datum/action/innate/mecha/mech_toggle_cloaking/cloak_action
 
-	var/weapons_only_cycle = FALSE	//So combat mechs don't switch to their equipment at times.
+	var/tmp/weapons_only_cycle = FALSE	//So combat mechs don't switch to their equipment at times.
 
 	//Micro Mech Code
 	var/max_micro_utility_equip = 0
 	var/max_micro_weapon_equip = 0
-	var/list/micro_utility_equipment = list()
-	var/list/micro_weapon_equipment = list()
+	var/tmp/list/micro_utility_equipment = list()
+	var/tmp/list/micro_weapon_equipment = list()
 
 /obj/mecha/Initialize(mapload)
 	. = ..()

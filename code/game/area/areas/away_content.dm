@@ -1,17 +1,17 @@
 /area
 	name = "\improper Unknown Location"
 	icon_state = "away"
-	var/list/valid_spawn_turfs = list()
-	var/list/valid_mobs = list()
-	var/list/valid_flora = list()
-	var/mobcountmax = 0
-	var/floracountmax = 0
-	var/semirandom = FALSE
-	var/semirandom_groups = 0
-	var/semirandom_group_min = 0
-	var/semirandom_group_max = 10
-	var/mob_intent = "default"	//"default" uses default settings, use "hostile", "retaliate", or "passive" respectively
-	var/ghostjoin = FALSE		//If true, enables ghost join on semirandom spawned mobs
+	var/tmp/list/valid_spawn_turfs = list()
+	var/tmp/list/valid_mobs = list()
+	var/tmp/list/valid_flora = list()
+	var/tmp/mobcountmax = 0
+	var/tmp/floracountmax = 0
+	var/tmp/semirandom = FALSE
+	var/tmp/semirandom_groups = 0
+	var/tmp/semirandom_group_min = 0
+	var/tmp/semirandom_group_max = 10
+	var/tmp/mob_intent = "default"	//"default" uses default settings, use "hostile", "retaliate", or "passive" respectively
+	var/tmp/ghostjoin = FALSE		//If true, enables ghost join on semirandom spawned mobs
 
 /area/proc/EvalValidSpawnTurfs()
 	//Adds turfs to the valid)turfs list, used for spawning.

@@ -2,22 +2,22 @@
 	name = "station"
 
 	//Mining resources (for the large drills).
-	var/turf_resource_types
-	var/list/resources
+	var/tmp/turf_resource_types
+	var/tmp/list/resources
 
-	var/thermite = 0
+	var/tmp/thermite = 0
 	oxygen = MOLES_O2STANDARD
 	nitrogen = MOLES_N2STANDARD
-	var/to_be_destroyed = 0 //Used for fire, if a melting temperature was reached, it will be destroyed
-	var/max_fire_temperature_sustained = 0 //The max temperature of the fire which it was subjected to
+	var/tmp/to_be_destroyed = 0 //Used for fire, if a melting temperature was reached, it will be destroyed
+	var/tmp/max_fire_temperature_sustained = 0 //The max temperature of the fire which it was subjected to
 	var/can_dirty = TRUE	// If false, tile never gets dirty
 	var/can_start_dirty = TRUE	// If false, cannot start dirty roundstart
 	var/dirty_prob = 2	// Chance of being dirty roundstart
-	var/dirt = 0
-	var/special_temperature //Used for turf HE-Pipe interaction
+	var/tmp/dirt = 0
+	var/tmp/special_temperature //Used for turf HE-Pipe interaction
 	var/climbable = FALSE //Adds proc to wall if set to TRUE on its initialization, defined here since not all walls are subtypes of wall
 
-	var/icon_edge = 'icons/turf/outdoors_edge.dmi'	//Allows for alternative edge icon files
+	var/tmp/icon_edge = 'icons/turf/outdoors_edge.dmi'	//Allows for alternative edge icon files
 
 /turf/simulated/Initialize(mapload)
 	. = ..()

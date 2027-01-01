@@ -71,8 +71,8 @@
 	interact_offline = 1
 	circuit = /obj/item/circuitboard/clonescanner
 	var/locked = 0
-	VAR_PRIVATE/datum/weakref/weakref_occupant = null
-	var/obj/item/reagent_containers/glass/beaker = null
+	VAR_PRIVATE/tmp/datum/weakref/weakref_occupant = null
+	var/tmp/obj/item/reagent_containers/glass/beaker = null
 	var/opened = 0
 	var/damage_coeff
 	var/scan_level
