@@ -19,7 +19,7 @@
 	if(ismob(A))
 		ai_actual_track(A)
 	else
-		A.move_camera_by_click()
+		A.move_camera_by_click(src)
 
 
 /mob/living/silicon/ai/ClickOn(atom/A, params)

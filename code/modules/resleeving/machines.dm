@@ -385,7 +385,7 @@
 		if(!ismob(G.affecting))
 			return
 		var/mob/M = G.affecting
-		if(put_mob(M))
+		if(put_mob(M, user))
 			qdel(G)
 			return //Don't call up else we'll get attack messsages
 	if(istype(W, /obj/item/paicard/sleevecard))
@@ -420,7 +420,7 @@
 		to_chat(user, span_warning("\The [O] has other entities attached to it. Remove them first."))
 		return
 
-	if(put_mob(O))
+	if(put_mob(O, user))
 		if(O == user)
 			visible_message("[user] climbs into \the [src].")
 		else
@@ -532,17 +532,17 @@
 	icon_state = "implantchair"
 	return
 
-/obj/machinery/transhuman/resleever/proc/put_mob(mob/living/carbon/human/M)
+/obj/machinery/transhuman/resleever/proc/put_mob(mob/living/carbon/human/M, mob/user)
 	if(!ishuman(M))
-		to_chat(usr, span_warning("\The [src] cannot hold this!"))
+		to_chat(user, span_warning("\The [src] cannot hold this!"))
 		return
 	if(get_occupant())
-		to_chat(usr, span_warning("\The [src] is already occupied!"))
+		to_chat(user, span_warning("\The [src] is already occupied!"))
 		return
 	M.stop_pulling()
 	M.forceMove(src)
 	set_occupant(M)
-	src.add_fingerprint(usr)
+	src.add_fingerprint(user)
 	icon_state = "implantchair_on"
 	return 1
 
@@ -562,5 +562,5 @@
 	set src in oview(1)
 	if(usr.stat != 0 || stat & (NOPOWER|BROKEN))
 		return
-	put_mob(usr)
+	put_mob(usr, usr)
 	return

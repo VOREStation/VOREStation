@@ -38,7 +38,7 @@
 		var/ticket_ref = href_list["ticket"]
 		var/datum/ticket/T = locate(ticket_ref)
 		if(T)
-			T.Action(href_list["ticket_action"])
+			T.Action(usr, href_list["ticket_action"])
 		else
 			to_chat(usr, "Ticket [ticket_ref] has been deleted!")
 

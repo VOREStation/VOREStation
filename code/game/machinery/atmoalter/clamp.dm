@@ -112,7 +112,7 @@
 
 	return 1
 
-/obj/machinery/clamp/MouseDrop(obj/over_object as obj)
+/obj/machinery/clamp/MouseDrop(obj/over_object)
 	if(!usr)
 		return
 

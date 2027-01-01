@@ -72,9 +72,8 @@
 	reset_perspective(eyeobj)
 	SetName(src.name)
 
-/atom/proc/move_camera_by_click()
-	if(isAI(usr))
-		var/mob/living/silicon/ai/AI = usr
+/atom/proc/move_camera_by_click(mob/living/silicon/ai/AI)
+	if(isAI(AI))
 		if(AI.eyeobj && (AI.multicam_on || (AI.client.eye == AI.eyeobj)))
 			var/turf/T = get_turf(src)
 			if(T)

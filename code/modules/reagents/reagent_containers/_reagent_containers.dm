@@ -126,11 +126,11 @@
 		return FALSE
 
 	if(!reagents || !reagents.total_volume)
-		balloon_alert(usr, "[src] is empty!")
+		balloon_alert(user, "[src] is empty!")
 		return TRUE
 
 	if(!target.reagents.get_free_space())
-		balloon_alert(usr, "[target] is full!")
+		balloon_alert(user, "[target] is full!")
 		return TRUE
 
 	var/trans = reagents.trans_to(target, amount_per_transfer_from_this)

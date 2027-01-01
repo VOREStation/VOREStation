@@ -60,7 +60,7 @@
 
 	return data
 
-/obj/machinery/embedded_controller/radio/airlock/tgui_act(action, params)
+/obj/machinery/embedded_controller/radio/airlock/tgui_act(action, list/params, datum/tgui/ui, datum/tgui_state/state)
 	. = ..()
 	if(.)
 		return
@@ -74,7 +74,7 @@
 
 			var/tag = params["tag"]
 			var/current = airlock_program.get_tag(tag)
-			var/new_tag = tgui_input_text(usr, "What would you like to set [tag] to?", "New [tag]?", current, 30, FALSE, TRUE)
+			var/new_tag = tgui_input_text(ui.user, "What would you like to set [tag] to?", "New [tag]?", current, 30, FALSE, TRUE)
 
 			if(new_tag)
 				airlock_program.set_tag(tag, new_tag)

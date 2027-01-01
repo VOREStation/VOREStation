@@ -617,16 +617,16 @@ INITIALIZE_IMMEDIATE(/obj/effect/statclick/ticket_list)
 	to_chat(src.initiator, span_mentor("[usr.ckey] escalated your ticket to admins."))
 
 //Forwarded action from admin/Topic
-/datum/ticket/proc/Action(action)
+/datum/ticket/proc/Action(mob/user, action)
 	//testing("Ticket action: [action]")
 
 	// Actions everyone can do
 	switch(level)
 		if(0)
-			if(!check_rights_for(usr.client, (R_ADMIN|R_SERVER|R_MOD|R_MENTOR)))
+			if(!check_rights_for(user.client, (R_ADMIN|R_SERVER|R_MOD|R_MENTOR)))
 				return
 		if(1)
-			if(!check_rights_for(usr.client, (R_ADMIN|R_SERVER|R_MOD)))
+			if(!check_rights_for(user.client, (R_ADMIN|R_SERVER|R_MOD)))
 				return
 
 	perform_action(action)

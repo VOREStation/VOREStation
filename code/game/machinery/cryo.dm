@@ -166,7 +166,7 @@
 
 	add_fingerprint(ui.user)
 
-/obj/machinery/atmospherics/unary/cryo_cell/attackby(obj/item/G as obj, mob/user as mob)
+/obj/machinery/atmospherics/unary/cryo_cell/attackby(obj/item/G, mob/user)
 	if(istype(G, /obj/item/reagent_containers/glass))
 		if(beaker)
 			to_chat(user, span_warning("A beaker is already loaded into the machine."))
@@ -186,14 +186,14 @@
 		if(!check_put(M, user))
 			return
 		qdel(grab)
-		put_mob(M)
+		put_mob(M, user)
 
 	return
 
 /obj/machinery/atmospherics/unary/cryo_cell/MouseDrop_T(mob/target, mob/user) //Allows borgs to put people into cryo without external assistance
 	if(!check_put(target, user))
 		return
-	put_mob(target)
+	put_mob(target, user)
 
 /obj/machinery/atmospherics/unary/cryo_cell/proc/check_put(mob/target, mob/user)
 	if(user.stat || user.lying || !Adjacent(user) || !target.Adjacent(user)|| !ishuman(target))
@@ -284,23 +284,23 @@
 	SStgui.update_uis(src)
 	return
 
-/obj/machinery/atmospherics/unary/cryo_cell/proc/put_mob(mob/living/carbon/M as mob)
+/obj/machinery/atmospherics/unary/cryo_cell/proc/put_mob(mob/living/carbon/M, mob/user)
 	if(stat & (NOPOWER|BROKEN))
-		to_chat(usr, span_warning("The cryo cell is not functioning."))
+		to_chat(user, span_warning("The cryo cell is not functioning."))
 		return
 	if(!istype(M))
-		to_chat(usr, span_danger("The cryo cell cannot handle such a lifeform!"))
+		to_chat(user, span_danger("The cryo cell cannot handle such a lifeform!"))
 		return
 	if(occupant)
-		to_chat(usr, span_danger("The cryo cell is already occupied!"))
+		to_chat(user, span_danger("The cryo cell is already occupied!"))
 		return
 	/* Disable abiotic lockout
 	if(M.abiotic())
-		to_chat(usr, span_warning("Subject may not have abiotic items on."))
+		to_chat(user, span_warning("Subject may not have abiotic items on."))
 		return
 	*/
 	if(!node)
-		to_chat(usr, span_warning("The cell is not correctly connected to its pipe network!"))
+		to_chat(user, span_warning("The cell is not correctly connected to its pipe network!"))
 		return
 	M.stop_pulling()
 	M.forceMove(src)
@@ -315,7 +315,7 @@
 	current_heat_capacity = HEAT_CAPACITY_HUMAN
 	update_use_power(USE_POWER_ACTIVE)
 //	M.metabslow = 1
-	add_fingerprint(usr)
+	add_fingerprint(user)
 	update_icon()
 	SStgui.update_uis(src)
 	return 1
@@ -350,7 +350,7 @@
 			return
 		if(L.stat != CONSCIOUS)
 			return
-		put_mob(L)
+		put_mob(L, L)
 
 /atom/proc/return_air_for_internal_lifeform(mob/living/lifeform)
 	return return_air()

@@ -70,8 +70,8 @@
 	. = ..()
 	if(.)
 		return TRUE
-	if(!allowed(usr) && !emagged)
-		balloon_alert(usr, "access denied!")
+	if(!allowed(ui.user) && !emagged)
+		balloon_alert(ui.user, "access denied!")
 		playsound(src, 'sound/machines/click.ogg', 20, TRUE)
 		return TRUE
 
@@ -80,7 +80,7 @@
 			var/obj/machinery/rnd/server/server_selected = locate(params["selected_server"]) in stored_research.techweb_servers
 			if(!server_selected)
 				return FALSE
-			server_selected.toggle_disable(usr)
+			server_selected.toggle_disable(ui.user)
 			return TRUE
 		if("lock_console")
 			var/obj/machinery/computer/rdconsole_tg/console_selected = locate(params["selected_console"]) in stored_research.consoles_accessing

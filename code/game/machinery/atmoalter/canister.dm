@@ -385,7 +385,7 @@ update_flag
 					release_log += "Valve was " + span_bold("opened") + " by [ui.user] ([ui.user.ckey]), starting the transfer into the [holding]<br>"
 				else
 					release_log += "Valve was " + span_bold("opened") + " by [ui.user] ([ui.user.ckey]), starting the transfer into the " + span_red(span_bold("air")) + "<br>"
-					log_open()
+					log_open(ui.user)
 			valve_open = !valve_open
 			. = TRUE
 		if("eject")

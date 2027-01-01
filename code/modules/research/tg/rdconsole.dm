@@ -306,7 +306,7 @@ Nothing else in the console has ID requirements.
 	if (.)
 		return
 
-	add_fingerprint(usr)
+	add_fingerprint(ui.user)
 
 	// Check if the console is locked to block any actions occuring
 	if (locked && action != "toggleLock")
@@ -316,24 +316,24 @@ Nothing else in the console has ID requirements.
 	switch (action)
 		if ("toggleLock")
 			// if(flags & EMAGGED)
-			// 	to_chat(usr, span_boldwarning("Security protocol error: Unable to access locking protocols."))
+			// 	to_chat(ui.user, span_boldwarning("Security protocol error: Unable to access locking protocols."))
 			// 	return TRUE
-			if(allowed(usr))
+			if(allowed(ui.user))
 				locked = !locked
 			else
-				to_chat(usr, span_boldwarning("Unauthorized Access."))
+				to_chat(ui.user, span_boldwarning("Unauthorized Access."))
 			return TRUE
 
 		if ("researchNode")
-			research_node(params["node_id"], usr)
+			research_node(params["node_id"], ui.user)
 			return TRUE
 
 		if ("enqueueNode")
-			enqueue_node(params["node_id"], usr)
+			enqueue_node(params["node_id"], ui.user)
 			return TRUE
 
 		if ("dequeueNode")
-			dequeue_node(params["node_id"], usr)
+			dequeue_node(params["node_id"], ui.user)
 			return TRUE
 
 		if("ejectDisk")
