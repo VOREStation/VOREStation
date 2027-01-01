@@ -325,7 +325,6 @@
 
 			if(imp.handle_implant(character,character.zone_sel.selecting))
 				imp.post_implant(character)
-	var/gut = join_props["voreny"]
 	var/start_absorbed = join_props["absorb"]
 	var/mob/living/prey = join_props["prey"]
 	if(itemtf && istype(itemtf, /obj/item/capture_crystal))
@@ -338,10 +337,11 @@
 	else if(itemtf)
 		character.tf_into(itemtf, TRUE, itemtf.name)
 	else if(prey)
+		var/gut = join_props["voreny"]
 		character.copy_from_prefs_vr(1,1) //Yes I know we're reloading these, shut up
 		var/obj/belly/gut_to_enter
 		for(var/obj/belly/B in character.vore_organs)
-			if(B.belly_data.name == gut)
+			if(B.belly_prefs.name == gut)
 				gut_to_enter = B
 				character.vore_selected = B
 		var/datum/effect/effect/system/teleport_greyscale/tele = new /datum/effect/effect/system/teleport_greyscale()
@@ -352,6 +352,7 @@
 			prey.absorbed = 1
 		prey.forceMove(gut_to_enter)
 	else
+		var/obj/belly/gut = join_props["voreny"]
 		if(gut)
 			if(start_absorbed)
 				character.absorbed = 1
