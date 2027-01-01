@@ -1,5 +1,0 @@
-author: "Poojawa"
-delete-after: True
-changes:
-  - rscadd: "Armory equipment lockers, complete with visible sprites, auto-scoop on round start, and a large array of pre-made sprites with a very easy process to 'register' new ones."
-  - rscadd: "Armory lockers come in firearm and armor flavors, with a Security specific override to allow access to regular officers. They are accessible automatically on Red or higher threat levels."
