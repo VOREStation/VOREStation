@@ -2,7 +2,7 @@
 
 /obj/
 	///How clean an object is for surgery purposes. Cleaner = less chance of infection.
-	var/surgery_cleanliness = 0 // Used for tables/etc which can have surgery done of them.
+	var/tmp/surgery_cleanliness = 0 // Used for tables/etc which can have surgery done of them.
 
 /datum/surgery_step
 	var/priority = 0	//steps with higher priority would be attempted first

@@ -2,10 +2,10 @@
 	name = "atmoalter"
 	use_power = USE_POWER_OFF
 	layer = OBJ_LAYER // These are mobile, best not be under everything.
-	var/datum/gas_mixture/air_contents
+	var/tmp/datum/gas_mixture/air_contents
 
-	var/obj/machinery/atmospherics/portables_connector/connected_port
-	var/obj/item/tank/holding
+	var/tmp/obj/machinery/atmospherics/portables_connector/connected_port
+	var/tmp/obj/item/tank/holding
 
 	var/volume = 0
 	var/destroyed = 0

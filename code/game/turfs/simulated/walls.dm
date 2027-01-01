@@ -9,20 +9,20 @@
 	thermal_conductivity = WALL_HEAT_TRANSFER_COEFFICIENT
 	heat_capacity = 312500 //a little over 5 cm thick , 312500 for 1 m by 2.5 m by 0.25 m plasteel wall
 
-	var/icon/wall_masks = 'icons/turf/wall_masks.dmi'
+	var/tmp/icon/wall_masks = 'icons/turf/wall_masks.dmi'
 	var/damage = 0
-	var/damage_overlay = 0
+	var/tmp/damage_overlay = 0
 	var/global/damage_overlays[16]
-	var/active
+	var/tmp/active
 	var/can_open = 0
-	var/datum/material/girder_material
-	var/datum/material/material
-	var/datum/material/reinf_material
-	var/last_state
-	var/construction_stage
+	var/tmp/datum/material/girder_material
+	var/tmp/datum/material/material
+	var/tmp/datum/material/reinf_material
+	var/tmp/last_state
+	var/tmp/construction_stage
 
 	// There's basically always going to be wall connections, making this lazy doesn't seem like it'd help much unless you wanted to make it bitflags instead.
-	var/list/wall_connections = list("0", "0", "0", "0")
+	var/tmp/list/wall_connections = list("0", "0", "0", "0")
 	rad_insulation = RAD_MEDIUM_INSULATION
 
 // Walls always hide the stuff below them.

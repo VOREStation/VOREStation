@@ -16,7 +16,7 @@
 	var/tmp/being_shocked = FALSE
 	var/tmp/micro_accepted_scale = 0.5
 	var/tmp/micro_target = FALSE
-	var/tmp/explosion_resistance
+	var/explosion_resistance
 
 	/// Cached custom fire overlay
 	var/tmp/custom_fire_overlay
