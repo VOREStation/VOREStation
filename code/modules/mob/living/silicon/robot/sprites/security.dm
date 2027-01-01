@@ -183,6 +183,8 @@
 /datum/robot_sprite/dogborg/tall/security/raptor
 	name = "Raptor V-4"
 	sprite_icon_state = "raptor"
+	sprite_icon = 'icons/mob/robot/raptorborg/raptor_security.dmi'
+	belly_capacity_list = list("sleeper" = 3, "throat" = 2, "tail" = 1)
 	has_custom_equipment_sprites = TRUE
 	sprite_flags = ROBOT_HAS_TASER_SPRITE | ROBOT_HAS_LASER_SPRITE
 	rest_sprite_options = list("Default", "Bellyup")
