@@ -46,7 +46,7 @@ export const ShadekinConfig = (props) => {
     flicker_time < 5 || flicker_break_chance < 5 || flicker_distance < 5;
 
   const windowHeight =
-    (isSubtle ? 285 : 255) +
+    (isSubtle ? 315 : 285) +
     (extended_kin ? 95 : 0) +
     (savefile_selected ? 0 : 90);
 
