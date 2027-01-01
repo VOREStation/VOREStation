@@ -1,0 +1,5 @@
+author: "Guti"
+delete-after: True
+changes:
+  - bugfix: "Fixed borgs being able to tilt/until vending machines at a distance"
+  - bugfix: "Fixed ghosts being crushed by vending machines"

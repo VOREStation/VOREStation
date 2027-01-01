@@ -50,13 +50,11 @@
 
 // Activate Noms!
 /mob/living/simple_mob/vore/wolftaur
-	vore_active = 1
+	vore_active = TRUE
 	vore_bump_chance = 10
 	vore_pounce_chance = 50
 	vore_standing_too = 1
 	vore_ignores_undigestable = 0 // Catgirls just want to eat yoouuu
-	vore_default_mode = DM_DIGEST // Chance that catgirls just wanna bellycuddle yoouuuu!
-	vore_digest_chance = 25 // But squirming might make them gurgle...
 	vore_icons = SA_ICON_LIVING | SA_ICON_REST
 
 /datum/say_list/wolftaur
@@ -69,19 +67,10 @@
 	belly_attack = FALSE
 
 /mob/living/simple_mob/vore/wolftaur/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "stomach"
-	B.desc = "After a gruelling compressive traversal down through the taur's gullet, you briefly get deposited in an oppressively tight stomach at it's humanoid waist. However, the wolf has little interest in keeping you here, instead treating you as a mere snack, an orifice opens beneath you and you're soon dragged deeper into her depths. Soon you're splashing into an active, waiting caustic slurry, and the world around you drops as though you're trapped in a hammock. The taur's underbelly sags with your weight, and you feel a heavy pat from the woman outside settling in to make the most of her meal."
-	B.mode_flags = DM_FLAG_THICKBELLY
-	B.digest_brute = 2
-	B.digest_burn = 2
-	B.digest_oxy = 1
-	B.digestchance = 100
-	B.absorbchance = 0
-	B.escapechance = 5
-	B.selective_preference = DM_DIGEST
-	B.escape_stun = 5
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/wolftaur(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	default_belly.escape_stun = 0.5 SECONDS
+	return default_belly
 
 /mob/living/simple_mob/vore/wolftaur/clown
 	name = "wolftaur"

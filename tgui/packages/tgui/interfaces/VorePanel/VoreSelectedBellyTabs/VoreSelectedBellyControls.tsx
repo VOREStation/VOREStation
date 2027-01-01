@@ -1,5 +1,11 @@
 import { useBackend } from 'tgui/backend';
-import { Button, LabeledList, Stack } from 'tgui-core/components';
+import {
+  Button,
+  LabeledList,
+  ProgressBar,
+  Stack,
+  Tooltip,
+} from 'tgui-core/components';
 
 import { digestModeToColor, modeToTooltip, typeToTooltip } from '../constants';
 import type { BellyModeData, DropdownEntry } from '../types';
@@ -12,6 +18,7 @@ export const VoreSelectedBellyControls = (props: {
   editMode: boolean;
   belly_name: string;
   display_name: string;
+  max_egg_cycles: number;
   bellyModeData: BellyModeData;
 }) => {
   const { act } = useBackend();
@@ -20,12 +27,14 @@ export const VoreSelectedBellyControls = (props: {
     bellyDropdownNames,
     belly_name,
     display_name,
+    max_egg_cycles,
     bellyModeData,
     editMode,
   } = props;
   const {
     mode,
     item_mode,
+    egg_cycles,
     addons,
     vore_types,
     name_length,
@@ -117,16 +126,31 @@ export const VoreSelectedBellyControls = (props: {
         />
       </LabeledList.Item>
       <LabeledList.Item label="Mode">
-        <VorePanelEditDropdown
-          searchInput
-          editMode={editMode}
-          options={mode_options}
-          entry={mode}
-          action={'set_attribute'}
-          subAction={'b_mode'}
-          color={digestModeToColor[mode]}
-          tooltip="The digest mode which will be applied for prey."
-        />
+        <Stack align="center">
+          <Stack.Item grow>
+            <VorePanelEditDropdown
+              searchInput
+              editMode={editMode}
+              options={mode_options}
+              entry={mode}
+              action={'set_attribute'}
+              subAction={'b_mode'}
+              color={digestModeToColor[mode]}
+              tooltip="The digest mode which will be applied for prey."
+            />
+          </Stack.Item>
+          {mode === 'Encase In Egg' && (
+            <Stack.Item>
+              <Tooltip content="Egg Progress">
+                <ProgressBar
+                  value={egg_cycles}
+                  maxValue={max_egg_cycles}
+                  width={6}
+                />
+              </Tooltip>
+            </Stack.Item>
+          )}
+        </Stack>
       </LabeledList.Item>
       <LabeledList.Item label="Mode Addons">
         <VorePanelEditCheckboxes
@@ -148,6 +172,13 @@ export const VoreSelectedBellyControls = (props: {
           color={digestModeToColor[item_mode]}
           tooltip="The digest mode which will be applied for items."
         />
+      </LabeledList.Item>
+      <LabeledList.Item label="Quick Actions">
+        <Button
+          onClick={() => act('set_attribute', { attribute: 'b_create_egg' })}
+        >
+          Create Egg
+        </Button>
       </LabeledList.Item>
       {editMode && (
         <LabeledList.Item>

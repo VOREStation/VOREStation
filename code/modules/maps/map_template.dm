@@ -115,8 +115,7 @@
 	if(!bounds)
 		return FALSE
 
-//	repopulate_sorted_areas()
-
+	requireAreaResort()
 	//initialize things that are normally initialized after map load
 	initTemplateBounds(bounds)
 	log_game("Z-level [name] loaded at at [x],[y],[world.maxz]")
@@ -157,6 +156,8 @@
 		return
 //	if(!SSmapping.loading_ruins) //Will be done manually during mapping ss init
 //		repopulate_sorted_areas()
+
+	requireAreaResort()
 
 	//initialize things that are normally initialized after map load
 	initTemplateBounds(bounds)

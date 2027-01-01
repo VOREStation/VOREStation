@@ -1,0 +1,6 @@
+author: "ItsSelis"
+delete-after: True
+changes:
+  - bugfix: "Fixes many admin verb arguments by also checking for alists"
+  - rscadd: "Adds new define: isalist"
+  - code_imp: "More defines for later use and moves islist to the is_helpers file"

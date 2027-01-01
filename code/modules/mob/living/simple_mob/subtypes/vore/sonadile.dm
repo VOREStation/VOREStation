@@ -30,34 +30,20 @@
 	say_list_type = /datum/say_list/sonadile
 
 	vore_bump_chance = 25
-	vore_digest_chance = 50
-	vore_escape_chance = 5
 	vore_pounce_chance = 1000
-	vore_active = 1
+	vore_active = TRUE
 	vore_icons = 1
 	vore_icons = SA_ICON_LIVING | SA_ICON_REST
 	vore_capacity = 1
-	swallowTime = 50
 	vore_ignores_undigestable = TRUE
-	vore_default_mode = DM_DIGEST
 	vore_pounce_maxhealth = 1000
 	vore_bump_emote = "pounces on"
 
 /mob/living/simple_mob/vore/sonadile/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "stomach"
-	B.desc = "The creature's huge maw drops down over your body, the long neck preventing it from barely having to shift its torso at all. The jaws quickly travel down you, slathering you in a drool as you're quickly stuffed through the flexible muscle of the throat. In a matter of seconds you are effortlessly lifted from the ground, your entire figure now reduced to a bulge within the neck of the beast, your feet soon vanishing into its mouth with a visceral gulp. The journey down is a long and slow one, the gullet squeezing you steadily along with heavy rippling contractions, the sonadile is quite content that you're heading in the right direction. With every inch, the world around you grows louder with the sound of a heartbeat and the gutteral grumbles of your upcoming destination. Before long you are squeezed down through a tight fleshy valve and deposited in the stomach of the reptile, walls immediately bearing down on you from every direction to ensure that you're tightly confined with little room to move. Hot, humid and slick with all manner of thick and thin liquids, this place isn't treating you any different from whatever else this animal likes to eat."
-	B.mode_flags = DM_FLAG_THICKBELLY
-	B.belly_fullscreen = "VBO_fleshs"
-	B.digest_brute = 2
-	B.digest_burn = 2
-	B.digest_oxy = 1
-	B.digestchance = 100
-	B.absorbchance = 0
-	B.escapechance = 5
-	B.selective_preference = DM_DIGEST
-	B.escape_stun = 5
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/sonadile(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 5 SECONDS, 5 SECONDS)
+	default_belly.escape_stun = 0.5 SECONDS
+	return default_belly
 
 /datum/say_list/sonadile
 	emote_hear = list("warbles","roars","yawns")

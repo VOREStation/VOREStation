@@ -22,7 +22,7 @@
 		return
 
 	// Extra caution never hurts
-	if(belly_choice.digest_mode == DM_DIGEST)
+	if(belly_choice.belly_data.digest_mode == DM_DIGEST)
 		var/digest_answer = tgui_alert(src, "[belly_choice] is currently set to Digest. Are you sure you want to spawn prey there?", "Inbelly Spawning", list("Yes", "No"))
 		if(digest_answer != "Yes")
 			to_chat(potential_prey, span_notice("Something went wrong with predator selecting a belly. Try again?"))

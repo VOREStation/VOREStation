@@ -387,7 +387,7 @@
 					if(target.buckled)
 						target.buckled.unbuckle_mob(target, force = TRUE)
 					vore_selected.nom_atom(target)
-					to_chat(target,span_warning("\The [src] quickly engulfs you, [vore_selected.vore_verb]ing you into their [vore_selected.get_belly_name()]!"))
+					to_chat(target,span_warning("\The [src] quickly engulfs you, [vore_selected.belly_data.vore_verb]ing you into their [vore_selected.get_belly_name()]!"))
 	update_canmove()
 
 /mob/living/simple_mob/protean_blob/update_canmove()

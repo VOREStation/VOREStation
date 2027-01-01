@@ -217,3 +217,13 @@
 2026-12-30:
   Kashargul:
   - bugfix: missing copy in nightshift subsystem
+2026-12-31:
+  ItsSelis:
+  - bugfix: Fixes the "Jump to area" verb by actually populating the sorted areas
+      list
+  - code_imp: Removed a few underscores from procs
+  Kashargul:
+  - bugfix: a few oversights with belly dec texts
+  - refactor: moves belly data to datum holders
+  Will:
+  - bugfix: foam fireaxe can no longer be used in decapitation surgery

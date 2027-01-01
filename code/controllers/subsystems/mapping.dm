@@ -43,6 +43,9 @@ SUBSYSTEM_DEF(mapping)
 	if(CONFIG_GET(flag/generate_map))  // VOREStation Edit: Re-order this.
 		// Map-gen is still very specific to the map, however putting it here should ensure it loads in the correct order.
 		using_map.perform_map_generation()
+
+	requireAreaResort()
+
 	return SS_INIT_SUCCESS
 
 /datum/controller/subsystem/mapping/proc/load_map_templates()

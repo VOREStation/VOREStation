@@ -141,6 +141,13 @@
 	required_reagents = list(REAGENT_ID_MUTAGEN = 3, REAGENT_ID_LIPOZINE = 2)
 	result_amount = 5
 
+/datum/decl/chemical_reaction/instant/sorbitol
+	name = REAGENT_SORBITOL
+	id = REAGENT_ID_SORBITOL
+	result = REAGENT_ID_SORBITOL
+	required_reagents = list(REAGENT_ID_UNSORBITOL = 1, REAGENT_ID_PHORON = 1)
+	result_amount = 2
+
 ///////////////////////////////////////////////////////////////////////////////////
 /// Other Drugs
 /datum/decl/chemical_reaction/instant/adranol

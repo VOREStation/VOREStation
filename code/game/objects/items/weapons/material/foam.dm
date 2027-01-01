@@ -35,6 +35,8 @@
 	base_icon = "fireaxe_mask"
 	icon_state = "fireaxe_mask0"
 	unbreakable = 1
+	edge = FALSE
+	sharp = FALSE
 
 /obj/item/material/twohanded/fireaxe/foam/Initialize(mapload)
 	. = ..(mapload, MAT_FOAM)

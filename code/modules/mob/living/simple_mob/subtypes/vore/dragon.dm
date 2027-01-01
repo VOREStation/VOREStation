@@ -62,7 +62,7 @@
 */
 // Activate Noms!
 /mob/living/simple_mob/vore/aggressive/dragon
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 2
 	vore_pounce_chance = 0 // Beat them into crit before eating.
 	vore_icons = SA_ICON_LIVING
@@ -150,7 +150,7 @@
 	pixel_x = -57
 	pixel_y = 0
 
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 1
 	vore_pounce_chance = 0 // Beat them into crit before eating.
 	vore_icons = SA_ICON_LIVING

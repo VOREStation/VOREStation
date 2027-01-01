@@ -1081,11 +1081,11 @@
 			reset_belly_lights(belly_class)
 			var/vs_fullness = vore_fullness_ex[belly_class]
 			if(belly_class == "sleeper" && vore_selected)
-				if(sleeper_state == 0 && vore_selected.silicon_belly_overlay_preference == "Sleeper") continue
+				if(sleeper_state == 0 && vore_selected.belly_data.silicon_belly_overlay_preference == "Sleeper") continue
 				if(sleeper_state != 0 && !(vs_fullness + 1 > vore_capacity_ex[belly_class]))
-					if(vore_selected.silicon_belly_overlay_preference == "Sleeper")
+					if(vore_selected.belly_data.silicon_belly_overlay_preference == "Sleeper")
 						vs_fullness = vore_capacity_ex[belly_class]
-					else if(vore_selected.silicon_belly_overlay_preference == "Both")
+					else if(vore_selected.belly_data.silicon_belly_overlay_preference == "Both")
 						vs_fullness += 1
 			if(!vs_fullness > 0) continue
 			if(resting)

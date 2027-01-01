@@ -22,7 +22,7 @@
 	var/mimic_active = TRUE
 	var/nest = null
 
-/obj/structure/closet/crate/mimic/open()
+/obj/structure/closet/crate/mimic/open(mob/user)
 	if(src.opened)
 		return 0
 	if(!src.can_open())
@@ -122,11 +122,9 @@
 /mob/living/simple_mob/vore/aggressive/mimic
 	tt_desc = "Mimus vorare"
 	catalogue_data = list(/datum/category_item/catalogue/fauna/mimic)
-	vore_active = 1
+	vore_active = TRUE
 	vore_pounce_chance = 10
-	swallowTime = 3 SECONDS
 	vore_capacity = 1
-	vore_default_mode = DM_DIGEST
 	can_be_drop_prey = FALSE
 
 /datum/ai_holder/mimic
@@ -162,7 +160,7 @@
 	density = 1
 	opacity = 1
 
-/obj/structure/closet/crate/mimic/airlock/open()
+/obj/structure/closet/crate/mimic/airlock/open(mob/user)
 	if(src.opened)
 		return 0
 	if(!src.can_open())
@@ -259,7 +257,7 @@
 	else
 		icon_state = "cmimic"
 
-/obj/structure/closet/crate/mimic/closet/open()
+/obj/structure/closet/crate/mimic/closet/open(mob/user)
 	if(src.opened)
 		return 0
 	if(!src.can_open())

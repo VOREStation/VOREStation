@@ -7,14 +7,14 @@
 	for(var/belly_class in vore_icon_bellies)
 		new_fullness[belly_class] = 0
 	for(var/obj/belly/B as anything in vore_organs)
-		if(DM_FLAG_VORESPRITE_BELLY & B.vore_sprite_flags)
-			new_fullness[B.belly_sprite_to_affect] += B.GetFullnessFromBelly()
-		if(ishuman(src) && DM_FLAG_VORESPRITE_ARTICLE & B.vore_sprite_flags)
-			if(!new_fullness[B.undergarment_chosen])
-				new_fullness[B.undergarment_chosen] = 1
-			new_fullness[B.undergarment_chosen] += B.GetFullnessFromBelly()
-			new_fullness[B.undergarment_chosen + "-ifnone"] = B.undergarment_if_none
-			new_fullness[B.undergarment_chosen + "-color"] = B.undergarment_color
+		if(DM_FLAG_VORESPRITE_BELLY & B.belly_data.vore_sprite_flags)
+			new_fullness[B.belly_data.belly_sprite_to_affect] += B.GetFullnessFromBelly()
+		if(ishuman(src) && DM_FLAG_VORESPRITE_ARTICLE & B.belly_data.vore_sprite_flags)
+			if(!new_fullness[B.belly_data.undergarment_chosen])
+				new_fullness[B.belly_data.undergarment_chosen] = 1
+			new_fullness[B.belly_data.undergarment_chosen] += B.GetFullnessFromBelly()
+			new_fullness[B.belly_data.undergarment_chosen + "-ifnone"] = B.belly_data.undergarment_if_none
+			new_fullness[B.belly_data.undergarment_chosen + "-color"] = B.belly_data.undergarment_color
 	for(var/belly_class in vore_icon_bellies)
 		new_fullness[belly_class] /= size_multiplier //Divided by pred's size so a macro mob won't get macro belly from a regular prey.
 		new_fullness[belly_class] *= belly_size_multiplier // Some mobs are small even at 100% size. Let's account for that.

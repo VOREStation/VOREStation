@@ -65,7 +65,7 @@
 
 	speak_emote = list("rumbles")
 
-	vore_active = 0
+	vore_active = FALSE
 
 	projectiletype = /mob/living/simple_mob/vore/alienanimals/spooky_ghost
 	projectilesound = null
@@ -167,7 +167,7 @@
 
 	speak_emote = list("rumbles")
 
-	vore_active = 0
+	vore_active = FALSE
 
 	ai_holder_type = /datum/ai_holder/simple_mob/melee/space_ghost
 
