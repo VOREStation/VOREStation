@@ -41,7 +41,7 @@
 							/obj/item/mecha_parts/part/ripley_left_leg = 1,
 							/obj/item/mecha_parts/part/ripley_right_leg = 1
 						)
-	total_requirement = 2
+	total_requirement = 1
 	allowed_experimentors = DESTRUCTIVE_DEVICES
 	traits = EXPERIMENT_TRAIT_DESTRUCTIVE
 	exp_tag = EXPERIMENT_TAG_PHYSICAL
