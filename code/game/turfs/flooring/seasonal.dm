@@ -169,6 +169,9 @@ GLOBAL_VAR(world_time_day)
 
 	. = ..()
 
+	if(mapload && snow_chance > 0)
+		return INITIALIZE_HINT_LATELOAD
+
 	if(tree_chance && prob(tree_chance) && !check_density())
 		var/tree_type = pickweight(tree_types)
 		new tree_type(src)
