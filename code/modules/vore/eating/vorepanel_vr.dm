@@ -70,7 +70,6 @@
 	if(!ui)
 		ui = new(user, src, "VorePanel", "Vore Panel")
 		ui.open()
-		ui.set_autoupdate(FALSE)
 
 // This looks weird, but all tgui_host is used for is state checking
 // So this allows us to use the self_state just fine.
@@ -119,6 +118,7 @@
 	)
 	data["min_belly_name"] = BELLIES_NAME_MIN
 	data["max_belly_name"] = BELLIES_NAME_MAX
+	data["max_egg_cycles"] = BELLIES_MAX_CYCLES
 	preset_colors = user.read_preference(/datum/preference/text/preset_colors)
 
 	return data
@@ -282,7 +282,7 @@
 			// else if(whatever) //Next test here.
 			else
 				for(var/obj/belly/B as anything in host.vore_organs)
-					if(lowertext(new_name) == lowertext(B.name))
+					if(lowertext(new_name) == lowertext(B.belly_data.name))
 						failure_msg = "No duplicate belly names, please."
 						break
 
@@ -291,12 +291,12 @@
 				return TRUE
 
 			var/obj/belly/NB = new(host)
-			NB.name = new_name
+			NB.set_name(new_name)
 			host.vore_selected = NB
 			//Ensures that new stomachs that are made have the same silicon overlay pref as the first stomach.
 			if(LAZYLEN(host.vore_organs))
 				var/obj/belly/belly_to_check = host.vore_organs[1]
-				NB.silicon_belly_overlay_preference = belly_to_check.silicon_belly_overlay_preference
+				NB.belly_data.silicon_belly_overlay_preference = belly_to_check.belly_data.silicon_belly_overlay_preference
 			unsaved_changes = TRUE
 			return TRUE
 		if("importpanel")
@@ -342,7 +342,7 @@
 			var/list/unsavable_bellies = list()
 			for(var/obj/belly/B in host.vore_organs)
 				if(B.prevent_saving)
-					unsavable_bellies += B.name
+					unsavable_bellies += B.belly_data.name
 			if(LAZYLEN(unsavable_bellies))
 				var/choice = tgui_alert(ui.user, "Warning: One or more of your vore organs are unsavable. Saving now will save every vore belly except \[[jointext(unsavable_bellies, ", ")]\]. Are you sure you want to save?", "WARNING!", list("No, abort!", "Yes, save."))
 				if(choice != "Yes, save.")
@@ -454,13 +454,13 @@
 		if("toggle_global_privacy")
 			host.eating_privacy_global = !host.eating_privacy_global
 			if(host.client.prefs_vr)
-				host.eating_privacy_global = host.eating_privacy_global
+				host.client.prefs_vr.eating_privacy_global = host.eating_privacy_global
 			unsaved_changes = TRUE
 			return TRUE
 		if("toggle_death_privacy")
 			host.vore_death_privacy = !host.vore_death_privacy
 			if(host.client.prefs_vr)
-				host.vore_death_privacy = host.vore_death_privacy
+				host.client.prefs_vr.vore_death_privacy = host.vore_death_privacy
 			unsaved_changes = TRUE
 			return TRUE
 		if("toggle_mimicry")
@@ -984,8 +984,12 @@
 	var/mob/living/M = target
 	switch(intent)
 		if("Help Out") //Help the inside-mob out
-			if(host.stat || host.absorbed || M.absorbed)
+			if(host.stat || host.absorbed)
 				to_chat(user, span_warning("You can't do that in your state!"))
+				return TRUE
+
+			if(M.absorbed)
+				to_chat(user, span_warning("You can't help absorbed prey!"))
 				return TRUE
 
 			to_chat(user, span_vnotice("[span_green("You begin to push [M] to freedom!")]"))
@@ -1008,19 +1012,23 @@
 				to_chat(user, span_warning("You can't do that in your state!"))
 				return TRUE
 
+			if(M.absorbed)
+				to_chat(user, span_warning("You can't devour absorbed prey!"))
+				return TRUE
+
 			if(!host.vore_selected)
 				to_chat(user, span_warning("Pick a belly on yourself first!"))
 				return TRUE
 
 			var/obj/belly/TB = host.vore_selected
-			to_chat(user, span_vwarning("You begin to [lowertext(TB.vore_verb)] [M] into your [lowertext(TB.name)]!"))
-			to_chat(M,span_vwarning("[host] begins to [lowertext(TB.vore_verb)] you into their [lowertext(TB.name)]!"))
+			to_chat(user, span_vwarning("You begin to [lowertext(TB.belly_data.vore_verb)] [M] into your [TB.get_belly_name()]!"))
+			to_chat(M,span_vwarning("[host] begins to [lowertext(TB.belly_data.vore_verb)] you into their [TB.get_belly_name()]!"))
 			to_chat(OB.owner, span_vwarning("Someone inside you is eating someone else!"))
 
 			sleep(TB.nonhuman_prey_swallow_time) //Can't do after, in a stomach, weird things abound.
 			if((host in OB) && (M in OB)) //Make sure they're still here.
-				to_chat(user, span_vwarning("You manage to [lowertext(TB.vore_verb)] [M] into your [lowertext(TB.name)]!"))
-				to_chat(M,span_vwarning("[host] manages to [lowertext(TB.vore_verb)] you into their [lowertext(TB.name)]!"))
+				to_chat(user, span_vwarning("You manage to [lowertext(TB.belly_data.vore_verb)] [M] into your [TB.get_belly_name()]!"))
+				to_chat(M,span_vwarning("[host] manages to [lowertext(TB.belly_data.vore_verb)] you into their [TB.get_belly_name()]!"))
 				to_chat(OB.owner, span_vwarning("Someone inside you has eaten someone else!"))
 				if(M.absorbed)
 					M.absorbed = FALSE
@@ -1052,9 +1060,9 @@
 					return FALSE
 
 				for(var/atom/movable/target in host.vore_selected)
-					to_chat(target,span_vwarning("You're squished from [host]'s [lowertext(host.vore_selected)] to their [lowertext(choice.name)]!"))
+					to_chat(target,span_vwarning("You're squished from [host]'s [host.vore_selected.get_belly_name()] to their [choice.get_belly_name()]!"))
 					// Send the transfer message to indirect targets as well. Slightly different message because why not.
-					to_chat(host.vore_selected.get_belly_surrounding(target.contents),span_warning("You're squished along with [target] from [host]'s [lowertext(host.vore_selected)] to their [lowertext(choice.name)]!"))
+					to_chat(host.vore_selected.get_belly_surrounding(target.contents),span_warning("You're squished along with [target] from [host]'s [host.vore_selected.get_belly_name()] to their [choice.get_belly_name()]!"))
 					host.vore_selected.transfer_contents(target, choice, TRUE)
 				host.vore_selected.handle_visual_update()
 				return TRUE
@@ -1120,9 +1128,9 @@
 				choice = tgui_input_list(user, "Move [target] where?","Select Belly", host.vore_organs)
 			if(!choice || !(target in host.vore_selected))
 				return FALSE
-			to_chat(target,span_vwarning("You're squished from [host]'s [lowertext(host.vore_selected.name)] to their [lowertext(choice.name)]!"))
+			to_chat(target,span_vwarning("You're squished from [host]'s [host.vore_selected.get_belly_name()] to their [choice.get_belly_name()]!"))
 			// Send the transfer message to indirect targets as well. Slightly different message because why not.
-			to_chat(host.vore_selected.get_belly_surrounding(target.contents),span_warning("You're squished along with [target] from [host]'s [lowertext(host.vore_selected)] to their [lowertext(choice.name)]!"))
+			to_chat(host.vore_selected.get_belly_surrounding(target.contents),span_warning("You're squished along with [target] from [host]'s [host.vore_selected.get_belly_name()] to their [choice.get_belly_name()]!"))
 			return host.vore_selected.transfer_contents(target, choice)
 
 		if("Move (Sleeper)")
@@ -1165,17 +1173,17 @@
 
 			if(belly_owner != host)
 				to_chat(user, span_vnotice("Transfer offer sent. Await their response."))
-				var/accepted = tgui_alert(belly_owner, "[host] is trying to transfer [target] from their [lowertext(host.vore_selected.name)] into your [lowertext(choice.name)]. Do you accept?", "Feeding Offer", list("Yes", "No"))
+				var/accepted = tgui_alert(belly_owner, "[host] is trying to transfer [target] from their [host.vore_selected.get_belly_name()] into your [choice.get_belly_name()]. Do you accept?", "Feeding Offer", list("Yes", "No"))
 				if(accepted != "Yes")
 					to_chat(user, span_vwarning("[belly_owner] refused the transfer!!"))
 					return FALSE
 				if(!belly_owner || !(belly_owner in range(1, host)))
 					return FALSE
-				to_chat(target,span_vwarning("You're squished from [host]'s [lowertext(host.vore_selected.name)] to [belly_owner]'s [lowertext(choice.name)]!"))
-				to_chat(belly_owner, span_vwarning("[target] is squished from [host]'s [lowertext(host.vore_selected.name)] to your [lowertext(choice.name)]!"))
+				to_chat(target,span_vwarning("You're squished from [host]'s [host.vore_selected.get_belly_name()] to [belly_owner]'s [choice.get_belly_name()]!"))
+				to_chat(belly_owner, span_vwarning("[target] is squished from [host]'s [host.vore_selected.get_belly_name()] to your [choice.get_belly_name()]!"))
 				host.vore_selected.transfer_contents(target, choice)
 			else
-				to_chat(target,span_vwarning("You're squished from [host]'s [lowertext(host.vore_selected.name)] to their [lowertext(choice.name)]!"))
+				to_chat(target,span_vwarning("You're squished from [host]'s [host.vore_selected.get_belly_name()] to their [choice.get_belly_name()]!"))
 				host.vore_selected.transfer_contents(target, choice)
 			return TRUE
 
@@ -1208,7 +1216,7 @@
 					to_chat(user, span_warning("They don't seem to be reformable!"))
 					return FALSE
 
-				var/accepted = tgui_alert(T, "[host] is trying to reform your body! Would you like to get reformed inside [host]'s [lowertext(host.vore_selected.name)]?", "Reforming Attempt", list("Yes", "No"))
+				var/accepted = tgui_alert(T, "[host] is trying to reform your body! Would you like to get reformed inside [host]'s [host.vore_selected.get_belly_name()]?", "Reforming Attempt", list("Yes", "No"))
 				if(accepted != "Yes")
 					to_chat(user, span_warning("[T] refused to be reformed!"))
 					return FALSE
@@ -1296,7 +1304,7 @@
 				if(!ismob(MMI.body_backup) || !MMI.brainmob.mind || GLOB.prevent_respawns.Find(MMI.brainmob.mind.name))
 					to_chat(user, span_warning("They don't seem to be reformable!"))
 					return FALSE
-				var/accepted = tgui_alert(MMI.brainmob, "[host] is trying to reform your body! Would you like to get reformed inside [host]'s [lowertext(host.vore_selected.name)]?", "Reforming Attempt", list("Yes", "No"))
+				var/accepted = tgui_alert(MMI.brainmob, "[host] is trying to reform your body! Would you like to get reformed inside [host]'s [host.vore_selected.get_belly_name()]?", "Reforming Attempt", list("Yes", "No"))
 				if(accepted != "Yes")
 					to_chat(user, span_warning("[MMI] refused to be reformed!"))
 					return FALSE
@@ -1374,14 +1382,20 @@
 			var/mob/living/ourtarget = target
 			var/list/process_options = list()
 
-			if(ourtarget.digestable)
-				process_options += "Digest"
-				process_options += "Break Bone"
+			if(ourtarget.absorbed)
+				process_options += "Unabsorb"
+				if(ourtarget.digestable)
+					process_options += "Digest"
+			else
+				if(ourtarget.digestable)
+					process_options += "Digest"
+					process_options += "Break Bone"
 
-			if(ourtarget.absorbable)
-				process_options += "Absorb"
+				if(ourtarget.absorbable)
+					process_options += "Absorb"
 
-			process_options += "Knockout" //Can't think of any mechanical prefs that would restrict this. Even if they are already asleep, you may want to make it permanent.
+				process_options += "Knockout" //Can't think of any mechanical prefs that would restrict this. Even if they are already asleep, you may want to make it permanent.
+				process_options += "Encase in Egg" // 🥚
 
 			if(process_options.len)
 				process_options += "Cancel"
@@ -1406,8 +1420,12 @@
 					return b.instant_break_bone(user, ourtarget)
 				if("Absorb")
 					return b.instant_absorb(user, ourtarget)
+				if("Unabsorb")
+					return b.instant_unabsorb(user, ourtarget)
 				if("Knockout")
 					return b.instant_knockout(user, ourtarget)
+				if("Encase in Egg")
+					return b.instant_egg(user, ourtarget)
 				if("Cancel")
 					return FALSE
 		if("Health Check")
@@ -1447,7 +1465,7 @@
 
 	switch(ability)
 		if("devour_as_absorbed")
-			if(!(OB.mode_flags & DM_FLAG_ABSORBEDVORE))
+			if(!(OB.belly_data.mode_flags & DM_FLAG_ABSORBEDVORE))
 				return FALSE
 			user.absorb_devour()
 

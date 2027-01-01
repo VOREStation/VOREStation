@@ -29,7 +29,7 @@
 	pain_emote_3p = list("yelps", "whines", "barks", "growls")
 // Activate Noms!
 /mob/living/simple_mob/vore/wolfgirl
-	vore_active = 1
+	vore_active = TRUE
 	vore_pounce_chance = 40
 	vore_icons = SA_ICON_LIVING
 

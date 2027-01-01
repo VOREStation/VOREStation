@@ -301,8 +301,9 @@
 	},
 /obj/machinery/door/airlock/glass_security{
 	name = "ORB Control";
-	req_one_access = list(103)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/mech_bay)
 "bw" = (
@@ -740,18 +741,20 @@
 	},
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/airlock/engineering{
-	req_one_access = list(103)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/dock_port)
 "es" = (
 /obj/machinery/door/airlock/glass_command{
-	req_one_access = list(103)
+	req_one_access = null
 	},
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
 /obj/machinery/door/firedoor/border_only,
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/bridge)
 "et" = (
@@ -771,14 +774,13 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/firedoor/multi_tile{
-	dir = 1;
-	req_one_access = list(103)
+	dir = 1
 	},
 /obj/machinery/door/airlock/multi_tile/glass{
 	dir = 1;
-	name = "Outfitting";
-	req_one_access = list(103)
+	name = "Outfitting"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/barracks)
 "eH" = (
@@ -789,12 +791,11 @@
 /area/ship/ert/gunnery)
 "eI" = (
 /obj/machinery/door/firedoor/border_only,
-/obj/machinery/door/airlock/glass{
-	req_one_access = list(103)
-	},
+/obj/machinery/door/airlock/glass,
 /obj/structure/sign/warning/airlock{
 	pixel_y = -32
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/dock_star)
 "eJ" = (
@@ -1274,8 +1275,9 @@
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/airlock/highsecurity{
 	name = "Teleporter Chamber";
-	req_one_access = list(103)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/teleporter)
 "hb" = (
@@ -1432,10 +1434,6 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/barracks)
 "hQ" = (
-/obj/machinery/door/airlock/glass_medical{
-	name = "Medical Bay";
-	req_access = list(103)
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
@@ -1444,6 +1442,11 @@
 	},
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
+/obj/machinery/door/airlock/glass_medical{
+	name = "Medical Bay";
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/white,
 /area/ship/ert/med_surg)
@@ -1558,7 +1561,12 @@
 /turf/simulated/floor/tiled/white,
 /area/ship/ert/med_surg)
 "iw" = (
-/obj/machinery/door/window/brigdoor/northleft,
+/obj/machinery/door/window/brigdoor/northleft{
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/hallways_aft)
 "ix" = (
@@ -2105,8 +2113,11 @@
 /turf/simulated/wall/shull,
 /area/ship/ert/hallways_aft)
 "ls" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/dock_port)
 "lv" = (
@@ -2485,9 +2496,9 @@
 	},
 /obj/machinery/door/airlock/multi_tile/glass{
 	dir = 1;
-	name = "Outfitting";
-	req_one_access = list(103)
+	name = "Outfitting"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/barracks)
 "nq" = (
@@ -2666,13 +2677,14 @@
 "ot" = (
 /obj/machinery/door/airlock/glass_engineering{
 	name = "Engineering Control";
-	req_access = list(103)
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/firedoor/border_only,
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/engineering)
 "ox" = (
@@ -2762,9 +2774,8 @@
 /area/space)
 "pg" = (
 /obj/machinery/door/firedoor/border_only,
-/obj/machinery/door/airlock/glass{
-	req_one_access = list(103)
-	},
+/obj/machinery/door/airlock/glass,
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/dock_port)
 "pm" = (
@@ -2931,9 +2942,8 @@
 /area/ship/ert/bridge)
 "px" = (
 /obj/machinery/door/firedoor/border_only,
-/obj/machinery/door/airlock/glass{
-	req_one_access = list(103)
-	},
+/obj/machinery/door/airlock/glass,
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/dock_star)
 "pA" = (
@@ -3123,8 +3133,9 @@
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/airlock/glass_security{
 	name = "Delta Armoury";
-	req_one_access = list(103)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /obj/machinery/door/blast/regular{
 	closed_layer = 4;
 	id = "NRV_DELTA";
@@ -3206,7 +3217,7 @@
 "qp" = (
 /obj/machinery/door/airlock/glass_engineering{
 	name = "Engineering";
-	req_access = list(103)
+	req_one_access = null
 	},
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -3218,6 +3229,7 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor/border_only,
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/engineering)
 "qq" = (
@@ -3320,8 +3332,9 @@
 	},
 /obj/machinery/door/airlock/glass_engineering{
 	name = "RIG Bay & ORB Access";
-	req_access = list(103)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/mech_bay)
 "qR" = (
@@ -3503,12 +3516,11 @@
 /area/ship/ert/atmos)
 "rV" = (
 /obj/machinery/door/firedoor/border_only,
-/obj/machinery/door/airlock/glass{
-	req_one_access = list(103)
-	},
+/obj/machinery/door/airlock/glass,
 /obj/structure/sign/warning/airlock{
 	pixel_y = 32
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/dock_port)
 "sc" = (
@@ -3552,13 +3564,14 @@
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/barracks)
 "sk" = (
-/obj/machinery/door/airlock/glass_medical{
-	name = "Medical Bay";
-	req_access = list(103)
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/firedoor/multi_tile,
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
+/obj/machinery/door/airlock/glass_medical{
+	name = "Medical Bay";
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/hangar)
 "sq" = (
@@ -3607,14 +3620,13 @@
 	name = "Privacy Shutters";
 	opacity = 0
 	},
-/obj/machinery/door/airlock/glass{
-	req_one_access = list(103)
-	},
+/obj/machinery/door/airlock/glass,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 1
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/brig)
 "sy" = (
@@ -3632,7 +3644,7 @@
 /area/ship/ert/commander)
 "sA" = (
 /obj/machinery/door/airlock/glass_command{
-	req_one_access = list(103)
+	req_one_access = null
 	},
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -3644,6 +3656,7 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor/border_only,
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/bridge)
 "sE" = (
@@ -3675,8 +3688,9 @@
 	},
 /obj/machinery/door/airlock/glass_security{
 	name = "Delta Armoury";
-	req_one_access = list(103)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /obj/machinery/door/blast/regular{
 	closed_layer = 4;
 	id = "NRV_DELTA";
@@ -3791,8 +3805,11 @@
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/hallways_aft)
 "tp" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/gunnery)
 "ts" = (
@@ -3836,8 +3853,11 @@
 /turf/simulated/floor/airless,
 /area/ship/ert/gunnery)
 "tA" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/airless,
 /area/ship/ert/gunnery)
 "tE" = (
@@ -4012,7 +4032,7 @@
 "uS" = (
 /obj/machinery/door/airlock/glass_engineering{
 	name = "Engine Bay";
-	req_access = list(103)
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -4028,6 +4048,7 @@
 	id = "VB_Rear_Blast";
 	name = "Blast Shield"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/engineering)
 "vb" = (
@@ -4185,9 +4206,10 @@
 /obj/machinery/door/firedoor/multi_tile{
 	dir = 1
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /obj/machinery/door/airlock/glass_medical{
 	name = "Medical Bay";
-	req_access = list(103)
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/white,
 /area/ship/ert/med_surg)
@@ -4261,9 +4283,10 @@
 	},
 /obj/machinery/door/airlock/glass_security{
 	name = "Prisoner Containment";
-	req_one_access = list(103)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/border_only,
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/brig)
 "xg" = (
@@ -4433,13 +4456,14 @@
 "xK" = (
 /obj/machinery/door/airlock/centcom{
 	name = "Commander's Quarters";
-	req_access = list(103)
+	req_one_access = null
 	},
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/firedoor/border_only,
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/commander)
 "xM" = (
@@ -5217,9 +5241,8 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/firedoor/multi_tile,
-/obj/machinery/door/airlock/multi_tile/glass{
-	req_one_access = list(103)
-	},
+/obj/machinery/door/airlock/multi_tile/glass,
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/hallways)
 "Bq" = (
@@ -5321,9 +5344,10 @@
 /turf/simulated/wall/shull,
 /area/ship/ert/mech_bay)
 "Ck" = (
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /obj/machinery/door/airlock/glass_medical{
 	name = "Medical Bay";
-	req_access = list(103)
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/hangar)
@@ -5345,18 +5369,20 @@
 "Cr" = (
 /obj/machinery/door/airlock/glass_medical{
 	name = "Medical Bay";
-	req_access = list(103)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/border_only,
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/med_surg)
 "Cv" = (
 /obj/machinery/door/firedoor/multi_tile{
 	dir = 1
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /obj/machinery/door/airlock/glass_medical{
 	name = "Medical Bay";
-	req_access = list(103)
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/med)
@@ -5566,7 +5592,12 @@
 /turf/simulated/floor/airless,
 /area/ship/ert/gunnery)
 "Dy" = (
-/obj/machinery/door/window/brigdoor/southright,
+/obj/machinery/door/window/brigdoor/southright{
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/hallways_aft)
 "DJ" = (
@@ -5633,8 +5664,9 @@
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/airlock/glass_security{
 	name = "Delta Armoury";
-	req_one_access = list(103)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /obj/machinery/door/blast/regular{
 	closed_layer = 4;
 	id = "NRV_DELTA";
@@ -5884,9 +5916,10 @@
 /area/ship/ert/bridge)
 "FT" = (
 /obj/machinery/door/airlock/glass_command{
-	req_one_access = list(103)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/border_only,
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/bridge)
 "FV" = (
@@ -6208,14 +6241,13 @@
 	name = "Privacy Shutters";
 	opacity = 0
 	},
-/obj/machinery/door/airlock/glass{
-	req_one_access = list(103)
-	},
+/obj/machinery/door/airlock/glass,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 1
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/brig)
 "HO" = (
@@ -6285,18 +6317,20 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/engine)
 "If" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/door/firedoor/multi_tile,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/dock_star)
 "Ii" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/firedoor/multi_tile,
-/obj/machinery/door/airlock/multi_tile/glass{
-	req_one_access = list(103)
-	},
+/obj/machinery/door/airlock/multi_tile/glass,
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/hangar)
 "Il" = (
@@ -6378,9 +6412,9 @@
 	dir = 1
 	},
 /obj/machinery/door/airlock/multi_tile/glass{
-	dir = 1;
-	req_one_access = list(103)
+	dir = 1
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/white,
 /area/ship/ert/med_surg)
 "IK" = (
@@ -6630,9 +6664,12 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/atmos)
 "Kk" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/door/firedoor/multi_tile,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/dock_port)
 "Kq" = (
@@ -6669,7 +6706,12 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/dock_star)
 "KD" = (
-/obj/machinery/door/window/brigdoor/northright,
+/obj/machinery/door/window/brigdoor/northright{
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/hallways_aft)
 "KF" = (
@@ -6986,8 +7028,11 @@
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/hallways)
 "LW" = (
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/dock_star)
 "LZ" = (
@@ -7055,14 +7100,15 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/hallways)
 "Mi" = (
-/obj/machinery/door/window/brigdoor/southleft,
+/obj/machinery/door/window/brigdoor/southleft{
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/hallways_aft)
 "Mj" = (
-/obj/machinery/door/airlock/glass_medical{
-	name = "Medical Bay";
-	req_access = list(103)
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
@@ -7071,6 +7117,11 @@
 	},
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
+/obj/machinery/door/airlock/glass_medical{
+	name = "Medical Bay";
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/med)
@@ -7347,8 +7398,9 @@
 "Nq" = (
 /obj/machinery/door/airlock/glass_engineering{
 	name = "RIG Bay & ORB Access";
-	req_access = list(103)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/mech_bay)
 "Nu" = (
@@ -7496,8 +7548,9 @@
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/airlock/glass_security{
 	name = "Prisoner Containment";
-	req_one_access = list(103)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/brig)
 "Oh" = (
@@ -7674,9 +7727,8 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor/border_only,
-/obj/machinery/door/airlock/glass{
-	req_one_access = list(103)
-	},
+/obj/machinery/door/airlock/glass,
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/bridge)
 "OX" = (
@@ -7945,8 +7997,9 @@
 	},
 /obj/machinery/door/airlock/glass_security{
 	name = "Armoury";
-	req_one_access = list(103)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/armoury_st)
 "Qd" = (
@@ -8216,8 +8269,9 @@
 	},
 /obj/machinery/door/airlock/glass_security{
 	name = "Delta Armoury";
-	req_one_access = list(103)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /obj/machinery/door/blast/regular{
 	closed_layer = 4;
 	id = "NRV_DELTA";
@@ -8292,11 +8346,13 @@
 /area/ship/ert/hangar)
 "SD" = (
 /obj/machinery/door/window/brigdoor/southleft{
-	req_access = list(150);
-	req_one_access = list(150)
+	req_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/ship/ert/brig)
 "SE" = (
@@ -8371,8 +8427,9 @@
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/airlock/glass_engineeringatmos{
 	name = "Atmospherics";
-	req_one_access = list(103)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/atmos)
 "SZ" = (
@@ -8844,11 +8901,13 @@
 /area/ship/ert/armoury_dl)
 "UU" = (
 /obj/machinery/door/window/brigdoor/northleft{
-	req_access = list(150);
-	req_one_access = list(150)
+	req_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/ship/ert/brig)
 "UY" = (
@@ -8920,11 +8979,12 @@
 "VC" = (
 /obj/machinery/door/airlock/glass_security{
 	name = "Armoury";
-	req_one_access = list(103)
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/multi_tile{
 	dir = 1
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/armoury_st)
 "VH" = (
@@ -9029,8 +9089,9 @@
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/airlock/glass_security{
 	name = "Armoury";
-	req_one_access = list(103)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/armoury_st)
 "WF" = (
@@ -9184,8 +9245,9 @@
 	},
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/airlock/engineering{
-	req_one_access = list(103)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/dock_star)
 "XB" = (
@@ -9219,9 +9281,9 @@
 	dir = 1
 	},
 /obj/machinery/door/airlock/multi_tile/glass{
-	dir = 1;
-	req_one_access = list(103)
+	dir = 1
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techmaint,
 /area/ship/ert/med)
 "XQ" = (
@@ -9367,7 +9429,7 @@
 "YN" = (
 /obj/machinery/door/airlock/centcom{
 	name = "Reactor Access";
-	req_access = list(103)
+	req_one_access = null
 	},
 /obj/structure/cable/green{
 	icon_state = "1-2"
@@ -9377,6 +9439,7 @@
 	id = "VB_Rear_Blast";
 	name = "Blast Shield"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/admin/specops,
 /turf/simulated/floor/tiled/techfloor,
 /area/ship/ert/engineering)
 "YO" = (

@@ -326,8 +326,10 @@
 /obj/machinery/door/airlock/engineering{
 	icon_state = "door_locked";
 	locked = 1;
-	name = "Cargo Bay"
+	name = "Cargo Bay";
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/shuttle/floor{
 	icon_state = "floor_yellow"
 	},
@@ -378,8 +380,10 @@
 "bb" = (
 /obj/machinery/door/airlock/command{
 	icon_state = "door_locked";
-	locked = 1
+	locked = 1;
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/command/general,
 /turf/simulated/shuttle/floor{
 	icon_state = "floor_white"
 	},

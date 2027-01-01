@@ -417,7 +417,7 @@
 /obj/machinery/door/window/brigdoor/westright{
 	dir = 2;
 	name = "Containment Pen";
-	req_one_access = list(43,1)
+	req_access = null
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/machinery/door/blast/regular{
@@ -425,6 +425,12 @@
 	id = "borg";
 	layer = 3.3;
 	name = "Containment Door"
+	},
+/obj/effect/mapping_helpers/airlock/access/any/away/general{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/plating,
 /area/submap/BorgLab)
@@ -443,7 +449,7 @@
 /obj/machinery/door/window/brigdoor/westright{
 	dir = 1;
 	name = "Containment Pen";
-	req_one_access = list(43,1)
+	req_access = null
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/machinery/door/blast/regular{
@@ -451,6 +457,12 @@
 	id = "borg";
 	layer = 3.3;
 	name = "Containment Door"
+	},
+/obj/effect/mapping_helpers/airlock/access/any/away/general{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/plating,
 /area/submap/BorgLab)
@@ -605,12 +617,18 @@
 /obj/machinery/door/window/brigdoor/westright{
 	dir = 2;
 	name = "Containment Pen";
-	req_one_access = list(43,1)
+	req_access = null
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/decal/cleanable/generic,
 /obj/machinery/door/blast/regular/open{
 	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/access/any/away/general{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/plating,
 /area/submap/BorgLab)
@@ -1421,12 +1439,18 @@
 /obj/machinery/door/window/brigdoor/westright{
 	dir = 1;
 	name = "Containment Pen";
-	req_one_access = list(43,1)
+	req_access = null
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/decal/cleanable/generic,
 /obj/machinery/door/blast/regular/open{
 	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/access/any/away/general{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/plating,
 /area/submap/BorgLab)

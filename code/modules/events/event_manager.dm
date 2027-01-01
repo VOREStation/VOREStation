@@ -222,7 +222,8 @@
 
 	Interact(usr)
 
-ADMIN_VERB(forceEvent, R_DEBUG, "Trigger Event (Debug Only)", "Immediately triggers an event.", ADMIN_CATEGORY_DEBUG_DANGEROUS, type in SSevents.allEvents)
+ADMIN_VERB(forceEvent, R_DEBUG, "Trigger Event (Debug Only)", "Immediately triggers an event.", ADMIN_CATEGORY_DEBUG_DANGEROUS)
+	VERB_ARG_TYPED(type, VERB_ARG_TYPE_DATUM, VERB_ARG_SOURCE_WORLD, /datum/event)
 	if(!ispath(type))
 		return
 	new type(new /datum/event_meta(EVENT_LEVEL_MAJOR))

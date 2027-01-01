@@ -517,9 +517,13 @@
 	id = "securitylockdown"
 	},
 /obj/machinery/door/window/brigdoor/eastright{
-	dir = 2
+	dir = 2;
+	req_access = null
 	},
 /obj/effect/floor_decal/milspec/color/red,
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/security/lobby)
 "aZ" = (
@@ -601,9 +605,10 @@
 	id_tag = "xenobio_airlock_interior";
 	locked = 1;
 	name = "Xenobiology Lab";
-	req_access = list(47,55);
 	stripe_color = "#5a19a8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
+/obj/effect/mapping_helpers/airlock/access/any/science/xenobio,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/xenobiology)
 "bf" = (
@@ -1594,9 +1599,9 @@
 /obj/machinery/door/airlock/angled_bay/standard/glass{
 	door_color = "#8c1d11";
 	name = "Forensics Lab";
-	req_access = list(4);
 	stripe_color = "#d27428"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/security/detective,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/detectives_office)
 "cZ" = (
@@ -2176,8 +2181,13 @@
 /obj/machinery/door/window/brigdoor/westright{
 	dir = 4;
 	name = "Robotics Desk";
-	req_access = list(7);
-	req_one_access = list(47)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/all/science/research{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/all/science/robotics{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/monotile,
 /area/assembly/robotics)
@@ -2280,13 +2290,16 @@
 /obj/machinery/door/window/brigdoor/southleft{
 	id = "Cell B";
 	name = "Cell B";
-	req_access = list(2)
+	req_access = null
 	},
 /obj/structure/cable/pink{
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/mapping_helpers/airlock/access/all/security/brig{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/prison/cell_block/B)
 "ei" = (
@@ -2688,9 +2701,9 @@
 	door_color = "#8c1d11";
 	fill_color = "#854a44";
 	name = "Warden's Office";
-	req_access = list(3);
 	stripe_color = "#d27428"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/security/armory,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/warden)
 "fb" = (
@@ -3016,9 +3029,10 @@
 	door_color = "#ffffff";
 	fill_color = "#ead9ff";
 	name = "Mech Bay";
-	req_access = list(29,47);
 	stripe_color = "#5a19a8"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/research,
+/obj/effect/mapping_helpers/airlock/access/all/science/robotics,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/assembly/robotics)
 "fK" = (
@@ -3523,9 +3537,9 @@
 	door_color = "#ffffff";
 	fill_color = "#ead9ff";
 	name = "Research and Development";
-	req_access = list(7);
 	stripe_color = "#5a19a8"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/research)
 "gN" = (
@@ -3663,7 +3677,6 @@
 	fill_color = "#313866";
 	id_tag = "rddoor";
 	name = "Server Room";
-	req_access = list(30);
 	stripe_color = "#5a19a8"
 	},
 /obj/structure/cable/green{
@@ -3676,6 +3689,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/rd,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck1/researchserver)
 "hb" = (
@@ -3914,9 +3928,10 @@
 	id_tag = "xenobio_airlock_exterior";
 	locked = 1;
 	name = "Xenobiology Lab";
-	req_access = list(47,55);
 	stripe_color = "#5a19a8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
+/obj/effect/mapping_helpers/airlock/access/any/science/xenobio,
 /turf/simulated/floor/tiled/techfloor,
 /area/rnd/xenobiology)
 "hy" = (
@@ -3950,17 +3965,18 @@
 	dir = 4
 	},
 /obj/machinery/door/window/southleft{
-	name = "Server Room";
-	req_access = list(30)
+	name = "Server Room"
 	},
 /obj/machinery/door/window/northleft{
-	name = "Server Room";
-	req_access = list(30)
+	name = "Server Room"
 	},
 /obj/structure/window/reinforced{
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/manifold/hidden,
+/obj/effect/mapping_helpers/airlock/access/all/science/rd{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/stellardelight/deck1/researchserver)
 "hC" = (
@@ -4015,9 +4031,9 @@
 	dir = 4;
 	door_color = "#8c1d11";
 	name = "Equipment Storage";
-	req_access = list(1);
 	stripe_color = "#d27428"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/security/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/security_lockerroom)
 "hG" = (
@@ -4539,9 +4555,9 @@
 	door_color = "#9c9c9c";
 	fill_color = "#5c5c5c";
 	name = "Custodial Closet";
-	req_access = list(26);
 	stripe_color = "#89bd66"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/service/janitor,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/janitor)
 "iG" = (
@@ -4620,10 +4636,10 @@
 	door_color = "#ffffff";
 	fill_color = "#ead9ff";
 	name = "Xenoarcheology Storage";
-	req_access = list(7);
 	stripe_color = "#5a19a8";
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/xenoarch_storage)
 "iN" = (
@@ -4929,16 +4945,19 @@
 "ju" = (
 /obj/machinery/door/window/brigdoor/eastleft{
 	name = "Slime Pen 5";
-	req_access = list(55)
+	req_access = null
 	},
 /obj/machinery/door/window/brigdoor/westright{
 	name = "Slime Pen 4";
-	req_access = list(55)
+	req_access = null
 	},
 /obj/machinery/door/blast/angled/open{
 	dir = 4;
 	id = "xenobiopen4";
 	name = "Pen 4 Blast Doors"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/science/xenobio{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
@@ -5081,13 +5100,15 @@
 "jK" = (
 /obj/machinery/door/window/southleft{
 	dir = 8;
-	name = "Library Desk Door";
-	req_access = list(37)
+	name = "Library Desk Door"
 	},
 /obj/machinery/button/remote/blast_door{
 	id = "librarywindowlockdown";
 	name = "Window Lockdown";
 	pixel_y = 25
+	},
+/obj/effect/mapping_helpers/airlock/access/all/service/library{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/carpet,
 /area/library)
@@ -5113,10 +5134,10 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#e6ab22";
-	name = "Cargo Substation";
-	req_one_access = list(10);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/stellardelight/substation/cargo)
 "jP" = (
@@ -5174,7 +5195,10 @@
 /obj/item/clothing/suit/space/void/expedition_medical,
 /obj/item/clothing/head/helmet/space/void/expedition_medical,
 /obj/machinery/door/window/brigdoor/eastright{
-	req_access = list(5)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/milspec,
 /area/stellardelight/deck1/exploequipment)
@@ -5477,16 +5501,19 @@
 "kI" = (
 /obj/machinery/door/window/brigdoor/eastleft{
 	name = "Slime Pen 3";
-	req_access = list(55)
+	req_access = null
 	},
 /obj/machinery/door/window/brigdoor/westright{
 	name = "Slime Pen 3";
-	req_access = list(55)
+	req_access = null
 	},
 /obj/machinery/door/blast/angled/open{
 	dir = 4;
 	id = "xenobiopen3";
 	name = "Pen 3 Blast Doors"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/science/xenobio{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
@@ -5724,16 +5751,19 @@
 "ln" = (
 /obj/machinery/door/window/brigdoor/eastleft{
 	name = "Slime Pen 1";
-	req_access = list(55)
+	req_access = null
 	},
 /obj/machinery/door/window/brigdoor/westright{
 	name = "Slime Pen 1";
-	req_access = list(55)
+	req_access = null
 	},
 /obj/machinery/door/blast/angled/open{
 	dir = 4;
 	id = "xenobiopen1";
 	name = "Pen 1 Blast Doors"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/science/xenobio{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
@@ -5758,10 +5788,10 @@
 	},
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#e6ab22";
-	name = "Security Substation";
-	req_one_access = list(10);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/stellardelight/substation/security)
 "lr" = (
@@ -5878,9 +5908,9 @@
 	door_color = "#9fccc7";
 	fill_color = "#333333";
 	name = "Pilot Equipment";
-	req_access = list(67);
 	stripe_color = "#ffffff"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/service/pilot,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck1/pilot)
 "lA" = (
@@ -6573,9 +6603,9 @@
 	dir = 8;
 	door_color = "#ffffff";
 	name = "Recovery Room";
-	req_access = list(5);
 	stripe_color = "#5a96bb"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/patient_wing)
 "mS" = (
@@ -6770,10 +6800,11 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/door/airlock/angled_bay/standard/color/security{
-	req_access = list(63);
+	req_access = null;
 	name = "Security Processing";
 	id_tag = "sec_processing"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/security/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/security_processing)
 "nt" = (
@@ -6830,10 +6861,10 @@
 /obj/machinery/door/airlock/angled_bay/standard/color{
 	dir = 4;
 	door_color = "#ffffff";
-	name = "Morgue";
-	req_access = list(6);
 	stripe_color = "#5a96bb"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/medical/morgue,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/morgue)
 "ny" = (
@@ -7739,9 +7770,9 @@
 	door_color = "#ffffff";
 	fill_color = "#ead9ff";
 	name = "Equipment Room";
-	req_access = list(7);
 	stripe_color = "#5a19a8"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/research)
 "pt" = (
@@ -7751,7 +7782,6 @@
 	door_color = "#ffffff";
 	fill_color = "#ead9ff";
 	name = "Toxins Storage";
-	req_access = list(8);
 	stripe_color = "#5a19a8"
 	},
 /obj/structure/cable/green{
@@ -7764,6 +7794,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/toxins,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/storage)
 "pu" = (
@@ -7892,9 +7923,9 @@
 /obj/machinery/door/airlock/angled_bay/standard/glass{
 	door_color = "#a6753d";
 	name = "Mining";
-	req_access = list(31);
 	stripe_color = "#3b2b1a"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/supply/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck1/mining)
 "pI" = (
@@ -7935,8 +7966,7 @@
 /area/security/armoury)
 "pL" = (
 /obj/machinery/door/window/brigdoor/southright{
-	req_access = list(77);
-	req_one_access = list()
+	req_access = null
 	},
 /obj/structure/cable/green{
 	color = "#42038a";
@@ -7947,6 +7977,9 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
+	},
+/obj/effect/mapping_helpers/airlock/access/all/science/xenobotany{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/eris,
 /area/rnd/xenobiology/xenoflora_storage)
@@ -7978,10 +8011,10 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#e6ab22";
-	name = "Cargo Substation";
-	req_one_access = list(10);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/stellardelight/substation/cargo)
 "pP" = (
@@ -8374,9 +8407,9 @@
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#8c1d11";
 	name = "maintenance access";
-	req_one_access = list(38,63);
 	stripe_color = "#8c1d11"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/security/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/tactical)
 "qK" = (
@@ -8500,9 +8533,9 @@
 	dir = 8;
 	door_color = "#ffffff";
 	name = "Resleeving Lab";
-	req_access = list(5);
 	stripe_color = "#5a96bb"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck1/resleeving)
 "qX" = (
@@ -8657,11 +8690,11 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/morgue{
 	dir = 2;
-	name = "Private Study";
-	req_access = list(37)
+	name = "Private Study"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/mapping_helpers/airlock/access/all/service/library,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/library)
 "rr" = (
@@ -8740,10 +8773,10 @@
 	},
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#e6ab22";
-	name = "Civilian Substation";
-	req_one_access = list(10);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/autoname,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/stellardelight/substation/civilian)
 "rB" = (
@@ -8850,10 +8883,11 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/door/airlock/angled_bay/standard/color{
 	door_color = "#ffffff";
-	name = "Morgue";
-	req_access = list(5,6);
 	stripe_color = "#5a96bb"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/medical/general,
+/obj/effect/mapping_helpers/airlock/access/any/medical/morgue,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/morgue)
 "rM" = (
@@ -9331,14 +9365,16 @@
 "sI" = (
 /obj/machinery/door/window/eastright{
 	dir = 8;
-	name = "Virology Isolation Room One";
-	req_one_access = list(39)
+	name = "Virology Isolation Room One"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
+	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/virology{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/virology)
@@ -9646,9 +9682,9 @@
 	door_color = "#ffffff";
 	fill_color = "#ead9ff";
 	name = "Circuitry Workshop";
-	req_access = list(7);
 	stripe_color = "#5a19a8"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/workshop)
 "tr" = (
@@ -10055,9 +10091,10 @@
 /obj/machinery/door/airlock/angled_bay/standard/glass{
 	door_color = "#8c1d11";
 	name = "Brig";
-	req_one_access = list(38,63);
 	stripe_color = "#d27428"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general,
+/obj/effect/mapping_helpers/airlock/access/any/service/lawyer,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/lobby)
 "us" = (
@@ -10272,7 +10309,6 @@
 /obj/machinery/door/airlock/angled_bay/standard/glass{
 	door_color = "#ffffff";
 	name = "Research and Development";
-	req_access = list(7);
 	stripe_color = "#5a19a8"
 	},
 /obj/structure/cable/green{
@@ -10281,6 +10317,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/mapping_helpers/airlock/access/all/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/workshop)
 "uV" = (
@@ -10310,9 +10347,9 @@
 	id_tag = "virology_airlock_exterior";
 	locked = 1;
 	name = "Virology Exterior Airlock";
-	req_access = list(39);
 	stripe_color = "#5a96bb"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/virology,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/virology)
 "uW" = (
@@ -10630,25 +10667,16 @@
 /turf/simulated/floor,
 /area/maintenance/stellardelight/deck1/portcent)
 "vH" = (
-/obj/machinery/button/remote/blast_door{
-	id = "GatewayShutterE";
-	name = "EVA Shutter";
-	pixel_x = 5;
-	pixel_y = 24;
-	req_one_access = list(18,19,43,67)
-	},
-/obj/machinery/button/remote/blast_door{
-	id = "GatewayShutterW";
-	name = "EVA Shutter";
-	pixel_x = -5;
-	pixel_y = 24;
-	req_one_access = list(18,19,43,67)
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
+	},
+/obj/machinery/button/remote/blast_door{
+	id = "GatewayShutter";
+	name = "Gateway Shutter";
+	pixel_y = 24
 	},
 /turf/simulated/floor/tiled/eris/white/gray_platform,
 /area/gateway)
@@ -10664,9 +10692,7 @@
 /turf/simulated/floor/tiled/eris,
 /area/rnd/storage)
 "vJ" = (
-/obj/machinery/mineral/stacking_unit_console{
-	density = 0
-	},
+/obj/machinery/mineral/stacking_unit_console,
 /turf/simulated/wall/bay/brown,
 /area/stellardelight/deck1/oreprocessing)
 "vK" = (
@@ -11381,6 +11407,12 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
 	},
+/obj/machinery/button/remote/blast_door{
+	id = "GatewayShutterE";
+	name = "EVA Shutter";
+	pixel_x = -13;
+	pixel_y = 24
+	},
 /turf/simulated/floor/tiled/eris/white/gray_platform,
 /area/gateway)
 "xo" = (
@@ -11857,10 +11889,10 @@
 	door_color = "#ffffff";
 	fill_color = "#ead9ff";
 	name = "Xenoarcheology Storage";
-	req_access = list(7);
 	stripe_color = "#5a19a8";
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/xenoarch_storage)
 "yq" = (
@@ -12349,10 +12381,10 @@
 	},
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#e6ab22";
-	name = "Medical Substation";
-	req_one_access = list(10);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/stellardelight/substation/medical)
 "zx" = (
@@ -12763,9 +12795,9 @@
 	dir = 4;
 	door_color = "#8c1d11";
 	name = "Equipment Storage";
-	req_access = list(1);
 	stripe_color = "#d27428"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/security/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/security_lockerroom)
 "Ap" = (
@@ -12811,11 +12843,14 @@
 /obj/item/clothing/suit/space/void/exploration,
 /obj/item/clothing/head/helmet/space/void/exploration,
 /obj/machinery/door/window/brigdoor/eastright{
-	req_access = list(43)
+	req_access = null
 	},
 /obj/item/bluespaceradio/sd_prelinked,
 /obj/item/cataloguer/compact,
 /obj/item/cataloguer/compact,
+/obj/effect/mapping_helpers/airlock/access/all/away/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/milspec,
 /area/stellardelight/deck1/exploequipment)
 "Au" = (
@@ -12983,7 +13018,13 @@
 /obj/item/clothing/mask/breath,
 /obj/item/rig/eva/equipped,
 /obj/machinery/door/window/brigdoor/eastright{
-	req_access = list(11,24)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/engine_equipment{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/atmos{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/eris/white/gray_platform,
 /area/gateway)
@@ -13293,9 +13334,9 @@
 /obj/machinery/door/airlock/angled_bay/standard/glass{
 	door_color = "#8c1d11";
 	name = "Equipment Storage";
-	req_access = list(1);
 	stripe_color = "#d27428"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/security/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/security_lockerroom)
 "Bt" = (
@@ -13441,10 +13482,10 @@
 	dir = 8;
 	door_color = "#ffffff";
 	id_tag = "m-ex-room";
-	name = "Exam Room";
-	req_access = list(5);
 	stripe_color = "#5a96bb"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/general,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/exam_room)
 "BG" = (
@@ -14057,9 +14098,9 @@
 	dir = 8;
 	door_color = "#ffffff";
 	name = "EMT Bay";
-	req_access = list(5);
 	stripe_color = "#5a96bb"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck1/paramedic)
 "Db" = (
@@ -14232,9 +14273,10 @@
 	door_color = "#ffffff";
 	fill_color = "#ead9ff";
 	name = "Robotics Lab";
-	req_access = list(29,47);
 	stripe_color = "#5a19a8"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/research,
+/obj/effect/mapping_helpers/airlock/access/all/science/robotics,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/assembly/robotics)
 "Dt" = (
@@ -14643,10 +14685,10 @@
 	},
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#e6ab22";
-	name = "Civilian Substation";
-	req_one_access = list(10);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/autoname,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/stellardelight/substation/civilian)
 "Eu" = (
@@ -14737,8 +14779,7 @@
 "EB" = (
 /obj/machinery/door/window/eastright{
 	dir = 8;
-	name = "Virology Isolation Room Two";
-	req_one_access = list(39)
+	name = "Virology Isolation Room Two"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/black{
 	dir = 4
@@ -14748,6 +14789,9 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
+	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/virology{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/virology)
@@ -15070,9 +15114,9 @@
 	dir = 4;
 	door_color = "#8c1d11";
 	name = "maintenance access";
-	req_one_access = list(1);
 	stripe_color = "#8c1d11"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/security/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/security_port)
 "Fq" = (
@@ -15288,9 +15332,9 @@
 /obj/machinery/door/airlock/angled_bay/standard/color{
 	door_color = "#ffffff";
 	name = "Recovery Room";
-	req_access = list(5);
 	stripe_color = "#5a96bb"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/patient_wing)
 "FO" = (
@@ -15490,13 +15534,16 @@
 /obj/machinery/door/window/brigdoor/southleft{
 	id = "Cell A";
 	name = "Cell A";
-	req_access = list(2)
+	req_access = null
 	},
 /obj/structure/cable/pink{
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/mapping_helpers/airlock/access/all/security/brig{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/prison/cell_block)
 "Gn" = (
@@ -15562,7 +15609,10 @@
 /obj/item/clothing/suit/space/void/expedition_medical,
 /obj/item/clothing/head/helmet/space/void/expedition_medical,
 /obj/machinery/door/window/brigdoor/eastleft{
-	req_access = list(5)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/milspec,
 /area/stellardelight/deck1/exploequipment)
@@ -15818,9 +15868,9 @@
 /obj/machinery/door/airlock/angled_bay/double/glass{
 	door_color = "#a6753d";
 	name = "Shuttle Bay";
-	req_access = list(31);
 	stripe_color = "#3b2b1a"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/supply/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck1/mining)
 "Hc" = (
@@ -15863,9 +15913,11 @@
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#333333";
 	name = "Auxiliary EVA Equipment";
-	req_one_access = list(18,19,43);
 	stripe_color = "#5a19a8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/command/eva,
+/obj/effect/mapping_helpers/airlock/access/any/command/general,
+/obj/effect/mapping_helpers/airlock/access/any/away/general,
 /turf/simulated/floor,
 /area/stellardelight/deck1/exploequipment)
 "Hg" = (
@@ -15917,7 +15969,6 @@
 /area/stellardelight/deck1/port)
 "Hn" = (
 /obj/machinery/mineral/processing_unit_console{
-	density = 0;
 	pixel_x = 32
 	},
 /turf/simulated/floor/tiled/eris/steel/cargo,
@@ -16099,9 +16150,13 @@
 	id = "securitylockdown"
 	},
 /obj/machinery/door/window/brigdoor/eastleft{
-	dir = 2
+	dir = 2;
+	req_access = null
 	},
 /obj/effect/floor_decal/milspec/color/red,
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/security/lobby)
 "HG" = (
@@ -16516,7 +16571,6 @@
 	dir = 4;
 	door_color = "#525252";
 	name = "EVA Shuttle";
-	req_one_access = list(18,19,43,65);
 	stripe_color = "#408f3b"
 	},
 /obj/structure/cable/green{
@@ -16525,6 +16579,10 @@
 	},
 /obj/machinery/atmospheric_field_generator/perma/underdoors,
 /obj/machinery/door/firedoor/glass/talon,
+/obj/effect/mapping_helpers/airlock/access/any/command/eva,
+/obj/effect/mapping_helpers/airlock/access/any/command/general,
+/obj/effect/mapping_helpers/airlock/access/any/away/general,
+/obj/effect/mapping_helpers/airlock/access/any/science/xenoarch,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck1/exploshuttle)
 "Iw" = (
@@ -16922,10 +16980,10 @@
 /obj/machinery/door/airlock/angled_bay/hatch{
 	dir = 4;
 	door_color = "#e6ab22";
-	name = "Atmospherics Substation";
-	req_one_access = list(10);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/stellardelight/substation/atmospherics)
 "Jq" = (
@@ -17027,10 +17085,16 @@
 /obj/item/clothing/suit/space/void/atmos,
 /obj/item/clothing/head/helmet/space/void/atmos,
 /obj/machinery/door/window/brigdoor{
-	req_access = list(11,24)
+	req_access = null
 	},
 /obj/machinery/light{
 	dir = 8
+	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/engine_equipment{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/atmos{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/eris/white/gray_platform,
 /area/gateway)
@@ -17077,8 +17141,7 @@
 /obj/machinery/door/window/brigdoor/westright{
 	dir = 4;
 	name = "Research Desk";
-	req_access = list(7);
-	req_one_access = list(47)
+	req_access = null
 	},
 /obj/item/paper_bin{
 	pixel_x = -1;
@@ -17089,6 +17152,9 @@
 	dir = 4;
 	id = "rndshutters";
 	name = "Privacy Shutters"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/science/research{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/monotile,
 /area/rnd/research)
@@ -17683,9 +17749,10 @@
 /obj/machinery/door/airlock/angled_bay/standard/glass{
 	door_color = "#8c1d11";
 	name = "Brig";
-	req_one_access = list(38,63);
 	stripe_color = "#d27428"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general,
+/obj/effect/mapping_helpers/airlock/access/any/service/lawyer,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/lobby)
 "Lf" = (
@@ -17798,11 +17865,14 @@
 /obj/item/clothing/suit/space/void/exploration,
 /obj/item/clothing/head/helmet/space/void/exploration,
 /obj/machinery/door/window/brigdoor/eastleft{
-	req_access = list(43)
+	req_access = null
 	},
 /obj/item/mapping_unit,
 /obj/item/cataloguer,
 /obj/item/cataloguer,
+/obj/effect/mapping_helpers/airlock/access/all/away/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/milspec,
 /area/stellardelight/deck1/exploequipment)
 "Lq" = (
@@ -17988,18 +18058,13 @@
 	door_color = "#2e2e2e";
 	fill_color = "#2e2e2e";
 	name = "Chapel Morgue";
-	req_access = list(6,27);
 	stripe_color = "#deaf43"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/service/crematorium,
+/obj/effect/mapping_helpers/airlock/access/any/medical/morgue,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/chapel/chapel_morgue)
 "LJ" = (
-/obj/machinery/button/remote/blast_door{
-	id = "GatewayShutter";
-	name = "Gateway Shutter";
-	pixel_y = 24;
-	req_access = list(62)
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
@@ -18078,10 +18143,10 @@
 	},
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#e6ab22";
-	name = "Research Substation";
-	req_one_access = list(10);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/autoname,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/stellardelight/substation/research)
 "LU" = (
@@ -18140,7 +18205,6 @@
 	dir = 4;
 	door_color = "#a88860";
 	name = "Mining Shuttle";
-	req_one_access = list(31,5);
 	stripe_color = "#69461a"
 	},
 /obj/structure/cable/yellow{
@@ -18148,6 +18212,8 @@
 	},
 /obj/machinery/atmospheric_field_generator/perma/underdoors,
 /obj/machinery/door/firedoor/glass/talon,
+/obj/effect/mapping_helpers/airlock/access/any/supply/general,
+/obj/effect/mapping_helpers/airlock/access/any/medical/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck1/miningshuttle)
 "Mb" = (
@@ -18192,9 +18258,9 @@
 	dir = 4;
 	door_color = "#8c1d11";
 	name = "Forensics Lab";
-	req_access = list(4);
 	stripe_color = "#d27428"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/security/detective,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/detectives_office)
 "Mf" = (
@@ -18543,9 +18609,9 @@
 	dir = 4;
 	door_color = "#ffffff";
 	name = "Xenoflora Research";
-	req_access = list(77);
 	stripe_color = "#5a19a8"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/xenobotany,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/xenobiology/xenoflora_storage)
 "MS" = (
@@ -18554,12 +18620,12 @@
 	dir = 4;
 	door_color = "#8c1d11";
 	name = "maintenance access";
-	req_access = list(4);
 	stripe_color = "#8c1d11"
 	},
 /obj/structure/cable/pink{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/security/detective,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/detectives_office)
 "MT" = (
@@ -18579,10 +18645,10 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#e6ab22";
-	name = "Exploration Substation";
-	req_one_access = list(10);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/stellardelight/substation/exploration)
 "MX" = (
@@ -18784,9 +18850,9 @@
 	dir = 4;
 	door_color = "#a6753d";
 	name = "Mining Equipment";
-	req_access = list(31);
 	stripe_color = "#3b2b1a"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/supply/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck1/miningequipment)
 "Nt" = (
@@ -19210,7 +19276,7 @@
 /obj/item/clothing/head/helmet/space/void/medical,
 /obj/machinery/door/window/brigdoor/westleft{
 	dir = 2;
-	req_access = list(5)
+	req_access = null
 	},
 /obj/structure/table/rack{
 	dir = 8;
@@ -19218,6 +19284,9 @@
 	},
 /obj/structure/window/reinforced{
 	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/eris/white/gray_platform,
 /area/gateway)
@@ -19386,9 +19455,9 @@
 	door_color = "#ffffff";
 	fill_color = "#ead9ff";
 	name = "Equipment Room";
-	req_access = list(7);
 	stripe_color = "#5a19a8"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/research,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck1/researchequip)
 "OJ" = (
@@ -20102,10 +20171,10 @@
 	},
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#e6ab22";
-	name = "Medical Substation";
-	req_one_access = list(10);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/stellardelight/substation/medical)
 "Qt" = (
@@ -20219,13 +20288,14 @@
 	door_color = "#8c1d11";
 	id_tag = "BrigFoyer";
 	name = "Security";
-	req_one_access = list(38,63);
 	stripe_color = "#d27428"
 	},
 /obj/machinery/door/blast/angled/open{
 	dir = 2;
 	id = "securitylockdown"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general,
+/obj/effect/mapping_helpers/airlock/access/any/service/lawyer,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/lobby)
 "QH" = (
@@ -20399,9 +20469,9 @@
 	door_color = "#2e2e2e";
 	fill_color = "#2e2e2e";
 	name = "Chapel Office";
-	req_access = list(22);
 	stripe_color = "#deaf43"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/service/chapel_office,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/chapel/office)
 "Rd" = (
@@ -20549,12 +20619,12 @@
 	door_color = "#ffffff";
 	id_tag = "resleeveexit";
 	name = "Resleeving Lab";
-	req_access = list(5);
 	stripe_color = "#5a96bb"
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck1/resleeving)
 "Ro" = (
@@ -20635,19 +20705,19 @@
 /obj/machinery/door/airlock/angled_bay/hatch{
 	dir = 4;
 	door_color = "#e6ab22";
-	name = "Exploration Substation";
-	req_one_access = list(10);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/stellardelight/substation/exploration)
 "Rt" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/angled_bay/hatch{
 	name = "maintenance access";
-	req_access = list(26);
 	stripe_color = "#454545"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/service/janitor,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/janitor)
 "Ru" = (
@@ -20660,7 +20730,8 @@
 /obj/item/clothing/head/helmet/space/void/security,
 /obj/item/clothing/head/helmet/space/void/security,
 /obj/machinery/door/window/brigdoor{
-	dir = 2
+	dir = 2;
+	req_access = null
 	},
 /obj/structure/table/rack{
 	dir = 8;
@@ -20668,6 +20739,9 @@
 	},
 /obj/structure/window/reinforced{
 	dir = 8
+	},
+/obj/effect/mapping_helpers/airlock/access/all/security/general{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/eris/white/gray_platform,
 /area/gateway)
@@ -20887,9 +20961,9 @@
 	door_color = "#ffffff";
 	id_tag = "resleeveclean";
 	name = "Cleaning Room";
-	req_access = list(5);
 	stripe_color = "#5a96bb"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck1/resleeving)
 "RU" = (
@@ -21111,7 +21185,6 @@
 	dir = 4;
 	door_color = "#333333";
 	name = "Auxiliary EVA Equipment Room";
-	req_one_access = list(18,19,43);
 	stripe_color = "#5a19a8"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -21124,6 +21197,9 @@
 	color = "#42038a";
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/command/eva,
+/obj/effect/mapping_helpers/airlock/access/any/command/general,
+/obj/effect/mapping_helpers/airlock/access/any/away/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck1/exploequipment)
 "Sq" = (
@@ -21591,7 +21667,6 @@
 	dir = 4;
 	door_color = "#ffffff";
 	name = "Xenoflora Research";
-	req_access = list(77);
 	stripe_color = "#5a19a8"
 	},
 /obj/structure/cable/green{
@@ -21604,6 +21679,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/xenobotany,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/xenobiology/xenoflora)
 "Tm" = (
@@ -21611,9 +21687,9 @@
 /obj/machinery/door/airlock/angled_bay/standard/glass{
 	door_color = "#8c1d11";
 	name = "Forensics Lab";
-	req_access = list(4);
 	stripe_color = "#d27428"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/security/detective,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/detectives_office)
 "Tn" = (
@@ -21639,9 +21715,10 @@
 /obj/machinery/door/airlock/angled_bay/standard/glass{
 	door_color = "#ffffff";
 	name = "Xenobiology";
-	req_one_access = list(47,55);
 	stripe_color = "#5a19a8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
+/obj/effect/mapping_helpers/airlock/access/any/science/xenobio,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/xenobiology)
 "Tq" = (
@@ -21960,9 +22037,9 @@
 	door_color = "#ffffff";
 	id_tag = "recoveryexit";
 	name = "Recovery Room";
-	req_access = list(5);
 	stripe_color = "#5a96bb"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/patient_wing)
 "TY" = (
@@ -22181,16 +22258,19 @@
 "Ut" = (
 /obj/machinery/door/window/brigdoor/eastleft{
 	name = "Slime Pen 2";
-	req_access = list(55)
+	req_access = null
 	},
 /obj/machinery/door/window/brigdoor/westright{
 	name = "Slime Pen 2";
-	req_access = list(55)
+	req_access = null
 	},
 /obj/machinery/door/blast/angled/open{
 	dir = 4;
 	id = "xenobiopen2";
 	name = "Pen 2 Blast Doors"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/science/xenobio{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
@@ -22346,10 +22426,10 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#e6ab22";
-	name = "Atmospherics Substation";
-	req_one_access = list(10);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/stellardelight/substation/atmospherics)
 "UM" = (
@@ -22476,10 +22556,10 @@
 	},
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#e6ab22";
-	name = "Research Substation";
-	req_one_access = list(10);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/autoname,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/stellardelight/substation/research)
 "UY" = (
@@ -22567,16 +22647,19 @@
 "Vl" = (
 /obj/machinery/door/window/brigdoor/eastleft{
 	name = "Slime Pen 6";
-	req_access = list(55)
+	req_access = null
 	},
 /obj/machinery/door/window/brigdoor/westright{
 	name = "Slime Pen 6";
-	req_access = list(55)
+	req_access = null
 	},
 /obj/machinery/door/blast/angled/open{
 	dir = 4;
 	id = "xenobiopen6";
 	name = "Pen 6 Blast Doors"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/science/xenobio{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
@@ -22787,9 +22870,9 @@
 	dir = 8;
 	door_color = "#ffffff";
 	name = "EMT Bay";
-	req_access = list(5);
 	stripe_color = "#5a96bb"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck1/paramedic)
 "VB" = (
@@ -23539,12 +23622,15 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/window/brigdoor/eastleft{
 	name = "Warden's Desk";
-	req_access = list(3)
+	req_access = null
 	},
 /obj/machinery/door/blast/angled/open{
 	dir = 4;
 	id = "wardenoffice";
 	name = "Privacy Shutters"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/security/armory{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/dark,
 /area/security/warden)
@@ -23601,10 +23687,10 @@
 	},
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#e6ab22";
-	name = "Security Substation";
-	req_one_access = list(10);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/stellardelight/substation/security)
 "Xn" = (
@@ -23874,9 +23960,10 @@
 /obj/machinery/door/airlock/angled_bay/standard/glass{
 	door_color = "#ffffff";
 	name = "Mech Bay";
-	req_access = list(29,47);
 	stripe_color = "#5a19a8"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/research,
+/obj/effect/mapping_helpers/airlock/access/all/science/robotics,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/assembly/robotics)
 "XP" = (
@@ -23985,16 +24072,19 @@
 "Yc" = (
 /obj/machinery/door/window/brigdoor/eastleft{
 	name = "Slime Pen 5";
-	req_access = list(55)
+	req_access = null
 	},
 /obj/machinery/door/window/brigdoor/westright{
 	name = "Slime Pen 5";
-	req_access = list(55)
+	req_access = null
 	},
 /obj/machinery/door/blast/angled/open{
 	dir = 4;
 	id = "xenobiopen5";
 	name = "Pen 5 Blast Doors"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/science/xenobio{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
@@ -24280,9 +24370,9 @@
 	dir = 4;
 	door_color = "#a6753d";
 	name = "Refinery";
-	req_access = list(48);
 	stripe_color = "#3b2b1a"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/supply/mining,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck1/oreprocessing)
 "YH" = (
@@ -24328,9 +24418,9 @@
 	door_color = "#8c1d11";
 	fill_color = "#854a44";
 	name = "Armory";
-	req_access = list(3);
 	stripe_color = "#d27428"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/security/armory,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/armoury)
 "YL" = (
@@ -24350,8 +24440,13 @@
 /obj/machinery/door/window/brigdoor/westleft{
 	dir = 4;
 	name = "Robotics Desk";
-	req_access = list(7);
-	req_one_access = list(47)
+	req_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/all/science/research{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/all/science/robotics{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/monotile,
 /area/assembly/robotics)
@@ -24552,13 +24647,16 @@
 /obj/machinery/door/window/brigdoor/southleft{
 	id = "Cell C";
 	name = "Cell C";
-	req_access = list(2)
+	req_access = null
 	},
 /obj/structure/cable/pink{
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/mapping_helpers/airlock/access/all/security/brig{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/prison/cell_block/C)
 "Zk" = (
@@ -24602,8 +24700,7 @@
 	dir = 4;
 	id = "GatewayShutterE";
 	name = "EVA Shutter";
-	pixel_x = -23;
-	req_one_access = list(18,19,43,67)
+	pixel_x = -23
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/stellardelight/deck1/starboard)
@@ -24678,9 +24775,9 @@
 	id_tag = "virology_airlock_interior";
 	locked = 1;
 	name = "Virology Interior Airlock";
-	req_access = list(39);
 	stripe_color = "#5a96bb"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/virology,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/virology)
 "Zy" = (

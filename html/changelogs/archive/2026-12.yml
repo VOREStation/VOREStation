@@ -126,3 +126,104 @@
       damage, or gib them. You monster.
   - rscadd: Make it possible to load disabled mechs onto cargo trolleys
   - code_imp: Moved some mecha defines around
+2026-12-20:
+  Cerami:
+  - rscadd: AR Icon for telecomms specialist
+  Guti:
+  - bugfix: Fixes blood being donated through the medical stand not counting towards
+      the round goal
+2026-12-21:
+  ItsSelis, Kashargul:
+  - rscadd: Added GAME_VERB macros for regular client verbs
+  - rscadd: Added admin verb panel
+  - rscadd: Added handlers for verb stuff in tgui-panel
+  - rscadd: Added new housekeeping section "Admins with empty permissions" in the
+      permissions panel
+  Kashargul:
+  - bugfix: missing ears 3 color
+  - bugfix: ammo UI duplicating on hand swap
+  - bugfix: some runtimes
+  Poojawa:
+  - admin: add BugHunter rank which is only given +DEBUG flag and nothing else, for
+      provisional non-staff to be able to assist in runtime resolutions.
+  Sharkmare:
+  - server: Improve Lighting underlay handling.
+  - rscadd: Add a lighting test map.
+  lbnesquik:
+  - balance: absorbed peeps don't get announced on the radio when departing
+  - qol: Doubled the amount of oitment and bruise packs (2->4)
+  - qol: Added dylovene autoinjectors. Weak ones.
+  - qol: Renamed the empty injector as it isn't actually empty
+2026-12-22:
+  Cerami:
+  - rscadd: Toggle Helping People Up for whether you shake resting people up to their
+      feet
+  Cerami and RadiantAurora:
+  - rscadd: 'New tail: expie, with two color regions.'
+  - rscadd: Back spots markings, both big and small variants.
+  - rscadd: Steampunk goggles, has an alternate state, and is a loadout item
+  ItsSelis:
+  - maptweak: Replaces hardcoded req_access and req_one_access with access mapping_helpers
+  ReoDaProtovali:
+  - qol: Reagent Refinery Grinders can now be loaded by just bumping them with suitable
+      objects, or by throwing them at it.
+  Very-Soft:
+  - rscadd: Added warnings to the gateway if it is not calibrated, or the atmosphere
+      is unsafe
+  - qol: Removed access restrictions from EVA and the gateway.
+  - maptweak: Adjusted the buttons in Stellar Delight's EVA
+  Will:
+  - bugfix: fakedeath status flag respected by crew monitor
+  - rscadd: Plantavator for multi-z hydroponics storage
+  - bugfix: Smartfridge harddels
+  - bugfix: Chemavator and plantavator show contents overlays on both upper and lower
+      level
+  - qol: dorms are protected from cryogenic plant controller
+  - bugfix: fixed snowy plating icon paths and edge states
+  lbnesquik:
+  - rscadd: Allow squirming from absorbed prey
+2026-12-23:
+  Will:
+  - bugfix: Welding material shards back into sheets no longer places the sheet inside
+      the mob's body if done in hand
+2026-12-24:
+  Kashargul:
+  - bugfix: two missing vr pref sets in the vorepanel
+2026-12-25:
+  Kashargul:
+  - refactor: moves old byond UIs to tgui
+  - bugfix: double encode for pda notes
+  Will:
+  - code_imp: Upported many yawnwider files to virgo
+2026-12-26:
+  Kashargul:
+  - qol: block posts the holiday messages
+2026-12-27:
+  ItsSelis:
+  - bugfix: Toggle Build Mode Self no longer pulls up a long list of all mobs
+  - bugfix: Over sanitation of some verbs have been reduced (asay, msay, esay, mentorsay,
+      aooc, dsay, entity narrate)
+  - code_imp: More refs are being cleared on client destroy and check for persistent_client
+  Kashargul:
+  - bugfix: some gripper handling issues introduced with the simply casino handling
+      fix
+2026-12-28:
+  Kashargul:
+  - bugfix: vorepanel no longer updating after auto update false was fixed
+  - bugfix: robot message spam in bellies
+  - bugfix: healthbars relying to legacy health
+  Will:
+  - bugfix: snow covered plating, and snowdrift plating now actually counts as plating.
+2026-12-30:
+  Kashargul:
+  - bugfix: missing copy in nightshift subsystem
+2026-12-31:
+  ItsSelis:
+  - bugfix: Fixes the "Jump to area" verb by actually populating the sorted areas
+      list
+  - code_imp: Removed a few underscores from procs
+  Kashargul:
+  - bugfix: a few oversights with belly dec texts
+  - refactor: moves belly data to datum holders
+  Will:
+  - bugfix: foam fireaxe can no longer be used in decapitation surgery

@@ -255,14 +255,20 @@
 	},
 /area/wizard_station)
 "aD" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/unsimulated/floor{
 	dir = 8;
 	icon_state = "wood"
 	},
 /area/wizard_station)
 "aE" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/unsimulated/floor{
 	icon_state = "dark"
 	},
@@ -582,7 +588,10 @@
 	},
 /area/wizard_station)
 "bv" = (
-/obj/machinery/door/airlock/maintenance_hatch,
+/obj/machinery/door/airlock/maintenance_hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/unsimulated/floor{
 	icon_state = "plating";
 	name = "plating"

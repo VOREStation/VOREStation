@@ -172,7 +172,9 @@
 
 /datum/robot_sprite/dogborg/tall/protector/syndiprotraptor
 	name = "Raptor V-4"
-	sprite_icon_state = "syndiprotraptor"
+	sprite_icon_state = "raptor"
+	sprite_icon = 'icons/mob/robot/raptorborg/raptor_protector.dmi'
+	belly_capacity_list = list("sleeper" = 3, "throat" = 2, "tail" = 1)
 	has_eye_light_sprites = TRUE
 	sprite_flags = ROBOT_HAS_GUN_SPRITE
 	rest_sprite_options = list("Default", "Bellyup")
@@ -230,7 +232,9 @@
 
 /datum/robot_sprite/dogborg/tall/mechanist/syndimechraptor
 	name = "Raptor V-4"
-	sprite_icon_state = "syndimechraptor"
+	sprite_icon_state = "raptor"
+	sprite_icon = 'icons/mob/robot/raptorborg/raptor_mechanist.dmi'
+	belly_capacity_list = list("sleeper" = 3, "throat" = 2, "tail" = 1)
 	has_eye_light_sprites = TRUE
 	rest_sprite_options = list("Default", "Bellyup")
 
@@ -285,7 +289,9 @@
 
 /datum/robot_sprite/dogborg/tall/combat_medic/syndimediraptor
 	name = "Raptor V-4"
-	sprite_icon_state = "syndimediraptor"
+	sprite_icon_state = "raptor"
+	sprite_icon = 'icons/mob/robot/raptorborg/raptor_syndimed.dmi'
+	belly_capacity_list = list("sleeper" = 3, "throat" = 2, "tail" = 1)
 	has_eye_light_sprites = TRUE
 	rest_sprite_options = list("Default", "Bellyup")
 	hat_offset = RAPTOR_HAT_OFFSET

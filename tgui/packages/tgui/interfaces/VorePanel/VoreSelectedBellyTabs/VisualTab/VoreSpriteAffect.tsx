@@ -1,6 +1,6 @@
 import { Box, LabeledList, Stack } from 'tgui-core/components';
 import { capitalize } from 'tgui-core/string';
-import { spriteToTooltip } from '../../constants';
+import { resistAnimationOptions, spriteToTooltip } from '../../constants';
 import type { BellyVisualData, HostMob } from '../../types';
 import { VorePanelEditCheckboxes } from '../../VorePanelElements/VorePanelEditCheckboxes';
 import { VorePanelEditColor } from '../../VorePanelElements/VorePanelEditColor';
@@ -239,12 +239,12 @@ export const VoreSpriteAffects = (props: {
                 />
               </LabeledList.Item>
               <LabeledList.Item label="Animation when prey resist">
-                <VorePanelEditSwitch
+                <VorePanelEditDropdown
                   action="set_attribute"
                   subAction="b_resist_animation"
                   editMode={editMode}
-                  tooltip="Allows you to toggle if prey resists trigger struggle animations if the sprite supports it."
-                  active={!!resist_animation}
+                  options={resistAnimationOptions}
+                  entry={resistAnimationOptions[resist_animation].displayText}
                 />
               </LabeledList.Item>
             </LabeledList>

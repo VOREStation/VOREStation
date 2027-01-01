@@ -134,3 +134,9 @@
 	icon_state = "chu"
 	extra_overlay = "chu_markings"
 	extra_overlay2 = "chu_tipmarkings"
+
+/datum/sprite_accessory/tail/expie
+	name = "Expie Tail"
+	icon = 'icons/mob/human_races/sprite_accessories/tails/tails_exotic.dmi'
+	icon_state = "expie"
+	extra_overlay = "expie_markings"

@@ -76,3 +76,14 @@
 	name = T_BOARD("smartfridge - smart chemavator - lower")
 	build_path = /obj/machinery/smartfridge/chemistry/chemvator/down
 	hidden = FALSE
+
+// These 2 as well!
+/obj/item/circuitboard/smartfridge/plantavator
+	name = T_BOARD("smartfridge - smart plantavator - upper")
+	build_path = /obj/machinery/smartfridge/produce/plantvator
+	hidden = FALSE
+
+/obj/item/circuitboard/smartfridge/plantavator/down
+	name = T_BOARD("smartfridge - smart plantavator - lower")
+	build_path = /obj/machinery/smartfridge/produce/plantvator/down
+	hidden = FALSE

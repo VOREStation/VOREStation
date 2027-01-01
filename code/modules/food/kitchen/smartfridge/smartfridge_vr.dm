@@ -47,14 +47,28 @@
 	var/obj/machinery/smartfridge/chemistry/chemvator/attached
 	circuit = /obj/item/circuitboard/smartfridge/chemvator
 
+/obj/machinery/smartfridge/chemistry/chemvator/Destroy()
+	if(attached)
+		item_records = list() // Give the destroy parent an empty list. We don't want to destroy the lower/upper machine and have the other drain its storage.
+		attached.attached = null
+	attached = null
+	. = ..()
+
+/obj/machinery/smartfridge/chemistry/chemvator/stock(obj/item/O)
+	. = ..()
+	attached?.update_icon()
+
+/obj/machinery/smartfridge/chemistry/chemvator/vend(datum/stored_item/I, count)
+	. = ..()
+	attached?.update_icon()
+
+/obj/machinery/smartfridge/chemistry/chemvator/stored_count()
+	return max(length(contents), length(attached?.contents)) - SMARTFRIDGE_BASE_COMPONENT_COUNT
+
 /obj/machinery/smartfridge/chemistry/chemvator/accept_check(obj/item/O as obj)
 	if(istype(O,/obj/item/storage/pill_bottle) || istype(O,/obj/item/reagent_containers) || istype(O,/obj/item/reagent_containers/glass/))
 		return 1
 	return 0
-
-/obj/machinery/smartfridge/chemistry/chemvator/down/Destroy()
-	attached = null
-	return ..()
 
 /obj/machinery/smartfridge/chemistry/chemvator/down
 	name = "\improper Smart Chemavator - Lower"
@@ -64,8 +78,52 @@
 	. = ..()
 	var/obj/machinery/smartfridge/chemistry/chemvator/above = locate(/obj/machinery/smartfridge/chemistry/chemvator,get_zstep(src,UP))
 	if(istype(above))
-		above.attached = src
-		attached = above
-		item_records = attached.item_records
-	else
-		to_chat(world,span_danger("[src] at [AREACOORD(loc)] cannot find the unit above it!"))
+		if(mapload)
+			to_chat(world,span_danger("[src] at [AREACOORD(loc)] cannot find the unit above it!"))
+		return
+	above.attached = src
+	attached = above
+	item_records = attached.item_records
+
+/*
+ * Hydroponics 'plantavator' (multi-z plant storage)
+ */
+/obj/machinery/smartfridge/produce/plantvator
+	name = "\improper Smart Plantavator - Upper"
+	desc = "A refrigerated storage unit for Food and plant storage. With a nice set of hydraulic racks to move items up and down."
+	expert_job = JOB_BOTANIST
+	var/obj/machinery/smartfridge/produce/plantvator/attached
+	circuit = /obj/item/circuitboard/smartfridge/plantavator
+
+/obj/machinery/smartfridge/produce/plantvator/Destroy()
+	if(attached)
+		item_records = list() // Give the destroy parent an empty list. We don't want to destroy the lower/upper machine and have the other drain its storage.
+		attached.attached = null
+	attached = null
+	. = ..()
+
+/obj/machinery/smartfridge/produce/plantvator/stock(obj/item/O)
+	. = ..()
+	attached?.update_icon()
+
+/obj/machinery/smartfridge/produce/plantvator/vend(datum/stored_item/I, count)
+	. = ..()
+	attached?.update_icon()
+
+/obj/machinery/smartfridge/produce/plantvator/stored_count()
+	return max(length(contents), length(attached?.contents)) - SMARTFRIDGE_BASE_COMPONENT_COUNT
+
+/obj/machinery/smartfridge/produce/plantvator/down
+	name = "\improper Smart Plantavator - Lower"
+	circuit = /obj/item/circuitboard/smartfridge/plantavator/down
+
+/obj/machinery/smartfridge/produce/plantvator/down/Initialize(mapload)
+	. = ..()
+	var/obj/machinery/smartfridge/produce/plantvator/above = locate(/obj/machinery/smartfridge/produce/plantvator,get_zstep(src,UP))
+	if(!istype(above))
+		if(mapload)
+			to_chat(world, span_danger("[src] at [x],[y],[z] cannot find the unit above it!"))
+		return
+	above.attached = src
+	attached = above
+	item_records = attached.item_records

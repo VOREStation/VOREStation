@@ -32,6 +32,7 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 
 	//warping vars
 	var/list/linked = list()
+	var/list/pending_confirmations = list()	//A list of mobs that have an alert open. We use this inside of bump to prevent doing all the work to present the warnings more than once.
 	var/ready = 0				//have we got all the parts for a gateway?
 	var/wait = 0				//this just grabs world.time at world start
 	var/obj/machinery/gateway/centeraway/awaygate = null
@@ -144,87 +145,129 @@ GLOBAL_DATUM(gateway_station, /obj/machinery/gateway/centerstation)
 	if(!ready)		return
 	if(!active)		return
 	if(!awaygate)	return
+	if(M in pending_confirmations)	//Don't ask 9000 times pls
+		return
 
-	use_power(5000)
+	var/turf/where
+	var/obj/effect/landmark/dest
+	var/mob/living/L
+	var/warn_cal = FALSE
+	var/warn_air = FALSE
+	var/tool = "You will need a multitool to calibrate the gateway in order to return."
+
+	if(isliving(M))
+		L = M
+
+	if(awaygate.calibrated)
+		where = get_step(awaygate.loc, SOUTH)
+	else
+		warn_cal = TRUE
+		if(istype(awaygate, /obj/machinery/gateway/centeraway/mcguffin))
+			tool = "You will need to locate the key to unlock the gateway in order to return."
+		dest = pick(GLOB.awaydestinations)
+		if(dest)
+			where = get_turf(dest)
+
+	if(!where)
+		return
+
+	if(L && L.client && !L.stat)
+		var/datum/gas_mixture/mysterious_wind = where.return_air()
+		if(!mysterious_wind || !mysterious_wind.compare(return_air())) //If the air is different enough that it would mix, that's probably not good for you, and that's good enough for me to warn you about it.
+			warn_air = TRUE
+		var/preamble = "The gateway is issuing "
+		var/warn_msg = ""
+		if(warn_cal)
+			preamble += "a CALIBRATION ALERT"
+			warn_msg += "You may appear at an unexpected location, away from the gateway. [tool]"
+		if(warn_air)
+			if(preamble == "The gateway is issuing ")
+				preamble += "an ATMOSPHERE ALERT"
+			else
+				preamble += " and an ATMOSPHERE ALERT"
+			if(warn_msg != "")
+				warn_msg += " "
+			warn_msg += "The air on the far side is different from the air on this side. Special equipment may be required."
+		if(warn_msg != "")
+			if(!gateway_alert(L, "[preamble]. [warn_msg]"))
+				return
+
+	if(!Adjacent(M))	//Since we may be offering them some dialogue before the action we need to worry about this now.
+		return
+
+	if(L)
+		if(L.buckled)
+			L.buckled.unbuckle_mob(L)
+		if(LAZYLEN(L.buckled_mobs))
+			var/datum/riding/R = L.riding_datum
+			for(var/rider in L.buckled_mobs)
+				R.force_dismount(rider)
+
+	use_power(5000)		//Okay teleporting happens now wahoo!
 	M << 'sound/effects/phasein.ogg'
 	playsound(src, 'sound/effects/phasein.ogg', 100, 1)
+	M.forceMove(where)
+	M.set_dir(SOUTH)
 	if(awaygate.calibrated)
-		M.forceMove(get_step(awaygate.loc, SOUTH))
-		M.set_dir(SOUTH)
 		return
-	else
-		//VOREStation Addition Start: Prevent abuse
-		if(istype(M, /obj/item/uav))
-			var/obj/item/uav/L = M
-			L.power_down()
-		if(isliving(M))
-			var/mob/living/L = M
-			if(LAZYLEN(L.buckled_mobs))
-				var/datum/riding/R = L.riding_datum
-				for(var/rider in L.buckled_mobs)
-					R.force_dismount(rider)
-		//VOREStation Addition End: Prevent abuse
-		var/obj/effect/landmark/dest = pick(GLOB.awaydestinations)
-		if(dest)
-			M.forceMove(dest.loc)
-			M.set_dir(SOUTH)
-			//VOREStation Addition Start: Mcguffin time!
-			if(ishuman(M))
-				var/mob/living/carbon/human/H = M
-				if(H.client)
-					awaygate.entrydetect()
-			//VOREStation Addition End: Mcguffin time!
-
-			//VOREStation Addition Start: Abduction!
-			if(isliving(M) && dest.abductor)
-				var/mob/living/L = M
-				if(L.nutrition > 500)
-					L.nutrition = 500 //If the aim is to negate people overpreparing, then they shouldn't be able to stuff themselves full of food either.
-				//Situations to get the mob out of
-				if(L.buckled)
-					L.buckled.unbuckle_mob()
-				if(istype(L.loc,/obj/mecha))
-					var/obj/mecha/ME = L.loc
-					ME.go_out()
-				else if(istype(L.loc,/obj/machinery/sleeper))
-					var/obj/machinery/sleeper/SL = L.loc
-					SL.go_out()
-				else if(istype(L.loc,/obj/machinery/recharge_station))
-					var/obj/machinery/recharge_station/RS = L.loc
-					RS.go_out()
-				if(!issilicon(L)) //Don't drop borg modules...
-					var/list/mob_contents = list() //Things which are actually drained as a result of the above not being null.
-					mob_contents |= L // The recursive check below does not add the object being checked to its list.
-					mob_contents |= recursive_content_check(L, mob_contents, recursion_limit = 3, client_check = 0, sight_check = 0, include_mobs = 1, include_objects = 1, ignore_show_messages = 1)
-					for(var/obj/item/holder/I in mob_contents)
-						var/obj/item/holder/H = I
-						var/mob/living/MI = H.held_mob
-						MI.forceMove(get_turf(H))
-						if(!issilicon(MI)) //Don't drop borg modules...
-							for(var/obj/item/II in MI)
-								if(istype(II,/obj/item/implant) || istype(II,/obj/item/nif))
-									continue
-								MI.drop_from_inventory(II, dest.loc)
-						var/obj/effect/landmark/finaldest = pick(GLOB.awayabductors)
-						MI.forceMove(finaldest.loc)
-						sleep(1)
-						MI.Paralyse(10)
-						MI.Sleeping(10)
-						MI << 'sound/effects/bamf.ogg'
-						to_chat(MI,span_warning("You're starting to come to. You feel like you've been out for a few minutes, at least..."))
-					for(var/obj/item/I in L)
-						if(istype(I,/obj/item/implant) || istype(I,/obj/item/nif))
+	if(istype(M, /obj/item/uav))
+		var/obj/item/uav/U = M
+		U.power_down()
+	if(!L)
+		return
+	if(ishuman(M))
+		var/mob/living/carbon/human/H = M
+		if(H.client)
+			awaygate.entrydetect()
+	if(dest.abductor)
+		if(L.nutrition > 500)
+			L.nutrition = 500 //If the aim is to negate people overpreparing, then they shouldn't be able to stuff themselves full of food either.
+		//Situations to get the mob out of
+		if(ismecha(L.loc))
+			var/obj/mecha/ME = L.loc
+			ME.go_out()
+		else if(istype(L.loc,/obj/machinery/sleeper))
+			var/obj/machinery/sleeper/SL = L.loc
+			SL.go_out()
+		else if(istype(L.loc,/obj/machinery/recharge_station))
+			var/obj/machinery/recharge_station/RS = L.loc
+			RS.go_out()
+		if(!issilicon(L)) //Don't drop borg modules...
+			var/list/mob_contents = list() //Things which are actually drained as a result of the above not being null.
+			mob_contents |= L // The recursive check below does not add the object being checked to its list.
+			mob_contents |= recursive_content_check(L, mob_contents, recursion_limit = 3, client_check = 0, sight_check = 0, include_mobs = 1, include_objects = 1, ignore_show_messages = 1)
+			for(var/obj/item/holder/I in mob_contents)
+				var/obj/item/holder/H = I
+				var/mob/living/MI = H.held_mob
+				MI.forceMove(get_turf(H))
+				if(!issilicon(MI)) //Don't drop borg modules...
+					for(var/obj/item/II in MI)
+						if(istype(II,/obj/item/implant) || istype(II,/obj/item/nif))
 							continue
-						L.drop_from_inventory(I, dest.loc)
+						MI.drop_from_inventory(II, dest.loc)
 				var/obj/effect/landmark/finaldest = pick(GLOB.awayabductors)
-				L.forceMove(finaldest.loc)
+				MI.forceMove(finaldest.loc)
 				sleep(1)
-				L.Paralyse(10)
-				L.Sleeping(10)
-				L << 'sound/effects/bamf.ogg'
-				to_chat(L,span_warning("You're starting to come to. You feel like you've been out for a few minutes, at least..."))
-			//VOREStation Addition End
-		return
+				MI.Paralyse(10)
+				MI.Sleeping(10)
+				MI << 'sound/effects/bamf.ogg'
+				to_chat(MI,span_warning("You're starting to come to. You feel like you've been out for a few minutes, at least..."))
+			for(var/obj/item/I in L)
+				if(istype(I,/obj/item/implant) || istype(I,/obj/item/nif))
+					continue
+				L.drop_from_inventory(I, dest.loc)
+		var/obj/effect/landmark/finaldest = pick(GLOB.awayabductors)
+		L.forceMove(finaldest.loc)
+		sleep(1)
+		L.Paralyse(10)
+		L.Sleeping(10)
+		L << 'sound/effects/bamf.ogg'
+		to_chat(L,span_warning("You're starting to come to. You feel like you've been out for a few minutes, at least..."))
+
+/obj/machinery/gateway/centerstation/proc/gateway_alert(mob/living/user, message)
+	pending_confirmations += user
+	. = tgui_alert(user, "[message] Will you enter?", "Gateway Alert", list("No Thanks", "Let's go!")) == "Let's go!"
+	pending_confirmations -= user
 
 /obj/machinery/gateway/centerstation/attackby(obj/item/W as obj, mob/user as mob)
 	if(istype(W,/obj/item/multitool))

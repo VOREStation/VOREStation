@@ -129,11 +129,13 @@
 	icon_state = "door_locked";
 	id_tag = "eng_north_outer";
 	locked = 1;
-	name = "Engine North Airlock Exterior"
+	name = "Engine North Airlock Exterior";
+	req_one_access = null
 	},
 /obj/structure/cable/cyan{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/engineering/engine_room)
 "au" = (
@@ -158,7 +160,8 @@
 	icon_state = "door_locked";
 	id_tag = "eng_north_inner";
 	locked = 1;
-	name = "Engine North Airlock Interior"
+	name = "Engine North Airlock Interior";
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
@@ -166,6 +169,7 @@
 /obj/structure/cable/cyan{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/engineering/engine_room)
 "aw" = (
@@ -291,8 +295,11 @@
 /obj/structure/cable/cyan{
 	icon_state = "1-2"
 	},
-/obj/machinery/door/airlock/engineering,
+/obj/machinery/door/airlock/engineering{
+	req_one_access = null
+	},
 /obj/machinery/atmospherics/pipe/simple/hidden,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor,
 /area/engineering/engine_gas)
 "aG" = (
@@ -658,7 +665,10 @@
 /obj/structure/cable/cyan{
 	icon_state = "1-2"
 	},
-/obj/machinery/door/airlock/glass_engineering,
+/obj/machinery/door/airlock/glass_engineering{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/tiled,
 /area/submap/pa_room)
 "bk" = (
@@ -1047,7 +1057,10 @@
 /turf/simulated/floor,
 /area/submap/pa_room)
 "ca" = (
-/obj/machinery/door/airlock/glass_engineering,
+/obj/machinery/door/airlock/glass_engineering{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/tiled,
 /area/submap/pa_room)
 "cb" = (
@@ -1289,11 +1302,13 @@
 	icon_state = "door_locked";
 	id_tag = "eng_south_outer";
 	locked = 1;
-	name = "Engine South Airlock Exterior"
+	name = "Engine South Airlock Exterior";
+	req_one_access = null
 	},
 /obj/structure/cable/cyan{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/engineering/engine_room)
 "cu" = (
@@ -1320,7 +1335,8 @@
 	icon_state = "door_locked";
 	id_tag = "eng_south_inner";
 	locked = 1;
-	name = "Engine South Airlock Interior"
+	name = "Engine South Airlock Interior";
+	req_one_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
@@ -1337,6 +1353,7 @@
 	pixel_y = -26;
 	req_one_access = list(10,11)
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled/dark,
 /area/engineering/engine_room)
 "cw" = (

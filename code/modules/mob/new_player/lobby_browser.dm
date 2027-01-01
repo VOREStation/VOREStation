@@ -165,7 +165,7 @@
 			return TRUE
 		if("open_changelog")
 			write_preference_directly(/datum/preference/text/lastchangelog, GLOB.changelog_hash)
-			client.changes()
+			client.changelog()
 			return TRUE
 		if("keyboard")
 			if(!SSsounds.initialized)

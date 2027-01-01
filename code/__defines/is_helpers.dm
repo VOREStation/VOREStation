@@ -2,7 +2,8 @@
 #define isdatum(D)		istype(D, /datum)
 #define isweakref(A)	istype(A, /datum/weakref)
 
-//#define islist(D)		istype(D, /list)	//Built in
+#define islist(L) (istype(L, /list))
+#define isalist(A) (istype(A, /alist))
 #define isimage(thing) (istype(thing, /image))
 
 GLOBAL_VAR_INIT(magic_appearance_detecting_image, new /image) // appearances are awful to detect safely, but this seems to be the best way ~ninjanomnom
@@ -34,6 +35,8 @@ GLOBAL_VAR_INIT(refid_filter, TYPEID(filter(type="angular_blur")))
 #define isorgan(A)		istype(A, /obj/item/organ/external)
 
 #define isstorage(A)	istype(A, /obj/item/storage)
+
+#define isholder(A)		istype(A, /obj/item/holder)
 
 #define ismecha(A)      istype(A, /obj/mecha)
 

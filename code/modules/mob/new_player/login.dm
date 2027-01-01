@@ -36,7 +36,7 @@
 		if((read_preference(/datum/preference/text/lastchangelog) != GLOB.changelog_hash)) //bolds the changelog button on the interface so we know there are updates.
 			to_chat(src, span_info("You have unread updates in the changelog."))
 			if(CONFIG_GET(flag/aggressive_changelog))
-				client.changes()
+				client.changelog()
 
 		if(GLOB.custom_event_msg && GLOB.custom_event_msg != "")
 			to_chat(src, "<h1 class='alert'>Custom Event</h1>")

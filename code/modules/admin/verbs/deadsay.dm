@@ -1,4 +1,5 @@
-ADMIN_VERB(dsay, R_HOLDER, "Dsay", "Speak to the dead.", ADMIN_CATEGORY_CHAT, msg as text)
+ADMIN_VERB(dsay, R_HOLDER, "Dsay", "Speak to the dead.", ADMIN_CATEGORY_CHAT)
+	VERB_ARG(msg, VERB_ARG_TYPE_TEXT, VERB_ARG_SOURCE_INPUT)
 	if(user.prefs.muted & MUTE_DEADCHAT)
 		to_chat(user, span_warning("You cannot send DSAY messages (muted)."))
 		return
@@ -9,11 +10,11 @@ ADMIN_VERB(dsay, R_HOLDER, "Dsay", "Speak to the dead.", ADMIN_CATEGORY_CHAT, ms
 
 	var/stafftype = uppertext(user.holder.rank_names())
 
-	msg = sanitize(msg)
-	log_admin("DSAY: [key_name(user)] : [msg]")
-
-	if (!msg)
+	msg = copytext_char(msg, 1, MAX_MESSAGE_LEN)
+	if(!msg)
 		return
+
+	log_admin("DSAY: [key_name(user)] : [msg]")
 
 	say_dead_direct(span_name("[stafftype]([user.holder.fakekey ? user.holder.fakekey : user.key])") + " says, " + span_message("\"[msg]\""))
 

@@ -86,7 +86,7 @@
 		//  to finish off critically wounded friends to avoid resleeving sickness, but like
 		//  *kill those people* ok?
 		var/obj/belly/in_belly = loc
-		if(in_belly.digest_mode == DM_DIGEST || in_belly.digest_mode == DM_SELECT)
+		if(in_belly.belly_data.digest_mode == DM_DIGEST || in_belly.belly_data.digest_mode == DM_SELECT)
 			mind?.vore_death = TRUE
 	soulcatcher_on_mob_death()
 	if(istype(loc, /obj/item/clothing/shoes))

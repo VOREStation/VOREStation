@@ -41,7 +41,7 @@
 
 // Activate Noms!
 /mob/living/simple_mob/vore/sheep
-	vore_active = 1
+	vore_active = TRUE
 	vore_icons = SA_ICON_LIVING
 
 /mob/living/simple_mob/vore/sheep/Login()
@@ -56,24 +56,9 @@
 	return
 
 /mob/living/simple_mob/vore/sheep/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "stomach"
-	B.desc = "With a final few gulps, the sheep finishes swallowing you down into its hot, dark guts… The wool on the outside is doing you no favors with its insulation. The toasty organic flesh kneads and grinds around you with the stank of wet grass. The sheep seems to have already forgotten about you as it lets out a soft BAAH like belch and carries on doing nothing. "
-	B.emote_lists[DM_HOLD] = list(
-	"The sheep's idle trotting helps its stomach gently churn around you, slimily squelching against your figure.",
-	"The equine predator lazily pauses for a moment and flops down encapsulating you in a strange fleshy hug; Before quickly jumping back up in confusion before trotting off.",
-	"Some hot, viscous slime oozes down over your form, helping slicken you up during your stay.",
-	"During a moment of relative silence, you can hear the beast's soft, relaxed breathing as it casually goes about its day.",
-	"The thick, toasty atmosphere within the sheep's compact belly works in tandem with its steady, metronome-like heartbeat to soothe you.",
-	"Your surroundings sway from side to side as the sheep trots about.")
-	B.emote_lists[DM_DIGEST] = list(
-	"The sheep brays in annoyance clenching those compressed walls even tighter against your form!",
-	"As the beast trots about, you're forced to slip and slide around amidst a pool of thick digestive goop!",
-	"You’re overcome by the smell of wet grass as hot slime oozes over your head!",
-	"As the thinning air begins to make you feel dizzy, menacing bworps and grumbles fill that dark, constantly shifting organ!",
-	"The constant, rhythmic kneading and massaging starts to take its toll along with the muggy heat, making you feel weaker and weaker!",
-	"The sheep trots around while digesting its meal, almost as if its forgotten it even had one.")
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/sheep(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /datum/say_list/sheep
 	speak = list("EHEHEHEHEH","eh?","BAAAAAAAHHHH")

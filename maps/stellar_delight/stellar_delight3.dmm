@@ -485,9 +485,9 @@
 	fill_color = "#313866";
 	id_tag = "hopdoor";
 	name = "Head of Personnel";
-	req_access = list(57);
 	stripe_color = "#a3d1d1"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/command/hop,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/heads/hop)
 "bh" = (
@@ -498,12 +498,12 @@
 /obj/machinery/door/airlock/angled_bay/hatch{
 	dir = 4;
 	door_color = "#e6ab22";
-	name = "Command Substation";
-	req_one_access = list(10);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/general,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_ridged,
-/area/maintenance/stellardelight/deck3/starboardfore)
+/area/maintenance/stellardelight/substation/command)
 "bi" = (
 /obj/effect/recycler_vendor_beacon,
 /turf/simulated/floor,
@@ -763,8 +763,7 @@
 	},
 /obj/machinery/door/airlock/angled_bay/secure{
 	dir = 4;
-	name = "Robotic Storage";
-	req_access = list(16)
+	name = "Robotic Storage"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -772,6 +771,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
+/obj/effect/mapping_helpers/airlock/access/all/command/ai_upload,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/ai_cyborg_station)
 "ck" = (
@@ -855,8 +855,7 @@
 	},
 /obj/machinery/door/airlock/angled_bay/secure{
 	dir = 4;
-	name = "AI Storage";
-	req_access = list(16)
+	name = "AI Storage"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
@@ -864,6 +863,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/all/command/ai_upload,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/ai_cyborg_station)
 "cu" = (
@@ -1368,9 +1368,9 @@
 	fill_color = "#313866";
 	id_tag = "rddoor";
 	name = "Research Director";
-	req_access = list(30);
 	stripe_color = "#5a19a8"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/science/rd,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/heads/hor)
 "ew" = (
@@ -2361,11 +2361,11 @@
 "is" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/angled_bay/secure{
-	name = "AI/Telecoms";
-	req_access = list(16)
+	name = "AI/Telecoms"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/mapping_helpers/airlock/access/all/command/ai_upload,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/ai_upload)
 "iv" = (
@@ -2430,9 +2430,10 @@
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#e6ab22";
 	name = "Shield Generator";
-	req_one_access = list(11,24);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck3/commandhall)
 "iI" = (
@@ -2619,9 +2620,9 @@
 	fill_color = "#858585";
 	id_tag = "cedoor";
 	name = "Chief Engineer";
-	req_access = list(56);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/ce,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/heads/chief)
 "jo" = (
@@ -2895,7 +2896,9 @@
 /obj/effect/map_helper/airlock/sensor/ext_sensor,
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "sdboat"
 	},
@@ -2905,6 +2908,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled,
 /area/shuttle/sdboat/aft/airless_base)
 "kB" = (
@@ -4211,11 +4215,11 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/angled_bay/hatch{
-	name = "Telecoms Control Room";
-	req_access = list(61)
+	name = "Telecoms Control Room"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/mapping_helpers/airlock/access/all/command/minisat,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/tcommsat/computer)
 "oZ" = (
@@ -4510,9 +4514,9 @@
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#323d80";
 	name = "maintenance access";
-	req_one_access = list(16);
 	stripe_color = "#323d80"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/command/ai_upload,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/ai_cyborg_station)
 "pY" = (
@@ -4641,9 +4645,9 @@
 	id_tag = "AICore";
 	locked = 1;
 	name = "AI Core";
-	req_one_access = list(16);
 	stripe_color = "#323d80"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/command/ai_upload,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/ai)
 "qx" = (
@@ -4735,9 +4739,9 @@
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#323d80";
 	name = "maintenance access";
-	req_one_access = list(16);
 	stripe_color = "#323d80"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/command/ai_upload,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/ai_cyborg_station)
 "qP" = (
@@ -4965,9 +4969,9 @@
 	id_tag = "AICore";
 	locked = 1;
 	name = "AI Core";
-	req_one_access = list(16);
 	stripe_color = "#323d80"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/command/ai_upload,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/ai)
 "rH" = (
@@ -5025,7 +5029,9 @@
 "sa" = (
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/glass_external,
+/obj/machinery/door/airlock/glass_external{
+	req_one_access = null
+	},
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "sdboat"
 	},
@@ -5035,6 +5041,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/external,
 /turf/simulated/floor/tiled,
 /area/shuttle/sdboat/aft/airless_base)
 "sb" = (
@@ -5043,11 +5050,11 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/angled_bay/secure{
-	name = "AI Storage";
-	req_access = list(16)
+	name = "AI Storage"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/mapping_helpers/airlock/access/all/command/ai_upload,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/ai_cyborg_station)
 "sc" = (
@@ -5182,12 +5189,13 @@
 	dir = 4;
 	door_color = "#e6ab22";
 	name = "Shield Generator";
-	req_one_access = list(11,24);
 	stripe_color = "#e6ab22"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck2/central)
 "sA" = (
@@ -5579,8 +5587,13 @@
 	dir = 1
 	},
 /obj/machinery/door/window/southleft{
-	dir = 1;
-	req_one_access = list(11,67)
+	dir = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/any/service/pilot{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled,
 /area/shuttle/sdboat/aft/airless_base)
@@ -6009,9 +6022,10 @@
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#323d80";
 	name = "maintenance access";
-	req_one_access = list(19,38);
 	stripe_color = "#323d80"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/service/lawyer,
+/obj/effect/mapping_helpers/airlock/access/any/command/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck3/commandhall)
 "vP" = (
@@ -6797,9 +6811,9 @@
 	door_color = "#323d80";
 	fill_color = "#313866";
 	name = "Head of Personnel";
-	req_access = list(57);
 	stripe_color = "#a3d1d1"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/command/hop,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/heads/hop)
 "yP" = (
@@ -7647,9 +7661,9 @@
 	fill_color = "#313866";
 	id_tag = "cmodoor";
 	name = "Chief Medical Officer";
-	req_access = list(40);
 	stripe_color = "#ffffff"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/cmo,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/heads/cmo)
 "BA" = (
@@ -7709,10 +7723,10 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/angled_bay/hatch{
 	door_color = "#e6ab22";
-	name = "Command Substation";
-	req_one_access = list(10);
 	stripe_color = "#e6ab22"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/general,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/stellardelight/substation/command)
 "BG" = (
@@ -8516,7 +8530,6 @@
 /obj/machinery/door/airlock/angled_bay/hatch{
 	locked = 1;
 	name = "Telecoms Server Access";
-	req_access = list(61);
 	stripe_color = "#ffd863"
 	},
 /obj/machinery/door/firedoor/glass,
@@ -8532,6 +8545,7 @@
 	req_one_access = list(61)
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/effect/mapping_helpers/airlock/access/all/command/minisat,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/tcommsat/computer)
 "EN" = (
@@ -8669,9 +8683,9 @@
 	fill_color = "#854a44";
 	id_tag = "hosdoor";
 	name = "Head of Security";
-	req_access = list(58);
 	stripe_color = "#d27428"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/security/hos,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/heads/hos)
 "Fh" = (
@@ -9606,12 +9620,13 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/angled_bay/hatch{
-	name = "Clown and Mime Office";
-	req_one_access = list(138,136);
 	stripe_color = "#454545"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/mapping_helpers/airlock/access/any/service/clown,
+/obj/effect/mapping_helpers/airlock/access/any/service/mime,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor,
 /area/stellardelight/deck3/clownmimeoffice)
 "IU" = (
@@ -9813,11 +9828,11 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/angled_bay/secure{
-	name = "AI Core";
-	req_access = list(16)
+	name = "AI Core"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/mapping_helpers/airlock/access/all/command/ai_upload,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/ai)
 "JA" = (
@@ -9872,11 +9887,11 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/angled_bay/secure{
-	name = "AI Upload";
-	req_access = list(16)
+	name = "AI Upload"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/mapping_helpers/airlock/access/all/command/ai_upload,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/ai_upload)
 "JQ" = (
@@ -11287,8 +11302,7 @@
 	},
 /obj/machinery/door/airlock/angled_bay/secure{
 	dir = 4;
-	name = "Telecoms Access";
-	req_one_access = list(16,17,61)
+	name = "Telecoms Access"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
@@ -11296,6 +11310,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/any/command/ai_upload,
+/obj/effect/mapping_helpers/airlock/access/any/command/teleporter,
+/obj/effect/mapping_helpers/airlock/access/any/command/minisat,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/ai_server_room)
 "Ox" = (
@@ -11311,15 +11328,16 @@
 /obj/machinery/light{
 	dir = 1
 	},
-/obj/machinery/door/window{
-	req_one_access = list(25)
-	},
+/obj/machinery/door/window,
 /obj/machinery/button/remote/blast_door{
 	desc = "A remote control-switch for shutters.";
 	id = "cafe";
 	name = "Cafe Shutters";
 	pixel_y = 28;
 	req_one_access = list(25)
+	},
+/obj/effect/mapping_helpers/airlock/access/any/service/bar{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/lino,
 /area/stellardelight/deck3/cafe)
@@ -11340,7 +11358,6 @@
 /obj/machinery/door/airlock/angled_bay/hatch{
 	locked = 1;
 	name = "Telecoms Server Access";
-	req_access = list(61);
 	stripe_color = "#ffd863"
 	},
 /obj/machinery/door/firedoor/glass,
@@ -11355,6 +11372,7 @@
 	req_one_access = list(61)
 	},
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/effect/mapping_helpers/airlock/access/all/command/minisat,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/tcommsat/computer)
 "OD" = (
@@ -11362,7 +11380,7 @@
 /obj/machinery/door/window/brigdoor/eastleft{
 	dir = 1;
 	name = "Protosuit Storage";
-	req_access = list(58)
+	req_access = null
 	},
 /obj/structure/window/reinforced{
 	dir = 4
@@ -11377,6 +11395,9 @@
 /obj/item/clothing/suit/space/void/security/prototype,
 /obj/item/clothing/head/helmet/space/void/security/prototype,
 /obj/structure/window/reinforced,
+/obj/effect/mapping_helpers/airlock/access/all/security/hos{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/crew_quarters/heads/hos)
 "OE" = (
@@ -11571,16 +11592,15 @@
 /area/ai_upload)
 "Pl" = (
 /obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/glass{
-	name = "Starstuff Cockpit";
-	req_one_access = list(67)
-	},
+/obj/machinery/door/airlock/glass,
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "sdboat"
 	},
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/service/pilot,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/tiled,
 /area/shuttle/sdboat/fore/airless_base)
 "Pm" = (
@@ -11697,7 +11717,7 @@
 	},
 /obj/machinery/door/window/brigdoor/eastright{
 	name = "Head of Personnel's Desk";
-	req_access = list(57)
+	req_access = null
 	},
 /obj/structure/cable/green{
 	icon_state = "1-8"
@@ -11709,6 +11729,9 @@
 	name = "HoP's Shutters"
 	},
 /obj/structure/table/reinforced,
+/obj/effect/mapping_helpers/airlock/access/all/command/hop{
+	apply_to_windoors = 1
+	},
 /turf/simulated/floor/tiled,
 /area/crew_quarters/heads/hop)
 "PL" = (
@@ -11982,9 +12005,10 @@
 /obj/machinery/door/airlock/angled_bay/standard/glass{
 	door_color = "#323d80";
 	name = "Command Offices";
-	req_one_access = list(19,38);
 	stripe_color = "#f7d35c"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/command/general,
+/obj/effect/mapping_helpers/airlock/access/any/service/lawyer,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck3/commandhall)
 "QV" = (
@@ -12238,12 +12262,13 @@
 	dir = 4;
 	door_color = "#e6ab22";
 	name = "Shield Generator";
-	req_one_access = list(11,24);
 	stripe_color = "#e6ab22"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/stellardelight/deck2/central)
 "RW" = (
@@ -12252,11 +12277,16 @@
 	dir = 1
 	},
 /obj/machinery/door/window/southright{
-	dir = 1;
-	req_one_access = list(11,67)
+	dir = 1
 	},
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "sdboat"
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/engine_equipment{
+	apply_to_windoors = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/any/service/pilot{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled,
 /area/shuttle/sdboat/aft/airless_base)
@@ -12666,9 +12696,9 @@
 	door_color = "#9fccc7";
 	fill_color = "#333333";
 	name = "Internal Affairs";
-	req_access = list(38);
 	stripe_color = "#ffffff"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/service/lawyer,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/lawoffice)
 "Tx" = (
@@ -13320,11 +13350,11 @@
 "VQ" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/angled_bay/secure{
-	name = "Nuclear Fission Device Storage";
-	req_access = list(16)
+	name = "Nuclear Fission Device Storage"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/mapping_helpers/airlock/access/all/command/ai_upload,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/ai)
 "VR" = (
@@ -26560,9 +26590,9 @@ Pp
 ip
 fj
 Ec
-RE
+Bp
 bh
-RE
+Bp
 me
 br
 qf

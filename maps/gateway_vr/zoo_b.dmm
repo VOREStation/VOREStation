@@ -1,4 +1,13 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/obj/machinery/door/airlock/glass{
+	icon_state = "door_locked";
+	locked = 1;
+	name = "Exhibit Airlock"
+	},
+/obj/effect/mapping_helpers/airlock/locked,
+/turf/simulated/floor/plating,
+/area/awaymission/zoo)
 "ac" = (
 /obj/structure/toilet{
 	dir = 4
@@ -276,10 +285,8 @@
 /turf/simulated/floor/plating,
 /area/awaymission/zoo)
 "bT" = (
-/obj/machinery/door/airlock/silver{
-	icon_state = "door_locked";
-	locked = 1
-	},
+/obj/machinery/door/airlock/silver,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor,
 /area/awaymission/zoo/pirateship)
 "bZ" = (
@@ -336,7 +343,10 @@
 /turf/simulated/floor/beach/water,
 /area/awaymission/zoo)
 "cN" = (
-/obj/machinery/door/airlock/glass_medical,
+/obj/machinery/door/airlock/glass_medical{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/medical/general,
 /turf/simulated/floor/tiled/white,
 /area/awaymission/zoo)
 "cO" = (
@@ -979,10 +989,12 @@
 /area/awaymission/zoo)
 "in" = (
 /obj/machinery/door/window/northright{
-	name = "Telecoms Mainframe";
-	req_access = list(150)
+	name = "Telecoms Mainframe"
 	},
 /obj/machinery/telecomms/relay/preset/station,
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general{
+	apply_to_windoors = 1
+	},
 /turf/simulated/shuttle/floor/darkred,
 /area/awaymission/zoo/syndieship)
 "io" = (
@@ -1016,7 +1028,10 @@
 /turf/simulated/floor/grass,
 /area/awaymission/zoo)
 "iv" = (
-/obj/machinery/door/airlock/medical,
+/obj/machinery/door/airlock/medical{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/medical/general,
 /turf/simulated/floor/tiled/white,
 /area/awaymission/zoo)
 "ix" = (
@@ -1287,10 +1302,9 @@
 /area/awaymission/zoo)
 "ln" = (
 /obj/machinery/door/airlock/glass{
-	icon_state = "door_locked";
-	locked = 1;
 	name = "Exhibit Airlock"
 	},
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/plating,
 /area/awaymission/zoo)
 "lo" = (
@@ -1519,10 +1533,8 @@
 /turf/simulated/floor/tiled,
 /area/awaymission/zoo/pirateship)
 "nT" = (
-/obj/machinery/door/airlock/external{
-	icon_state = "door_locked";
-	locked = 1
-	},
+/obj/machinery/door/airlock/external,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/plating,
 /area/awaymission/zoo)
 "nV" = (
@@ -2229,10 +2241,8 @@
 /turf/simulated/floor/plating,
 /area/awaymission/zoo)
 "uc" = (
-/obj/machinery/door/airlock/silver{
-	icon_state = "door_locked";
-	locked = 1
-	},
+/obj/machinery/door/airlock/silver,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/plating,
 /area/awaymission/zoo/pirateship)
 "ui" = (
@@ -3490,10 +3500,8 @@
 /turf/simulated/floor/holofloor/grass,
 /area/awaymission/zoo)
 "Fz" = (
-/obj/machinery/door/airlock/silver{
-	icon_state = "door_locked";
-	locked = 1
-	},
+/obj/machinery/door/airlock/silver,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled,
 /area/awaymission/zoo/pirateship)
 "FD" = (
@@ -4417,10 +4425,8 @@
 /turf/simulated/floor/plating,
 /area/awaymission/zoo/pirateship)
 "Oe" = (
-/obj/machinery/door/airlock/silver{
-	icon_state = "door_locked";
-	locked = 1
-	},
+/obj/machinery/door/airlock/silver,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/wood,
 /area/awaymission/zoo/pirateship)
 "Oh" = (
@@ -15679,7 +15685,7 @@ EL
 zC
 zC
 hC
-ln
+aa
 Lh
 Lh
 Lh

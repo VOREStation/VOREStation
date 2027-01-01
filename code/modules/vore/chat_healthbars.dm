@@ -69,16 +69,16 @@
 			return
 	var/ourpercent = 0
 
-	if(ishuman(src))	//humans don't die or become unconcious at 0%, it's actually like -50% or something, so, let's pretend they have 50 more health than they do
-		ourpercent = ((health + 50) / (maxHealth + 50)) * 100
+	if(ishuman(src) || isrobot(src))	//humans don't die or become unconcious at 0%, it's actually like -50% or something, so, let's pretend they have 50 more health than they do
+		ourpercent = ((health + getMaxHealth()) / (getMaxHealth() * 2)) * 100
 	else
-		ourpercent = (health / maxHealth) * 100
+		ourpercent = (health / getMaxHealth()) * 100
 
 	var/ourbar = ""
 	var/obj/belly/ourbelly = src.loc
 	var/which_var = "Health"
 	var/datum/digest_mode/selective/DM_S = GLOB.digest_modes[DM_SELECT]
-	var/digest_mode = ourbelly.digest_mode == DM_SELECT ? DM_S.get_selective_mode(ourbelly, src) : ourbelly.digest_mode
+	var/digest_mode = ourbelly.belly_data.digest_mode == DM_SELECT ? DM_S.get_selective_mode(ourbelly, src) : ourbelly.belly_data.digest_mode
 	if(digest_mode == DM_ABSORB || digest_mode == DM_DRAIN)
 		ourpercent = round(((nutrition - 100) / 500) * 100)
 		which_var = "Nutrition"	//It's secretly also a nutrition bar depending on your digest mode
@@ -122,8 +122,8 @@
 
 	if(istype(amprey))
 		var/datum/digest_mode/selective/DM_S = GLOB.digest_modes[DM_SELECT]
-		var/digest_mode = amprey.digest_mode == DM_SELECT ? DM_S.get_selective_mode(amprey, src) : amprey.digest_mode
-		to_chat(src, span_notice("[digest_mode] - You are in [amprey.owner]'s [amprey.name]:"))
+		var/digest_mode = amprey.belly_data.digest_mode == DM_SELECT ? DM_S.get_selective_mode(amprey, src) : amprey.belly_data.digest_mode
+		to_chat(src, span_notice("[digest_mode] - You are in [amprey.owner]'s [amprey.get_belly_name()]:"))
 		src.chat_healthbar(src, TRUE, TRUE)
 		nuffin = FALSE
 
@@ -136,8 +136,8 @@
 				continue
 			if(!belly_announce)
 				var/datum/digest_mode/selective/DM_S = GLOB.digest_modes[DM_SELECT]
-				var/digest_mode = b.digest_mode == DM_SELECT ? DM_S.get_selective_mode(b, thing) : b.digest_mode
-				to_chat(src, span_notice("[digest_mode] - Within your [b.name]:"))	//We only want to announce the belly if we found something
+				var/digest_mode = b.belly_data.digest_mode == DM_SELECT ? DM_S.get_selective_mode(b, thing) : b.belly_data.digest_mode
+				to_chat(src, span_notice("[digest_mode] - Within your [b.get_belly_name()]:"))	//We only want to announce the belly if we found something
 				belly_announce = TRUE
 			var/mob/living/ourmob = thing
 			ourmob.chat_healthbar(src, TRUE, TRUE)

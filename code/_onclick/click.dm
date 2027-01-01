@@ -96,7 +96,7 @@
 
 	face_atom(A) // change direction to face what you clicked on
 
-	if(istype(loc, /obj/mecha))
+	if(ismecha(loc))
 		if(!locate(/turf) in list(A, A.loc)) // Prevents inventory from being drilled
 			return
 		var/obj/mecha/M = loc
@@ -112,7 +112,8 @@
 		RestrainedClickOn(A)
 		currently_restrained = TRUE
 
-	if(!currently_restrained && in_throw_mode && (isturf(A) || isturf(A.loc)) && throw_item(A))
+	//isitem(loc) check here stops micros from throwing stuff from inside of food and other mischief
+	if(!currently_restrained && in_throw_mode && !isitem(loc) && (isturf(A) || isturf(A.loc)) && throw_item(A))
 		trigger_aiming(TARGET_CAN_CLICK)
 		throw_mode_off()
 		return TRUE

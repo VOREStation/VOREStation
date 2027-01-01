@@ -33,6 +33,8 @@
 #define LAZYREMOVEASSOC(L, K, V) if(L) { if(L[K]) { L[K] -= V; if(!length(L[K])) L -= K; } if(!length(L)) L = null; }
 #define LAZYACCESSASSOC(L, I, K) L ? L[I] ? L[I][K] ? L[I][K] : null : null : null
 
+///Qdel every item in the list before setting the list to null
+#define QDEL_LAZYLIST(L) if(L) { for(var/I in L) qdel(I); L.Cut(); L = null; }
 // Sets a list to null
 #define LAZYNULL(L) L = null
 
@@ -43,8 +45,6 @@
 #define SANITIZE_LIST(L) ( islist(L) ? L : list() )
 
 #define reverseList(L) reverse_range(L.Copy())
-
-#define islist(L) istype(L, /list)
 
 /// Performs an insertion on the given lazy list with the given key and value. If the value already exists, a new one will not be made.
 #define LAZYORASSOCLIST(lazy_list, key, value) \

@@ -169,7 +169,9 @@
 /turf/simulated/floor/airless,
 /area/shuttle/mackerel_hc)
 "mw" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/effect/map_helper/airlock/sensor/ext_sensor,
 /obj/machinery/airlock_sensor/airlock_exterior/shuttle{
@@ -177,6 +179,7 @@
 	pixel_x = -8;
 	pixel_y = 26
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/mackerel_hc)
 "nD" = (
@@ -307,7 +310,7 @@
 /area/shuttle/mackerel_hc)
 "uR" = (
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /turf/simulated/floor/tiled/techmaint,
@@ -363,7 +366,9 @@
 /turf/simulated/floor/plating,
 /area/shuttle/mackerel_hc)
 "zY" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/effect/map_helper/airlock/sensor/ext_sensor,
 /obj/machinery/airlock_sensor/airlock_exterior/shuttle{
@@ -371,6 +376,7 @@
 	pixel_x = 7;
 	pixel_y = 26
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/mackerel_hc)
 "AA" = (
@@ -386,7 +392,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/mackerel_hc)
@@ -887,9 +893,12 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/mackerel_hc)
 "ZK" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
 /obj/machinery/door/firedoor/glass,
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/mackerel_hc)
 "ZZ" = (

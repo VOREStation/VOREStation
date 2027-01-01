@@ -59,24 +59,16 @@
 
 // Activate Noms!
 /mob/living/simple_mob/vore/fennec
-	vore_active = 1
+	vore_active = TRUE
 	vore_bump_chance = 10
 	vore_bump_emote	= "playfully lunges at"
 	vore_pounce_chance = 40
-	vore_default_mode = DM_HOLD
 	vore_icons = SA_ICON_LIVING
 
 /mob/living/simple_mob/vore/fennec/load_default_bellies()
-	. = ..()
-
-	var/obj/belly/B = vore_selected
-	B.name = "stomach"
-	B.desc = "Warm, slick, and wet. You're somewhere hot, tight, and very cramped, unless you happen to somehow be smaller than the fennec you're in! It's hard to see, as rippling pink walls clench and smother over your form. If you don't want to be here, a newspaper from a friend ought to get you out. ...right?"
-	B.vore_sound = "Tauric Swallow"
-	B.release_sound = "Pred Escape"
-	B.fancy_vore = TRUE
-	B.belly_fullscreen_color = "#c47cb4"
-	B.belly_fullscreen = "VBOanim_belly1"
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/fennec(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /datum/say_list/fennec
 	speak = list("SKREEEE!","Chrp?","Ararrrararr.")
@@ -112,7 +104,6 @@
 
 	// If you're immune to digestion, they can't digest you anyway!
 	vore_ignores_undigestable = TRUE
-	vore_default_mode = DM_DIGEST
 	devourable = FALSE // until KO'd
 	vore_icons = 0
 
@@ -145,18 +136,9 @@
 	add_overlay(bigshadow)
 
 /mob/living/simple_mob/vore/fennec/huge/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "Stomach"
-	B.desc = "The slimy wet insides of a rather large fennec! Not quite as clean as the fen on the outside."
-	B.human_prey_swallow_time = 5
-	B.nonhuman_prey_swallow_time = 5
-
-	/* todo
-	B.emote_lists[DM_HOLD] = list()
-	B.emote_lists[DM_DIGEST] = list()
-	B.digest_messages_prey = list()
-	*/
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/fennec/huge(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 0.5 SECONDS, 0.5 SECONDS)
+	return default_belly
 
 /mob/living/simple_mob/vore/fennec/huge/death()
 	devourable = TRUE

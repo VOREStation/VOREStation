@@ -377,10 +377,13 @@
 /turf/simulated/floor/tiled,
 /area/gateway/honlethhighlands/town/command)
 "cD" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
 /obj/structure/cable/pink{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled,
 /area/gateway/honlethhighlands/town/xenobio)
 "cE" = (
@@ -2301,10 +2304,13 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/gateway/honlethhighlands/gate)
 "NS" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
 /obj/structure/cable/pink{
 	icon_state = "1-2"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/plating,
 /area/gateway/honlethhighlands/town/engineering)
 "NV" = (

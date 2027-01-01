@@ -290,7 +290,10 @@
 /turf/simulated/floor/tiled,
 /area/submap/DoomP)
 "bb" = (
-/obj/machinery/door/airlock/engineering,
+/obj/machinery/door/airlock/engineering{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/submap/DoomP)
 "bc" = (
@@ -318,7 +321,10 @@
 /turf/simulated/floor/tiled,
 /area/submap/DoomP)
 "bh" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled,
 /area/submap/DoomP)
 "bi" = (
@@ -328,7 +334,10 @@
 /turf/simulated/floor/tiled,
 /area/submap/DoomP)
 "bj" = (
-/obj/machinery/door/airlock/highsecurity,
+/obj/machinery/door/airlock/highsecurity{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/command/vault,
 /turf/simulated/floor/tiled/techfloor,
 /area/submap/DoomP)
 "bk" = (

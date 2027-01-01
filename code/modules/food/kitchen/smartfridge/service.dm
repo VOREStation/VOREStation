@@ -25,7 +25,6 @@
 	return FALSE
 
 
-#define SELF_COMPONENTS 4 //Parts inside
 /obj/machinery/smartfridge/drinks/showcase
 	name = "\improper Drink Showcase"
 	icon_state = "base_showcase"
@@ -47,7 +46,7 @@
 	else
 		icon_state = icon_base
 
-	if(contents.len > SELF_COMPONENTS)
+	if(contents.len > SMARTFRIDGE_BASE_COMPONENT_COUNT)
 		add_overlay("[icon_base]-fill")
 
 /*
@@ -79,5 +78,3 @@
 	if(istype(O,/obj/item/seeds))
 		return TRUE
 	return FALSE
-
-#undef SELF_COMPONENTS

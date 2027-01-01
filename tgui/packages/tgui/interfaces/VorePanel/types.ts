@@ -15,6 +15,7 @@ export type Data = {
   host_mobtype: HostMob | null;
   our_bellies?: BellyData[] | null;
   min_belly_name: number;
+  max_egg_cycles: number;
   max_belly_name: number;
   selected?: SelectedData | null;
   prefs?: PrefData | null;
@@ -67,6 +68,7 @@ export type BellyData = {
 export type BellyModeData = {
   mode: string;
   item_mode: string;
+  egg_cycles: number;
   addons: CheckBoxEntry[];
   vore_types: CheckBoxEntry[];
   name_length: number;
@@ -180,7 +182,7 @@ export type BellyVisualData = {
   item_voresprite: BooleanLike;
   item_multiplier: number;
   health_voresprite: number;
-  resist_animation: BooleanLike;
+  resist_animation: number;
   voresprite_size_factor: number;
   belly_sprite_to_affect: string;
   belly_sprite_options: string[] | null;

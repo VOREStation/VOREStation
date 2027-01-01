@@ -80,7 +80,7 @@
 
 /mob/living/carbon/human/Destroy()
 	GLOB.human_mob_list -= src
-	QDEL_NULL_LIST(organs)
+	QDEL_LIST(organs)
 	if(nif)
 		QDEL_NULL(nif)
 	GLOB.alt_farmanimals -= src
@@ -882,7 +882,7 @@
 /mob/living/carbon/human/check_has_mouth()
 	// Todo, check stomach organ when implemented.
 	var/obj/item/organ/external/head/H = get_organ(BP_HEAD)
-	if(!H || !H.can_intake_reagents)
+	if(!istype(H) || !H.can_intake_reagents)
 		return 0
 	return 1
 
@@ -1675,7 +1675,7 @@
 			return FALSE
 		if(isbelly(loc))
 			var/obj/belly/b = loc
-			if(b.digest_mode == DM_DIGEST || b.digest_mode == DM_SELECT)
+			if(b.belly_data.digest_mode == DM_DIGEST || b.belly_data.digest_mode == DM_SELECT)
 				return FALSE
 	for(var/datum/modifier/M in modifiers)
 		if(M.pain_immunity == TRUE)

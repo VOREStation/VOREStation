@@ -76,12 +76,11 @@
 			var/turf/get_dat_turf = get_turf(src)
 			tf_mob_holder.loc = get_dat_turf
 			tf_mob_holder.forceMove(get_dat_turf)
-		QDEL_LIST_NULL(tf_mob_holder.vore_organs)
-		tf_mob_holder.vore_organs = list()
+		QDEL_LIST(tf_mob_holder.vore_organs)
 		tf_mob_holder.mob_belly_transfer(src)
 	if(tf_mob_holder)
 		tf_mob_holder = null
-	QDEL_NULL_LIST(hud_list)
+	QDEL_LIST(hud_list)
 	QDEL_NULL(selected_image)
 	temp_language_sources = null
 	temp_languages = null
@@ -1020,7 +1019,7 @@
 	else if(isbelly(loc))
 		var/obj/belly/belly = loc
 		if(message)
-			to_chat(src, span_bolddanger("You throw up inside [belly.owner]'s [belly]!"))
+			to_chat(src, span_bolddanger("You throw up inside [belly.owner]'s [belly.get_belly_name()]!"))
 		distance = 0
 	else
 		if(message)

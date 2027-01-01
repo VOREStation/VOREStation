@@ -240,8 +240,7 @@
 /obj/machinery/door/airlock/voidcraft/vertical{
 	frequency = 1331;
 	id_tag = "ninja_shuttle_outer";
-	name = "Ship External Hatch";
-	req_access = list(150)
+	name = "Ship External Hatch"
 	},
 /obj/machinery/door/blast/regular{
 	density = 0;
@@ -251,6 +250,7 @@
 	name = "Outer Airlock";
 	opacity = 0
 	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/simulated/shuttle/floor/voidcraft/dark,
 /area/shuttle/ninja)
 "aL" = (
@@ -334,9 +334,9 @@
 /obj/machinery/door/airlock/voidcraft/vertical{
 	frequency = 1331;
 	id_tag = "ninja_shuttle_inner";
-	name = "Ship Internal Hatch";
-	req_access = list(150)
+	name = "Ship Internal Hatch"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/simulated/shuttle/floor/voidcraft/dark,
 /area/shuttle/ninja)
 "aU" = (

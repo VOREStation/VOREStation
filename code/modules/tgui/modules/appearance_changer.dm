@@ -278,6 +278,17 @@
 					owner.update_hair()
 					changed_hook(APPEARANCECHANGER_CHANGED_HAIRCOLOR)
 					return 1
+		if("ears3_color")
+			if(can_change(owner, APPEARANCE_HAIR_COLOR))
+				var/new_hair = tgui_color_picker(ui.user, "Please select tertiary ear color.", "3nd Ear Color", rgb(owner.r_ears3, owner.g_ears3, owner.b_ears3))
+				if(new_hair && can_still_topic(ui.user, state))
+					owner.r_ears3 = hex2num(copytext(new_hair, 2, 4))
+					owner.g_ears3 = hex2num(copytext(new_hair, 4, 6))
+					owner.b_ears3 = hex2num(copytext(new_hair, 6, 8))
+					update_dna(owner)
+					owner.update_hair()
+					changed_hook(APPEARANCECHANGER_CHANGED_HAIRCOLOR)
+					return 1
 		if("ears_alpha")
 			var/new_alpha = clamp(params["ears_alpha"], 0, 255)
 			if(isnum(new_alpha) && can_still_topic(ui.user, state))
@@ -301,7 +312,7 @@
 				if(channel > length(owner.ear_secondary_colors))
 					return TRUE
 				var/existing = LAZYACCESS(owner.ear_secondary_colors, channel) || "#ffffff"
-				var/new_color = tgui_color_picker(ui.user, "Please select ear color.", "2nd Ear Color", existing)
+				var/new_color = tgui_color_picker(ui.user, "Please select horn color.", "Horn Color", existing)
 				if(new_color && can_still_topic(ui.user, state))
 					owner.ear_secondary_colors[channel] = new_color
 					update_dna(owner)
@@ -861,6 +872,7 @@
 		data["hair_color_grad"] = rgb(owner.r_grad, owner.g_grad, owner.b_grad)
 		data["ears_color"] = rgb(owner.r_ears, owner.g_ears, owner.b_ears)
 		data["ears2_color"] = rgb(owner.r_ears2, owner.g_ears2, owner.b_ears2)
+		data["ears3_color"] = rgb(owner.r_ears3, owner.g_ears3, owner.b_ears3)
 
 		// not a color, but it basically is
 		data["hair_grad"] = owner.grad_style
@@ -1029,6 +1041,10 @@
 
 /datum/tgui_module/appearance_changer/vore/tgui_close(mob/user)
 	. = ..()
+	user.client?.clear_map(cam_background)
+	for(var/plane in cam_plane_masters)
+		user.client?.clear_map(plane)
+	user.client?.clear_map(cam_screen)
 	if(!QDELETED(src))
 		qdel(src)
 

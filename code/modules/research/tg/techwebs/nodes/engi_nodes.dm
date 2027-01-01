@@ -401,6 +401,8 @@
 		"seed_storage_circuit",
 		"chemavator_storage_upper_circuit",
 		"chemavator_storage_lower_circuit",
+		"plantavator_storage_upper_circuit",
+		"plantavator_storage_lower_circuit"
 	)
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = TECHWEB_TIER_2_POINTS)
 	announce_channels = list(CHANNEL_ENGINEERING)

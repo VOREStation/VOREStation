@@ -292,14 +292,20 @@
 /turf/simulated/floor/plating,
 /area/shuttle/screebarge/mid)
 "aM" = (
-/obj/machinery/door/airlock/maintenance/command,
+/obj/machinery/door/airlock/maintenance/command{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/command/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/shuttle/screebarge/mid)
 "aN" = (
-/obj/machinery/door/airlock/maintenance/command,
+/obj/machinery/door/airlock/maintenance/command{
+	req_one_access = null
+	},
 /obj/structure/cable/cyan{
 	icon_state = "1-2"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/command/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/shuttle/screebarge/mid)
 "aO" = (
@@ -377,10 +383,13 @@
 /turf/simulated/floor/tiled/steel_dirty,
 /area/shuttle/screebarge/mid)
 "ba" = (
-/obj/machinery/door/airlock/maintenance/medical,
+/obj/machinery/door/airlock/maintenance/medical{
+	req_one_access = null
+	},
 /obj/structure/cable/cyan{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/medical/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/shuttle/screebarge/mid)
 "bb" = (
@@ -440,10 +449,13 @@
 /turf/simulated/wall/shull,
 /area/shuttle/screebarge/aft)
 "bi" = (
-/obj/machinery/door/airlock/maintenance/engi,
+/obj/machinery/door/airlock/maintenance/engi{
+	req_one_access = null
+	},
 /obj/structure/cable/cyan{
 	icon_state = "1-2"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/shuttle/screebarge/aft)
 "bj" = (

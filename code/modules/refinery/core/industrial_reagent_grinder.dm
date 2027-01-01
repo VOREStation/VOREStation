@@ -31,6 +31,9 @@
 	if(.)
 		return
 
+	if(user.a_intent == I_HURT) //dont put stuff in if you're in violence mode.
+		return
+
 	// Insert grindables if not handled by parent proc
 	if(holdingitems && holdingitems.len >= limit)
 		to_chat(user, "The machine cannot hold anymore items.")
@@ -91,18 +94,6 @@
 	if(stat & (NOPOWER|BROKEN))
 		return
 
-	// Get objects from incoming conveyors
-	if(holdingitems.len < limit)
-		for(var/D in GLOB.cardinal)
-			var/turf/T = get_step(src,D)
-			if(!T)
-				continue
-			var/obj/machinery/conveyor/C = locate() in T
-			if(C && !C.stat && C.operating && C.dir == GLOB.reverse_dir[D] && T.contents.len > 1) // If an operating conveyor points into us... Check if it's moving anything
-				var/obj/item/I = pick(T.contents - list(C))
-				if(istype(I) && conveyor_load(I))
-					break
-
 	if(holdingitems.len > 0 && grind_items_to_reagents(holdingitems,reagents))
 		//Lazy coder sound design moment. THE SEQUEL
 		playsound(src, 'sound/items/poster_being_created.ogg', 50, 1)
@@ -124,12 +115,20 @@
 		var/image/dot = image(icon, icon_state = "grinder_dot_[holdingitems.len ? "on" : "off" ]")
 		add_overlay(dot)
 
-/obj/machinery/reagent_refinery/grinder/proc/conveyor_load(atom/movable/AM as mob|obj)
+/obj/machinery/reagent_refinery/grinder/Bumped(atom/movable/AM)
+	. = ..()
+	IntakeAtom(AM)
+
+/obj/machinery/reagent_refinery/grinder/hitby(atom/movable/source, datum/thrownthing/throwingdatum)
+	. = ..()
+	IntakeAtom(source)
+
+/obj/machinery/reagent_refinery/grinder/proc/IntakeAtom(atom/movable/AM)
 	if(!AM || QDELETED(AM))
 		return FALSE
 	if(holdingitems.len >= limit)
 		return FALSE
-	if(ismob(AM)) // No mob bumping YET
+	if(ismob(AM) && !emagged) // To my knowledge, EMAGGED obj_flag isnt yet implemented, lol
 		return FALSE
 	if(!GLOB.sheet_reagents[AM.type] && !GLOB.ore_reagents[AM.type] && (!AM.reagents || !AM.reagents.total_volume))
 		return FALSE

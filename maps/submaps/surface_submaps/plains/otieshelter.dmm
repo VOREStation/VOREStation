@@ -388,7 +388,10 @@
 /turf/simulated/floor/carpet/turcarpet,
 /area/submap/OtieShelter)
 "EE" = (
-/obj/machinery/door/airlock/engineering,
+/obj/machinery/door/airlock/engineering{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/plating,
 /area/submap/OtieShelter)
 "EI" = (

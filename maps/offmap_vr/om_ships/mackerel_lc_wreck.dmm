@@ -59,7 +59,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/mackerel_lc_wreck)
@@ -224,7 +224,9 @@
 /turf/simulated/floor/airless,
 /area/shuttle/mackerel_lc_wreck)
 "pZ" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/effect/map_helper/airlock/sensor/ext_sensor,
 /obj/machinery/airlock_sensor/airlock_exterior/shuttle{
@@ -233,6 +235,7 @@
 	pixel_y = 26
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/mackerel_lc_wreck)
 "rc" = (
@@ -334,7 +337,7 @@
 "ug" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/mackerel_lc_wreck)
@@ -545,8 +548,10 @@
 /obj/machinery/door/airlock/hatch{
 	density = 0;
 	icon_state = "door_open";
-	opacity = 0
+	opacity = 0;
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/techmaint/airless,
 /area/shuttle/mackerel_lc_wreck)
 "FS" = (
@@ -601,7 +606,10 @@
 /area/shuttle/mackerel_lc_wreck)
 "Ib" = (
 /obj/effect/map_helper/airlock/door/int_door,
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/mackerel_lc_wreck)
 "Iu" = (
@@ -716,8 +724,10 @@
 /obj/machinery/door/airlock/hatch{
 	density = 0;
 	icon_state = "door_open";
-	opacity = 0
+	opacity = 0;
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/mackerel_lc_wreck)
 "Qq" = (

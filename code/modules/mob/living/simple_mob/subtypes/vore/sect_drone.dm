@@ -44,7 +44,7 @@
 	melee_damage_upper = 12
 	grab_resist = 100 // you can't even wrap your arms around this thing, how could you hope to grab it???
 
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 1
 	vore_pounce_chance = 70 // v hongry buggo
 	vore_icons = SA_ICON_LIVING

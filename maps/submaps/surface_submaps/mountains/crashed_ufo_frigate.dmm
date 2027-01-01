@@ -68,11 +68,17 @@
 /turf/simulated/shuttle/floor/alienplating,
 /area/submap/cave/crashed_ufo_frigate)
 "at" = (
-/obj/machinery/door/airlock/alien/locked,
+/obj/machinery/door/airlock/alien/locked{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alien,
 /area/submap/cave/crashed_ufo_frigate)
 "au" = (
-/obj/machinery/door/airlock/alien/locked,
+/obj/machinery/door/airlock/alien/locked{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/outdoors/ice,
 /area/submap/cave/crashed_ufo_frigate)
 "av" = (
@@ -133,7 +139,10 @@
 /turf/simulated/shuttle/floor/alienplating,
 /area/submap/cave/crashed_ufo_frigate)
 "aJ" = (
-/obj/machinery/door/airlock/alien/locked,
+/obj/machinery/door/airlock/alien/locked{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alienplating,
 /area/submap/cave/crashed_ufo_frigate)
 "aK" = (
@@ -234,7 +243,10 @@
 /area/submap/cave/crashed_ufo_frigate)
 "be" = (
 /obj/machinery/door/blast/puzzle,
-/obj/machinery/door/airlock/alien/locked,
+/obj/machinery/door/airlock/alien/locked{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/shuttle/floor/alien,
 /area/submap/cave/crashed_ufo_frigate)
 "bf" = (
@@ -487,7 +499,10 @@
 /area/submap/cave/crashed_ufo_frigate)
 "bY" = (
 /obj/structure/foamedmetal,
-/obj/machinery/door/airlock/alien/locked,
+/obj/machinery/door/airlock/alien/locked{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/event/alien,
 /turf/simulated/floor/outdoors/ice,
 /area/submap/cave/crashed_ufo_frigate)
 "bZ" = (
@@ -524,7 +539,9 @@
 /turf/simulated/floor/outdoors/ice,
 /area/submap/cave/crashed_ufo_frigate)
 "cg" = (
-/obj/machinery/door/airlock/alien/public,
+/obj/machinery/door/airlock/alien/public{
+	req_one_access = null
+	},
 /turf/simulated/shuttle/floor/alien,
 /area/submap/cave/crashed_ufo_frigate)
 "ch" = (

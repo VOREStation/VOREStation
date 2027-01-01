@@ -267,10 +267,6 @@ GLOBAL_LIST_EMPTY(mannequins)
 		var/datum/sprite_accessory/wing/instance = new path()
 		GLOB.wing_styles_list[path] = instance
 
-	paths = typesof(/datum/digest_mode)
-	for(var/path in paths)
-		var/datum/digest_mode/DM = new path
-		GLOB.digest_modes[DM.id] = DM
 	init_crafting_recipes(GLOB.crafting_recipes)
 
 	paths = subtypesof(/datum/ai_laws)

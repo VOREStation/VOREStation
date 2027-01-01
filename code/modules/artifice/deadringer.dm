@@ -177,4 +177,4 @@
 	corpse.adjustBruteLoss(H.getBruteLoss())
 	corpse.UpdateAppearance()
 	corpse.regenerate_icons()
-	QDEL_NULL_LIST(corpse.internal_organs)
+	QDEL_LAZYLIST(corpse.internal_organs)

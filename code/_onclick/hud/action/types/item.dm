@@ -63,6 +63,9 @@
 /datum/action/item_action/adjust_orange_goggles
 	name = "Adjust Orange Goggles"
 
+/datum/action/item_action/adjust_steampunk_goggles
+	name = "Adjust Steampunk Goggles"
+
 /datum/action/item_action/ar_console_crew
 	name = "AR Console (Crew Monitor)"
 

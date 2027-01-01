@@ -45,10 +45,8 @@
 	friendly = list("pokes", "scratches", "rurrs softly at", "sniffs on")
 
 	vore_active = TRUE
-	swallowTime = 2 SECOND
 	vore_pounce_chance = 15
 	vore_icons = SA_ICON_LIVING
-	vore_escape_chance = 25
 
 	var/shift_state = AB_SHIFT_NONE
 	var/last_shift = 0
@@ -62,10 +60,9 @@
 	var/list/alt_demon_appearances = list("boxfox","eater","engorge","wendigo","zellic","avarn","covern","ira","ire","laxel","lutra","brutola","ignia") // Allow extra decals
 
 /mob/living/simple_mob/vore/demon/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "Stomach"
-	B.desc = "You slide down the slick, slippery gullet of the creature. It's warm, and the air is thick. You can feel the doughy walls of the creatures gut push and knead into your form! Slimy juices coat your form stinging against your flesh as they waste no time to start digesting you. The creature's heartbeat and the gurgling of their stomach are all you can hear as your jostled about, treated like nothing but food."
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/demon(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 2 SECONDS, 2 SECONDS)
+	return default_belly
 
 /mob/living/simple_mob/vore/demon/Life()
 	. = ..()

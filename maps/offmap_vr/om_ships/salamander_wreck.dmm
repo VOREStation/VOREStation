@@ -1,18 +1,22 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "ab" = (
-/obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander_wreck)
 "aK" = (
-/obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/effect/map_helper/airlock/sensor/ext_sensor,
 /obj/machinery/airlock_sensor/airlock_exterior/shuttle{
 	dir = 1;
 	pixel_x = 24;
 	pixel_y = 11
+	},
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander_wreck)
@@ -101,7 +105,7 @@
 "bL" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander_wreck)
@@ -195,9 +199,11 @@
 	},
 /area/shuttle/salamander_wreck_head)
 "cX" = (
-/obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander_wreck)
 "cY" = (
@@ -544,7 +550,7 @@
 /obj/machinery/door/window/brigdoor/westleft{
 	density = 0;
 	icon_state = "leftsecureopen";
-	req_access = list()
+	req_access = null
 	},
 /turf/simulated/floor/tiled/techmaint/airless,
 /area/shuttle/salamander_wreck)
@@ -619,7 +625,7 @@
 /obj/machinery/door/window/brigdoor/eastleft{
 	density = 0;
 	icon_state = "leftsecureopen";
-	req_access = list()
+	req_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
@@ -891,7 +897,8 @@
 	},
 /obj/machinery/door/airlock/glass_external/public{
 	density = 0;
-	icon_state = "door_open"
+	icon_state = "door_open";
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint/airless,
 /area/shuttle/salamander_wreck)
@@ -991,14 +998,16 @@
 /area/shuttle/salamander_wreck_engineering)
 "oc" = (
 /obj/machinery/door/airlock/hatch{
-	req_one_access = list()
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor/glass,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander_wreck)
 "oe" = (
-/obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/machinery/door/airlock/glass_external/public{
+	req_one_access = null
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/salamander_wreck)
 "oi" = (
@@ -1086,7 +1095,7 @@
 /obj/machinery/door/window/brigdoor/eastleft{
 	layer = 2.9;
 	open_layer = 2.9;
-	req_access = list()
+	req_access = null
 	},
 /turf/simulated/floor/tiled/techmaint/airless,
 /area/shuttle/salamander_wreck)
@@ -1210,7 +1219,7 @@
 /obj/machinery/door/window/brigdoor/eastright{
 	density = 0;
 	icon_state = "rightsecureopen";
-	req_access = list()
+	req_access = null
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -1404,7 +1413,8 @@
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/door/airlock/glass_external/public{
 	density = 0;
-	icon_state = "door_open"
+	icon_state = "door_open";
+	req_one_access = null
 	},
 /turf/simulated/floor/tiled/techmaint/airless,
 /area/shuttle/salamander_wreck)
@@ -1587,7 +1597,7 @@
 /obj/machinery/door/window/brigdoor/eastright{
 	layer = 2.9;
 	open_layer = 2.9;
-	req_access = list()
+	req_access = null
 	},
 /turf/simulated/floor/tiled/techmaint/airless,
 /area/shuttle/salamander_wreck)
@@ -1667,7 +1677,7 @@
 /obj/machinery/door/window/brigdoor/eastright{
 	layer = 2.9;
 	open_layer = 2.9;
-	req_access = list()
+	req_access = null
 	},
 /turf/simulated/floor/tiled/techmaint/airless,
 /area/shuttle/salamander_wreck)
@@ -1806,7 +1816,7 @@
 /obj/machinery/door/window/brigdoor/eastleft{
 	layer = 2.9;
 	open_layer = 2.9;
-	req_access = list()
+	req_access = null
 	},
 /turf/simulated/floor/tiled/techmaint/airless,
 /area/shuttle/salamander_wreck)
@@ -1870,7 +1880,7 @@
 /obj/machinery/door/window/brigdoor/westright{
 	density = 0;
 	icon_state = "rightsecureopen";
-	req_access = list()
+	req_access = null
 	},
 /turf/simulated/floor/tiled/techmaint/airless,
 /area/shuttle/salamander_wreck)
@@ -1885,11 +1895,12 @@
 /turf/simulated/floor/plating,
 /area/shuttle/salamander_wreck_q1)
 "UT" = (
+/obj/effect/map_helper/airlock/door/ext_door,
 /obj/machinery/door/airlock/glass_external/public{
 	density = 0;
-	icon_state = "door_open"
+	icon_state = "door_open";
+	req_one_access = null
 	},
-/obj/effect/map_helper/airlock/door/ext_door,
 /turf/simulated/floor/tiled/techmaint/airless,
 /area/shuttle/salamander_wreck)
 "Vh" = (

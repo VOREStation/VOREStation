@@ -1,4 +1,12 @@
-GLOBAL_LIST_INIT(digest_modes, list())
+
+GLOBAL_LIST_INIT(digest_modes, init_digest_modes())
+
+/proc/init_digest_modes()
+	var/list/modes = list()
+	for(var/T in typesof(/datum/digest_mode))
+		var/datum/digest_mode/DM = new T
+		modes[DM.id] = DM
+	return modes
 
 /datum/digest_mode
 	var/id = DM_HOLD
@@ -31,12 +39,12 @@ GLOBAL_LIST_INIT(digest_modes, list())
 	if(L.stat == DEAD)
 		if(!L.digestion_in_progress)
 			if(L.check_sound_preference(/datum/preference/toggle/digestion_noises))
-				if(!B.fancy_vore)
+				if(!B.belly_data.fancy_vore)
 					SEND_SOUND(L, sound(get_sfx("classic_death_sounds")))
 				else
 					SEND_SOUND(L, sound(get_sfx("fancy_death_prey")))
 			B.handle_digestion_death(L)
-			if(!B.fancy_vore)
+			if(!B.belly_data.fancy_vore)
 				return list("to_update" = TRUE, "soundToPlay" = sound(get_sfx("classic_death_sounds")))
 			return list("to_update" = TRUE, "soundToPlay" = sound(get_sfx("fancy_death_pred")))
 		else
@@ -50,12 +58,12 @@ GLOBAL_LIST_INIT(digest_modes, list())
 		//Parasitic digestion immunity hook, used to be a synx istype check but this is more optimized.
 	if(L.parasitic)
 		if(isliving(L))
-			var/paratox = B.digest_brute+B.digest_burn
+			var/paratox = B.belly_data.digest_brute+B.belly_data.digest_burn
 			B.owner.adjust_nutrition(-paratox)
 			L.adjust_nutrition(paratox)
 			L.adjustBruteLoss(-paratox*2) //Should automaticaly clamp to 0
 			L.adjustFireLoss(-paratox*2) //Should automaticaly clamp to 0
-			if(B.health_impacts_size) //Health probably changed so...
+			if(B.belly_data.health_impacts_size) //Health probably changed so...
 				B.owner.handle_belly_update() //This is run whenever a belly's contents are changed.
 			return
 
@@ -66,32 +74,32 @@ GLOBAL_LIST_INIT(digest_modes, list())
 	var/old_oxy = L.getOxyLoss()
 	var/old_tox = L.getToxLoss()
 	var/old_clone = L.getCloneLoss()
-	L.adjustBruteLoss(B.digest_brute)
-	L.adjustFireLoss(B.digest_burn)
-	L.adjustOxyLoss(B.digest_oxy)
-	L.adjustToxLoss(B.digest_tox)
-	L.adjustCloneLoss(B.digest_clone)
+	L.adjustBruteLoss(B.belly_data.digest_brute)
+	L.adjustFireLoss(B.belly_data.digest_burn)
+	L.adjustOxyLoss(B.belly_data.digest_oxy)
+	L.adjustToxLoss(B.belly_data.digest_tox)
+	L.adjustCloneLoss(B.belly_data.digest_clone)
 	L.attempt_multishock(SHOCKFLAG_DIGESTION)
 	// Send a message when a prey-thing enters hard crit.
 	if(iscarbon(L) && old_health > 0 && L.health <= 0)
-		to_chat(B.owner, span_notice("You feel [L] go still within your [lowertext(B.name)]."))
+		to_chat(B.owner, span_notice("You feel [L] go still within your [B.get_belly_name()]."))
 	var/actual_brute = L.getBruteLoss() - old_brute
 	var/actual_burn = L.getFireLoss() - old_burn
 	var/actual_oxy = L.getOxyLoss() - old_oxy
 	var/actual_tox = L.getToxLoss() - old_tox
 	var/actual_clone = L.getCloneLoss() - old_clone
-	var/damage_gain = (actual_brute + actual_burn + actual_oxy/2 + actual_tox + actual_clone*2)*(B.nutrition_percent / 100)
-	if(B.slow_digestion)
+	var/damage_gain = (actual_brute + actual_burn + actual_oxy/2 + actual_tox + actual_clone*2)*(B.belly_data.nutrition_percent / 100)
+	if(B.belly_data.slow_digestion)
 		damage_gain = damage_gain * 0.5
 	var/offset = (1 + ((L.weight - 137) / 137)) // 130 pounds = .95 140 pounds = 1.02
 	var/difference = B.owner.size_multiplier / L.size_multiplier
 
-	if(B.health_impacts_size)
+	if(B.belly_data.health_impacts_size)
 		B.owner.handle_belly_update()
 
 	consider_healthbar(L, old_health, B.owner)
 	if(offset && damage_gain > 0) // If any different than default weight, multiply the % of offset.
-		if(B.show_liquids && B.reagent_mode_flags & DM_FLAG_REAGENTSDIGEST && B.reagents.total_volume < B.reagents.maximum_volume) //digestion producing reagents
+		if(B.belly_data.show_liquids && B.belly_data.reagent_mode_flags & DM_FLAG_REAGENTSDIGEST && B.reagents.total_volume < B.reagents.maximum_volume) //digestion producing reagents
 			B.owner_adjust_nutrition(offset * (3 * damage_gain / difference) * L.get_digestion_nutrition_modifier() * B.owner.get_digestion_efficiency_modifier()) //Uncertain if balanced fairly, can adjust by multiplier for the cost of reagent, dont go below 1 or else it will result in more nutrition than normal - Jack
 			B.digest_nutri_gain += offset * (1.5 * damage_gain / difference) * L.get_digestion_nutrition_modifier() * B.owner.get_digestion_efficiency_modifier() //for transfering nutrition value over to GenerateBellyReagents_digesting()
 			B.GenerateBellyReagents_digesting()
@@ -114,7 +122,7 @@ GLOBAL_LIST_INIT(digest_modes, list())
 	B.steal_nutrition(L)
 	if(L.nutrition < 100)
 		B.absorb_living(L)
-		if(B.show_liquids && B.reagent_mode_flags & DM_FLAG_REAGENTSABSORB && B.reagents.total_volume < B.reagents.maximum_volume) //absorption reagent production
+		if(B.belly_data.show_liquids && B.belly_data.reagent_mode_flags & DM_FLAG_REAGENTSABSORB && B.reagents.total_volume < B.reagents.maximum_volume) //absorption reagent production
 			B.GenerateBellyReagents_absorbed() //A bonus for pred, I know for a fact prey is usually at zero nutrition when absorption finally happens
 		consider_healthbar(L, old_nutrition, B.owner)
 		return list("to_update" = TRUE)
@@ -149,10 +157,10 @@ GLOBAL_LIST_INIT(digest_modes, list())
 	id = DM_SHRINK
 
 /datum/digest_mode/drain/shrink/process_mob(obj/belly/B, mob/living/L)
-	if(L.size_multiplier > B.shrink_grow_size)
+	if(L.size_multiplier > B.belly_data.shrink_grow_size)
 		L.resize(L.size_multiplier - 0.01) // Shrink by 1% per tick
-		if(L.size_multiplier <= B.shrink_grow_size) // Adds some feedback so the pred knows their prey has stopped shrinking.
-			to_chat(B.owner, span_vnotice("You feel [L] get as small as you would like within your [lowertext(B.name)]."))
+		if(L.size_multiplier <= B.belly_data.shrink_grow_size) // Adds some feedback so the pred knows their prey has stopped shrinking.
+			to_chat(B.owner, span_vnotice("You feel [L] get as small as you would like within your [B.get_belly_name()]."))
 		B.owner.handle_belly_update()
 		. = ..()
 
@@ -161,23 +169,23 @@ GLOBAL_LIST_INIT(digest_modes, list())
 	noise_chance = 10
 
 /datum/digest_mode/grow/process_mob(obj/belly/B, mob/living/L)
-	if(L.size_multiplier < B.shrink_grow_size)
+	if(L.size_multiplier < B.belly_data.shrink_grow_size)
 		L.resize(L.size_multiplier + 0.01) // Shrink by 1% per tick
-		if(L.size_multiplier >= B.shrink_grow_size) // Adds some feedback so the pred knows their prey has stopped growing.
-			to_chat(B.owner, span_vnotice("You feel [L] get as big as you would like within your [lowertext(B.name)]."))
+		if(L.size_multiplier >= B.belly_data.shrink_grow_size) // Adds some feedback so the pred knows their prey has stopped growing.
+			to_chat(B.owner, span_vnotice("You feel [L] get as big as you would like within your [B.get_belly_name()]."))
 	B.owner.handle_belly_update()
 
 /datum/digest_mode/drain/sizesteal
 	id = DM_SIZE_STEAL
 
 /datum/digest_mode/drain/sizesteal/process_mob(obj/belly/B, mob/living/L)
-	if(L.size_multiplier > B.shrink_grow_size && B.owner.size_multiplier < RESIZE_MAXIMUM) //Grow until either pred is large or prey is small.
+	if(L.size_multiplier > B.belly_data.shrink_grow_size && B.owner.size_multiplier < RESIZE_MAXIMUM) //Grow until either pred is large or prey is small.
 		B.owner.resize(B.owner.size_multiplier + 0.01) //Grow by 1% per tick.
 		if(B.owner.size_multiplier >= RESIZE_MAXIMUM) // Adds some feedback so the pred knows they can't grow anymore.
 			to_chat(B.owner, span_vnotice("You feel you have grown as much as you can."))
 		L.resize(L.size_multiplier - 0.01) //Shrink by 1% per tick
-		if(L.size_multiplier <= B.shrink_grow_size) // Adds some feedback so the pred knows their prey has stopped shrinking.
-			to_chat(B.owner, span_vnotice("You feel [L] get as small as you would like within your [lowertext(B.name)]."))
+		if(L.size_multiplier <= B.belly_data.shrink_grow_size) // Adds some feedback so the pred knows their prey has stopped shrinking.
+			to_chat(B.owner, span_vnotice("You feel [L] get as small as you would like within your [B.get_belly_name()]."))
 		B.owner.handle_belly_update()
 		. = ..()
 
@@ -218,7 +226,7 @@ GLOBAL_LIST_INIT(digest_modes, list())
 	else if(B.owner.nutrition > 90 && (L.nutrition <= 400))
 		B.owner.adjust_nutrition(-1)
 		L.adjust_nutrition(1)
-	if(B.health_impacts_size && needs_stomach_update)
+	if(B.belly_data.health_impacts_size && needs_stomach_update)
 		B.owner.handle_belly_update()
 	if(L.stat != oldstat)
 		return list("to_update" = TRUE)
@@ -233,23 +241,23 @@ GLOBAL_LIST_INIT(digest_modes, list())
 	B.put_in_egg(H, 1)*/
 
 /datum/digest_mode/egg/handle_atoms(obj/belly/B, list/touchable_atoms)
-	if(B.egg_cycles < 10)
+	if(B.egg_cycles < BELLIES_MAX_CYCLES)
 		B.egg_cycles ++
 		return
 	B.egg_cycles = 0
 	var/list/egg_contents = list()
-	for(var/E in touchable_atoms)
+	for(var/atom/E in touchable_atoms)
 		if(istype(E, /mob/observer))
 			continue
 		if(istype(E, /obj/item/storage/vore_egg)) // Don't egg other eggs.
 			var/obj/item/storage/vore_egg/EG = E
-			if(EG.egg_name != B.egg_name)
-				if(!B.egg_name)
+			if(EG.egg_name != B.belly_data.egg_name)
+				if(!B.belly_data.egg_name)
 					EG.egg_name = null
 					EG.name = initial(EG.name)
 				else
-					EG.egg_name = B.egg_name
-					EG.name = B.egg_name
+					EG.egg_name = B.belly_data.egg_name
+					EG.name = B.belly_data.egg_name
 			continue
 		if(isliving(E))
 			var/mob/living/L = E
@@ -259,63 +267,63 @@ GLOBAL_LIST_INIT(digest_modes, list())
 		if(isitem(E))
 			egg_contents += E
 	if(egg_contents.len)
-		if(!B.ownegg)
-			if(B.egg_type in GLOB.tf_vore_egg_types)
-				B.egg_path = GLOB.tf_vore_egg_types[B.egg_type]
-			B.ownegg = new B.egg_path(B)
-			if(B.ownegg && B.egg_name)
-				B.ownegg.egg_name = B.egg_name
-				B.ownegg.name = B.egg_name
+		var/egg_path
+		if(B.belly_data.egg_type in GLOB.tf_vore_egg_types)
+			egg_path = GLOB.tf_vore_egg_types[B.belly_data.egg_type]
+		var/obj/item/storage/vore_egg/ownegg = new egg_path(B)
+		ownegg.creator = "[key_name(B.owner)]"
+		if(ownegg && B.belly_data.egg_name)
+			ownegg.egg_name = B.belly_data.egg_name
+			ownegg.name = B.belly_data.egg_name
 		var/scale_clamp = 1
 		for(var/atom/movable/C in egg_contents)
 			if(isitem(C) && egg_contents.len == 1) //Only egging one item
 				var/obj/item/I = C
-				B.ownegg.w_class = I.w_class
-				B.ownegg.max_storage_space = B.ownegg.w_class
-				I.forceMove(B.ownegg)
-				if(B.egg_size)
-					B.ownegg.icon_scale_x = B.egg_size
-					B.ownegg.icon_scale_y = B.egg_size
+				ownegg.w_class = I.w_class
+				ownegg.max_storage_space = ownegg.w_class
+				I.forceMove(ownegg)
+				if(B.belly_data.egg_size)
+					ownegg.icon_scale_x = B.belly_data.egg_size
+					ownegg.icon_scale_y = B.belly_data.egg_size
 				else
-					B.ownegg.icon_scale_x = 0.2 * B.ownegg.w_class
-					B.ownegg.icon_scale_y = 0.2 * B.ownegg.w_class
-				B.ownegg.update_transform()
+					ownegg.icon_scale_x = 0.2 * ownegg.w_class
+					ownegg.icon_scale_y = 0.2 * ownegg.w_class
+				ownegg.update_transform()
 				egg_contents -= I
-				B.ownegg = null
+				ownegg = null
 				return list("to_update" = TRUE)
 			if(isitem(C))
 				var/obj/item/I = C
-				B.ownegg.w_class += I.w_class //Let's assume a regular outfit can reach total w_class of 16.
-				I.forceMove(B.ownegg)
+				ownegg.w_class += I.w_class //Let's assume a regular outfit can reach total w_class of 16.
+				I.forceMove(ownegg)
 			if(isliving(C))
 				var/mob/living/M = C
 				var/mob_holder_type = M.holder_type || /obj/item/holder
-				B.ownegg.w_class += M.size_multiplier * 4 //Egg size and weight scaled to match occupant.
+				ownegg.w_class += M.size_multiplier * 4 //Egg size and weight scaled to match occupant.
 				if(M.size_multiplier > scale_clamp)
 					scale_clamp = M.size_multiplier
-				var/obj/item/holder/H = new mob_holder_type(B.ownegg, M)
-				B.ownegg.max_storage_space = H.w_class
-				//B.ownegg.icon_scale_x = 0.25 * B.ownegg.w_class
-				//B.ownegg.icon_scale_y = 0.25 * B.ownegg.w_class
-				//B.ownegg.update_transform()
+				var/obj/item/holder/H = new mob_holder_type(ownegg, M)
+				ownegg.max_storage_space = H.w_class
+				//ownegg.icon_scale_x = 0.25 * ownegg.w_class
+				//ownegg.icon_scale_y = 0.25 * ownegg.w_class
+				//ownegg.update_transform()
 				egg_contents -= M
-				//if(B.ownegg.w_class > 4)
-				//	B.ownegg.slowdown = B.ownegg.w_class - 4
-				//B.ownegg = null
+				//if(ownegg.w_class > 4)
+				//	ownegg.slowdown = ownegg.w_class - 4
+				//ownegg = null
 				//return list("to_update" = TRUE)
-		B.ownegg.calibrate_size()
-		B.ownegg.orient2hud()
-		B.ownegg.w_class = clamp(B.ownegg.w_class * 0.25, 1, 8) //A total w_class of 16 will result in a backpack sized egg.
-		if(B.egg_size)
-			B.ownegg.icon_scale_x = B.egg_size
-			B.ownegg.icon_scale_y = B.egg_size
+		ownegg.calibrate_size()
+		ownegg.orient2hud()
+		ownegg.w_class = clamp(ownegg.w_class * 0.25, 1, 8) //A total w_class of 16 will result in a backpack sized egg.
+		if(B.belly_data.egg_size)
+			ownegg.icon_scale_x = B.belly_data.egg_size
+			ownegg.icon_scale_y = B.belly_data.egg_size
 		else
-			B.ownegg.icon_scale_x = clamp(0.25 * B.ownegg.w_class, 0.25, scale_clamp)
-			B.ownegg.icon_scale_y = clamp(0.25 * B.ownegg.w_class, 0.25, scale_clamp)
-		B.ownegg.update_transform()
-		if(B.ownegg.w_class > 4)
-			B.ownegg.slowdown = 4
-		B.ownegg = null
+			ownegg.icon_scale_x = clamp(0.25 * ownegg.w_class, 0.25, scale_clamp)
+			ownegg.icon_scale_y = clamp(0.25 * ownegg.w_class, 0.25, scale_clamp)
+		ownegg.update_transform()
+		if(ownegg.w_class > 4)
+			ownegg.slowdown = 4
 		return list("to_update" = TRUE)
 	return
 
@@ -341,7 +349,7 @@ GLOBAL_LIST_INIT(digest_modes, list())
 		if(DM_DRAIN)
 			tempmode = GLOB.digest_modes[DM_DRAIN]						// They want to be drained. Drain.
 		if(DM_DEFAULT)
-			switch(B.selective_preference)								// They don't actually care? Time for our own preference.
+			switch(B.belly_data.selective_preference)								// They don't actually care? Time for our own preference.
 				if(DM_DIGEST)
 					if(L.digestable)
 						tempmode = GLOB.digest_modes[DM_DIGEST]			// We prefer digestion and they're digestible? Digest
@@ -375,7 +383,7 @@ GLOBAL_LIST_INIT(digest_modes, list())
 		if(DM_DRAIN)
 			tempmode = DM_DRAIN						// They want to be drained. Drain.
 		if(DM_DEFAULT)
-			switch(B.selective_preference)								// They don't actually care? Time for our own preference.
+			switch(B.belly_data.selective_preference)								// They don't actually care? Time for our own preference.
 				if(DM_DIGEST)
 					if(L.digestable)
 						tempmode = DM_DIGEST			// We prefer digestion and they're digestible? Digest
@@ -404,8 +412,8 @@ GLOBAL_LIST_INIT(digest_modes, list())
 	var/new_percent
 
 	if(ishuman(L))
-		old_percent = ((old_health + 50) / (L.getMaxHealth() + 50)) * 100
-		new_percent = ((L.health + 50) / (L.getMaxHealth() + 50)) * 100
+		old_percent = ((old_health + L.getMaxHealth()) / (L.getMaxHealth() * 2)) * 100
+		new_percent = ((L.health + L.getMaxHealth()) / (L.getMaxHealth() * 2)) * 100
 	else
 		old_percent = (old_health / L.getMaxHealth()) * 100
 		new_percent = (L.health / L.getMaxHealth()) * 100
@@ -435,8 +443,8 @@ GLOBAL_LIST_INIT(digest_modes, list())
 	var/new_percent
 
 	if(ishuman(L))
-		old_percent = ((old_health + 50) / (L.getMaxHealth() + 50)) * 100
-		new_percent = ((L.health + 50) / (L.getMaxHealth() + 50)) * 100
+		old_percent = ((old_health + L.getMaxHealth()) / (L.getMaxHealth() * 2)) * 100
+		new_percent = ((L.health + L.getMaxHealth()) / (L.getMaxHealth() * 2)) * 100
 	else
 		old_percent = (old_health / L.getMaxHealth()) * 100
 		new_percent = (L.health / L.getMaxHealth()) * 100

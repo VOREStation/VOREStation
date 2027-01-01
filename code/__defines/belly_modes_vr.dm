@@ -128,6 +128,12 @@
 #define B_ESCAPABLE_DEFAULT		1
 #define B_ESCAPABLE_INTENT		2
 
+//Prey squirming effects options
+#define SQUIRM_NONE				0x0
+#define SQUIRM_NORMAL			0x1
+#define SQUIRM_ABSORB			0x2
+#define SQUIRM_BOTH				(SQUIRM_NORMAL | SQUIRM_ABSORB)
+
 #define VORE_TYPE_FLAG_ORAL			0x1
 #define VORE_TYPE_FLAG_ANAL			0x2
 #define VORE_TYPE_FLAG_COCK			0x4

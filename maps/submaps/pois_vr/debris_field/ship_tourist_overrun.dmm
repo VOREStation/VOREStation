@@ -791,11 +791,14 @@
 /turf/simulated/floor/wood/airless,
 /area/submap/debrisfield/luxury_boat/crew)
 "wq" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
 /obj/effect/spider/stickyweb,
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/airless,
 /area/submap/debrisfield/luxury_boat/engine)
 "wv" = (
@@ -1334,7 +1337,10 @@
 /turf/simulated/floor/tiled/yellow,
 /area/submap/debrisfield/luxury_boat/crew)
 "NI" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/airless,
 /area/submap/debrisfield/luxury_boat/engine)
 "NP" = (

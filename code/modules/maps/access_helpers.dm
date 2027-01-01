@@ -247,6 +247,11 @@
 	access_list += ACCESS_XENOBIOLOGY
 	return access_list
 
+/obj/effect/mapping_helpers/airlock/access/any/science/xenobotany/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_XENOBOTANY
+	return access_list
+
 /obj/effect/mapping_helpers/airlock/access/any/science/minisat/get_access()
 	var/list/access_list = ..()
 	access_list += ACCESS_TCOMSAT
@@ -255,6 +260,16 @@
 /obj/effect/mapping_helpers/airlock/access/any/science/rd/get_access()
 	var/list/access_list = ..()
 	access_list += ACCESS_RD
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/any/science/toxins/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TOX
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/any/science/xenoarch/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_XENOARCH
 	return access_list
 
 /obj/effect/mapping_helpers/airlock/access/any/science/maintenance/get_access()
@@ -356,16 +371,29 @@
 	access_list += ACCESS_LIBRARY
 	return access_list
 
-/*
 /obj/effect/mapping_helpers/airlock/access/any/service/theatre/get_access()
 	var/list/access_list = ..()
-	access_list += ACCESS_THEATRE
+	access_list += ACCESS_ENTERTAINMENT
 	return access_list
-*/
 
 /obj/effect/mapping_helpers/airlock/access/any/service/lawyer/get_access()
 	var/list/access_list = ..()
 	access_list += ACCESS_LAWYER
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/any/service/clown/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_CLOWN
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/any/service/tomfoolery/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TOMFOOLERY
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/any/service/mime/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_MIME
 	return access_list
 
 /*
@@ -374,6 +402,11 @@
 	access_list += list(ACCESS_SERVICE, ACCESS_MAINT_TUNNELS)
 	return access_list
 */
+
+/obj/effect/mapping_helpers/airlock/access/any/service/pilot/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_PILOT
+	return access_list
 
 // -------------------- Supply access helpers
 /obj/effect/mapping_helpers/airlock/access/any/supply
@@ -441,21 +474,21 @@
 	return access_list
 */
 
-/*
 // -------------------- Away access helpers
 /obj/effect/mapping_helpers/airlock/access/any/away
 	icon_state = "access_helper_awy"
 
 /obj/effect/mapping_helpers/airlock/access/any/away/general/get_access()
 	var/list/access_list = ..()
-	access_list += list(ACCESS_AWAY_GENERAL)
+	access_list += list(ACCESS_EXPLORER)
 	return access_list
 
 /obj/effect/mapping_helpers/airlock/access/any/away/command/get_access()
 	var/list/access_list = ..()
-	access_list += list(ACCESS_AWAY_COMMAND)
+	access_list += list(ACCESS_PATHFINDER)
 	return access_list
 
+/*
 /obj/effect/mapping_helpers/airlock/access/any/away/security/get_access()
 	var/list/access_list = ..()
 	access_list += list(ACCESS_AWAY_SEC)
@@ -506,6 +539,59 @@
 	access_list += list(ACCESS_AWAY_GENERIC4)
 	return access_list
 */
+
+// -------------------- Talon access helpers
+/obj/effect/mapping_helpers/airlock/access/any/talon
+	icon_state = "access_helper_sup"
+
+/obj/effect/mapping_helpers/airlock/access/any/talon/general/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TALON
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/any/talon/command/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TALON_BRIDGE
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/any/talon/medical/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TALON_MEDICAL
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/any/talon/engineer/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TALON_ENGINEER
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/any/talon/supply/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TALON_CARGO
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/any/talon/security/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TALON_SECURITY
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/any/talon/pilot/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TALON_PILOT
+	return access_list
+
+// -------------------- Event access helpers
+/obj/effect/mapping_helpers/airlock/access/any/event
+	icon_state = "access_helper_adm"
+
+/obj/effect/mapping_helpers/airlock/access/any/event/alien/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_ALIEN
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/any/event/trader/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TRADER
+	return access_list
 
 // -------------------- Admin access helpers
 /obj/effect/mapping_helpers/airlock/access/any/admin
@@ -775,6 +861,11 @@
 	access_list += ACCESS_XENOBIOLOGY
 	return access_list
 
+/obj/effect/mapping_helpers/airlock/access/all/science/xenobotany/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_XENOBOTANY
+	return access_list
+
 /obj/effect/mapping_helpers/airlock/access/all/science/minisat/get_access()
 	var/list/access_list = ..()
 	access_list += ACCESS_TCOMSAT
@@ -783,6 +874,16 @@
 /obj/effect/mapping_helpers/airlock/access/all/science/rd/get_access()
 	var/list/access_list = ..()
 	access_list += ACCESS_RD
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/all/science/toxins/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TOX
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/all/science/xenoarch/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_XENOARCH
 	return access_list
 
 // -------------------- Security access helpers
@@ -874,16 +975,34 @@
 	access_list += ACCESS_LIBRARY
 	return access_list
 
-/*
 /obj/effect/mapping_helpers/airlock/access/all/service/theatre/get_access()
 	var/list/access_list = ..()
-	access_list += ACCESS_THEATRE
+	access_list += ACCESS_ENTERTAINMENT
 	return access_list
-*/
 
 /obj/effect/mapping_helpers/airlock/access/all/service/lawyer/get_access()
 	var/list/access_list = ..()
 	access_list += ACCESS_LAWYER
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/all/service/pilot/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_PILOT
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/all/service/clown/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_CLOWN
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/all/service/tomfoolery/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TOMFOOLERY
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/all/service/mime/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_MIME
 	return access_list
 
 // -------------------- Supply access helpers
@@ -959,20 +1078,20 @@
 */
 
 // -------------------- Away access helpers
-/*
-/obj/effect/mapping_helpers/airlock/access/any/away
+/obj/effect/mapping_helpers/airlock/access/all/away
 	icon_state = "access_helper_awy"
 
 /obj/effect/mapping_helpers/airlock/access/all/away/general/get_access()
 	var/list/access_list = ..()
-	access_list += ACCESS_AWAY_GENERAL
+	access_list += ACCESS_EXPLORER
 	return access_list
 
 /obj/effect/mapping_helpers/airlock/access/all/away/command/get_access()
 	var/list/access_list = ..()
-	access_list += ACCESS_AWAY_COMMAND
+	access_list += ACCESS_PATHFINDER
 	return access_list
 
+/*
 /obj/effect/mapping_helpers/airlock/access/all/away/security/get_access()
 	var/list/access_list = ..()
 	access_list += ACCESS_AWAY_SEC
@@ -1023,6 +1142,74 @@
 	access_list += ACCESS_AWAY_GENERIC4
 	return access_list
 */
+
+// -------------------- Talon access helpers
+/obj/effect/mapping_helpers/airlock/access/all/talon
+	icon_state = "access_helper_sup"
+
+/obj/effect/mapping_helpers/airlock/access/all/talon/general/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TALON
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/all/talon/command/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TALON_BRIDGE
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/all/talon/medical/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TALON_MEDICAL
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/all/talon/engineer/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TALON_ENGINEER
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/all/talon/supply/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TALON_CARGO
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/all/talon/security/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TALON_SECURITY
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/all/talon/pilot/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TALON_PILOT
+	return access_list
+
+// -------------------- Event access helpers
+/obj/effect/mapping_helpers/airlock/access/all/event
+	icon_state = "access_helper_adm"
+
+/obj/effect/mapping_helpers/airlock/access/all/event/alien/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_ALIEN
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/all/event/trader/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_TRADER
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/all/event/redgate/facility/security/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_REDGATE_FACILITY_SECURITY
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/all/event/redgate/facility/command/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_REDGATE_FACILITY_COMMAND
+	return access_list
+
+/obj/effect/mapping_helpers/airlock/access/all/event/redgate/facility/prep/get_access()
+	var/list/access_list = ..()
+	access_list += ACCESS_REDGATE_FACILITY_PREP
+	return access_list
 
 // -------------------- Admin access helpers
 /obj/effect/mapping_helpers/airlock/access/all/admin

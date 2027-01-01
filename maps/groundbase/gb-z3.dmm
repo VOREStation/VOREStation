@@ -329,7 +329,8 @@
 "fM" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/medical{
-	name = "EMT Bay"
+	name = "EMT Bay";
+	req_one_access = null
 	},
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -340,6 +341,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/any/medical/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/medical/paramedic)
 "fO" = (
@@ -574,8 +576,7 @@
 /obj/machinery/door/airlock/command{
 	id_tag = "cmodoor";
 	name = "Chief Medical Officer";
-	req_access = list(40);
-	req_one_access = list()
+	req_one_access = null
 	},
 /obj/machinery/door/firedoor,
 /obj/structure/cable/yellow{
@@ -587,6 +588,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
+/obj/effect/mapping_helpers/airlock/access/any/medical/cmo,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/medical/cmo)
 "jP" = (
@@ -1042,9 +1044,9 @@
 /area/groundbase/medical/patient2)
 "qg" = (
 /obj/machinery/door/airlock/multi_tile/glass/polarized{
-	name = "Cargo Office";
-	req_one_access = list(31)
+	name = "Cargo Office"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/supply/general,
 /turf/simulated/floor/bmarble,
 /area/groundbase/cargo/office)
 "qk" = (
@@ -2811,14 +2813,14 @@
 /area/groundbase/civilian/kitchen)
 "QC" = (
 /obj/machinery/door/airlock/multi_tile/glass/polarized{
-	name = "Medbay Airlock";
-	req_one_access = list(5)
+	name = "Medbay Airlock"
 	},
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/effect/mapping_helpers/airlock/access/any/medical/general,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/medical/uhallway)
 "QD" = (
@@ -2884,12 +2886,12 @@
 	dir = 4
 	},
 /obj/machinery/door/airlock{
-	name = "Pilots Office";
-	req_access = list(67)
+	name = "Pilots Office"
 	},
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
+/obj/effect/mapping_helpers/airlock/access/all/service/pilot,
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/pilot)
 "RY" = (

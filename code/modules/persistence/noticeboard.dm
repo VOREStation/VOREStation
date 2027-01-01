@@ -46,7 +46,7 @@
 	qdel(src)
 
 /obj/structure/noticeboard/Destroy()
-	QDEL_NULL_LIST(notices)
+	QDEL_LIST(notices)
 	. = ..()
 
 /obj/structure/noticeboard/ex_act(severity)

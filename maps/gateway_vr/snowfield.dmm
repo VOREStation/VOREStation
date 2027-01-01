@@ -62,7 +62,10 @@
 /turf/simulated/wall/durasteel,
 /area/awaymission/snowfield/base)
 "ak" = (
-/obj/machinery/door/airlock/hatch,
+/obj/machinery/door/airlock/hatch{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
 /turf/simulated/floor/plating,
 /area/awaymission/snowfield/base)
 "al" = (
@@ -146,7 +149,10 @@
 /turf/simulated/wall/durasteel,
 /area/awaymission/snowfield/base)
 "av" = (
-/obj/machinery/door/airlock/centcom,
+/obj/machinery/door/airlock/centcom{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/admin/general,
 /turf/simulated/floor/plating,
 /area/awaymission/snowfield/base)
 "aw" = (
@@ -379,10 +385,10 @@
 /area/awaymission/snowfield/base)
 "bd" = (
 /obj/machinery/door/airlock/research{
-	name = "Xenoflora Storage";
-	req_access = list(55)
+	name = "Xenoflora Storage"
 	},
 /obj/machinery/door/firedoor/border_only,
+/obj/effect/mapping_helpers/airlock/access/all/science/xenobio,
 /turf/simulated/floor/tiled/hydro,
 /area/awaymission/snowfield/base)
 "be" = (
@@ -464,8 +470,10 @@
 /area/awaymission/snowfield/base)
 "bo" = (
 /obj/machinery/door/window/northright{
-	name = "Xenoflora Containment";
-	req_access = list(47)
+	name = "Xenoflora Containment"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/science/xenobio{
+	apply_to_windoors = 1
 	},
 /turf/simulated/floor/tiled/hydro,
 /area/awaymission/snowfield/base)
@@ -998,7 +1006,10 @@
 /turf/simulated/floor/tiled/white,
 /area/awaymission/snowfield/base)
 "cM" = (
-/obj/machinery/door/airlock/highsecurity,
+/obj/machinery/door/airlock/highsecurity{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/command/vault,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/snowfield/base)
 "cN" = (
@@ -1114,7 +1125,10 @@
 /turf/simulated/floor/tiled/neutral,
 /area/awaymission/snowfield/base)
 "dl" = (
-/obj/machinery/door/airlock/security,
+/obj/machinery/door/airlock/security{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/security/general,
 /turf/simulated/floor/tiled/neutral,
 /area/awaymission/snowfield/base)
 "dm" = (
@@ -1160,9 +1174,9 @@
 /area/awaymission/snowfield/base)
 "dq" = (
 /obj/machinery/door/airlock/maintenance{
-	locked = 1;
 	name = "Storage Access"
 	},
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/neutral,
 /area/awaymission/snowfield/base)
 "dr" = (
@@ -1337,10 +1351,11 @@
 /area/awaymission/snowfield/base)
 "dX" = (
 /obj/machinery/door/airlock/highsecurity{
-	locked = 1;
 	name = "Secure Armoury Section";
-	req_access = list(150)
+	req_one_access = null
 	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/tiled/dark,
 /area/awaymission/snowfield/base)
 "dY" = (
@@ -1460,7 +1475,10 @@
 /area/awaymission/snowfield/base)
 "eq" = (
 /obj/effect/floor_decal/industrial/warning/dust,
-/obj/machinery/door/airlock/centcom,
+/obj/machinery/door/airlock/centcom{
+	req_one_access = null
+	},
+/obj/effect/mapping_helpers/airlock/access/any/admin/general,
 /turf/simulated/floor/holofloor/wood,
 /area/awaymission/snowfield/base)
 "er" = (
