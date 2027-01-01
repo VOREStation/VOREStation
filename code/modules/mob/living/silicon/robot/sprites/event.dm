@@ -48,6 +48,8 @@
 /datum/robot_sprite/dogborg/tall/lost/raptor
 	name = "Raptor V-4"
 	sprite_icon_state = "raptor"
+	sprite_icon = 'icons/mob/robot/raptorborg/raptor_lost.dmi'
+	belly_capacity_list = list("sleeper" = 3, "throat" = 2, "tail" = 1)
 	sprite_flags = ROBOT_HAS_SHIELD_SPRITE | ROBOT_HAS_LASER_SPRITE
 	rest_sprite_options = list("Default", "Bellyup")
 	hat_offset = RAPTOR_HAT_OFFSET
@@ -83,6 +85,8 @@
 /datum/robot_sprite/dogborg/tall/gravekeeper/raptor
 	name = "Raptor V-4"
 	sprite_icon_state = "raptor"
+	sprite_icon = 'icons/mob/robot/raptorborg/raptor_gravekeeper.dmi'
+	belly_capacity_list = list("sleeper" = 3, "throat" = 2, "tail" = 1)
 	sprite_flags = ROBOT_HAS_SHIELD_SPRITE | ROBOT_HAS_LASER_SPRITE
 	rest_sprite_options = list("Default", "Bellyup")
 	hat_offset = RAPTOR_HAT_OFFSET

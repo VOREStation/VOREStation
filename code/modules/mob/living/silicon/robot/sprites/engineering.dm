@@ -178,6 +178,8 @@
 /datum/robot_sprite/dogborg/tall/engineering/raptor
 	name = "Raptor V-4"
 	sprite_icon_state = "raptor"
+	sprite_icon = 'icons/mob/robot/raptorborg/raptor_engineering.dmi'
+	belly_capacity_list = list("sleeper" = 3, "throat" = 2, "tail" = 1)
 	has_custom_equipment_sprites = TRUE
 	rest_sprite_options = list("Default", "Bellyup")
 	hat_offset = RAPTOR_HAT_OFFSET
