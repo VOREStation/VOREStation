@@ -119,7 +119,7 @@ SUBSYSTEM_DEF(admin_verbs)
 
 	var/list/extra_args = args.Copy(3)
 	var/list/positional_args
-	if(length(extra_args) == 1 && islist(extra_args[1]))
+	if(length(extra_args) == 1 && (islist(extra_args[1]) || isalist(extra_args[1])))
 		positional_args = extra_args[1]
 	else if(length(extra_args))
 		positional_args = extra_args

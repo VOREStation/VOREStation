@@ -2,7 +2,8 @@
 #define isdatum(D)		istype(D, /datum)
 #define isweakref(A)	istype(A, /datum/weakref)
 
-//#define islist(D)		istype(D, /list)	//Built in
+#define islist(L) (istype(L, /list))
+#define isalist(A) (istype(A, /alist))
 #define isimage(thing) (istype(thing, /image))
 
 GLOBAL_VAR_INIT(magic_appearance_detecting_image, new /image) // appearances are awful to detect safely, but this seems to be the best way ~ninjanomnom
