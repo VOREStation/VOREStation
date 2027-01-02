@@ -111,6 +111,10 @@
 				H.adjustCloneLoss(-(rand(1,3)))
 			if(H.getBrainLoss() > 0)
 				H.adjustBrainLoss(-(rand(1,3)))
+			if(weld_rate && H.getBruteLoss() && cell.checked_use(weld_power_use * weld_rate * CELLRATE))
+				H.adjustBruteLoss(-weld_rate)
+			if(wire_rate && H.getFireLoss() && cell.checked_use(wire_power_use * wire_rate * CELLRATE))
+				H.adjustFireLoss(-wire_rate)
 
 			// Also recharge their internal battery.
 			if(H.isSynthetic() && H.nutrition < 500) //VOREStation Edit
