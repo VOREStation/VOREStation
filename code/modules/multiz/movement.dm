@@ -611,10 +611,10 @@
 
 //Using /atom/movable instead of /obj/item because I'm not sure what all humans can pick up or wear
 /atom/movable
-	var/parachute = FALSE	// Is this thing a parachute itself?
-	var/hovering = FALSE	// Is the thing floating or flying in some way? If so, don't fall normally.	//Not implemented yet, idea is to let mobs/mechs ignore terrain slowdown and falling down floors
-	var/softfall = FALSE	// Is the thing able to lessen their impact upon falling?
-	var/parachuting = FALSE	// Is the thing able to jump out of planes and survive? Don't check this directly outside of CanParachute().
+	var/tmp/parachute = FALSE	// Is this thing a parachute itself?
+	var/tmp/hovering = FALSE	// Is the thing floating or flying in some way? If so, don't fall normally.	//Not implemented yet, idea is to let mobs/mechs ignore terrain slowdown and falling down floors
+	var/tmp/softfall = FALSE	// Is the thing able to lessen their impact upon falling?
+	var/tmp/parachuting = FALSE	// Is the thing able to jump out of planes and survive? Don't check this directly outside of CanParachute().
 
 /atom/movable/proc/isParachute()
 	return parachute

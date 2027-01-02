@@ -1,9 +1,9 @@
 /area
-	var/fire = null
-	var/atmos = 1
-	var/atmosalm = 0
-	var/poweralm = 1
-	var/party = null
+	var/tmp/fire = null
+	var/tmp/atmos = 1
+	var/tmp/atmosalm = 0
+	var/tmp/poweralm = 1
+	var/tmp/party = null
 	level = null
 	name = "Unknown"
 	icon = 'icons/turf/areas.dmi'
@@ -11,44 +11,44 @@
 	plane = PLANE_LIGHTING_ABOVE //In case we color them
 	luminosity = 0
 	mouse_opacity = 0
-	var/lightswitch = 1
+	var/tmp/lightswitch = 1
 
-	var/eject = null
+	var/tmp/eject = null
 
-	var/debug = 0
-	var/requires_power = 1
-	var/always_unpowered = 0	//this gets overriden to 1 for space in area/New()
+	var/tmp/debug = 0
+	var/tmp/requires_power = 1
+	var/tmp/always_unpowered = 0	//this gets overriden to 1 for space in area/New()
 
 	// Power channel status - Is it currently energized?
-	var/power_equip = TRUE
-	var/power_light = TRUE
-	var/power_environ = TRUE
+	var/tmp/power_equip = TRUE
+	var/tmp/power_light = TRUE
+	var/tmp/power_environ = TRUE
 
 	// Oneoff power usage - Used once and cleared each power cycle
-	var/oneoff_equip = 0
-	var/oneoff_light = 0
-	var/oneoff_environ = 0
+	var/tmp/oneoff_equip = 0
+	var/tmp/oneoff_light = 0
+	var/tmp/oneoff_environ = 0
 
 	// Continuous "static" power usage - Do not update these directly!
-	var/static_equip = 0
-	var/static_light = 0
-	var/static_environ = 0
+	var/tmp/static_equip = 0
+	var/tmp/static_light = 0
+	var/tmp/static_environ = 0
 
-	var/music = null
-	var/has_gravity = TRUE // Don't check this var directly; use get_gravity() instead
-	var/obj/machinery/power/apc/apc = null
-	var/list/radiators = null
-	var/no_air = null
+	var/tmp/music = null
+	var/tmp/has_gravity = TRUE // Don't check this var directly; use get_gravity() instead
+	var/tmp/obj/machinery/power/apc/apc = null
+	var/tmp/list/radiators = null
+	var/tmp/no_air = null
 //	var/list/lights				// list of all lights on this area
-	var/list/all_doors = null		//Added by Strumpetplaya - Alarm Change - Contains a list of doors adjacent to this area
-	var/list/all_arfgs = null		//Similar, but a list of all arfgs adjacent to this area
-	var/firedoors_closed = 0
-	var/arfgs_active = 0
-	var/list/ambience = list()
-	var/list/forced_ambience = null
-	var/sound_env = STANDARD_STATION
-	var/turf/base_turf //The base turf type of the area, which can be used to override the z-level's base turf
-	VAR_PROTECTED/color_grading = null // Color blending for clients that enter this area
+	var/tmp/list/all_doors = null		//Added by Strumpetplaya - Alarm Change - Contains a list of doors adjacent to this area
+	var/tmp/list/all_arfgs = null		//Similar, but a list of all arfgs adjacent to this area
+	var/tmp/firedoors_closed = 0
+	var/tmp/arfgs_active = 0
+	var/tmp/list/ambience = list()
+	var/tmp/list/forced_ambience = null
+	var/tmp/sound_env = STANDARD_STATION
+	var/tmp/turf/base_turf //The base turf type of the area, which can be used to override the z-level's base turf
+	VAR_PROTECTED/tmp/color_grading = null // Color blending for clients that enter this area
 
 /area
 	ambience = AMBIENCE_GENERIC

@@ -10,7 +10,7 @@ GLOBAL_LIST_EMPTY(turf_edge_cache)
 /area
 	// If a turf's `outdoors` variable is set to `OUTDOORS_AREA`,
 	// it will decide if it's outdoors or not when being initialized based on this var.
-	var/outdoors = OUTDOORS_NO
+	var/tmp/outdoors = OUTDOORS_NO
 
 /turf/simulated/floor/outdoors
 	name = "generic ground"

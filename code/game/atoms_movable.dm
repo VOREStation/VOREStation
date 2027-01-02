@@ -3,35 +3,35 @@
 	glide_size = 8
 	appearance_flags = TILE_BOUND|PIXEL_SCALE|KEEP_TOGETHER|LONG_GLIDE
 
-	var/last_move = null //The direction the atom last moved
+	var/tmp/last_move = null //The direction the atom last moved
 	var/anchored = FALSE
 	// var/elevation = 2    - not used anywhere
-	var/moving_diagonally
+	var/tmp/moving_diagonally
 	var/move_speed = 10
-	var/l_move_time = 1
-	var/datum/thrownthing/throwing
+	var/tmp/l_move_time = 1
+	var/tmp/datum/thrownthing/throwing
 	var/throw_speed = 2
 	var/throw_range = 7
-	var/moved_recently = 0
-	var/mob/pulledby = null
+	var/tmp/moved_recently = 0
+	var/tmp/mob/pulledby = null
 	var/item_state = null // Used to specify the item state for the on-mob overlays.
-	var/icon_scale_x = DEFAULT_ICON_SCALE_X // Used to scale icons up or down horizonally in update_transform().
-	var/icon_scale_y = DEFAULT_ICON_SCALE_Y // Used to scale icons up or down vertically in update_transform().
-	var/icon_rotation = DEFAULT_ICON_ROTATION // Used to rotate icons in update_transform()
-	var/icon_expected_height = 32
-	var/icon_expected_width = 32
-	var/old_x = 0
-	var/old_y = 0
-	var/datum/riding/riding_datum = null
+	var/tmp/icon_scale_x = DEFAULT_ICON_SCALE_X // Used to scale icons up or down horizonally in update_transform().
+	var/tmp/icon_scale_y = DEFAULT_ICON_SCALE_Y // Used to scale icons up or down vertically in update_transform().
+	var/tmp/icon_rotation = DEFAULT_ICON_ROTATION // Used to rotate icons in update_transform()
+	var/tmp/icon_expected_height = 32
+	var/tmp/icon_expected_width = 32
+	var/tmp/old_x = 0
+	var/tmp/old_y = 0
+	var/tmp/datum/riding/riding_datum = null
 	var/does_spin = TRUE // Does the atom spin when thrown (of course it does :P)
-	var/movement_type = NONE
+	var/tmp/movement_type = NONE
 
-	var/cloaked = FALSE //If we're cloaked or not
-	var/image/cloaked_selfimage //The image we use for our client to let them see where we are
-	var/belly_cycles = 0 // Counting current belly process cycles for autotransfer.
+	var/tmp/cloaked = FALSE //If we're cloaked or not
+	var/tmp/image/cloaked_selfimage //The image we use for our client to let them see where we are
+	var/tmp/belly_cycles = 0 // Counting current belly process cycles for autotransfer.
 	var/autotransferable = TRUE // Toggle for autotransfer mechanics.
-	var/recursive_listeners
-	var/listening_recursive = NON_LISTENING_ATOM
+	var/tmp/recursive_listeners
+	var/tmp/listening_recursive = NON_LISTENING_ATOM
 	var/unacidable = TRUE
 
 /atom/movable/Initialize(mapload)

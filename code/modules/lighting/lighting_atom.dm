@@ -1,6 +1,6 @@
 /atom
 	///Light systems, both shouldn't be active at the same time.
-	var/light_system = STATIC_LIGHT
+	var/tmp/light_system = STATIC_LIGHT
 	///Range of the light in tiles. Zero means no light.
 	var/light_range = 0
 	///Intensity of the light. The stronger, the less shadows you will see on the lit area.
@@ -18,17 +18,17 @@
 
 /atom/movable
 	///Hint for directional light cone positioning. X is relevant when facing north/south (this setting is for south and inverted for north)
-	var/light_cone_x_offset // When facing south, inverted when facing north
+	var/tmp/light_cone_x_offset // When facing south, inverted when facing north
 	///Hint for directional light cone positioning. Y is relevant when facing east/west (same value used for both east and west)
-	var/light_cone_y_offset // When facing east/west, ignored for north/south (uses 16 in those cases)
+	var/tmp/light_cone_y_offset // When facing east/west, ignored for north/south (uses 16 in those cases)
 	///Highest-intensity light affecting us, which determines our visibility.
-	var/affecting_dynamic_lumi = 0
+	var/tmp/affecting_dynamic_lumi = 0
 	///Lazylist to keep track on the sources of illumination.
-	var/list/affected_dynamic_lights
+	var/tmp/list/affected_dynamic_lights
 	///Either FALSE, [EMISSIVE_BLOCK_GENERIC], or [EMISSIVE_BLOCK_UNIQUE]
-	var/blocks_emissive = EMISSIVE_BLOCK_NONE
+	var/tmp/blocks_emissive = EMISSIVE_BLOCK_NONE
 	///Internal holder for emissive blocker object, do not use directly use blocks_emissive
-	var/atom/movable/emissive_blocker/em_block
+	var/tmp/atom/movable/emissive_blocker/em_block
 
 // The proc you should always use to set the light of this atom.
 // Nonesensical value for l_color default, so we can detect if it gets set to null.

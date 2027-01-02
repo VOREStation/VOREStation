@@ -209,17 +209,17 @@
 	var/on_store_visible_message_1 = "hums and hisses as it moves" //We need two variables because byond doesn't let us have variables inside strings at compile-time.
 	var/on_store_visible_message_2 = "into storage."
 	var/announce_channel = "Common"
-	var/allow_occupant_types = list(/mob/living/carbon/human)
-	var/disallow_occupant_types = list()
+	var/tmp/allow_occupant_types = list(/mob/living/carbon/human)
+	var/tmp/disallow_occupant_types = list()
 
-	var/mob/occupant = null       // Person waiting to be despawned.
+	var/tmp/mob/occupant = null       // Person waiting to be despawned.
 	var/time_till_despawn = 599  // Down to 1 minute to reflect Vorestation respawn times.
 	var/time_entered = 0          // Used to keep track of the safe period.
-	var/obj/item/radio/intercom/announce //
+	var/tmp/obj/item/radio/intercom/announce //
 
-	var/obj/machinery/computer/cryopod/control_computer
-	var/last_no_computer_message = 0
-	var/applies_stasis = 0	//VOREStation Edit: allow people to change their mind
+	var/tmp/obj/machinery/computer/cryopod/control_computer
+	var/tmp/last_no_computer_message = 0
+	var/tmp/applies_stasis = 0	//VOREStation Edit: allow people to change their mind
 
 /obj/machinery/cryopod/robot
 	name = "robotic storage unit"

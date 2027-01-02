@@ -1,6 +1,6 @@
 /turf/simulated
-	var/datum/sunlight_handler/shandler
-	var/shandler_noinit = TRUE
+	var/tmp/datum/sunlight_handler/shandler
+	var/tmp/shandler_noinit = TRUE
 
 /turf/simulated/Initialize(mapload)
 	. = ..()

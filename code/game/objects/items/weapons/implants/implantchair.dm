@@ -10,15 +10,15 @@
 	anchored = TRUE
 	flags = REMOTEVIEW_ON_ENTER
 
-	var/ready = TRUE
+	var/tmp/ready = TRUE
 	var/malfunction = FALSE
-	var/list/obj/item/implant/loyalty/implant_list = list()
+	var/tmp/list/obj/item/implant/loyalty/implant_list = list()
 	var/max_implants = 5
 	var/injection_cooldown = 1 MINUTE
 	var/replenish_cooldown = 10 MINUTES
-	var/replenishing = FALSE
-	var/mob/living/carbon/occupant = null
-	var/injecting = FALSE
+	var/tmp/replenishing = FALSE
+	var/tmp/mob/living/carbon/occupant = null
+	var/tmp/injecting = FALSE
 
 /obj/machinery/implantchair/Initialize(mapload)
 	. = ..()

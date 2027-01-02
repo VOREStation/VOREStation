@@ -6,23 +6,23 @@
 
 	//matter = list(MAT_STEEL = MATERIAL_COST(0.0005))
 
-	var/image/blood_overlay = null //this saves our blood splatter overlay, which will be processed not to go over the edges of the sprite
+	var/tmp/image/blood_overlay = null //this saves our blood splatter overlay, which will be processed not to go over the edges of the sprite
 	var/randpixel = 6
-	var/abstract = 0
-	var/r_speed = 1.0
+	var/tmp/abstract = 0
+	var/tmp/r_speed = 1.0
 	var/health = null
 	var/burn_point = null
-	var/burning = null
+	var/tmp/burning = null
 	var/hitsound = "swing_hit"
 	var/usesound = null // Like hitsound, but for when used properly and not to kill someone.
-	var/storage_cost = null
-	var/slot_flags = 0		//This is used to determine on which slots an item can fit.
-	var/no_attack_log = 0			//If it's an item we don't want to log attack_logs with, set this to 1
+	var/tmp/storage_cost = null
+	var/tmp/slot_flags = 0		//This is used to determine on which slots an item can fit.
+	var/tmp/no_attack_log = 0			//If it's an item we don't want to log attack_logs with, set this to 1
 	pass_flags = PASSTABLE
 	pressure_resistance = 5
 //	causeerrorheresoifixthis
-	var/obj/item/master = null
-	var/list/attack_verb //Used in attackby() to say how something was attacked "[x] has been [z.attack_verb] by [y] with [z]"
+	var/tmp/obj/item/master = null
+	var/tmp/list/attack_verb //Used in attackby() to say how something was attacked "[x] has been [z.attack_verb] by [y] with [z]"
 	var/force = 0
 	var/damtype = BRUTE
 	var/throwforce = 0
@@ -32,7 +32,7 @@
 	var/catchable = TRUE
 	var/can_cleave = FALSE // If true, a 'cleaving' attack will occur.
 	var/pry = 0			//Used in attackby() to open doors
-	var/list/matter
+	var/tmp/list/matter
 	var/heat_protection = 0 //flags which determine which body parts are protected from heat. Use the HEAD, UPPER_TORSO, LOWER_TORSO, etc. flags. See setup.dm
 	var/cold_protection = 0 //flags which determine which body parts are protected from cold. Use the HEAD, UPPER_TORSO, LOWER_TORSO, etc. flags. See setup.dm
 	var/max_heat_protection_temperature //Set this variable to determine up to which temperature (IN KELVIN) the item protects against heat damage. Keep at null to disable protection. Only protects areas set by heat_protection flags
@@ -41,15 +41,15 @@
 	var/max_pressure_protection // Set this variable if the item protects its wearer against high pressures below an upper bound. Keep at null to disable protection.
 	var/min_pressure_protection // Set this variable if the item protects its wearer against low pressures above a lower bound. Keep at null to disable protection. 0 represents protection against hard vacuum.
 
-	var/list/actions //list of /datum/action's that this item has.
-	var/list/actions_types //list of paths of action datums to give to the item on New().
+	var/tmp/list/actions //list of /datum/action's that this item has.
+	var/tmp/list/actions_types //list of paths of action datums to give to the item on New().
 
 	//This flag is used to determine when items in someone's inventory cover others. IE helmets making it so you can't see glasses, etc.
 	//It should be used purely for appearance. For gameplay effects caused by items covering body parts, use body_parts_covered.
-	var/flags_inv = 0
-	var/body_parts_covered = 0 //see setup.dm for appropriate bit flags
+	var/tmp/flags_inv = 0
+	var/tmp/body_parts_covered = 0 //see setup.dm for appropriate bit flags
 
-	var/item_flags = 0 //Miscellaneous flags pertaining to equippable objects.
+	var/tmp/item_flags = 0 //Miscellaneous flags pertaining to equippable objects.
 
 	//var/heat_transfer_coefficient = 1 //0 prevents all transfers, 1 is invisible
 	var/gas_transfer_coefficient = 1 // for leaking gas from turf to mask and vice-versa (for masks right now, but at some point, i'd like to include space helmets)
@@ -57,11 +57,11 @@
 	var/siemens_coefficient = 1 // for electrical admittance/conductance (electrocution checks and shit)
 	var/slowdown = 0 // How much clothing is slowing you down. Negative values speeds you up
 	var/canremove = TRUE //Mostly for Ninja code at this point but basically will not allow the item to be removed if set to 0. /N
-	var/list/armor = list("melee" = 0, "bullet" = 0, "laser" = 0,"energy" = 0, "bomb" = 0, "bio" = 0, "rad" = 0)
-	var/list/allowed = null //suit storage stuff.
-	var/obj/item/uplink/hidden/hidden_uplink = null // All items can have an uplink hidden inside, just remember to add the triggers.
-	var/zoomdevicename = null //name used for message when binoculars/scope is used
-	var/zoom = FALSE // if the item is currently zoomed in with a remote view, do not set manually. Handled by remote_view component.
+	var/tmp/list/armor = list("melee" = 0, "bullet" = 0, "laser" = 0,"energy" = 0, "bomb" = 0, "bio" = 0, "rad" = 0)
+	var/tmp/list/allowed = null //suit storage stuff.
+	var/tmp/obj/item/uplink/hidden/hidden_uplink = null // All items can have an uplink hidden inside, just remember to add the triggers.
+	var/tmp/zoomdevicename = null //name used for message when binoculars/scope is used
+	var/tmp/zoom = FALSE // if the item is currently zoomed in with a remote view, do not set manually. Handled by remote_view component.
 
 	var/embed_chance = -1	//0 won't embed, and 100 will always embed
 
@@ -69,12 +69,12 @@
 
 	//** These specify item/icon overrides for _slots_
 
-	var/list/item_state_slots //overrides the default item_state for particular slots.
+	var/tmp/list/item_state_slots //overrides the default item_state for particular slots.
 
 	// Used to specify the icon file to be used when the item is worn. If not set the default icon for that slot will be used.
 	// If icon_override or sprite_sheets are set they will take precendence over this, assuming they apply to the slot in question.
 	// Only slot_l_hand/slot_r_hand are implemented at the moment. Others to be implemented as needed.
-	var/list/item_icons
+	var/tmp/list/item_icons
 
 	//** These specify item/icon overrides for _species_
 
@@ -85,19 +85,19 @@
 		)
 	If index term exists and icon_override is not set, this sprite sheet will be used.
 	*/
-	var/list/sprite_sheets
+	var/tmp/list/sprite_sheets
 
 	// Species-specific sprite sheets for inventory sprites
 	// Works similarly to worn sprite_sheets, except the alternate sprites are used when the clothing/refit_for_species() proc is called.
-	var/list/sprite_sheets_obj
+	var/tmp/list/sprite_sheets_obj
 
 	var/toolspeed = 1 // This is a multipler on how 'fast' a tool works.  e.g. setting this to 0.5 will make the tool work twice as fast.
 	var/attackspeed = DEFAULT_ATTACK_COOLDOWN // How long click delay will be when using this, in 1/10ths of a second. Checked in the user's get_attack_speed().
 	var/reach = 1 // Length of tiles it can reach, 1 is adjacent.
-	var/addblends // Icon overlay for ADD highlights when applicable.
+	var/tmp/addblends // Icon overlay for ADD highlights when applicable.
 
-	var/icon/default_worn_icon	//Default on-mob icon
-	var/worn_layer				//Default on-mob layer
+	var/tmp/icon/default_worn_icon	//Default on-mob icon
+	var/tmp/worn_layer				//Default on-mob layer
 
 	// Pickup/Drop/Equip/Throw Sounds
 	///Used when thrown into a mob
@@ -109,7 +109,7 @@
 	// drop sound - this is the default
 	var/drop_sound = "generic_drop"
 
-	var/tip_timer // reference to timer id for a tooltip we might open soon
+	var/tmp/tip_timer // reference to timer id for a tooltip we might open soon
 
 	var/no_random_knockdown = FALSE			//stops item from being able to randomly knock people down in combat
 
@@ -117,36 +117,36 @@
 	var/climbing_delay = 1 //If rock_climbing, lower better.
 	var/digestable = TRUE
 	var/item_tf_spawn_allowed = FALSE
-	var/list/ckeys_allowed_itemspawn = null
-	var/datum/weakref/exploit_for //if this obj is an exploit for somebody, this points to them
-	var/preserve_item = 0 //whether this object is preserved when its owner goes into cryo-storage, gateway, etc
+	var/tmp/list/ckeys_allowed_itemspawn = null
+	var/tmp/datum/weakref/exploit_for //if this obj is an exploit for somebody, this points to them
+	var/tmp/preserve_item = 0 //whether this object is preserved when its owner goes into cryo-storage, gateway, etc
 	var/persist_storable = TRUE		//If this is true, this item can be stored in the item bank.
 									//This is automatically set to false when an item is removed from storage
 
-	var/list/possessed_voice //Allows for items to be possessed/inhabited by voices.
-	var/list/warned_of_possession //Checks to see who has been informed this item is possessed.
+	var/tmp/list/possessed_voice //Allows for items to be possessed/inhabited by voices.
+	var/tmp/list/warned_of_possession //Checks to see who has been informed this item is possessed.
 	var/cleaving = FALSE // Used to avoid infinite cleaving.
-	var/list/tool_qualities
-	var/obj/item/organ/my_augment = null	// Used to reference the object's host organ.
-	var/datum/identification/identity = null
-	var/identity_type = /datum/identification
+	var/tmp/list/tool_qualities
+	var/tmp/obj/item/organ/my_augment = null	// Used to reference the object's host organ.
+	var/tmp/datum/identification/identity = null
+	var/tmp/identity_type = /datum/identification
 	var/init_hide_identity = FALSE // Set to true to automatically obscure the object on initialization.
-	var/obj/item/tethered_host_item = null // If linked to a host by a tethered_item component
+	var/tmp/obj/item/tethered_host_item = null // If linked to a host by a tethered_item component
 
 	//Vorestuff
 	var/trash_eatable = TRUE
-	var/digest_stage = null
-	var/d_mult_old = 1 //digest stage descriptions
-	var/d_mult = 1 //digest stage descriptions
-	var/image/d_stage_overlay //digest stage effects
-	var/gurgled = FALSE
-	var/oldname
-	var/cleanname
-	var/cleandesc
-	var/gurgled_color
+	var/tmp/digest_stage = null
+	var/tmp/d_mult_old = 1 //digest stage descriptions
+	var/tmp/d_mult = 1 //digest stage descriptions
+	var/tmp/image/d_stage_overlay //digest stage effects
+	var/tmp/gurgled = FALSE
+	var/tmp/oldname
+	var/tmp/cleanname
+	var/tmp/cleandesc
+	var/tmp/gurgled_color
 
 	///What flags this item has pertaining to borg sprites. borg_overlays.dm for more info.
-	var/borg_flags
+	var/tmp/borg_flags
 
 /obj/item/Initialize(mapload)
 	. = ..()

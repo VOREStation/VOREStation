@@ -812,7 +812,7 @@
 // You need to add usage of the proc to each machine to actually add support. For an example of this, see code\modules\food\kitchen\microwave.dm
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /obj/machinery
-	var/obj/item/paicard/paicard = null
+	var/tmp/obj/item/paicard/paicard = null
 
 /obj/machinery/proc/insertpai(mob/user, obj/item/paicard/card)
 	//var/obj/item/paicard/card = I

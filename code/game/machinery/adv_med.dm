@@ -14,10 +14,10 @@
 	idle_power_usage = 60
 	active_power_usage = 10000	//10 kW. It's a big all-body scanner.
 	light_color = "#00FF00"
-	var/mob/living/carbon/human/occupant
+	var/tmp/mob/living/carbon/human/occupant
 	var/locked
-	var/obj/machinery/body_scanconsole/console
-	var/printing_text = null
+	var/tmp/obj/machinery/body_scanconsole/console
+	var/tmp/printing_text = null
 	var/scan_level = SCANNABLE_DIFFICULT //By default, we start with level 2 scanning level.
 
 /obj/machinery/bodyscanner/Initialize(mapload)

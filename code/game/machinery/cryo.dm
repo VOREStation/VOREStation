@@ -20,13 +20,13 @@
 	clicksound = 'sound/machines/buttonbeep.ogg'
 	clickvol = 30
 
-	var/temperature_archived
-	var/mob/living/carbon/occupant = null
-	var/obj/item/reagent_containers/glass/beaker = null
+	var/tmp/temperature_archived
+	var/tmp/mob/living/carbon/occupant = null
+	var/tmp/obj/item/reagent_containers/glass/beaker = null
 
 	var/current_heat_capacity = 50
 
-	var/image/fluid
+	var/tmp/image/fluid
 
 /obj/machinery/atmospherics/unary/cryo_cell/Initialize(mapload)
 	. = ..()

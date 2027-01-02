@@ -6,23 +6,23 @@
  */
 /atom
 	layer = TURF_LAYER //This was here when I got here. Why though?
-	var/level = 2
-	var/flags = NONE
-	var/was_bloodied
-	var/blood_color
-	var/pass_flags = 0
-	var/throwpass = 0
-	var/germ_level = GERM_LEVEL_AMBIENT // The higher the germ level, the more germ on the atom.
-	var/simulated = TRUE //filter for actions - used by lighting overlays
-	var/atom_say_verb = "says"
-	var/bubble_icon = "normal" ///what icon the atom uses for speechbubbles
-	var/datum/forensics_crime/forensic_data
-	var/fluorescent // Shows up under a UV light.
+	var/tmp/level = 2
+	var/tmp/flags = NONE
+	var/tmp/was_bloodied
+	var/tmp/blood_color
+	var/tmp/pass_flags = 0
+	var/tmp/throwpass = 0
+	var/tmp/germ_level = GERM_LEVEL_AMBIENT // The higher the germ level, the more germ on the atom.
+	var/tmp/simulated = TRUE //filter for actions - used by lighting overlays
+	var/tmp/atom_say_verb = "says"
+	var/tmp/bubble_icon = "normal" ///what icon the atom uses for speechbubbles
+	var/tmp/datum/forensics_crime/forensic_data
+	var/tmp/fluorescent // Shows up under a UV light.
 
-	var/last_bumped = 0
+	var/tmp/last_bumped = 0
 
 	///Chemistry.
-	var/datum/reagents/reagents = null
+	var/tmp/datum/reagents/reagents = null
 
 	//var/chem_is_open_container = 0
 	// replaced by OPENCONTAINER flags and atom/proc/is_open_container()
@@ -30,40 +30,40 @@
 
 	// Overlays
 	///Our local copy of (non-priority) overlays without byond magic. Use procs in SSoverlays to manipulate
-	var/list/our_overlays
+	var/tmp/list/our_overlays
 	///Overlays that should remain on top and not normally removed when using cut_overlay functions, like c4.
-	var/list/priority_overlays
+	var/tmp/list/priority_overlays
 	///vis overlays managed by SSvis_overlays to automaticaly turn them like other overlays
-	var/list/managed_vis_overlays
+	var/tmp/list/managed_vis_overlays
 
 	//Detective Work, used for the duplicate data points kept in the scanners
-	var/list/original_atom
+	var/tmp/list/original_atom
 	// Track if we are already had initialize() called to prevent double-initialization.
 	//var/initialized = FALSE // using the atom flags
 
 	/// Last name used to calculate a color for the chatmessage overlays
-	var/chat_color_name
+	var/tmp/chat_color_name
 	/// Last color calculated for the the chatmessage overlays
-	var/chat_color
+	var/tmp/chat_color
 	/// A luminescence-shifted value of the last color calculated for chatmessage overlays
-	var/chat_color_darkened
+	var/tmp/chat_color_darkened
 	/// The chat color var, without alpha.
-	var/chat_color_hover
+	var/tmp/chat_color_hover
 	//! Colors
 	/**
 	 * used to store the different colors on an atom
 	 *
 	 * its inherent color, the colored paint applied on it, special color effect etc...
 	 */
-	var/list/atom_colours
+	var/tmp/list/atom_colours
 	/// Lazylist of all images to update when we change z levels
 	/// You will need to manage adding/removing from this yourself, but I'll do the updating for you
-	var/list/image/update_on_z
+	var/tmp/list/image/update_on_z
 
 	/// Radiation insulation types
 	var/rad_insulation = RAD_NO_INSULATION
 
-	var/datum/wires/wires = null
+	var/tmp/datum/wires/wires = null
 
 /atom/Destroy()
 	if(reagents)

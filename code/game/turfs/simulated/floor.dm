@@ -5,8 +5,8 @@
 	icon_state = "plating"
 
 	// Damage to flooring.
-	var/broken
-	var/burnt
+	var/tmp/broken
+	var/tmp/burnt
 
 	// Plating data.
 	var/base_name = "plating"
@@ -14,14 +14,14 @@
 	var/base_icon = 'icons/turf/flooring/plating.dmi'
 	var/base_icon_state = "plating"
 
-	var/list/old_decals = null
+	var/tmp/list/old_decals = null
 
 	// Flooring data.
-	var/flooring_override
-	var/initial_flooring
-	var/datum/decl/flooring/flooring
-	var/mineral = DEFAULT_WALL_MATERIAL
-	var/can_be_plated = TRUE // This is here for inheritance's sake. Override to FALSE for turfs you don't want someone to simply slap a plating over such as hazards.
+	var/tmp/flooring_override
+	var/tmp/initial_flooring
+	var/tmp/datum/decl/flooring/flooring
+	var/tmp/mineral = DEFAULT_WALL_MATERIAL
+	var/tmp/can_be_plated = TRUE // This is here for inheritance's sake. Override to FALSE for turfs you don't want someone to simply slap a plating over such as hazards.
 
 	thermal_conductivity = 0.040
 	heat_capacity = 10000

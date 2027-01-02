@@ -1,4 +1,4 @@
-/obj/var/datum/talking_atom/talking_atom
+/obj/var/tmp/datum/talking_atom/talking_atom
 
 /datum/talking_atom
 	var/list/heard_words = list()

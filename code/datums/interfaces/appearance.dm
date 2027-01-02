@@ -25,11 +25,11 @@
 	var/list/filters
 	var/layer
 	var/luminosity
-	var/maptext
-	var/maptext_width
-	var/maptext_height
-	var/maptext_x
-	var/maptext_y
+	var/tmp/maptext
+	var/tmp/maptext_width
+	var/tmp/maptext_height
+	var/tmp/maptext_x
+	var/tmp/maptext_y
 	var/mouse_over_pointer
 	var/mouse_drag_pointer
 	var/mouse_drop_pointer
@@ -37,19 +37,19 @@
 	var/mouse_opacity
 	var/name
 	var/opacity
-	var/list/overlays
+	var/tmp/list/overlays
 	var/override
 	var/pixel_x
 	var/pixel_y
 	var/pixel_w
 	var/pixel_z
 	var/plane
-	var/render_source
-	var/render_target
+	var/tmp/render_source
+	var/tmp/render_target
 	var/suffix
 	var/text
-	var/transform
-	var/list/underlays
+	var/tmp/transform
+	var/tmp/list/underlays
 	// var/vis_flags
 
 //! vis_flags missing even though byond ref says it's there, fuck off why is this possible

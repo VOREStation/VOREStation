@@ -1,17 +1,17 @@
 /// The atom's base transform scale for width.
-/atom/var/tf_scale_x
+/atom/var/tmp/tf_scale_x
 
 /// The atom's base transform scale for height.
-/atom/var/tf_scale_y
+/atom/var/tmp/tf_scale_y
 
 /// The atom's base transform scale for rotation.
-/atom/var/tf_rotation
+/atom/var/tmp/tf_rotation
 
 /// The atom's base transform scale for horizontal offset.
-/atom/var/tf_offset_x
+/atom/var/tmp/tf_offset_x
 
 /// The atom's base transform scale for vertical offset.
-/atom/var/tf_offset_y
+/atom/var/tmp/tf_offset_y
 
 
 /// Clear the atom's tf_* variables and the current transform state.

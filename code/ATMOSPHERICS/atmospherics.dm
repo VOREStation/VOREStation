@@ -14,27 +14,27 @@ Pipelines + Other Objects -> Pipe network
 	idle_power_usage = 0
 	active_power_usage = 0
 	power_channel = ENVIRON
-	var/nodealert = 0
+	var/tmp/nodealert = 0
 	var/power_rating //the maximum amount of power the machine can use to do work, affects how powerful the machine is, in Watts
 
 	unacidable = TRUE
 	layer = ATMOS_LAYER
 	plane = PLATING_PLANE
 
-	var/pipe_flags = PIPING_DEFAULT_LAYER_ONLY // Allow other layers by exception basis.
-	var/connect_types = CONNECT_TYPE_REGULAR
-	var/piping_layer = PIPING_LAYER_DEFAULT // This will replace icon_connect_type at some point ~Leshana
-	var/icon_connect_type = "" //"-supply" or "-scrubbers"
-	var/construction_type = null // Type path of the pipe item when this is deconstructed.
-	var/pipe_state // icon_state as a pipe item
+	var/tmp/pipe_flags = PIPING_DEFAULT_LAYER_ONLY // Allow other layers by exception basis.
+	var/tmp/connect_types = CONNECT_TYPE_REGULAR
+	var/tmp/piping_layer = PIPING_LAYER_DEFAULT // This will replace icon_connect_type at some point ~Leshana
+	var/tmp/icon_connect_type = "" //"-supply" or "-scrubbers"
+	var/tmp/construction_type = null // Type path of the pipe item when this is deconstructed.
+	var/tmp/pipe_state // icon_state as a pipe item
 
-	var/being_loaded = FALSE //If the atmos machinery is currently being loaded via a map_template
+	var/tmp/being_loaded = FALSE //If the atmos machinery is currently being loaded via a map_template
 
 	var/initialize_directions = 0
 	var/pipe_color
 
-	var/obj/machinery/atmospherics/node1
-	var/obj/machinery/atmospherics/node2
+	var/tmp/obj/machinery/atmospherics/node1
+	var/tmp/obj/machinery/atmospherics/node2
 
 /obj/machinery/atmospherics/Initialize(mapload, newdir)
 	. = ..()

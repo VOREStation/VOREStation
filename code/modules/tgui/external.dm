@@ -146,14 +146,14 @@
  * Associative list of JSON-encoded shared states that were set by
  * tgui clients.
  */
-/datum/var/list/tgui_shared_states
+/datum/var/tmp/list/tgui_shared_states
 
 /**
  * global
  *
  * Tracks open UIs for a user.
  */
-/mob/var/list/tgui_open_uis
+/mob/var/tmp/list/tgui_open_uis
 
 /**
  * global

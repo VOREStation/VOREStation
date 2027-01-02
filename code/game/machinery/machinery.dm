@@ -101,23 +101,23 @@ Class Procs:
 		//2 = run auto, use active
 	var/idle_power_usage = 0
 	var/active_power_usage = 0
-	var/power_channel = EQUIP //EQUIP, ENVIRON or LIGHT
-	var/power_init_complete = FALSE
-	var/list/component_parts = null //list of all the parts used to build it, if made from certain kinds of frames.
-	var/uid
+	var/tmp/power_channel = EQUIP //EQUIP, ENVIRON or LIGHT
+	var/tmp/power_init_complete = FALSE
+	var/tmp/list/component_parts = null //list of all the parts used to build it, if made from certain kinds of frames.
+	var/tmp/uid
 	var/panel_open = FALSE
 	var/global/gl_uid = 1
-	var/clicksound			// sound played on succesful interface. Just put it in the list of vars at the start.
-	var/clickvol = 40		// volume
-	var/interact_offline = 0 // Can the machine be interacted with while de-powered.
-	var/obj/item/circuitboard/circuit = null
+	var/tmp/clicksound			// sound played on succesful interface. Just put it in the list of vars at the start.
+	var/tmp/clickvol = 40		// volume
+	var/tmp/interact_offline = 0 // Can the machine be interacted with while de-powered.
+	var/tmp/obj/item/circuitboard/circuit = null
 
 	// 0.0 - 1.0 multipler for prob() based on bullet structure damage
 	// So if this is 1.0 then a 100 damage bullet will always break this structure
 	// If this is 0.5 then a 50 damage bullet will break this structure 25% of the time
-	var/bullet_vulnerability = 0.25
+	var/tmp/bullet_vulnerability = 0.25
 
-	var/speed_process = FALSE			//If false, SSmachines. If true, SSfastprocess.
+	var/tmp/speed_process = FALSE			//If false, SSmachines. If true, SSfastprocess.
 
 	blocks_emissive = EMISSIVE_BLOCK_GENERIC
 

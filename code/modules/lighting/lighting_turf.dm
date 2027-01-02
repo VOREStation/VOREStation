@@ -1,8 +1,8 @@
 /turf
 	///Lumcount added by sources other than lighting datum objects, such as the overlay lighting component.
-	var/dynamic_lumcount = 0
+	var/tmp/dynamic_lumcount = 0
 
-	var/dynamic_lighting = TRUE
+	var/tmp/dynamic_lighting = TRUE
 
 	var/tmp/lighting_corners_initialised = FALSE
 
@@ -16,9 +16,9 @@
 	var/tmp/datum/lighting_corner/lighting_corner_NW
 
 	///Which directions does this turf block the vision of, taking into account both the turf's opacity and the movable opacity_sources.
-	var/directional_opacity = NONE
+	var/tmp/directional_opacity = NONE
 	///Lazylist of movable atoms providing opacity sources.
-	var/list/atom/movable/opacity_sources
+	var/tmp/list/atom/movable/opacity_sources
 
 // Causes any affecting light sources to be queued for a visibility update, for example a door got opened.
 /turf/proc/reconsider_lights()

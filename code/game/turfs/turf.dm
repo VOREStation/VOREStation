@@ -15,33 +15,32 @@
 	var/methane = 0
 
 	//Properties for airtight tiles (/wall)
-	var/thermal_conductivity = 0.05
-	var/heat_capacity = 1
+	var/tmp/thermal_conductivity = 0.05
+	var/tmp/heat_capacity = 1
 
 	//Properties for both
 	var/temperature = T20C      // Initial turf temperature.
-	var/blocks_air = 0          // Does this turf contain air/let air through?
+	var/tmp/blocks_air = 0          // Does this turf contain air/let air through?
 
 	// General properties.
-	var/icon_old = null
-	var/pathweight = 1          // How much does it cost to pathfind over this turf?
-	var/blessed = 0             // Has the turf been blessed?
+	var/tmp/icon_old = null
+	var/tmp/pathweight = 1          // How much does it cost to pathfind over this turf?
 	var/dig_exhaustion_chance = 60 // Chance that the digging loot will be exhausted, if set to TURF_DIG_LOOT_EXHAUSTED then the turf is exhausted of loot. if set to TURF_DIG_LOOT_ENDLESS it will never run out.
 
-	var/list/decals
+	var/tmp/list/decals
 
-	var/movement_cost = 0       // How much the turf slows down movement, if any.
+	var/tmp/movement_cost = 0       // How much the turf slows down movement, if any.
 
-	var/block_tele = FALSE      // If true, most forms of teleporting to or from this turf tile will fail.
-	var/can_build_into_floor = FALSE // Used for things like RCDs (and maybe lattices/floor tiles in the future), to see if a floor should replace it.
-	var/list/dangerous_objects // List of 'dangerous' objs that the turf holds that can cause something bad to happen when stepped on, used for AI mobs.
+	var/tmp/block_tele = FALSE      // If true, most forms of teleporting to or from this turf tile will fail.
+	var/tmp/can_build_into_floor = FALSE // Used for things like RCDs (and maybe lattices/floor tiles in the future), to see if a floor should replace it.
+	var/tmp/list/dangerous_objects // List of 'dangerous' objs that the turf holds that can cause something bad to happen when stepped on, used for AI mobs.
 	var/tmp/changing_turf
 
-	var/blocks_nonghost_incorporeal = FALSE
-	var/footstep
-	var/barefootstep
-	var/heavyfootstep
-	var/clawfootstep
+	var/tmp/blocks_nonghost_incorporeal = FALSE
+	var/tmp/footstep
+	var/tmp/barefootstep
+	var/tmp/heavyfootstep
+	var/tmp/clawfootstep
 
 /turf/simulated/floor
 	footstep = FOOTSTEP_FLOOR

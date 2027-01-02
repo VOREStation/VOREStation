@@ -97,7 +97,7 @@
 /area
 	// For now, only one media source per area allowed
 	// Possible Future: turn into a list, then only play the first one that's playing.
-	var/obj/machinery/media/media_source = null
+	var/tmp/obj/machinery/media/media_source = null
 
 //
 // ### Media Manager Datum

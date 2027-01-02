@@ -1,3 +1,3 @@
 /area
 	luminosity           = TRUE
-	var/dynamic_lighting = TRUE
+	var/tmp/dynamic_lighting = TRUE
