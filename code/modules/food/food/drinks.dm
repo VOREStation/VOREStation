@@ -160,7 +160,9 @@
 
 /obj/item/reagent_containers/food/drinks/standard_feed_mob(mob/user, mob/target)
 	if(!is_open_container())
-		to_chat(user, span_notice("You need to open [src]!"))
+		//borg tongue check. Don't care it isn't open. swallowing it whole. damn dogs
+		if(!istype(user.get_active_hand(), /obj/item/robot_tongue))
+			to_chat(user, span_notice("You need to open [src]!"))
 		return TRUE
 
 	var/original_volume = reagents.total_volume
