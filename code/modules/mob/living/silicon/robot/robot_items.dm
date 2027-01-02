@@ -720,4 +720,4 @@
 	robot.module.no_slip = magpulse
 	icon_state = "magpulse[magpulse]"
 	playsound(src, 'sound/effects/magnetclamp.ogg', 20)
-	to_chat(user, magpulse ? "You enable the mag-pulse traction system." : "You disable the mag-pulse traction system.")
+	to_chat(user, span_notice("You [magpulse ? "enable" : "disable"] the mag-pulse traction system."))
