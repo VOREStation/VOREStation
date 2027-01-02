@@ -208,7 +208,7 @@ SUBSYSTEM_DEF(garbage)
 				// Decides how many refs to look for (potentially)
 				// Based off the remaining and the ones we can account for
 				var/remaining_refs = refcount(D) - REFS_WE_EXPECT
-				if(reference_find_on_fail[ref(D)])
+				if(reference_find_on_fail[text_ref(D)])
 					INVOKE_ASYNC(D, TYPE_PROC_REF(/datum,find_references), remaining_refs)
 					ref_searching = TRUE
 				#ifdef GC_FAILURE_HARD_LOOKUP
@@ -419,7 +419,7 @@ SUBSYSTEM_DEF(garbage)
 			INVOKE_ASYNC(to_delete, TYPE_PROC_REF(/datum, find_references))
 		if (QDEL_HINT_IFFAIL_FINDREFERENCE) //qdel will, if REFERENCE_TRACKING is enabled and the object fails to collect, display all references to this object.
 			SSgarbage.Queue(to_delete)
-			SSgarbage.reference_find_on_fail[ref(to_delete)] = TRUE
+			SSgarbage.reference_find_on_fail[text_ref(to_delete)] = TRUE
 		#endif
 		else
 			#ifdef TESTING

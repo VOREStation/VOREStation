@@ -1,7 +1,37 @@
 #ifdef REFERENCE_TRACKING
 #define REFSEARCH_RECURSE_LIMIT 64
 
+#ifdef FAST_REFERENCE_TRACKING
+// typecache of types that almost certainly have no refs, and thus can be safely skipped when finding references
+GLOBAL_ALIST_INIT(reftracker_skip_typecache, init_reftracker_skip_typecache())
+// empty alist we swap with GLOB.reftracker_skip_typecache whenever someone calls toggle_fast_reftracking
+GLOBAL_ALIST_EMPTY(reftracker_skip_typecache_b)
+
+/proc/toggle_fast_reftracking()
+	var/alist/a = GLOB.reftracker_skip_typecache
+	var/alist/b = GLOB.reftracker_skip_typecache_b
+	GLOB.reftracker_skip_typecache = b
+	GLOB.reftracker_skip_typecache_b = a
+
+/proc/init_reftracker_skip_typecache()
+	. = alist()
+	for(var/base_type in list(
+		/icon,
+		/matrix,
+		/regex,
+		/datum/asset_cache_item,
+		/datum/chat_payload,
+		/datum/universal_icon,
+		/datum/weakref,
+		/datum/log_entry, // hopefully nobody's silly enough to accidentally pass a reference to these... right???
+	))
+		for(var/type in typesof(base_type))
+			.[type] = TRUE
+#endif
+
 /datum/proc/find_references(references_to_clear = INFINITY)
+	if(native_refscanner() && _native_search_references())
+		return
 	if(usr?.client)
 		if(tgui_alert(usr,"Running this will lock everything up for about 5 minutes.  Would you like to begin the search?", "Find References", list("Yes", "No")) != "Yes")
 			return
@@ -36,7 +66,15 @@
 	if(src.references_to_clear == 0)
 		return
 
+#ifdef FAST_REFERENCE_TRACKING
+	var/alist/skip_types = GLOB.reftracker_skip_typecache
+#endif
+
 	for(var/datum/thing in world) //atoms (don't beleive its lies)
+#ifdef FAST_REFERENCE_TRACKING
+		if(skip_types[thing.type])
+			continue
+#endif
 		DoSearchVar(thing, "World -> [thing.type]", starting_time)
 		if(src.references_to_clear == 0)
 			break
@@ -45,6 +83,10 @@
 		return
 
 	for(var/datum/thing) //datums
+#ifdef FAST_REFERENCE_TRACKING
+		if(skip_types[thing.type])
+			continue
+#endif
 		DoSearchVar(thing, "Datums -> [thing.type]", starting_time)
 		if(src.references_to_clear == 0)
 			break
@@ -94,7 +136,7 @@
 				is_area = TRUE
 		for(var/varname in vars_list)
 			var/variable = vars_list[varname]
-			if(islist(variable))
+			if(islist(variable) || isalist(variable))
 				//Fun fact, vis_locs don't count for references
 				if(varname == "vars" || (is_atom && (varname == "vis_locs" || varname == "overlays" || varname == "underlays" || varname == "filters" || varname == "verbs" || (is_area && varname == "contents"))))
 					continue
@@ -124,16 +166,17 @@
 					return
 				continue
 
-	else if(islist(potential_container))
+	else if(islist(potential_container) || isalist(potential_container))
 		var/list/potential_cache = potential_container
+		var/is_alist = isalist(potential_cache)
 		for(var/element_in_list in potential_cache)
 			//Check normal sublists
-			if(islist(element_in_list))
+			if(islist(element_in_list) || isalist(element_in_list))
 				if(length(element_in_list))
 					DoSearchVar(element_in_list, "[container_name] -> [element_in_list] (list)", search_time, recursion_count + 1)
 			//Check normal entrys
 			else if(element_in_list == src)
-				#ifdef REFERENCE_TRACKING_DEBUG
+#ifdef REFERENCE_TRACKING_DEBUG
 				if(SSgarbage.should_save_refs)
 					if(!found_refs)
 						found_refs = list()
@@ -141,9 +184,9 @@
 					continue
 				else
 					log_reftracker("Found [type] [text_ref(src)] in list [container_name].")
-				#else
+#else
 				log_reftracker("Found [type] [text_ref(src)] in list [container_name].")
-				#endif
+#endif
 
 				// This is dumb as hell I'm sorry
 				// I don't want the garbage subsystem to count as a ref for the purposes of this number
@@ -162,13 +205,13 @@
 					log_reftracker("All references to [type] [text_ref(src)] found, exiting.")
 					return
 
-			if(!isnum(element_in_list) && !is_special_list)
+			if((!isnum(element_in_list) || is_alist) && !is_special_list)
 				// This exists to catch an error that throws when we access a special list
 				// is_special_list is a hint, it can be wrong
 				try
 					var/assoc_val = potential_cache[element_in_list]
 					//Check assoc sublists
-					if(islist(assoc_val))
+					if(islist(assoc_val) || isalist(assoc_val))
 						if(length(assoc_val))
 							DoSearchVar(potential_container[element_in_list], "[container_name]\[[element_in_list]\] -> [assoc_val] (list)", search_time, recursion_count + 1)
 					//Check assoc entry

@@ -25,17 +25,44 @@
 		{
 			"type": "auxtools",
 			"request": "launch",
-			"name": "Launch DreamSeeker (With selected flags)",
-			"preLaunchTask": "Build All",
+			"name": "Launch DreamDaemon (testing)",
+			"preLaunchTask": "Build All (testing)",
 			"dmb": "${workspaceFolder}/${command:dreammaker.getFilenameDmb}",
-			"server": "dreamseeker",
+			"server": "dreamdaemon",
+			"defines": ["CBT", "TESTING", "TIMER_DEBUG", "REFERENCE_DOING_IT_LIVE"]
+		},
+		{
+			"type": "auxtools",
+			"request": "launch",
+			"name": "Launch DreamDaemon (map testing)",
+			"preLaunchTask": "Build All (map testing)",
+			"dmb": "${workspaceFolder}/${command:dreammaker.getFilenameDmb}",
+			"server": "dreamdaemon",
 			"defines": ["CBT", "TESTING", "MAP_TEST"]
 		},
 		{
 			"type": "auxtools",
 			"request": "launch",
-			"name": "Launch DreamSeeker (low memory mode)",
-			"preLaunchTask": "Build All (low memory mode)",
+			"name": "Launch DreamSeeker (With selected flags)",
+			"preLaunchTask": "Build All",
+			"dmb": "${workspaceFolder}/${command:dreammaker.getFilenameDmb}",
+			"server": "dreamseeker",
+			"defines": ["CBT"]
+		},
+		{
+			"type": "auxtools",
+			"request": "launch",
+			"name": "Launch DreamSeeker (testing)",
+			"preLaunchTask": "Build All (testing)",
+			"dmb": "${workspaceFolder}/${command:dreammaker.getFilenameDmb}",
+			"server": "dreamseeker",
+			"defines": ["CBT", "TESTING", "TIMER_DEBUG", "REFERENCE_DOING_IT_LIVE"]
+		},
+		{
+			"type": "auxtools",
+			"request": "launch",
+			"name": "Launch DreamSeeker (map testing)",
+			"preLaunchTask": "Build All (map testing)",
 			"dmb": "${workspaceFolder}/${command:dreammaker.getFilenameDmb}",
 			"server": "dreamseeker",
 			"defines": ["CBT", "TESTING", "MAP_TEST"]
