@@ -473,6 +473,9 @@
 
 /obj/item/stack/proc/is_stackable_with(obj/item/stack/other)
 	// This is set by init, and if it is a material it'll be from the material datum. If the other stack is an actual stack instance this is really simple.
+	if(isnull(other))
+		return FALSE
+
 	if(!ispath(other))
 		return stacktype == other.stacktype
 
