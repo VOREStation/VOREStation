@@ -7,6 +7,8 @@
 	can_infect = 1
 
 /datum/surgery_step/generic/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	if(isobserver(user))
+		return FALSE
 	if (isslime(target))
 		return FALSE
 	if (target_zone == O_EYES)	//there are specific steps for eye surgery
@@ -378,6 +380,8 @@
 	max_duration = 110
 
 /datum/surgery_step/generic/amputate/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	if(isobserver(user))
+		return FALSE
 	if (target_zone == O_EYES)	//there are specific steps for eye surgery
 		return FALSE
 	if(!ishuman(target))
@@ -385,7 +389,7 @@
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	if (affected == null)
 		return FALSE
-	if(!tool.sharp) // Entirely because of foam fireaxes
+	if(!tool || !tool.sharp) // Entirely because of foam fireaxes
 		return FALSE
 	return !affected.cannot_amputate
 
