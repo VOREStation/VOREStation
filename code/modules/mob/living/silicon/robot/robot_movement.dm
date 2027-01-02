@@ -28,10 +28,9 @@
 	if(get_restraining_bolt())
 		. += 1
 
-	/* //optional slowdown if needed for mag boot functionality.
+	// slowdown for mag boot functionality.
 	if(module?.no_slip && !istype(module, /obj/item/robot_module/drone))
-		. += 3
-	*/
+		. += 1
 
 	. += CONFIG_GET(number/robot_delay)
 
