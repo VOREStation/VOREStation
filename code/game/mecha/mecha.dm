@@ -858,45 +858,55 @@
 			occupant_message(span_warning("Your vehicle lacks the capacity to move in that direction!"))
 			return FALSE
 
-		//We're using locs because some mecha are 2x2 turfs. So thicc!
-		var/result = TRUE
-
-		for(var/turf/T in locs)
-			if(!T.CanZPass(src,direction))
-				occupant_message(span_warning("You can't move that direction from here!"))
-				result = FALSE
-				break
-			var/turf/dest = (direction == UP) ? GetAbove(src) : GetBelow(src)
-			if(!dest)
-				occupant_message(span_notice("There is nothing of interest in this direction."))
-				result = FALSE
-				break
-			if(!dest.CanZPass(src,direction))
-				occupant_message(span_warning("There's something blocking your movement in that direction!"))
-				result = FALSE
-				break
-		if(occupant) //In case you have some admin controlled mech or something
+		var/obj/structure/ladder/ladder = locate() in loc.contents
+		if((direction == UP ? ladder?.target_up : ladder?.target_down) && (ladder?.allowed_directions & direction))
 			if(!do_after(occupant, 5 SECONDS, target = src))
 				occupant_message(span_warning("You stop moving in that direction."))
 				return FALSE
-
-		//Recheck in case something got made while we were climbing up/down
-		for(var/turf/T in locs)
-			if(!T.CanZPass(src,direction))
-				occupant_message(span_warning("You can't move that direction from here!"))
-				result = FALSE
-				break
-			var/turf/dest = (direction == UP) ? GetAbove(src) : GetBelow(src)
-			if(!dest)
-				occupant_message(span_notice("There is nothing of interest in this direction."))
-				result = FALSE
-				break
-			if(!dest.CanZPass(src,direction))
-				occupant_message(span_warning("There's something blocking your movement in that direction!"))
-				result = FALSE
-				break
-		if(result)
 			move_result = mechstep(direction)
+
+		else
+			var/turf/destination = (direction == UP) ? GetAbove(src) : GetBelow(src)
+
+			//We're using locs because some mecha are 2x2 turfs. So thicc!
+			var/result = TRUE
+
+			for(var/turf/T in locs)
+				if(!T.CanZPass(src,direction))
+					occupant_message(span_warning("You can't move that direction from here!"))
+					result = FALSE
+					break
+				var/turf/dest = (direction == UP) ? GetAbove(src) : GetBelow(src)
+				if(!dest)
+					occupant_message(span_notice("There is nothing of interest in this direction."))
+					result = FALSE
+					break
+				if(!dest.CanZPass(src,direction))
+					occupant_message(span_warning("There's something blocking your movement in that direction!"))
+					result = FALSE
+					break
+			if(occupant) //In case you have some admin controlled mech or something
+				if(!do_after(occupant, 5 SECONDS, target = src))
+					occupant_message(span_warning("You stop moving in that direction."))
+					return FALSE
+
+			//Recheck in case something got made while we were climbing up/down
+			for(var/turf/T in locs)
+				if(!T.CanZPass(src,direction))
+					occupant_message(span_warning("You can't move that direction from here!"))
+					result = FALSE
+					break
+				var/turf/dest = (direction == UP) ? GetAbove(src) : GetBelow(src)
+				if(!dest)
+					occupant_message(span_notice("There is nothing of interest in this direction."))
+					result = FALSE
+					break
+				if(!dest.CanZPass(src,direction))
+					occupant_message(span_warning("There's something blocking your movement in that direction!"))
+					result = FALSE
+					break
+			if(result)
+				move_result = mechstep(direction)
 
 	//Turning
 
