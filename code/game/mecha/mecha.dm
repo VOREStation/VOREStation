@@ -754,14 +754,13 @@
 	if(isdiveablewater(loc) && !destination.density)
 		return TRUE
 
-	//Climbing up a lattice/catwalk
+	//Climbing up a lattice
 	if(direction == UP)
 		var/obj/structure/lattice/lattice = locate() in destination.contents
 		if(lattice)
 			return TRUE
 	else
 		var/obj/structure/lattice/lattice = locate() in loc.contents
-		var/obj/structure/catwalk/catwalk = locate() in loc.contents
 		if(lattice)
 			return TRUE
 
