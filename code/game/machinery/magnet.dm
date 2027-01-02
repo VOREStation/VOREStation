@@ -178,6 +178,7 @@
 
 		use_power(electricity_level * 5)
 		addtimer(CALLBACK(src, PROC_REF(magnetic_process), TRUE), 13 - electricity_level, TIMER_DELETE_ME)
+		return
 
 	pulling = 0
 

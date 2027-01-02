@@ -97,8 +97,8 @@
 	sample = null
 	update_icon()
 
-/obj/machinery/microscope/click_alt()
-	remove_sample(usr)
+/obj/machinery/microscope/click_alt(mob/user)
+	remove_sample(user)
 
 /obj/machinery/microscope/MouseDrop(atom/other)
 	if(usr == other)

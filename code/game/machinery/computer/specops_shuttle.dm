@@ -246,13 +246,13 @@ GLOBAL_VAR_INIT(specops_shuttle_timeleft, 0)
 			return 0
 	return 1
 
-/obj/machinery/computer/specops_shuttle/attack_ai(mob/user as mob)
+/obj/machinery/computer/specops_shuttle/attack_ai(mob/user)
 	return attack_hand(user)
 
 /obj/machinery/computer/specops_shuttle/emag_act(remaining_charges, mob/user)
 	to_chat(user, span_notice("The electronic systems in this console are far too advanced for your primitive hacking peripherals."))
 
-/obj/machinery/computer/specops_shuttle/attack_hand(mob/user as mob)
+/obj/machinery/computer/specops_shuttle/attack_hand(mob/user)
 	if(!allowed(user))
 		to_chat(user, span_warning("Access Denied."))
 		return
@@ -270,7 +270,7 @@ GLOBAL_VAR_INIT(specops_shuttle_timeleft, 0)
 		[GLOB.specops_shuttle_moving_to_station || GLOB.specops_shuttle_moving_to_centcom ? "\n*The Special Ops. shuttle is already leaving.*<BR>\n<BR>":GLOB.specops_shuttle_at_station ? "\n<A href='byond://?src=\ref[src];sendtodock=1'>Shuttle standing by...</A><BR>\n<BR>":"\n<A href='byond://?src=\ref[src];sendtostation=1'>Depart to [station_name()]</A><BR>\n<BR>"]
 		\n<A href='byond://?src=\ref[user];mach_close=computer'>Close</A>"}
 
-	var/datum/browser/popup = new(usr, "computer", "Computer", 575, 450)
+	var/datum/browser/popup = new(user, "computer", "Computer", 575, 450)
 	popup.set_content(dat)
 	popup.open()
 

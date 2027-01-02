@@ -40,7 +40,7 @@
 	ic_revivable = FALSE
 
 /// A ghost has clicked us
-/mob/living/simple_mob/attack_ghost(mob/observer/dead/user as mob)
+/mob/living/simple_mob/attack_ghost(mob/observer/dead/user)
 	if(!ghostjoin)
 		return ..()
 	if(jobban_isbanned(user, JOB_GHOSTROLES))

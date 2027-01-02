@@ -379,19 +379,19 @@
 	if(Adjacent(user))
 		attack_hand(user)
 
-/obj/structure/closet/relaymove(mob/user as mob)
+/obj/structure/closet/relaymove(mob/user)
 	if(user.stat || !isturf(loc))
 		return
 
 	if(!open(user))
 		to_chat(user, span_notice("It won't budge!"))
 
-/obj/structure/closet/attack_hand(mob/user as mob)
+/obj/structure/closet/attack_hand(mob/user)
 	add_fingerprint(user)
 	toggle(user)
 
 // tk grab then use on self
-/obj/structure/closet/attack_self_tk(mob/user as mob)
+/obj/structure/closet/attack_self_tk(mob/user)
 	add_fingerprint(user)
 	if(!toggle())
 		to_chat(user, span_notice("It won't budge!"))

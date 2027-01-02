@@ -180,7 +180,7 @@
 		return
 	..()
 
-/obj/machinery/portable_atmospherics/proc/log_open()
+/obj/machinery/portable_atmospherics/proc/log_open(mob/user)
 	if(air_contents.gas.len == 0)
 		return
 
@@ -190,5 +190,4 @@
 			gases += ", [gas]"
 		else
 			gases = gas
-	log_admin("[usr] ([usr.ckey]) opened '[src.name]' containing [gases].")
-	message_admins("[usr] ([usr.ckey]) opened '[src.name]' containing [gases].")
+	log_and_message_admins("opened '[src.name]' containing [gases].", user)

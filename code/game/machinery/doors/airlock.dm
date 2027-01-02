@@ -322,7 +322,7 @@ About the new airlock wires panel:
 		START_MACHINE_PROCESSING(src)
 
 	if(feedback && message)
-		to_chat(usr,message)
+		to_chat(usr, message)
 
 /obj/machinery/door/airlock/proc/set_idscan(activate, feedback = 0)
 	var/message = ""

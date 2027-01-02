@@ -64,19 +64,19 @@
 				to_chat(usr, span_danger("You can't make a new area here."))
 				interact()
 				return
-			create_area()
+			create_area(usr)
 		if ("edit_area")
 			if (!(get_area_type() & can_rename_areas_in))
 				to_chat(usr, span_danger("You can't rename this area."))
 				interact()
 				return
-			edit_area()
+			edit_area(usr)
 		if ("expand_area")
 			if (!(get_area_type() & can_expand_areas_in))
 				to_chat(usr, span_danger("You can't expand this area."))
 				interact()
 				return
-			expand_area()
+			expand_area(usr)
 
 /obj/item/blueprints/interact()
 	var/area/A = get_area()
@@ -126,25 +126,25 @@
 /**
  * Create a new area encompasing the current room.
  */
-/obj/item/blueprints/proc/create_area()
-	var/res = detect_room_ex(get_turf(usr), can_create_areas_into)
+/obj/item/blueprints/proc/create_area(mob/user)
+	var/res = detect_room_ex(get_turf(user), can_create_areas_into)
 	if(!istype(res,/list))
 		switch(res)
 			if(ROOM_ERR_SPACE)
-				to_chat(usr, span_warning("The new area must be completely airtight!"))
+				to_chat(user, span_warning("The new area must be completely airtight!"))
 				return
 			if(ROOM_ERR_TOOLARGE)
-				to_chat(usr, span_warning("The new area too large!"))
+				to_chat(user, span_warning("The new area too large!"))
 				return
 			else
-				to_chat(usr, span_warning("Error! Please notify administration!"))
+				to_chat(user, span_warning("Error! Please notify administration!"))
 				return
 	var/list/turf/turfs = res
-	var/str = sanitizeSafe(tgui_input_text(usr, "New area name:","Blueprint Editing", "", MAX_NAME_LEN, encode = FALSE), MAX_NAME_LEN)
+	var/str = sanitizeSafe(tgui_input_text(user, "New area name:","Blueprint Editing", "", MAX_NAME_LEN, encode = FALSE), MAX_NAME_LEN)
 	if(!str || !length(str)) //cancel
 		return
 	if(length(str) > 50)
-		to_chat(usr, span_warning("Name too long."))
+		to_chat(user, span_warning("Name too long."))
 		return
 	var/area/A = new
 	A.name = str
@@ -163,19 +163,19 @@
 /**
  * Expand the current area to fill the current room.
  */
-/obj/item/blueprints/proc/expand_area()
-	var/turf/startingTurf = get_turf(usr)
+/obj/item/blueprints/proc/expand_area(mob/user)
+	var/turf/startingTurf = get_turf(user)
 	var/res = detect_room_ex(startingTurf, can_expand_areas_into)
 	if(!istype(res,/list))
 		switch(res)
 			if(ROOM_ERR_SPACE)
-				to_chat(usr, span_warning("The new area must be completely airtight!"))
+				to_chat(user, span_warning("The new area must be completely airtight!"))
 				return
 			if(ROOM_ERR_TOOLARGE)
-				to_chat(usr, span_warning("The new area too large!"))
+				to_chat(user, span_warning("The new area too large!"))
 				return
 			else
-				to_chat(usr, span_warning("Error! Please notify administration!"))
+				to_chat(user, span_warning("Error! Please notify administration!"))
 				return
 	var/list/turf/turfs = res
 
@@ -183,11 +183,11 @@
 	for(var/turf/T in A.contents)
 		turfs -= T // Don't add turfs already in A to A
 	if(turfs.len == 0)
-		to_chat(usr, span_warning("\The [A] already covers the entire room."))
+		to_chat(user, span_warning("\The [A] already covers the entire room."))
 		return
 
 	move_turfs_to_area(turfs, A)
-	to_chat(usr, span_notice("Expanded \the [A] by [turfs.len] turfs"))
+	to_chat(user, span_notice("Expanded \the [A] by [turfs.len] turfs"))
 	spawn(5)
 		interact()
 	return
@@ -196,18 +196,18 @@
 	for(var/T in turfs)
 		ChangeArea(T, A)
 
-/obj/item/blueprints/proc/edit_area()
+/obj/item/blueprints/proc/edit_area(mob/user)
 	var/area/A = get_area()
 	var/prevname = "[A.name]"
-	var/str = sanitizeSafe(tgui_input_text(usr, "New area name:","Blueprint Editing", prevname, MAX_NAME_LEN, encode = FALSE), MAX_NAME_LEN)
+	var/str = sanitizeSafe(tgui_input_text(user, "New area name:","Blueprint Editing", prevname, MAX_NAME_LEN, encode = FALSE), MAX_NAME_LEN)
 	if(!str || !length(str) || str==prevname) //cancel
 		return
 	if(length(str) > 50)
-		to_chat(usr, span_warning("Text too long."))
+		to_chat(user, span_warning("Text too long."))
 		return
 	set_area_machinery_title(A,str,prevname)
 	A.name = str
-	to_chat(usr, span_notice("You set the area '[prevname]' title to '[str]'."))
+	to_chat(user, span_notice("You set the area '[prevname]' title to '[str]'."))
 	interact()
 	return
 

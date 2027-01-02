@@ -103,7 +103,7 @@
 	visible_message(span_warning("[M] [pick("tripped", "stumbled")] into \the [src]!"))
 	M.apply_damage(5, BRUTE)
 	M.Weaken(2)
-	put_mob(M)
+	put_mob(M, M)
 	M.stop_flying()
 
 /obj/machinery/porta_turret/stumble_into(mob/living/M)

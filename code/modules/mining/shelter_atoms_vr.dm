@@ -202,7 +202,7 @@ GLOBAL_LIST_EMPTY(unique_deployable)
 		// We only show where the doors will be on a successful deploy check to avoid player confusion.
 		remove_preview(user, preview_render, 0)
 		preview_render = preview_template(user, deploy_location, show_doors = TRUE)
-		if(tgui_alert(usr,"Confirm location. (The shelter's exterior doors are highlighted in green!)", "Shelter Deploy Confirm",list("No","Yes")) == "Yes")
+		if(tgui_alert(user,"Confirm location. (The shelter's exterior doors are highlighted in green!)", "Shelter Deploy Confirm",list("No","Yes")) == "Yes")
 			// We might have moved since the last check, so we check again!
 			if(!can_deploy(deploy_location, GetAbove(deploy_location)))
 				used = FALSE

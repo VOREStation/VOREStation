@@ -175,7 +175,7 @@ ADMIN_VERB(stealth, R_STEALTH, "Stealth Mode", "Toggle stealth.", ADMIN_CATEGORY
 		user.createStealthKey()
 		if(isnewplayer(user.mob))
 			user.mob.name = new_key
-	log_and_message_admins("has turned stealth mode [user.holder.fakekey ? "ON" : "OFF"]", usr)
+	log_and_message_admins("has turned stealth mode [user.holder.fakekey ? "ON" : "OFF"]", user)
 	feedback_add_details("admin_verb","SM") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 #define MAX_WARNS 3
@@ -364,12 +364,12 @@ ADMIN_VERB(free_slot, R_ADMIN|R_FUN|R_EVENT, "Free Job Slot", "Frees another job
 		if (J.current_positions >= J.total_positions && J.total_positions != -1)
 			jobs += J.title
 	if(!jobs.len)
-		to_chat(usr, "There are no fully staffed jobs.")
+		to_chat(user, "There are no fully staffed jobs.")
 		return
-	var/job = tgui_input_list(usr, "Please select job slot to free", "Free job slot", jobs)
+	var/job = tgui_input_list(user, "Please select job slot to free", "Free job slot", jobs)
 	if(job)
 		SSjob.free_role(job)
-		message_admins("A job slot for [job] has been opened by [key_name_admin(usr)]")
+		message_admins("A job slot for [job] has been opened by [key_name_admin(user)]")
 		return
 
 ADMIN_VERB(toggleghostwriters, R_ADMIN|R_FUN|R_EVENT, "Toggle ghost writers", "Toggles ghost writing.", ADMIN_CATEGORY_SERVER_GAME)
@@ -422,8 +422,8 @@ ADMIN_VERB(give_spell, R_FUN, "Give Spell", ADMIN_VERB_NO_DESCRIPTION, ADMIN_CAT
 		return
 	spell_recipient.spell_list += new S
 	feedback_add_details("admin_verb","GS") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
-	log_admin("[key_name(usr)] gave [key_name(spell_recipient)] the spell [S].")
-	message_admins(span_blue("[key_name_admin(usr)] gave [key_name(spell_recipient)] the spell [S]."), 1)
+	log_admin("[key_name(user)] gave [key_name(spell_recipient)] the spell [S].")
+	message_admins(span_blue("[key_name_admin(user)] gave [key_name(spell_recipient)] the spell [S]."), 1)
 
 ADMIN_VERB(remove_spell, R_FUN, "Remove Spell", ADMIN_VERB_NO_DESCRIPTION, ADMIN_CATEGORY_HIDDEN)
 	VERB_ARG_TYPED(removal_target, VERB_ARG_TYPE_MOB, VERB_ARG_SOURCE_WORLD, /mob)
