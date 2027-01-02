@@ -213,9 +213,7 @@
 	if(target_zone == O_MOUTH)
 		return FALSE
 	if((affected.brute_dam <= 0) || affected.disfigured)
-		user.balloon_alert_visible("there are no burnt wires here!")
-		to_chat(user, span_notice("There are no burnt wires here!"))
-		return SURGERY_FAILURE
+		return FALSE
 	if(istype(tool, /obj/item/weldingtool))
 		var/obj/item/weldingtool/welder = tool
 		if(!welder.isOn() || !welder.remove_fuel(1,user))
@@ -267,9 +265,7 @@
 	if(target_zone == O_MOUTH)
 		return FALSE
 	if((affected.burn_dam <= 0) && !affected.disfigured) //You can fix disfigurement with wires, I guess.
-		user.balloon_alert_visible("there are no burnt wires here!")
-		to_chat(user, span_notice("There are no burnt wires here!"))
-		return SURGERY_FAILURE
+		return FALSE
 	if(istype(tool, /obj/item/stack/cable_coil)) //Theoretically doing this with something other than a cable coil is possible, I guess.
 		var/obj/item/stack/cable_coil/C = tool
 		if(!C.can_use(5))
