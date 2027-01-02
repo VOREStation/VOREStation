@@ -160,7 +160,7 @@
 		amount = S.get_amount()
 
 	for(var/obj/item/stack/material/sheet in contents)
-		if(S.type == sheet.type)
+		if(S.is_stackable_with(sheet))
 			// we are violating the amount limitation because these are not sane objects
 			sheet.set_amount(sheet.get_amount() + amount, TRUE)
 			S.use(amount) // will qdel() if we use it all

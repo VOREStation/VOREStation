@@ -54,17 +54,17 @@ SUBSYSTEM_DEF(persistence)
 		tracking_values[track_type] -= value
 
 
-/datum/controller/subsystem/persistence/proc/show_info(mob/user)
-	if(!check_rights_for(user.client, R_HOLDER))
+/datum/controller/subsystem/persistence/proc/show_info(client/user)
+	if(!check_rights_for(user, R_HOLDER))
 		return
 
 	var/list/dat = list("<table width = '100%'>")
-	var/can_modify = check_rights_for(user.client, (R_ADMIN|R_DEBUG))
+	var/can_modify = check_rights_for(user, (R_ADMIN|R_DEBUG))
 	for(var/thing in persistence_datums)
 		var/datum/persistent/P = persistence_datums[thing]
 		if(P.has_admin_data)
-			dat += P.GetAdminSummary(user, can_modify)
+			dat += P.GetAdminSummary(user.mob, can_modify)
 	dat += "</table>"
-	var/datum/browser/popup = new(user, "admin_persistence", "Persistence Data")
+	var/datum/browser/popup = new(user.mob, "admin_persistence", "Persistence Data")
 	popup.set_content(jointext(dat, null))
 	popup.open()

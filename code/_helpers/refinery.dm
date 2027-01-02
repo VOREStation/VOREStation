@@ -1,3 +1,15 @@
+// Returns the type used for indexing into the atom grinding lists
+/proc/grind_atom_type(atom/source)
+	if(istype(source,/obj/item/stack))
+		var/obj/item/stack/stack = source
+		return stack.stacktype
+	return source.type
+
+/// Returns true if an atom has any grinding results
+/proc/grind_atom_has_product(atom/source)
+	var/check_type = grind_atom_type(source)
+	return (GLOB.sheet_reagents[check_type] || GLOB.ore_reagents[check_type] || source.reagents?.total_volume)
+
 /// Grinds down various objects into their reagent components. Returns true if any reagents were gained from the attempt.
 /proc/grind_items_to_reagents(list/holdingitems,datum/reagents/R)
 	var/start_volume = R.total_volume
@@ -6,11 +18,12 @@
 		var/remaining_volume = R.maximum_volume - R.total_volume
 		if(remaining_volume <= 0)
 			break
+		var/check_type = grind_atom_type(O)
 
-		if(GLOB.sheet_reagents[O.type])
+		if(GLOB.sheet_reagents[check_type])
 			var/obj/item/stack/stack = O
 			if(istype(stack))
-				var/list/sheet_components = GLOB.sheet_reagents[stack.type]
+				var/list/sheet_components = GLOB.sheet_reagents[check_type]
 				// Some stacks can be made into other stacks with a multiplier. This handles that.
 				var/remove_amount = stack.reagents_per_sheet()
 				var/amount_to_take = max(0,min(stack.get_amount(),round(remaining_volume/remove_amount)))
@@ -26,10 +39,10 @@
 						R.add_reagent(sheet_components, (amount_to_take*remove_amount))
 					continue
 
-		else if(GLOB.ore_reagents[O.type])
+		else if(GLOB.ore_reagents[check_type])
 			var/obj/item/ore/D = O
 			if(istype(D))
-				var/list/ore_components = GLOB.ore_reagents[D.type]
+				var/list/ore_components = GLOB.ore_reagents[check_type]
 				if(remaining_volume >= REAGENTS_PER_ORE)
 					holdingitems -= D
 					qdel(D)

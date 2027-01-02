@@ -48,7 +48,11 @@
 	return product
 
 /datum/stored_item/proc/add_product(atom/movable/product)
-	if(product.type != item_path)
+	var/paths_match = (product.type == item_path)
+	if(istype(product,/obj/item/stack)) // This is ugly, but we need to accept stack prefabs of different sizes with the same material type, but without exactly matching paths
+		var/obj/item/stack/stack_product = product
+		paths_match = stack_product.is_stackable_with(item_path)
+	if(!paths_match)
 		return FALSE
 	init_products()
 	product.forceMove(stored)

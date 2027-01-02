@@ -289,8 +289,11 @@
 		return TRUE
 
 /obj/machinery/power/port_gen/pacman/attackby(obj/item/O, mob/user)
-	if(istype(O, sheet_path))
+	if(istype(O,/obj/item/stack))
 		var/obj/item/stack/addstack = O
+		if(!addstack.is_stackable_with(sheet_path))
+			to_chat(user, span_warning("The [src.name] does not accept that type of fuel!"))
+			return
 		var/amount = min((max_sheets - sheets), addstack.get_amount())
 		if(amount < 1)
 			to_chat(user, span_warning("The [src.name] is full!"))

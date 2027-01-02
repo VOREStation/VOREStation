@@ -270,8 +270,16 @@
 	if(!uses_charge)
 		amount -= used
 		if (amount <= 0)
+			// Tell grippers to let go
+			if(isgripperpocket(loc))
+				// Yes, this is convoluted, but it's in the pocket instead of the gripper at this point in the logic.
+				var/obj/item/storage/internal/gripper/pocket = loc
+				var/obj/item/gripper/gripping = pocket.loc
+				if(gripping.get_wrapped_item() == src)
+					gripping.clear_and_select_pocket()
+				pocket.remove_from_storage( src, null)
 			// Tell container that we used up a stack
-			if(istype( loc, /obj/item/storage))
+			else if(istype(loc, /obj/item/storage))
 				var/obj/item/storage/holder = loc
 				holder.remove_from_storage( src, null)
 			qdel(src) //should be safe to qdel immediately since if someone is still using this stack it will persist for a little while longer
@@ -462,6 +470,20 @@
 
 /obj/item/stack/proc/reagents_per_sheet()
 	return REAGENTS_PER_SHEET // units total of reagents when grinded
+
+/obj/item/stack/proc/is_stackable_with(obj/item/stack/other)
+	// This is set by init, and if it is a material it'll be from the material datum. If the other stack is an actual stack instance this is really simple.
+	if(!ispath(other))
+		return stacktype == other.stacktype
+
+	// We need to do some blackmagic to compare if the other is a path
+	if(is_path_in_list(other, subtypesof(/obj/item/stack/material)))
+		var/obj/item/stack/material/mat_stack = other
+		var/datum/material/mat_data = get_material_by_name("[initial(mat_stack.default_type)]")
+		return stacktype == mat_data.stack_type
+
+	// Finally, fallback to trying the initial path. We don't check initial in the first check because init sets it from material datum.
+	return stacktype == initial(other.stacktype)
 
 /*
  * Recipe datum

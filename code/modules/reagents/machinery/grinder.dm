@@ -118,7 +118,7 @@
 
 		return 0
 
-	if(!GLOB.sheet_reagents[O.type] && !GLOB.ore_reagents[O.type] && (!O.reagents || !O.reagents.total_volume))
+	if(!grind_atom_has_product(O))
 		to_chat(user, "\The [O] is not suitable for blending.")
 		return 1
 

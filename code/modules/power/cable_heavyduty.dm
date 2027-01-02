@@ -2,6 +2,7 @@
 	name = "heavy cable coil"
 	icon = 'icons/obj/power.dmi'
 	icon_state = "wire"
+	stacktype = /obj/item/stack/cable_coil/heavyduty
 
 /obj/structure/cable/heavyduty
 	icon = 'icons/obj/power_cond_heavy.dmi'

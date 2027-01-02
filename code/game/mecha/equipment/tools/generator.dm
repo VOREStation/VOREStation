@@ -84,7 +84,7 @@
 	return
 
 /obj/item/mecha_parts/mecha_equipment/generator/proc/load_fuel(obj/item/stack/material/P)
-	if(P.type == fuel.type && P.get_amount())
+	if(fuel.is_stackable_with(P) && P.get_amount())
 		var/to_load = max(max_fuel - fuel.get_amount()*fuel.perunit,0)
 		if(to_load)
 			var/units = min(max(round(to_load / P.perunit),1),P.get_amount())
