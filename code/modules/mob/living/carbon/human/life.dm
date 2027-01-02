@@ -853,7 +853,12 @@
 			pl_effects()
 			break
 
-	if(istype(loc, /turf/space)) //No FBPs overheating on space turfs inside mechs or people.
+	//check if we're flying and encounter low or no pressure. If there's gravity, you stop being able to fly
+	if(flying && (pressure < FLIGHT_VACUUM_PRESSURE || (pressure < FLIGHT_MIN_PRESSURE && mob_get_gravity())))
+		to_chat(src, span_danger("The air is too thin to keep you aloft!"))
+		stop_flying()
+
+	if(isspace(loc)) //No FBPs overheating on space turfs inside mechs or people.
 		//Don't bother if the temperature drop is less than 0.1 anyways. Hopefully BYOND is smart enough to turn this constant expression into a constant
 		if(bodytemperature > (0.1 * HUMAN_HEAT_CAPACITY/(HUMAN_EXPOSED_SURFACE_AREA*STEFAN_BOLTZMANN_CONSTANT))**(1/4) + COSMIC_RADIATION_TEMPERATURE)
 			//Thermal radiation into space
@@ -862,7 +867,7 @@
 			bodytemperature -= temperature_loss
 	else
 		var/loc_temp = T0C
-		if(istype(loc, /obj/mecha))
+		if(ismecha(loc))
 			var/obj/mecha/M = loc
 			loc_temp =  M.return_temperature()
 		else if(istype(loc, /obj/machinery/atmospherics/unary/cryo_cell))
