@@ -156,6 +156,8 @@
 #define REAGENT_ID_QERRQUEM "qerr_quem"
 #define REAGENT_APHRODISIAC "Aphrodisiac"
 #define REAGENT_ID_APHRODISIAC "aphrodisiac"
+#define REAGENT_SORBITOL "Sorbitol"
+#define REAGENT_ID_SORBITOL "sorbitol"
 
 
 // Modifiers

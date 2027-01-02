@@ -49,14 +49,17 @@
 
 // Activate Noms!
 /mob/living/simple_mob/vore/catgirl
-	vore_active = 1
+	vore_active = TRUE
 	vore_bump_chance = 5
 	vore_pounce_chance = 50
 	vore_standing_too = 1
 	vore_ignores_undigestable = 0 // Catgirls just want to eat yoouuu
-	vore_default_mode = DM_HOLD // Chance that catgirls just wanna bellycuddle yoouuuu!
-	vore_digest_chance = 25 // But squirming might make them gurgle...
 	vore_icons = SA_ICON_LIVING | SA_ICON_REST
+
+/mob/living/simple_mob/vore/catgirl/load_default_bellies()
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/catgirl(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly
 
 /datum/say_list/catgirl
 	speak = list("Meow!","Esp!","Purr!","HSSSSS","Mew?","Nya~")

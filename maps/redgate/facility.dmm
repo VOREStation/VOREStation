@@ -6406,13 +6406,7 @@
 /area/redgate/facility/entrance)
 "iJw" = (
 /obj/structure/flora/ausbushes/fullgrass,
-/mob/living/simple_mob/vore/aggressive/giant_snake{
-	ai_holder_type = /datum/ai_holder/simple_mob/vore;
-	vore_bump_chance = 50;
-	vore_default_mode = "Hold";
-	vore_digest_chance = 0;
-	vore_pounce_chance = 100
-	},
+/mob/living/simple_mob/vore/aggressive/giant_snake/keeper,
 /turf/simulated/floor/grass,
 /area/redgate/facility/cell3)
 "iJy" = (

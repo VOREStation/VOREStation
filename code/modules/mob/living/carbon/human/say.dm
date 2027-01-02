@@ -5,7 +5,7 @@
 
 	if(absorbed && isbelly(loc))
 		var/obj/belly/B = loc
-		if(B.absorbedrename_enabled)
+		if(B.belly_data.absorbedrename_enabled)
 			return "" // Don't use alt name if under absorbed rename.
 	if(name != GetVoice())
 		return " (as [get_id_name("Unknown")])"
@@ -120,8 +120,8 @@
 		return GetSpecialVoice()
 	if(absorbed && isbelly(loc)) // If absorbed in a belly, check and apply absorbed rename if applicable.
 		var/obj/belly/B = loc
-		if(B.absorbedrename_enabled)
-			var/formatted_name = B.absorbedrename_name
+		if(B.belly_data.absorbedrename_enabled)
+			var/formatted_name = B.belly_data.absorbedrename_name
 			formatted_name = replacetext(formatted_name,"%pred", B.owner)
 			formatted_name = replacetext(formatted_name,"%belly", B.get_belly_name())
 			formatted_name = replacetext(formatted_name,"%prey", name)

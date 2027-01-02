@@ -265,7 +265,7 @@
 			gargoyle.vore_attackby(W, user)
 			return
 		if(gargoyle.expanded_trasheat || is_type_in_list(W, GLOB.edible_trash) && W.trash_eatable && !is_type_in_list(W, GLOB.item_vore_blacklist))
-			to_chat(user, span_warning("You slip [W] into [gargoyle]'s [lowertext(gargoyle.vore_selected.name)] ."))
+			to_chat(user, span_warning("You slip [W] into [gargoyle]'s [gargoyle.vore_selected.get_belly_name()] ."))
 			user.drop_item()
 			gargoyle.vore_selected.nom_atom(W)
 			return

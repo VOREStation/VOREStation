@@ -10,7 +10,7 @@
 	if(autowhisper_mode == "Psay/Pme")
 		if(isbelly(loc) && absorbed)
 			var/obj/belly/b = loc
-			if(b.mode_flags & DM_FLAG_FORCEPSAY)
+			if(b.belly_data.mode_flags & DM_FLAG_FORCEPSAY)
 				var/mes = "but you are affected by forced psay right now, so you will automatically use psay/pme instead of any other option."
 				to_chat(src, span_notice("autowhisper [autowhisper ? "enabled, [mes]" : "disabled, [mes]"]."))
 				return
@@ -35,7 +35,7 @@
 		if(autowhisper)
 			if(isbelly(loc) && absorbed)
 				var/obj/belly/b = loc
-				if(b.mode_flags & DM_FLAG_FORCEPSAY)
+				if(b.belly_data.mode_flags & DM_FLAG_FORCEPSAY)
 					to_chat(src, span_warning("You can't set that mode right now, as you appear to be absorbed in a belly using forced psay!"))
 					return
 			forced_psay = TRUE

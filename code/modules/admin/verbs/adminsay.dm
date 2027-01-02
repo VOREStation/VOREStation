@@ -12,7 +12,6 @@ ADMIN_VERB(cmd_admin_say, R_ADMIN, "ASay", "Send a message to other admins", "Ad
 				type = MESSAGE_TYPE_ADMINCHAT,
 				html = span_admin_channel(create_text_tag("admin", "ADMIN:", admin) + " " + span_name("[key_name(user, 1)]") + "([admin_jump_link(user.mob, admin.holder)]): " + span_name("[message]") ),
 				avoid_highlighting = (admin == user),
-				confidential = TRUE,
 			)
 
 	feedback_add_details("admin_verb","M") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!

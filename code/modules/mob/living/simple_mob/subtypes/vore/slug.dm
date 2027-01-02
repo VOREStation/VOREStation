@@ -46,40 +46,20 @@
 
 	vore_bump_chance = 100 //Always attempt a bump nom if possible...
 	vore_bump_emote = "knocks over and begins slowly engulfing"
-	vore_active = 1
+	vore_active = TRUE
 	vore_icons = 1
 	vore_capacity = 1
 	vore_pounce_chance = 100 //...while this should make bump noms always knock the target over. Passive AI meanwhile should mean this never affects combat since it doesn't fight back.
 	vore_ignores_undigestable = 0
-	swallowTime = 100 //10 seconds. Easy to crawl away from when knocked over.
-	vore_default_mode = DM_DIGEST
 
 /mob/living/simple_mob/vore/slug/Destroy()
 	. = ..()
 	last_prey = null
 
 /mob/living/simple_mob/vore/slug/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.desc	= "Somehow you remained still just long enough for the slug to wrap its radula around your body and gradually draw you into its pharynx. The slug moves with agonizing slowness and devours prey at a snail's pace; inch by inch you're crammed down its gullet and squishes and squeezed into the slug's gizzard. Thick walls bear down, covered with shallow, toothy ridges. The slimy moss in here suggests you're not the slug's diet but the gizzard seems intent on churning and scraping over you regardless..."
-	B.digest_burn = 0.1
-	B.digest_brute = 0.2
-	B.vore_verb = "engulf"
-	B.name = "gizzard"
-	B.mode_flags = DM_FLAG_THICKBELLY
-	B.escapechance = 5
-	B.fancy_vore = 1
-	B.vore_sound = "Squish2"
-	B.release_sound = "Pred Escape"
-	B.contamination_color = "cyan"
-	B.contamination_flavor = "Wet"
-
-
-	B.emote_lists[DM_DIGEST] = list(
-		"The toothy walls scrape and grind against your body.",
-		"The humid air feels thick and heavy, stinging faintly with each breath.",
-		"Heavy slime oozes over you, making it difficult to move."
-		) //Why do so many vore mobs have endo emotes despite being digest only?
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/slug(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 10 SECONDS, 10 SECONDS)
+	return default_belly
 
 /datum/category_item/catalogue/fauna/slug
 	name = "Sivian Fauna - Moss Slug"

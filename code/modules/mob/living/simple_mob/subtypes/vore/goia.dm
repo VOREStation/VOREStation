@@ -40,17 +40,12 @@
 
 	color = null //color is selected when spawned
 
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 3
 	vore_icons = 0 //The icon system down there handles the vore belly
 	vore_pounce_chance = 35
 	vore_bump_chance = 25
 	vore_icons = SA_ICON_LIVING | SA_ICON_REST
-	vore_stomach_name = "stomach" //Might make a better vore text but have this one for now.
-	vore_stomach_flavor = "You find yourself greedily gulped down into the zorgoia's stomach; the walls are surprisingly roomy in comparison to other critters of this size as their stomach makes up a majority of their long noodle shaped body. Your body contorting with the zorgoias long shape as every inch of you is tightly bound by their glowy walls."
-	vore_default_contamination_flavor = "Acrid"
-	vore_default_item_mode = IM_DIGEST
-
 
 	can_be_drop_prey = FALSE
 	allow_mind_transfer = TRUE
@@ -562,3 +557,8 @@
 			catch
 			goia_overlays["belly"] = input_style_list[20]
 			update_icon()
+
+/mob/living/simple_mob/vore/zorgoia/load_default_bellies()
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/zorgoia(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, DEFAULT_SIMPLEMOB_SWALLOWTIME, DEFAULT_SIMPLEMOB_SWALLOWTIME)
+	return default_belly

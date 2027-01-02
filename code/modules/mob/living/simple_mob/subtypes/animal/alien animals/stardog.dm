@@ -35,7 +35,6 @@
 
 	has_langs = list(LANGUAGE_ANIMAL, LANGUAGE_CANILUNZT, LANGUAGE_GALCOM)
 	say_list_type = /datum/say_list/softdog
-	swallowTime = 0.1 SECONDS
 
 	loot_list = list(/obj/random/underdark/uncertain)
 
@@ -56,6 +55,11 @@
 	var/obj/structure/control_pod/control_node = null
 	var/admin_override = FALSE	//If true, makes affinity and nutrition irrelevant.
 	var/list/weather_areas = list()	//We'll call a proc on these areas when we eat, don't worry!
+
+/mob/living/simple_mob/vore/overmap/stardog/load_default_bellies()
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 0.1 SECONDS, 0.1 SECONDS)
+	return default_belly
 
 /mob/living/simple_mob/vore/overmap/stardog/Login()
 	. = ..()

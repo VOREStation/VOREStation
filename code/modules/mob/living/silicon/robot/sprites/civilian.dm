@@ -267,19 +267,23 @@
 /datum/robot_sprite/dogborg/tall/service/raptor
 	name = "Raptor V-4"
 	sprite_icon_state = "raptor"
+	sprite_icon = 'icons/mob/robot/raptorborg/raptor_security.dmi'
+	belly_capacity_list = list("sleeper" = 3, "throat" = 2, "tail" = 1)
 	has_custom_equipment_sprites = TRUE
 	rest_sprite_options = list("Default", "Bellyup")
 	hat_offset = RAPTOR_HAT_OFFSET
 
 /datum/robot_sprite/dogborg/tall/service/fancyraptor
 	name = "Raptor V-4000"
-	sprite_icon_state = "fancyraptor"
+	sprite_icon_state = "raptor"
+	sprite_icon = 'icons/mob/robot/raptorborg/raptor_service.dmi'
+	belly_capacity_list = list("sleeper" = 3, "throat" = 2, "tail" = 1)
 	has_custom_equipment_sprites = TRUE
 	rest_sprite_options = list("Default", "Bellyup")
 	// These already had a hat. Their hat gets a hat.
 	hat_offset = list(
-	SPRITE_HAT_OFFSET = list("north" = list(16, 14), "south" = list(16, 14), "east" = list(30, 14), "west" = list(2, 14)),
-	SPRITE_HAT_REST_OFFSET = list("north" = list(16, 18), "south" = list(16, 18), "east" = list(30, 18), "west" = list(2, 18))
+		SPRITE_HAT_OFFSET = list("north" = list(16, 14), "south" = list(16, 14), "east" = list(30, 14), "west" = list(2, 14)),
+		SPRITE_HAT_REST_OFFSET = list("north" = list(16, 18), "south" = list(16, 18), "east" = list(30, 18), "west" = list(2, 18))
 	)
 
 /datum/robot_sprite/dogborg/tall/service/meka

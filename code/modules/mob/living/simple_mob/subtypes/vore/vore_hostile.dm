@@ -52,16 +52,12 @@
 
 	ai_holder_type = /datum/ai_holder/simple_mob/say_aggro
 
-	swallowTime = 2 SECONDS
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 1
 	vore_bump_chance = 50
 	vore_bump_emote	= "begins to absorb"
 	vore_ignores_undigestable = 0
-	vore_default_mode = DM_SELECT
 	vore_icons = null
-	vore_stomach_name = "Stomach"
-	vore_default_item_mode = IM_DIGEST
 	vore_pounce_chance = 50
 	vore_pounce_cooldown = 10
 	vore_pounce_successrate	= 75
@@ -71,17 +67,10 @@
 	unacidable = TRUE
 
 /mob/living/simple_mob/vore/vore_hostile/abyss_lurker/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "interior"
-	B.desc = "It's hot and overwhelmingly tight! The interior of the pale creature groans with the effort of squeezing you. Everything is hot and churning and eager to grind and smother you in thick fluids. The weight of the creature's body pressing in at you makes it hard to move at all, while you are squeezed to the very core of the creature! There seems almost not to even be an organ for this so much as the creature has folded around you, trying to incorporate your matter into its body with vigor!"
-	B.mode_flags = DM_FLAG_THICKBELLY | DM_FLAG_NUMBING
-	B.digest_brute = 3
-	B.digest_burn = 2
-	B.digestchance = 0
-	B.absorbchance = 0
-	B.escapechance = 25
-	B.escape_stun = 5
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/abyss_lurker(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 2 SECONDS, 2 SECONDS)
+	default_belly.escape_stun = 0.5 SECONDS
+	return default_belly
 
 /mob/living/simple_mob/vore/vore_hostile/abyss_lurker/attack_hand(mob/living/user)
 
@@ -159,16 +148,12 @@
 
 	ai_holder_type = /datum/ai_holder/simple_mob/vore
 
-	swallowTime = 1 SECONDS
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 2
 	vore_bump_chance = 75
 	vore_bump_emote	= "grabs ahold of"
 	vore_ignores_undigestable = 0
-	vore_default_mode = DM_SELECT
 	vore_icons = SA_ICON_LIVING
-	vore_stomach_name = "stomach"
-	vore_default_item_mode = IM_DIGEST
 	vore_pounce_chance = 75
 	vore_pounce_cooldown = 10
 	vore_pounce_successrate	= 75
@@ -188,19 +173,10 @@
 	var/leap_sound = 'sound/weapons/spiderlunge.ogg'
 
 /mob/living/simple_mob/vore/vore_hostile/leaper/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "stomach"
-	B.desc = "The flesh of the tall creature's stomach folds over you in doughy waves, squeezing you into the tightest shape it can manage with idle flexes churning down on you. Your limbs often find themselves lost between folds and tugged this way or that, held in a skin tight press that is not painful, but is hard to pull away from. You can see a strange, glittering pink and purple light glimmering through the flesh of the monster all around you, like your very own sea of stars. The walls rush in to fill all the space, squeezing you from head to toe no matter how you might wiggle, the weight of the semi-transparent interior flesh keeping you neatly secured deep inside while wringing the fight out of you."
-	B.mode_flags = DM_FLAG_THICKBELLY | DM_FLAG_NUMBING
-	B.digest_brute = 2
-	B.digest_burn = 2
-	B.digestchance = 0
-	B.absorbchance = 0
-	B.escapechance = 25
-	B.colorization_enabled = TRUE
-	B.belly_fullscreen_color = "#591579"
-	B.escape_stun = 3
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/leaper(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 1 SECOND, 1 SECOND)
+	default_belly.escape_stun = 0.3 SECONDS
+	return default_belly
 
 // The leaping attack.
 /mob/living/simple_mob/vore/vore_hostile/leaper/do_special_attack(atom/A)	//Mostly copied from hunter.dm
@@ -284,16 +260,12 @@
 
 	ai_holder_type = /datum/ai_holder/simple_mob/vore
 
-	swallowTime = 0 SECONDS
-	vore_active = 1
+	vore_active = TRUE
 	vore_capacity = 1
 	vore_bump_chance = 100
 	vore_bump_emote	= "begins to absorb"
 	vore_ignores_undigestable = 0
-	vore_default_mode = DM_SELECT
 	vore_icons = SA_ICON_LIVING
-	vore_stomach_name = "interior"
-	vore_default_item_mode = IM_DIGEST
 	vore_pounce_chance = 50
 	vore_pounce_cooldown = 10
 	vore_pounce_successrate	= 75
@@ -303,23 +275,11 @@
 	unacidable = TRUE
 
 /mob/living/simple_mob/vore/vore_hostile/gelatinous_cube/load_default_bellies()
-	. = ..()
-	var/obj/belly/B = vore_selected
-	B.name = "interior"
-	B.desc = "An incredibly thick oozing slime surrounds you, filling in all the space around your form! It's hard to catch a breath here as the jiggling gel that makes up the body of the creature swiftly fills in the hole you made in its surface by entering. The gel is semi-transparent, and you can see your surroundings though its surface, and similarly you can be seen floating in the gel from the outside. When the cube moves, your whole body is wobbled along with it. There are clouds of still processing material floating all around you as the corrosive substance works on breaking everything down."
-	B.mode_flags = DM_FLAG_NUMBING
-	B.belly_fullscreen = "VBO_fleshs"
-	B.colorization_enabled = TRUE
-	B.belly_fullscreen_color = color
-	B.digest_brute = 2
-	B.digest_burn = 10
-	B.digest_oxy = 12
-	B.digestchance = 0
-	B.absorbchance = 0
-	B.escapechance = 10
-	B.escapetime = 5 SECONDS
-	B.selective_preference = DM_DIGEST
-	B.escape_stun = 3
+	var/datum/belly_data/custom_data = new /datum/belly_data/basic/gelatinous_cube(src)
+	var/obj/belly/default_belly = new /obj/belly(src, custom_data, 0 SECONDS, 0 SECONDS)
+	default_belly.escape_stun = 0.3 SECONDS
+	default_belly.belly_data.belly_fullscreen_color = color
+	return default_belly
 
 /mob/living/simple_mob/vore/vore_hostile/gelatinous_cube/Initialize(mapload)
 	. = ..()

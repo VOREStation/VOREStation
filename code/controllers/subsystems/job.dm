@@ -756,9 +756,9 @@ SUBSYSTEM_DEF(job)
 				var/mob/living/pred = preds[index]
 				var/list/available_bellies = list()
 				for(var/obj/belly/current_belly in pred.vore_organs)
-					if(current_belly.vorespawn_blacklist)
+					if(current_belly.belly_data.vorespawn_blacklist)
 						continue
-					if(LAZYLEN(current_belly.vorespawn_whitelist) && !(spawn_client.ckey in current_belly.vorespawn_whitelist))
+					if(LAZYLEN(current_belly.belly_data.vorespawn_whitelist) && !(spawn_client.ckey in current_belly.belly_data.vorespawn_whitelist))
 						continue
 					available_bellies += current_belly
 				var/backup = tgui_alert(spawn_client, "Do you want a mind backup?", "Confirm", list("Yes", "No"))
@@ -767,12 +767,12 @@ SUBSYSTEM_DEF(job)
 				vore_spawn_gut = tgui_input_list(spawn_client, "Choose a Belly.", "Belly Spawnpoint", available_bellies)
 				if(!vore_spawn_gut)
 					return
-				if(vore_spawn_gut.vorespawn_absorbed & VS_FLAG_ABSORB_YES)
+				if(vore_spawn_gut.belly_data.vorespawn_absorbed & VS_FLAG_ABSORB_YES)
 					absorb_choice = TRUE
-					if(vore_spawn_gut.vorespawn_absorbed & VS_FLAG_ABSORB_PREY)
-						if(tgui_alert(spawn_client, "Do you want to start absorbed into [pred]'s [vore_spawn_gut]?", "Confirm", list("Yes", "No")) != "Yes")
+					if(vore_spawn_gut.belly_data.vorespawn_absorbed & VS_FLAG_ABSORB_PREY)
+						if(tgui_alert(spawn_client, "Do you want to start absorbed into [pred]'s [vore_spawn_gut.get_belly_name()]?", "Confirm", list("Yes", "No")) != "Yes")
 							absorb_choice = FALSE
-					else if(tgui_alert(spawn_client, "[pred]'s [vore_spawn_gut] will start with you absorbed. Continue?", "Confirm", list("Yes", "No")) != "Yes")
+					else if(tgui_alert(spawn_client, "[pred]'s [vore_spawn_gut.get_belly_name()] will start with you absorbed. Continue?", "Confirm", list("Yes", "No")) != "Yes")
 						return
 				to_chat(spawn_client, span_boldwarning("[pred] has received your spawn request. Please wait."))
 				log_admin("[key_name(spawn_client)] has requested to vore spawn into [key_name(pred)]")
@@ -783,16 +783,16 @@ SUBSYSTEM_DEF(job)
 				if(pred.no_latejoin_vore_warning)
 					if(pred.no_latejoin_vore_warning_time > 0)
 						if(absorb_choice)
-							confirm = tgui_alert(pred, "[spawner_name] is attempting to spawn absorbed as your [vore_spawn_gut]. Let them?", "Confirm", list("No", "Yes"), pred.no_latejoin_vore_warning_time SECONDS)
+							confirm = tgui_alert(pred, "[spawner_name] is attempting to spawn absorbed as your [vore_spawn_gut.get_belly_name()]. Let them?", "Confirm", list("No", "Yes"), pred.no_latejoin_vore_warning_time SECONDS)
 						else
-							confirm = tgui_alert(pred, "[spawner_name] is attempting to spawn into your [vore_spawn_gut]. Let them?", "Confirm", list("No", "Yes"), pred.no_latejoin_vore_warning_time SECONDS)
+							confirm = tgui_alert(pred, "[spawner_name] is attempting to spawn into your [vore_spawn_gut.get_belly_name()]. Let them?", "Confirm", list("No", "Yes"), pred.no_latejoin_vore_warning_time SECONDS)
 					if(!confirm)
 						confirm = "Yes"
 				else
 					if(absorb_choice)
-						confirm = tgui_alert(pred, "[spawner_name] is attempting to spawn absorbed as your [vore_spawn_gut]. Let them?", "Confirm", list("No", "Yes"))
+						confirm = tgui_alert(pred, "[spawner_name] is attempting to spawn absorbed as your [vore_spawn_gut.get_belly_name()]. Let them?", "Confirm", list("No", "Yes"))
 					else
-						confirm = tgui_alert(pred, "[spawner_name] is attempting to spawn into your [vore_spawn_gut]. Let them?", "Confirm", list("No", "Yes"))
+						confirm = tgui_alert(pred, "[spawner_name] is attempting to spawn into your [vore_spawn_gut.get_belly_name()]. Let them?", "Confirm", list("No", "Yes"))
 				if(confirm != "Yes")
 					to_chat(spawn_client, span_warning("[pred] has declined your spawn request."))
 					var/message = tgui_input_text(pred,"Do you want to leave them a message?", "Notify Prey", max_length = MAX_MESSAGE_LEN)
@@ -815,7 +815,7 @@ SUBSYSTEM_DEF(job)
 				log_admin("[key_name(spawn_client)] has vore spawned into [key_name(pred)]")
 				message_admins("[key_name(spawn_client)] has vore spawned into [key_name(pred)]")
 				to_chat(spawn_client, span_notice("You have been spawned via vore. You are free to roleplay how you got there as you please, such as teleportation or having had already been there."))
-				if(vore_spawn_gut.entrance_logs)
+				if(vore_spawn_gut.belly_data.entrance_logs)
 					to_chat(pred, span_notice("Your prey has spawned via vore. You are free to roleplay this how you please, such as teleportation or having had already been there."))
 			else
 				to_chat(spawn_client, span_warning("No predators were available to accept you."))
@@ -861,16 +861,16 @@ SUBSYSTEM_DEF(job)
 				if(prey.no_latejoin_prey_warning)
 					if(prey.no_latejoin_prey_warning_time > 0)
 						if(absorb_choice)
-							confirm = tgui_alert(prey, "[spawner_name] is attempting to televore and instantly absorb you with their [vore_spawn_gut]. Let them?", "Confirm", list("No", "Yes"), prey.no_latejoin_prey_warning_time SECONDS)
+							confirm = tgui_alert(prey, "[spawner_name] is attempting to televore and instantly absorb you with their [vore_spawn_gut.get_belly_name()]. Let them?", "Confirm", list("No", "Yes"), prey.no_latejoin_prey_warning_time SECONDS)
 						else
-							confirm = tgui_alert(prey, "[spawner_name] is attempting to televore you into their [vore_spawn_gut]. Let them?", "Confirm", list("No", "Yes"), prey.no_latejoin_prey_warning_time SECONDS)
+							confirm = tgui_alert(prey, "[spawner_name] is attempting to televore you into their [vore_spawn_gut.get_belly_name()]. Let them?", "Confirm", list("No", "Yes"), prey.no_latejoin_prey_warning_time SECONDS)
 					if(!confirm)
 						confirm = "Yes"
 				else
 					if(absorb_choice)
-						confirm = tgui_alert(prey, "[spawner_name] is attempting to televore and instantly absorb you with their [vore_spawn_gut]. Let them?", "Confirm", list("No", "Yes"))
+						confirm = tgui_alert(prey, "[spawner_name] is attempting to televore and instantly absorb you with their [vore_spawn_gut.get_belly_name()]. Let them?", "Confirm", list("No", "Yes"))
 					else
-						confirm = tgui_alert(prey, "[spawner_name] is attempting to televore you into their [vore_spawn_gut]. Let them?", "Confirm", list("No", "Yes"))
+						confirm = tgui_alert(prey, "[spawner_name] is attempting to televore you into their [vore_spawn_gut.get_belly_name()]. Let them?", "Confirm", list("No", "Yes"))
 				if(confirm != "Yes")
 					to_chat(spawn_client, span_warning("[prey] has declined your spawn request."))
 					var/message = tgui_input_text(prey,"Do you want to leave them a message?", "Notify Pred", max_length = MAX_MESSAGE_LEN)
@@ -1005,7 +1005,7 @@ SUBSYSTEM_DEF(job)
 	//We will return a list key'd by "turf" and "msg"
 	. = list("turf","msg", "voreny", "prey", "itemtf", "vorgans", "carrier") // Item TF spawnpoints, spawn as mob
 	if(vore_spawn_gut)
-		.["voreny"] = vore_spawn_gut
+		.["voreny"] = vore_spawn_gut.belly_data.name
 		.["absorb"] = absorb_choice
 	if(prey_to_nomph)
 		.["prey"] = prey_to_nomph	//We pass this on later to reverse the vorespawn in new_player.dm

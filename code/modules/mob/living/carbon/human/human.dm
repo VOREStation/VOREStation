@@ -1675,7 +1675,7 @@
 			return FALSE
 		if(isbelly(loc))
 			var/obj/belly/b = loc
-			if(b.digest_mode == DM_DIGEST || b.digest_mode == DM_SELECT)
+			if(b.belly_data.digest_mode == DM_DIGEST || b.belly_data.digest_mode == DM_SELECT)
 				return FALSE
 	for(var/datum/modifier/M in modifiers)
 		if(M.pain_immunity == TRUE)

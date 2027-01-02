@@ -30,6 +30,13 @@
 
 ///Checks to see if the item fails critieria to allow it to be eaten. Does NOT check the blacklist, as it's checked before this is called.
 /obj/item/proc/check_item_devourability(mob/living/user)
+	//bug check for prefs
+	if(contents)
+		for(var/atom/movable/something in contents)
+			if(ismob(something) && (!user.food_vore || !user.can_be_drop_pred))
+				to_chat(user, span_vdanger("Ewww, You can't consume that, there's a bug in this garbage! You've got standards!") )
+				return FALSE
+
 	//If we've been admin enabled, eat anything that isn't blacklisted.
 	if(user.expanded_trasheat)
 		return TRUE
@@ -108,7 +115,7 @@
 	updateVRPanel()
 	log_admin("VORE: [src] used Eat Trash to swallow [item_to_eat].")
 	item_to_eat.after_trash_eaten(src)
-	visible_message(span_vwarning(src.vore_selected.belly_format_string(src.vore_selected.trash_eater_in, item_to_eat, item=item_to_eat)))
+	visible_message(span_vwarning(src.vore_selected.belly_format_string(src.vore_selected.belly_data.trash_eater_in, item_to_eat, item=item_to_eat)))
 	return TRUE
 
 /mob/living/proc/toggle_trash_catching() //Ported from chompstation
@@ -156,7 +163,7 @@
 	to_chat(user, span_notice("You can taste the sweet flavor of digital friendship."))
 	if(pai && pai.client && isbelly(loc))
 		var/obj/belly/B = loc
-		to_chat(pai, span_boldnotice("[B.desc]"))
+		to_chat(pai, span_boldnotice("[B.belly_data.desc]"))
 
 // Book
 /obj/item/book/on_trash_eaten(mob/living/user, send_failure_message)
