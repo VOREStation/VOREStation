@@ -252,6 +252,7 @@
 		new_dir = dir
 		return
 	SEND_SIGNAL(src, COMSIG_ATOM_DIR_CHANGE, dir, new_dir)
+	. = new_dir != dir
 	var/oldDir = dir
 	dir = new_dir
 	SEND_SIGNAL(src, COMSIG_ATOM_POST_DIR_CHANGE, oldDir, new_dir)
