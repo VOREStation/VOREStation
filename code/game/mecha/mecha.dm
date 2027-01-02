@@ -886,7 +886,7 @@
 					result = FALSE
 					break
 			if(occupant) //In case you have some admin controlled mech or something
-				if(!do_after(occupant, 5 SECONDS, target = src))
+				if(!do_after(occupant, 10 SECONDS, target = src))
 					occupant_message(span_warning("You stop moving in that direction."))
 					return FALSE
 
