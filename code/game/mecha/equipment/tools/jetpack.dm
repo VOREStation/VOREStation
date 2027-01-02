@@ -49,7 +49,7 @@
 		return chassis.dyndomove(direction)
 	var/move_result = 0
 	if(direction == UP || direction == DOWN)
-		if(!chassis.can_ztravel())
+		if(!chassis.can_ztravel(direction))
 			chassis.occupant_message(span_warning("Your vehicle lacks the capacity to move in that direction!"))
 			return FALSE
 

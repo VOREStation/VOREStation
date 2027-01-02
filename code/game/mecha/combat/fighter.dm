@@ -155,7 +155,7 @@
 	output += ..()
 	return output
 
-/obj/mecha/combat/fighter/can_ztravel()
+/obj/mecha/combat/fighter/can_ztravel(direction)
 	return (landing_gear_raised && has_charge(step_energy_drain))
 
 // No space drifting

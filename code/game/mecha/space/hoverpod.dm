@@ -66,7 +66,7 @@
 	output += ..()
 	return output
 
-/obj/mecha/working/hoverpod/can_ztravel()
+/obj/mecha/working/hoverpod/can_ztravel(direction)
 	return (stabilization_enabled && has_charge(step_energy_drain))
 
 // No space drifting
