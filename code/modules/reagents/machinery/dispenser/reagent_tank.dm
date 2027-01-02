@@ -127,6 +127,8 @@
 	. = ..()
 	reagents.add_reagent(REAGENT_ID_FUEL, 1000)
 	AddElement(/datum/element/climbable)
+	AddElement(/datum/element/sellable/fuel_tank)
+
 
 /obj/structure/reagent_dispensers/fueltank/high
 	name = "high-capacity fuel tank"
