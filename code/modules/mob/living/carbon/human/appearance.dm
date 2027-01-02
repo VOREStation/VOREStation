@@ -212,7 +212,7 @@
 			else if(gender == FEMALE && S.gender == MALE)
 				continue
 
-		if(!(use_species in S.species_allowed))
+		if(!(use_species in S.species_allowed?.get_list()))
 			continue
 
 		if(!S.can_be_selected && (!client || !check_rights_for(client, R_HOLDER)))
@@ -244,7 +244,7 @@
 			else if(gender == FEMALE && S.gender == MALE)
 				continue
 
-		if(!(use_species in S.species_allowed))
+		if(!(use_species in S.species_allowed?.get_list()))
 			continue
 
 		if(!S.can_be_selected && (!client || !check_rights_for(client, R_HOLDER)))

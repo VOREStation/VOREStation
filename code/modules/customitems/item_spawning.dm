@@ -90,14 +90,15 @@ GLOBAL_LIST_INIT(custom_items, load_custom_items())
 		new_item_state_slots[slot_r_hand_str] = get_state(item, slot_r_hand_str, "_r")
 		new_item_icons[slot_r_hand_str] = get_icon(item, slot_r_hand_str, 'icons/mob/items/righthand.dmi')
 
-	item.item_state_slots = new_item_state_slots
-	item.item_icons = new_item_icons
+	item.item_state_slots = SHAREDLIST(new_item_state_slots)
+	item.item_icons = SHAREDLIST(new_item_icons)
 
 //this has to mirror the way update_inv_*_hand() selects the state
 /datum/custom_item/proc/get_state(obj/item/item, slot_str, hand_str)
 	var/t_state
-	if(LAZYACCESS(item.item_state_slots, slot_str))
-		t_state = item.item_state_slots[slot_str]
+	var/list/item_state_list = item.item_state_slots?.get_list()
+	if(LAZYACCESS(item_state_list, slot_str))
+		t_state = item_state_list[slot_str]
 	else if(item.item_state)
 		t_state = item.item_state
 	else
@@ -109,10 +110,11 @@ GLOBAL_LIST_INIT(custom_items, load_custom_items())
 //this has to mirror the way update_inv_*_hand() selects the icon
 /datum/custom_item/proc/get_icon(obj/item/item, slot_str, icon/hand_icon)
 	var/icon/t_icon
+	var/list/item_icons_list = item.item_icons?.get_list()
 	if(item.icon_override)
 		t_icon = item.icon_override
-	else if(LAZYACCESS(item.item_icons, slot_str))
-		t_icon = item.item_icons[slot_str]
+	else if(LAZYACCESS(item_icons_list, slot_str))
+		t_icon = item_icons_list[slot_str]
 	else
 		t_icon = hand_icon
 	return t_icon

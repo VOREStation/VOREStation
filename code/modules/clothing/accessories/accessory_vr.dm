@@ -25,8 +25,9 @@
 	var/mob/living/carbon/human/H = loc
 	if(!istype(H) && istype(has_suit) && ishuman(has_suit.loc))
 		H = has_suit.loc
-	if(sprite_sheets && istype(H) && H.species.get_bodytype(H) && (H.species.get_bodytype(H) in sprite_sheets))
-		icon_override = sprite_sheets[H.species.get_bodytype(H)]
+	var/list/sprite_list = sprite_sheets?.get_list()
+	if(sprite_list && istype(H) && H.species.get_bodytype(H) && (H.species.get_bodytype(H) in sprite_list))
+		icon_override = sprite_list[H.species.get_bodytype(H)]
 		update_clothing_icon()
 
 /obj/item/clothing/accessory/choker/on_attached(obj/item/clothing/S, mob/user)
@@ -63,8 +64,9 @@
 	var/mob/living/carbon/human/H = loc
 	if(!istype(H) && istype(has_suit) && ishuman(has_suit.loc))
 		H = has_suit.loc
-	if(sprite_sheets && istype(H) && H.species.get_bodytype(H) && (H.species.get_bodytype(H) in sprite_sheets))
-		icon_override = sprite_sheets[H.species.get_bodytype(H)]
+	var/list/sprite_list = sprite_sheets?.get_list()
+	if(sprite_list && istype(H) && H.species.get_bodytype(H) && (H.species.get_bodytype(H) in sprite_list))
+		icon_override = sprite_list[H.species.get_bodytype(H)]
 		update_clothing_icon()
 
 /obj/item/clothing/accessory/collar/on_attached(obj/item/clothing/S, mob/user)

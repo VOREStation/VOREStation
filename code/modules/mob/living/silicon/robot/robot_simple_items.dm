@@ -569,7 +569,7 @@
 	flags = NOBLUDGEON
 
 	//Has a list of items that it can hold.
-	var/list/can_hold = list(BASIC_GRIPPER)
+	var/datum/shared_list/can_hold = list(BASIC_GRIPPER)
 
 	var/datum/weakref/WR = null //We resolve this to get wrapped. Use get_wrapped_item when possible.
 
@@ -607,6 +607,8 @@
 	max_storage_space = ITEMSIZE_COST_HUGE
 
 /obj/item/gripper/Initialize(mapload)
+	can_hold = SHAREDLIST(can_hold)
+
 	. = ..()
 
 	if(total_pockets)

@@ -14,11 +14,11 @@
 	. = ..()
 	var/mob/living/carbon/human/H = held_mob
 	if(istype(H) && H.species.get_bodytype() == SPECIES_TESHARI)
-		item_icons = list(
+		item_icons = SHAREDLIST(list(
 					slot_l_hand_str = 'icons/mob/items/lefthand_toys.dmi',
 					slot_r_hand_str = 'icons/mob/items/righthand_toys.dmi',
 					slot_back_str = 'icons/mob/toy_worn.dmi',
-					slot_head_str = 'icons/mob/toy_worn.dmi')
+					slot_head_str = 'icons/mob/toy_worn.dmi'))
 
 		// Leaving the following two set makes the sprite not visible
 		icon_override = null

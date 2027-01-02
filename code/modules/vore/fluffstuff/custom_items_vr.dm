@@ -1445,7 +1445,7 @@
 /obj/item/clothing/accessory/storage/ritualharness/fluff/antoinette/Initialize(mapload)
 	. = ..()
 	hold.max_storage_space = ITEMSIZE_COST_SMALL * 2
-	hold.can_hold = list(/obj/item/material/knife, /obj/item/reagent_containers/glass/bottle)
+	hold.can_hold = SHAREDLIST(/obj/item/material/knife, /obj/item/reagent_containers/glass/bottle)
 
 	new /obj/item/material/knife/machete/hatchet/unathiknife/fluff/antoinette(hold)
 	new /obj/item/reagent_containers/glass/bottle/poppy(hold)

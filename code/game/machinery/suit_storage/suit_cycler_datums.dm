@@ -23,9 +23,9 @@ GLOBAL_LIST_EMPTY(suit_cycler_emagged)
 	helmet.icon = tmp.icon
 	helmet.icon_state = tmp.icon_state
 	helmet.item_state = tmp.item_state
-	helmet.item_state_slots = tmp.item_state_slots?.Copy()
-	helmet.sprite_sheets = tmp.sprite_sheets?.Copy()
-	helmet.sprite_sheets_obj = tmp.sprite_sheets_obj?.Copy()
+	helmet.item_state_slots = tmp.item_state_slots
+	helmet.sprite_sheets = tmp.sprite_sheets
+	helmet.sprite_sheets_obj = tmp.sprite_sheets_obj
 	helmet.default_worn_icon = tmp.default_worn_icon
 
 /datum/suit_cycler_choice/department/proc/can_refit_suit(obj/item/clothing/suit/space/suit)
@@ -38,9 +38,9 @@ GLOBAL_LIST_EMPTY(suit_cycler_emagged)
 	suit.icon = tmp.icon
 	suit.icon_state = tmp.icon_state
 	suit.item_state = tmp.item_state
-	suit.item_state_slots = tmp.item_state_slots?.Copy()
-	suit.sprite_sheets = tmp.sprite_sheets?.Copy()
-	suit.sprite_sheets_obj = tmp.sprite_sheets_obj?.Copy()
+	suit.item_state_slots = tmp.item_state_slots
+	suit.sprite_sheets = tmp.sprite_sheets
+	suit.sprite_sheets_obj = tmp.sprite_sheets_obj
 	suit.default_worn_icon = tmp.default_worn_icon
 
 // Ye olde 'noop' choice for refits
@@ -313,8 +313,9 @@ GLOBAL_LIST_EMPTY(suit_cycler_emagged)
 // the presence of the species in the sprite_sheets_obj list on the helmet and suit
 /datum/suit_cycler_choice/species/proc/can_refit_to(...)
 	for(var/obj/item/clothing/C in args)
-		if(LAZYACCESS(C.sprite_sheets_obj, name))
-			if(!icon_exists(C.sprite_sheets_obj[name], C.icon_state))
+		var/list/sprite_list = C.sprite_sheets_obj?.get_list()
+		if(LAZYACCESS(sprite_list, name))
+			if(!icon_exists(sprite_list[name], C.icon_state))
 				return FALSE // Species was in sprite_sheets_obj, but had no sprite for this object in particular
 
 	return TRUE

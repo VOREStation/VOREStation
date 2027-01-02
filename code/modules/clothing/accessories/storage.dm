@@ -17,8 +17,8 @@
 	hold = new/obj/item/storage/internal(src)
 	hold.max_storage_space = slots * 2
 	hold.max_w_class = ITEMSIZE_SMALL
-	if (!hide_on_roll)
-		on_rolled["down"] = icon_state
+	if (on_rolled && !hide_on_roll)
+		on_rolled.Set("down", icon_state)
 
 /obj/item/clothing/accessory/storage/attack_hand(mob/user)
 	if (has_suit)	//if we are part of a suit
@@ -97,9 +97,7 @@
 /obj/item/clothing/accessory/storage/knifeharness/Initialize(mapload)
 	. = ..()
 	hold.max_storage_space = ITEMSIZE_COST_SMALL * 2
-	hold.can_hold = list(/obj/item/material/knife/machete/hatchet/unathiknife,\
-	/obj/item/material/knife,\
-	/obj/item/material/knife/plastic)
+	hold.can_hold = SHAREDLIST(/obj/item/material/knife/machete/hatchet/unathiknife, /obj/item/material/knife, /obj/item/material/knife/plastic)
 
 	new /obj/item/material/knife/machete/hatchet/unathiknife(hold)
 	new /obj/item/material/knife/machete/hatchet/unathiknife(hold)

@@ -223,7 +223,7 @@
 		to_chat(user, "Your gripper is full!")
 		return FALSE
 
-	if(!is_type_in_list(I, can_hold))
+	if(!is_type_in_list(I, can_hold?.get_list()))
 		to_chat(user, span_danger("Your gripper cannot hold \the [I]."))
 		return FALSE
 
@@ -246,7 +246,7 @@
 		if(!A.opened)
 			return TRUE
 
-		if(!A.cell || !is_type_in_list(A.cell, can_hold))
+		if(!A.cell || !is_type_in_list(A.cell, can_hold?.get_list()))
 			return TRUE
 
 		if(!grab_cell(A.cell, user))
@@ -268,7 +268,7 @@
 		if(!A.opened)
 			return TRUE
 
-		if(!A.cell || !is_type_in_list(A.cell, can_hold))
+		if(!A.cell || !is_type_in_list(A.cell, can_hold?.get_list()))
 			return TRUE
 
 		if(!grab_cell(A.cell, user))

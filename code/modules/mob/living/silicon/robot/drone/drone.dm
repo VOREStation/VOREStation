@@ -2,17 +2,19 @@ GLOBAL_LIST_EMPTY(mob_hat_cache)
 
 /proc/get_hat_icon(obj/item/hat, offset_x = 0, offset_y = 0)
 	var/t_state = hat.icon_state
-	if(LAZYACCESS(hat.item_state_slots, slot_head_str))
-		t_state = hat.item_state_slots[slot_head_str]
+	var/list/item_state_list = hat.item_state_slots?.get_list()
+	if(LAZYACCESS(item_state_list, slot_head_str))
+		t_state = item_state_list[slot_head_str]
 	else if(hat.item_state)
 		t_state = hat.item_state
 	var/key = "[t_state]_[offset_x]_[offset_y]"
 	if(!GLOB.mob_hat_cache[key])            // Not ideal as there's no guarantee all hat icon_states
 		var/t_icon = INV_HEAD_DEF_ICON // are unique across multiple dmis, but whatever.
+		var/list/item_icons_list = hat.item_icons?.get_list()
 		if(hat.icon_override)
 			t_icon = hat.icon_override
-		else if(LAZYACCESS(hat.item_icons, slot_head_str))
-			t_icon = hat.item_icons[slot_head_str]
+		else if(LAZYACCESS(item_icons_list, slot_head_str))
+			t_icon = item_icons_list[slot_head_str]
 		var/image/I = image(icon = t_icon, icon_state = t_state)
 		I.pixel_x = offset_x
 		I.pixel_y = offset_y
