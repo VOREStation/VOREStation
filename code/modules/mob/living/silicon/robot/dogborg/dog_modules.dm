@@ -128,12 +128,13 @@
 	icon = 'icons/mob/dogborg_vr.dmi'
 	icon_state = "synthtongue"
 	hitsound = 'sound/effects/attackblob.ogg'
-	var/emagged = 0
-	var/busy = 0 	//prevents abuse and runtimes
+	var/emagged = FALSE
+	var/busy = FALSE 	//prevents abuse and runtimes
 	flags = NOBLUDGEON | ALLOW_ATTACK_ANIMATIONS | HIDE_ATTACK_MESSAGE
 	no_attack_log = TRUE
 	/// maths related to how food nutrition = battery charge, cells are already divided by three when licked up
 	var/food_charge_divisor = 3
+	var/gulpsound = 'sound/vore/gulp.ogg'
 
 /obj/item/robot_tongue/attack_self(mob/user)
 	. = ..(user)
@@ -260,6 +261,7 @@
 			//we're swallowing the whole thing if it's sealed, and micros can't climb in, but being destroyed will still tump one out if they somehow found their way in
 			if(sealed)
 				to_chat(user, span_notice("You finish swallowing \the [snackrifice.name]. You taste [taste_text]."))
+				playsound(src, gulpsound, vol = 60, vary = 1, falloff = 0.1, preference = /datum/preference/toggle/eating_noises)
 				qdel(snackrifice)
 				busy = FALSE
 				return
@@ -270,8 +272,10 @@
 				var/obj/item/reagent_containers/food/snacks/snack = snackrifice
 				snack.bitecount++
 				snack.On_Consume(hound, hound)
+				playsound(src, snack.eating_sound, vol = 60, vary = 1, falloff = 0.1, preference = /datum/preference/toggle/eating_noises)
 			else if(istype(snackrifice, /obj/item/reagent_containers/food/drinks))
 				var/obj/item/reagent_containers/food/drinks/drink = snackrifice
+				//no playsound needed for this, drinks have it
 				drink.On_Consume(hound, hound, TRUE)
 		busy = FALSE
 		return

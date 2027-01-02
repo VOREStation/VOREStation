@@ -6,8 +6,8 @@
 	name = "Cybernetic Gun"
 	desc = "A gun commonly used by cyborgs and other robotic lifeforms to stun"
 	borg_flags = COUNTS_AS_ROBOT_GUN //We add flags to this!
-	self_recharge = 1
-	use_external_power = 1
+	self_recharge = TRUE
+	use_external_power = TRUE
 	projectile_type = /obj/item/projectile/beam/lasertag //This is the base gun and should never be used.
 
 /obj/item/gun/energy/robotic/laser
@@ -122,7 +122,6 @@
 		list(mode_name="ten shot burst", burst = 10, burst_accuracy = list(75,75,75,75,75,75,75,75,75,75), dispersion = list(2,2,2,2,2,2,2,2,2,2)),
 		)
 
-
 /// MELEE WEAPONS
 
 /obj/item/melee/robotic //Just the parent. Don't use this one.
@@ -138,10 +137,24 @@
 	hitsound = 'sound/weapons/bite.ogg'
 	throwforce = 0
 	w_class = ITEMSIZE_NORMAL
-	pry = 1
+	pry = TRUE
 	edge = TRUE
 	sharp = TRUE
 	tool_qualities = list(TOOL_CROWBAR)
+
+/obj/item/melee/robotic/jaws/afterattack(atom/target, mob/user, proximity)
+	. = ..()
+	if(!proximity)
+		return
+	//allowing jaws to open snacks and drink cans. doesn't work on beakers
+	if(istype(target, /obj/item/reagent_containers/food/snacks))
+		var/obj/item/reagent_containers/food/snacks/snack = target
+		if(snack.package || snack.canned)
+			snack.attack_self(user)
+	else if(istype(target, /obj/item/reagent_containers/food/drinks))
+		var/obj/item/reagent_containers/food/drinks/drink = target
+		if(!drink.is_open_container())
+			drink.attack_self(user)
 
 /obj/item/melee/robotic/jaws/big
 	name = "combat jaws"
@@ -159,7 +172,8 @@
 	force = 15
 	defend_chance = 5
 	attack_verb = list("nibbled", "bit", "gnawed", "chomped", "nommed")
-	var/emagged = 0
+	var/emagged = FALSE
+
 /obj/item/melee/robotic/jaws/small/attack_self(mob/user)
 	. = ..(user)
 	if(.)
@@ -289,7 +303,7 @@
 	attack_verb = list("slashed", "stabbed", "jabbed", "mauled", "sliced")
 	w_class = ITEMSIZE_NORMAL
 	var/active_force = 35
-	var/active = 0 //Off by default.
+	var/active = FALSE //Off by default.
 	var/lcolor = "#38e541"
 
 /obj/item/melee/robotic/blade/attack_self(mob/user)
