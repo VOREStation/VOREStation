@@ -335,13 +335,7 @@
 		return COMPONENT_VISIBLE_NAME_CHANGED
 
 /datum/component/shadekin/proc/getPhaseSound()
-	switch(phase_sound)
-		if("Normal")
-			return 'sound/effects/stealthoff.ogg'
-		if("Goo")
-			return 'sound/effects/goopy.ogg'
-		else
-			return 'sound/effects/stealthoff.ogg'
+	return GLOB.phase_sounds[phase_sound]
 
 /mob/living/proc/shadekin_control_panel()
 	set name = "Shadekin Control Panel"

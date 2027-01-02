@@ -99,10 +99,7 @@
 	savefile_identifier = PREFERENCE_PLAYER
 
 /datum/preference/choiced/living/shadekin_phase_sound/init_possible_values()
-	return list(
-		"Normal",
-		"Goo"
-	)
+	return assoc_to_keys(GLOB.phase_sounds)
 
 /datum/preference/choiced/living/shadekin_phase_sound/apply_to_living(mob/living/target, value)
 	var/datum/component/shadekin/our_SK = target.get_shadekin_component()
