@@ -28,3 +28,7 @@
   - rscadd: Armory lockers come in firearm and armor flavors, with a Security specific
       override to allow access to regular officers. They are accessible automatically
       on Red or higher threat levels.
+2027-01-02:
+  thgvr:
+  - image: 'Added new belly zones for raptor-borgs: tail, 3 sleeper sizes, and 2 throat
+      sizes!'
