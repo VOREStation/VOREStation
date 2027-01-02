@@ -30,6 +30,14 @@
 		if(!ismovable(X) || istype(X, /obj/effect/overlay))
 			continue
 
+		if(isrobot(X))
+			var/mob/living/silicon/robot/borg = X
+			if(borg.module?.no_slip && !istype(borg.module, /obj/item/robot_module/drone))
+				step_towards(borg, location)
+				continue
+			step_towards(borg, location)
+			step_towards(borg, location)
+
 		if(ishuman(X))
 			var/mob/living/carbon/human/H = X
 			if(istype(H.shoes, /obj/item/clothing/shoes/magboots))
@@ -39,11 +47,11 @@
 					continue
 			step_towards(H, location) //step twice
 			step_towards(H, location)
+
 		else
 			if(break_windows && istype(X, /obj/structure/window)) //shatter windows
 				var/obj/structure/window/W = X
 				W.ex_act(2.0)
-
 			if(isobj(X))
 				var/obj/O = X
 				if(O.anchored)

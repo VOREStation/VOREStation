@@ -453,6 +453,11 @@ GLOBAL_LIST_EMPTY(forced_ambiance_list)
 	if(istype(get_turf(mob), /turf/space)) // Can't fall onto nothing.
 		return
 
+	if(isrobot(mob))
+		var/mob/living/silicon/robot/borg = mob
+		if(borg.module?.no_slip && !istype(borg.module, /obj/item/robot_module/drone))
+			return
+
 	if(ishuman(mob))
 		var/mob/living/carbon/human/H = mob
 		if(H.buckled)

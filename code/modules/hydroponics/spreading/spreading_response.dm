@@ -106,11 +106,15 @@
 
 	//grabbing people
 	if(!victim.anchored && Adjacent(victim) && victim.loc != src.loc)
-		var/can_grab = 1
+		var/can_grab = TRUE
 		if(ishuman(victim))
 			var/mob/living/carbon/human/H = victim
 			if(istype(H.shoes, /obj/item/clothing/shoes/magboots) && (H.shoes.item_flags & NOSLIP))
-				can_grab = 0
+				can_grab = FALSE
+		if(isrobot(victim))
+			var/mob/living/silicon/robot/borg = victim
+			if(borg.module?.no_slip && !istype(borg.module, /obj/item/robot_module/drone))
+				can_grab = FALSE
 		if(can_grab)
 			src.visible_message(span_danger("Tendrils lash out from \the [src] and drag \the [victim] in!"))
 			victim.forceMove(src.loc)

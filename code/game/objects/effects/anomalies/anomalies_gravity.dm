@@ -27,11 +27,19 @@
 			var/mob/living/carbon/human/human = M
 			if(istype(human.shoes, /obj/item/clothing/shoes/magboots) && (human.shoes.item_flags & NOSLIP))
 				continue
+		if(isrobot(M))
+			var/mob/living/silicon/robot/borg = M
+			if(borg.module?.no_slip && !istype(borg.module, /obj/item/robot_module/drone))
+				continue
 		gravShock(M)
 	for(var/mob/living/M in range(4, src))
 		if(ishuman(M))
 			var/mob/living/carbon/human/human = M
 			if(istype(human.shoes, /obj/item/clothing/shoes/magboots) && (human.shoes.item_flags & NOSLIP))
+				continue
+		if(isrobot(M))
+			var/mob/living/silicon/robot/borg = M
+			if(borg.module?.no_slip && !istype(borg.module, /obj/item/robot_module/drone))
 				continue
 		step_towards(M, src)
 	for(var/obj/O in range(0, src))
