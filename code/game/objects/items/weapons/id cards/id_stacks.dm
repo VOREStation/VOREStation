@@ -81,6 +81,18 @@
 	initial_sprite_stack = list("base-stamp-gold", "top-gold", "stamp-n")
 	rank = JOB_SITE_MANAGER
 
+GLOBAL_DATUM(spare_id, /obj/item/card/id/gold/captain/spare)
+
+/obj/item/card/id/gold/captain/spare/Initialize(mapload)
+	. = ..()
+	if(!GLOB.spare_id)
+		GLOB.spare_id = src
+
+/obj/item/card/id/gold/captain/spare/Destroy()
+	if(GLOB.spare_id == src)
+		GLOB.spare_id = null
+	. = ..()
+
 //Medical
 
 /obj/item/card/id/medical
