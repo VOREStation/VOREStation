@@ -1,6 +1,6 @@
 import { useBackend } from 'tgui/backend';
+import { SafeHTML } from 'tgui/components';
 import { Box, Button, LabeledList, Stack } from 'tgui-core/components';
-
 import type {
   LoadoutData,
   LoadoutDataConstant,
@@ -55,8 +55,7 @@ export const SubtabEquipment = (props: {
                     })
                   }
                 >
-                  {/** biome-ignore lint/security/noDangerouslySetInnerHtml: Gear */}
-                  <div dangerouslySetInnerHTML={{ __html: tweak.contents }} />
+                  <SafeHTML html={tweak.contents} />
                 </Button>
               ))}
             </LabeledList.Item>

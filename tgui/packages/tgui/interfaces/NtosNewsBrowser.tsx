@@ -1,5 +1,6 @@
 import { resolveAsset } from 'tgui/assets';
 import { useBackend } from 'tgui/backend';
+import { SafeHTML } from 'tgui/components';
 import { NtosWindow } from 'tgui/layouts';
 import {
   Button,
@@ -87,9 +88,7 @@ const SelectedArticle = (props) => {
       }
     >
       {!!cover && <Image src={resolveAsset(cover)} />}
-      {/** biome-ignore lint/security/noDangerouslySetInnerHtml: News articles are written in premade .html files and cannot be edited by players, so it should be
-       * safe enough to use dangerouslySetInnerHTML here. */}
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <SafeHTML html={content} />
     </Section>
   );
 };

@@ -1,4 +1,5 @@
 import { useBackend } from 'tgui/backend';
+import { SafeHTML } from 'tgui/components';
 import { NtosWindow } from 'tgui/layouts';
 import { Button, Section, Stack, Table } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
@@ -58,9 +59,7 @@ export const NtosFileManager = (props) => {
               </Stack>
             }
           >
-            {/** biome-ignore lint/security/noDangerouslySetInnerHtml: is only ever passed data that has passed through pencode2html
-             * It should be safe enough to support pencode in this way. */}
-            {filedata && <div dangerouslySetInnerHTML={{ __html: filedata }} />}
+            {filedata && <SafeHTML html={filedata} />}
           </Section>
         )) || (
           <>

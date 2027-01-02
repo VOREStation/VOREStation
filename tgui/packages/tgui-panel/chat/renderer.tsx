@@ -6,6 +6,7 @@
 
 import { createRoot } from 'react-dom/client';
 import { createLogger } from 'tgui/logging';
+import { sanitizeChat } from 'tgui/sanitize';
 import { reportUncaughtError } from 'tgui/stack';
 import { Tooltip } from 'tgui-core/components';
 import { EventEmitter } from 'tgui-core/events';
@@ -533,7 +534,6 @@ class ChatRenderer {
     }
   }
 
-  // eslint-disable-next-line complexity
   processBatch(
     batch: SerializedMessage[],
     options: {
@@ -590,7 +590,7 @@ class ChatRenderer {
         }
         // Payload is HTML
         else if (message.html) {
-          message.html = stripNewLineFlood(message.html); // Do not allow more than 3 new lines in a row
+          message.html = sanitizeChat(stripNewLineFlood(message.html)); // Do not allow more than 3 new lines in a row
           node.innerHTML = this.prependTimestamps
             ? getChatTimestamp(message) + message.html
             : message.html;
@@ -646,7 +646,7 @@ class ChatRenderer {
 
           reactRoot.render(
             <Element {...outputProps}>
-              {/** biome-ignore lint/security/noDangerouslySetInnerHtml: Chat rendere */}
+              {/** biome-ignore lint/security/noDangerouslySetInnerHtml: Chat renderer */}
               <span dangerouslySetInnerHTML={oldHtml} />
             </Element>,
           );

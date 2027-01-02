@@ -1,5 +1,6 @@
 import { type RefObject, useEffect, useRef, useState } from 'react';
 import { useBackend } from 'tgui/backend';
+import { SafeHTML } from 'tgui/components';
 import { Window } from 'tgui/layouts';
 import {
   Blink,
@@ -263,12 +264,7 @@ export const TicketsPanel = (props) => {
                         <Stack>
                           <Stack.Item>#{selected_ticket.id}:</Stack.Item>
                           <Stack.Item>
-                            <div
-                              // biome-ignore lint/security/noDangerouslySetInnerHtml: Ticket data
-                              dangerouslySetInnerHTML={{
-                                __html: selected_ticket.name,
-                              }}
-                            />
+                            <SafeHTML html={selected_ticket.name} />
                           </Stack.Item>
                         </Stack>
                       </LabeledList.Item>
@@ -316,12 +312,7 @@ export const TicketsPanel = (props) => {
                         </LabeledList.Item>
                       )}
                       <LabeledList.Item label="Actions">
-                        <div
-                          // biome-ignore lint/security/noDangerouslySetInnerHtml: Ticket data
-                          dangerouslySetInnerHTML={{
-                            __html: selected_ticket.actions,
-                          }}
-                        />
+                        <SafeHTML html={selected_ticket.actions} />
                       </LabeledList.Item>
                     </LabeledList>
                   </Section>
@@ -334,13 +325,7 @@ export const TicketsPanel = (props) => {
                         {Object.keys(selected_ticket.log)
                           .slice(0)
                           .map((L, i) => (
-                            <div
-                              key={i}
-                              // biome-ignore lint/security/noDangerouslySetInnerHtml: Ticket data
-                              dangerouslySetInnerHTML={{
-                                __html: selected_ticket.log[L],
-                              }}
-                            />
+                            <SafeHTML key={i} html={selected_ticket.log[L]} />
                           ))}
                       </Stack.Item>
                     </Stack>

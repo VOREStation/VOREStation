@@ -1,8 +1,8 @@
 import { useBackend } from 'tgui/backend';
+import { SafeHTML } from 'tgui/components';
 import { NtosWindow } from 'tgui/layouts';
 import { Box, Button, Section, Table } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
-
 import type { file } from './NtosFileManager';
 
 type Data = {
@@ -95,9 +95,7 @@ export const NtosWordProcessor = (props) => {
                 </Button>
               </Box>
               <Section mt={1}>
-                {/** biome-ignore lint/security/noDangerouslySetInnerHtml: is only ever passed data that has passed through pencode2html
-                 * It should be safe enough to support pencode in this way.*/}
-                <div dangerouslySetInnerHTML={{ __html: filedata! }} />
+                <SafeHTML html={filedata} />
               </Section>
             </Section>
           )}

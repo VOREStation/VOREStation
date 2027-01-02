@@ -1,9 +1,9 @@
 import { Component, type ComponentProps } from 'react';
 import { useBackend } from 'tgui/backend';
+import { SafeHTML } from 'tgui/components';
 import { Box, Button, Icon, Stack } from 'tgui-core/components';
 import { shallowDiffers } from 'tgui-core/react';
 import { decodeHtmlEntities } from 'tgui-core/string';
-
 import { Port, type PortProps } from './Port';
 import {
   type CircuitData,
@@ -185,14 +185,7 @@ export class CircuitComponent extends Component<CircuitProps, CircuitState> {
                 tooltip={
                   <Box>
                     <Box mb={1}>
-                      {
-                        <div
-                          // biome-ignore lint/security/noDangerouslySetInnerHtml: All of the descriptions are pulled from the game files
-                          dangerouslySetInnerHTML={{
-                            __html: circuit.extended_desc,
-                          }}
-                        />
-                      }
+                      {<SafeHTML html={circuit.extended_desc} />}
                     </Box>
                     {!!circuit.power_draw_idle && (
                       <Box

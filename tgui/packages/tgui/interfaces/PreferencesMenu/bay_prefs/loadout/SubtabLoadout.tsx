@@ -1,7 +1,7 @@
 import { Fragment, useState } from 'react';
 import { useBackend } from 'tgui/backend';
+import { SafeHTML } from 'tgui/components';
 import { Box, Button, Section, Stack, Table } from 'tgui-core/components';
-
 import type {
   LoadoutData,
   LoadoutDataConstant,
@@ -115,12 +115,7 @@ export const SubtabLoadout = (props: {
                                 })
                               }
                             >
-                              <div
-                                // biome-ignore lint/security/noDangerouslySetInnerHtml: Loadouts
-                                dangerouslySetInnerHTML={{
-                                  __html: tweak.contents,
-                                }}
-                              />
+                              <SafeHTML html={tweak.contents} />
                             </Button>
                           </Box>
                         ))}

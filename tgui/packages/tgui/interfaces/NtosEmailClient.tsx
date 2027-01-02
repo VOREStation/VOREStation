@@ -1,4 +1,5 @@
 import { useBackend } from 'tgui/backend';
+import { SafeHTML } from 'tgui/components';
 import { NtosWindow } from 'tgui/layouts';
 import {
   AnimatedNumber,
@@ -322,9 +323,7 @@ export const NtosEmailClientViewMessage = (props: {
           ''}
         <LabeledList.Item label="Message" verticalAlign="top">
           <Section>
-            {/** biome-ignore lint/security/noDangerouslySetInnerHtml: is only ever passed data that has passed through pencode2html
-             * It should be safe enough to support pencode in this way. */}
-            <div dangerouslySetInnerHTML={{ __html: cur_body! }} />
+            <SafeHTML html={cur_body} />
           </Section>
         </LabeledList.Item>
       </LabeledList>
@@ -445,9 +444,7 @@ const NtosEmailClientNewMessage = (props) => {
           <Stack>
             <Stack.Item grow>
               <Section width="99%" inline>
-                {/** biome-ignore lint/security/noDangerouslySetInnerHtml: is only ever passed data that has passed through pencode2html
-                 * It should be safe enough to support pencode in this way. */}
-                <div dangerouslySetInnerHTML={{ __html: msg_body! }} />
+                <SafeHTML html={msg_body} />
               </Section>
             </Stack.Item>
             <Stack.Item>

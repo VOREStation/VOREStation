@@ -5,3 +5,4 @@
  */
 
 export { NanoMap } from './NanoMap';
+export { SafeHTML } from './SafeHtml';

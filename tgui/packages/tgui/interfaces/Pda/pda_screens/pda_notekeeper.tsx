@@ -1,4 +1,5 @@
 import { useBackend } from 'tgui/backend';
+import { SafeHTML } from 'tgui/components';
 import { Box, Button, Section, Table } from 'tgui-core/components';
 
 type Data = { note: string; notename: string };
@@ -91,8 +92,7 @@ export const pda_notekeeper = (props) => {
         </Button>
       </Section>
       <Section>
-        {/** biome-ignore lint/security/noDangerouslySetInnerHtml: Markdown in PDA notes */}
-        <div dangerouslySetInnerHTML={{ __html: note }} />
+        <SafeHTML html={note} />
       </Section>
     </Box>
   );

@@ -1,13 +1,14 @@
 import { useBackend } from 'tgui/backend';
+import { SafeHTML } from 'tgui/components';
 import { Window } from 'tgui/layouts';
 import { Box, Section, Stack, Tabs } from 'tgui-core/components';
 
 type data = {
   namae: string;
   names: string[];
-  descriptions: Record<string, string>[];
-  categories: Record<string, string>[];
-  tutorials: Record<string, string>[];
+  descriptions: Record<string, string>;
+  categories: Record<string, string>;
+  tutorials: Record<string, string>;
   selection: string;
 };
 
@@ -74,12 +75,7 @@ export const TraitDescription = (props) => {
       <b>Details & How to Use:</b>
       <br />
       <br />
-      <div
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: Internal trait data
-        dangerouslySetInnerHTML={{
-          __html: tutorials[name] as unknown as string,
-        }}
-      />
+      <SafeHTML html={tutorials[name]} />
     </Section>
   );
 };

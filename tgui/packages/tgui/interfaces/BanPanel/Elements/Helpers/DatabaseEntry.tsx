@@ -1,6 +1,6 @@
 import { useBackend } from 'tgui/backend';
+import { SafeHTML } from 'tgui/components';
 import { Box, Button, Divider, Stack, Table } from 'tgui-core/components';
-
 import { getBoxColor } from '../../functions';
 import type { Data, DatabaseRecord } from '../../types';
 
@@ -122,8 +122,7 @@ export const DatabaseEntry = (props: { databaseRecord: DatabaseRecord }) => {
           </Table.Row>
           <Table.Row backgroundColor={getBoxColor(!!unbanned, !!auto)[1]}>
             <Table.Cell colSpan={7}>
-              {/** biome-ignore lint/security/noDangerouslySetInnerHtml: DB data */}
-              <div dangerouslySetInnerHTML={{ __html: edits }} />
+              <SafeHTML html={edits} />
             </Table.Cell>
           </Table.Row>
         </>
