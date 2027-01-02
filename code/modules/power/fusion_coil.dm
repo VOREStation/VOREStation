@@ -1,7 +1,7 @@
 /obj/item/fusion_coil
 	name = "fusion coil"
 	desc = "A special heavy-duty battery used to recharge SMES units. It dumps its entire power reserve into the SMES unit at once, and cannot be recharged locally. Safety systems on the coil itself mean it can't be used on charged SMES units if it would put them over their capacity."
-	icon = 'icons/obj/power_cells.dmi'
+	icon = 'icons/obj/machines/power/power_cells.dmi'
 	icon_state = "fc_spent"
 	light_color = "#30B5E6"
 	var/light_color_danger = "#D04E4C"

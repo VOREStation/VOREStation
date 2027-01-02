@@ -67,7 +67,7 @@
 
 /obj/structure/prop/grid_checker
 	desc = "An array of conventional power storage units, for when the added charge longivity and cost of a SMES unit is unneded or impractical."
-	icon = 'icons/obj/power.dmi'
+	icon = 'icons/obj/machines/power/structures/power.dmi'
 	icon_state = "gridchecker_off"
 	name = "capacitor bank"
 

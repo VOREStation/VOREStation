@@ -2,7 +2,7 @@
 /obj/machinery/power/port_gen
 	name = "Placeholder Generator"	//seriously, don't use this. It can't be anchored without VV magic.
 	desc = "A portable generator for emergency backup power"
-	icon = 'icons/obj/power_vr.dmi'
+	icon = 'icons/obj/machines/power/structures/power_vr.dmi'
 	icon_state = "portgen0"
 	density = TRUE
 	anchored = FALSE

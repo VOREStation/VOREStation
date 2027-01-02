@@ -28,6 +28,7 @@
 // random cooldowns
 #define COOLDOWN_VENOM_MILKING "venom_milking"
 #define COOLDOWN_SHIP_REFRESH "ship_refresh"
+#define COOLDOWN_POWERSYSTEM_SCAN "power_system_scan"
 
 // admin verb cooldowns
 #define COOLDOWN_INTERNET_SOUND "internet_sound"

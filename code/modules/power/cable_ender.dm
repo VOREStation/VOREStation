@@ -5,7 +5,7 @@
 //if powernetless_only = 1, will only get connections without powernet
 /obj/structure/cable/ender
 	// Pretend to be heavy duty power cable
-	icon = 'icons/obj/power_cond_heavy.dmi'
+	icon = 'icons/obj/machines/power/cables/power_cond_heavy.dmi'
 	name = "large power cable"
 	desc = "This cable is tough. It cannot be cut with simple hand tools."
 	plane = PLATING_PLANE

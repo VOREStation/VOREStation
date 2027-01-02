@@ -6981,13 +6981,6 @@
 	},
 /turf/simulated/floor/tiled/freezer,
 /area/surface/outpost/main/restroom)
-"pm" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/overlay/snow/floor,
-/turf/simulated/floor/tiled/steel_dirty{
-	outdoors = 1
-	},
-/area/surface/outpost/main/dorms)
 "pn" = (
 /obj/machinery/door/airlock/mining{
 	autoclose = 0;
@@ -13103,11 +13096,6 @@
 /obj/effect/overlay/snow/floor,
 /turf/simulated/floor/tiled/steel/sif/planetuse,
 /area/surface/outpost/research/xenoresearch/xenobiology)
-"Cl" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/overlay/snow/floor,
-/turf/simulated/floor/tiled/steel/sif/planetuse,
-/area/surface/outside/plains/outpost)
 "Cm" = (
 /obj/machinery/portable_atmospherics/canister/nitrogen,
 /obj/effect/floor_decal/industrial/warning{
@@ -37774,7 +37762,7 @@ al
 aI
 al
 ov
-pm
+ov
 pX
 al
 aI
@@ -51698,7 +51686,7 @@ zz
 BA
 xe
 Ck
-Cl
+ff
 bm
 CQ
 al
@@ -51954,8 +51942,8 @@ xo
 xo
 xo
 xo
-Cl
-Cl
+ff
+ff
 bm
 CQ
 al
@@ -52211,7 +52199,7 @@ AO
 Bi
 Ds
 xo
-Cl
+ff
 ue
 ue
 CQ

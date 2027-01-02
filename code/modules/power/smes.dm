@@ -593,9 +593,9 @@ GLOBAL_LIST_EMPTY(smeses)
 /obj/machinery/power/smes/buildable/hybrid
 	name = "hybrid power storage unit"
 	desc = "A high-capacity superconducting magnetic energy storage (SMES) unit, modified with alien technology to generate small amounts of power from seemingly nowhere."
-	icon = 'icons/obj/power_vr.dmi'
+	icon = 'icons/obj/machines/power/structures/power_vr.dmi'
 	var/recharge_rate = 10 KILOWATTS
-	var/overlay_icon = 'icons/obj/power_vr.dmi'
+	var/overlay_icon = 'icons/obj/machines/power/structures/power_vr.dmi'
 
 /obj/machinery/power/smes/buildable/hybrid/attackby(obj/item/W as obj, mob/user as mob)
 	if(W.has_tool_quality(TOOL_SCREWDRIVER) || W.has_tool_quality(TOOL_WIRECUTTER))

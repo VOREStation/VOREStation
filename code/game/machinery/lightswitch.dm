@@ -4,7 +4,7 @@
 /obj/machinery/light_switch
 	name = "light switch"
 	desc = "It turns lights on and off. What are you, simple?"
-	icon = 'icons/obj/power_vr.dmi' // VOREStation Edit
+	icon = 'icons/obj/machines/power/structures/power_vr.dmi' // VOREStation Edit
 	icon_state = "light1"
 	layer = ABOVE_WINDOW_LAYER
 	anchored = TRUE
@@ -96,6 +96,6 @@
 /obj/machinery/light_switch/breaker
 	name = "lights breaker"
 	desc = "A breaker for controlling power to the lights connected to the circuit."
-	icon = 'icons/obj/power_breaker.dmi'
+	icon = 'icons/obj/machines/power/structures/power_breaker.dmi'
 	icon_state = "light1"
 	on = 0

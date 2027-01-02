@@ -1,7 +1,7 @@
 /obj/machinery/power/port_gen/pacman/super/potato
 	name = "nuclear reactor"
 	desc = "PTTO-3, an industrial all-in-one nuclear power plant by Neo-Chernobyl GmbH. It uses uranium as a fuel source. Rated for 200 kW max safe output."
-	icon = 'icons/obj/power.dmi'
+	icon = 'icons/obj/machines/power/structures/power.dmi'
 	icon_state = "potato"
 	time_per_sheet = 1152 //same power output, but a 50 sheet stack will last 4 hours at max safe power
 	power_gen = 50 KILOWATTS
@@ -76,7 +76,7 @@
 /obj/machinery/power/rtg
 	name = "radioisotope thermoelectric generator"
 	desc = "A simple nuclear power generator, used in small outposts to reliably provide power for decades."
-	icon = 'icons/obj/power_vr.dmi'
+	icon = 'icons/obj/machines/power/structures/power_vr.dmi'
 	icon_state = "rtg"
 	density = TRUE
 	use_power = USE_POWER_OFF
@@ -196,7 +196,7 @@
 
 /obj/machinery/power/rtg/fake_gen/grid
 	desc = "An array of conventional power storage units, for when the added charge longivity and cost of a SMES unit is unneded or impractical."
-	icon = 'icons/obj/power.dmi'
+	icon = 'icons/obj/machines/power/structures/power.dmi'
 	icon_state = "gridchecker_off"
 	name = "capacitor bank"
 	power_gen = 12 KILOWATTS
@@ -354,7 +354,7 @@
 /obj/machinery/power/rtg/reg
 	name = "d-type rotary electric generator"
 	desc = "It looks kind of like a large hamster wheel."
-	icon = 'icons/obj/power_vrx96.dmi'
+	icon = 'icons/obj/machines/power/structures/power_vrx96.dmi'
 	icon_state = "reg"
 	circuit = /obj/item/circuitboard/machine/reg_d
 	irradiate = FALSE
@@ -587,7 +587,7 @@
 /obj/machinery/power/rtg/antimatter_core
 	name = "\improper Antique Anti-Matter Reactor"
 	desc = "Reacts hydrogen and anti-hydrogen with a phoron moderator to produce near limitless power! The magnetic fields are prone to easily rupturing, so the reactor design never took off."
-	icon = 'icons/am_engine.dmi'
+	icon = 'icons/obj/machines/power/am_engine.dmi'
 	icon_state = "core_on"
 	power_gen = 1 MEGAWATTS
 	irradiate = FALSE // Green energy!
