@@ -549,14 +549,24 @@
 
 	var/mob/living/carbon/human/C = src
 	if(!C.wing_style) //The species var isn't taken into account here, as it's only purpose is to give this proc to a person.
-		to_chat(src, "You cannot fly without wings!!")
+		to_chat(src, span_warning("You cannot fly without wings!"))
 		return
 	if(C.incapacitated(INCAPACITATION_ALL))
-		to_chat(src, "You cannot fly in this state!")
+		to_chat(src, span_warning("You cannot fly in this state!"))
 		return
 	if(C.nutrition < 25 && !C.flying) //Don't have any food in you?" You can't fly.
 		to_chat(C, span_notice("You lack the nutrition to fly."))
 		return
+	// No flying in the vacuum of space
+	if(!C.flying)
+		var/datum/gas_mixture/environment = C.loc.return_air()
+		var/pressure = environment ? environment.return_pressure() : 0
+		if(pressure < FLIGHT_VACUUM_PRESSURE)
+			to_chat(C, span_warning("There is no air to fly through."))
+			return
+		if(pressure < FLIGHT_MIN_PRESSURE && C.mob_get_gravity())
+			to_chat(C, span_warning("The air is too thin to keep you aloft against gravity."))
+			return
 
 	C.flying = !C.flying
 	update_floating()
