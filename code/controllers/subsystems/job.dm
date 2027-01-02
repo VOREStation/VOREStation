@@ -728,10 +728,17 @@ SUBSYSTEM_DEF(job)
 	var/mob/living/item_carrier // Capture crystal spawning
 	var/vorgans = FALSE // capture crystal simplemob spawning
 
+	// Jobs with a dedicated restricted spawnpoint (Prisoners) should always use it instead of the generic late-join preference.
+	for(var/spawn_name in GLOB.spawntypes)
+		var/datum/spawnpoint/parsed_spawnpoint = GLOB.spawntypes[spawn_name]
+		if(parsed_spawnpoint.restrict_job && (rank in parsed_spawnpoint.restrict_job) && parsed_spawnpoint.check_job_spawning(rank))
+			spawnpos = parsed_spawnpoint
+			break
+
 	// Remove fail_deadly addition on offmap_spawn
 
 	//Spawn them at their preferred one
-	if(spawn_client?.prefs.read_preference(/datum/preference/choiced/living/spawnpoint))
+	if(!spawnpos && spawn_client?.prefs.read_preference(/datum/preference/choiced/living/spawnpoint))
 		if(spawn_client.prefs.read_preference(/datum/preference/choiced/living/spawnpoint) == "Vorespawn - Prey")
 			var/list/preds = list()
 			var/list/pred_names = list() //This is cringe

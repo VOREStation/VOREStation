@@ -80,6 +80,8 @@
 	name = JOB_PILOT
 /obj/effect/landmark/start/visitor
 	name = JOB_ALT_VISITOR
+/obj/effect/landmark/start/prisoner
+	name = JOB_PRISONER
 /obj/effect/landmark/start/ai
 	name = JOB_AI
 /obj/effect/landmark/start/cyborg

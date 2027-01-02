@@ -129,7 +129,7 @@
 /datum/preference/numeric/human/job_engsec_low/apply_to_human(mob/living/carbon/human/target, value)
 	return
 
-// VOREStation Add - Talon job bitflags
+// Talon job bitflags
 /datum/preference/numeric/human/job_talon_high
 	savefile_key = "job_talon_high"
 	savefile_identifier = PREFERENCE_CHARACTER
@@ -171,7 +171,52 @@
 
 /datum/preference/numeric/human/job_talon_low/apply_to_human(mob/living/carbon/human/target, value)
 	return
-// VOREStation Add End
+
+// Misc jobs bitflags
+/datum/preference/numeric/human/job_misc_high
+	savefile_key = "job_misc_high"
+	savefile_identifier = PREFERENCE_CHARACTER
+	category = PREFERENCE_CATEGORY_NON_CONTEXTUAL
+	can_randomize = FALSE
+	minimum = 0
+	maximum = 65535
+
+/datum/preference/numeric/human/job_misc_high/create_default_value()
+	return 0
+
+/datum/preference/numeric/human/job_misc_high/apply_to_human(mob/living/carbon/human/target, value)
+	return
+
+/datum/preference/numeric/human/job_misc_med
+	savefile_key = "job_misc_med"
+	savefile_identifier = PREFERENCE_CHARACTER
+	category = PREFERENCE_CATEGORY_NON_CONTEXTUAL
+	can_randomize = FALSE
+	minimum = 0
+	maximum = 65535
+
+/datum/preference/numeric/human/job_misc_med/create_default_value()
+	return 0
+
+/datum/preference/numeric/human/job_misc_med/apply_to_human(mob/living/carbon/human/target, value)
+	return
+
+/datum/preference/numeric/human/job_misc_low
+	savefile_key = "job_misc_low"
+	savefile_identifier = PREFERENCE_CHARACTER
+	category = PREFERENCE_CATEGORY_NON_CONTEXTUAL
+	can_randomize = FALSE
+	minimum = 0
+	maximum = 65535
+
+/datum/preference/numeric/human/job_misc_low/create_default_value()
+	return 0
+
+/datum/preference/numeric/human/job_misc_low/apply_to_human(mob/living/carbon/human/target, value)
+	return
+
+
+
 
 // Alternate option preference (0-2)
 
@@ -428,10 +473,12 @@
 	pref.write_preference_by_type(/datum/preference/numeric/human/job_medsci_med, pref.read_preference(/datum/preference/numeric/human/job_medsci_med) | pref.read_preference(/datum/preference/numeric/human/job_medsci_high))
 	pref.write_preference_by_type(/datum/preference/numeric/human/job_engsec_med, pref.read_preference(/datum/preference/numeric/human/job_engsec_med) | pref.read_preference(/datum/preference/numeric/human/job_engsec_high))
 	pref.write_preference_by_type(/datum/preference/numeric/human/job_talon_med, pref.read_preference(/datum/preference/numeric/human/job_talon_med) | pref.read_preference(/datum/preference/numeric/human/job_talon_high)) //VOREStation Add
+	pref.write_preference_by_type(/datum/preference/numeric/human/job_misc_med, pref.read_preference(/datum/preference/numeric/human/job_misc_med) | pref.read_preference(/datum/preference/numeric/human/job_misc_high)) //VOREStation Add
 	pref.write_preference_by_type(/datum/preference/numeric/human/job_civilian_high, 0)
 	pref.write_preference_by_type(/datum/preference/numeric/human/job_medsci_high, 0)
 	pref.write_preference_by_type(/datum/preference/numeric/human/job_engsec_high, 0)
-	pref.write_preference_by_type(/datum/preference/numeric/human/job_talon_high, 0) //VOREStation Add
+	pref.write_preference_by_type(/datum/preference/numeric/human/job_talon_high, 0)
+	pref.write_preference_by_type(/datum/preference/numeric/human/job_misc_high, 0)
 
 // Level is equal to the desired new level of the job. So for a value of 4, we want to disable the job.
 /datum/category_item/player_setup_item/occupation/proc/SetJobDepartment(datum/job/job, level)
@@ -455,12 +502,15 @@
 			high_type = /datum/preference/numeric/human/job_engsec_high
 			med_type = /datum/preference/numeric/human/job_engsec_med
 			low_type = /datum/preference/numeric/human/job_engsec_low
-		//VOREStation Add
 		if(TALON)
 			high_type = /datum/preference/numeric/human/job_talon_high
 			med_type = /datum/preference/numeric/human/job_talon_med
 			low_type = /datum/preference/numeric/human/job_talon_low
-		//VOREStation Add End
+		if(MISC)
+			high_type = /datum/preference/numeric/human/job_misc_high
+			med_type = /datum/preference/numeric/human/job_misc_med
+			low_type = /datum/preference/numeric/human/job_misc_low
+
 		else
 			return 0
 
@@ -493,11 +543,13 @@
 	pref.write_preference_by_type(/datum/preference/numeric/human/job_engsec_med, 0)
 	pref.write_preference_by_type(/datum/preference/numeric/human/job_engsec_low, 0)
 
-	//VOREStation Add
 	pref.write_preference_by_type(/datum/preference/numeric/human/job_talon_high, 0)
 	pref.write_preference_by_type(/datum/preference/numeric/human/job_talon_med, 0)
 	pref.write_preference_by_type(/datum/preference/numeric/human/job_talon_low, 0)
-	//VOREStation Add End
+
+	pref.write_preference_by_type(/datum/preference/numeric/human/job_misc_high, 0)
+	pref.write_preference_by_type(/datum/preference/numeric/human/job_misc_med, 0)
+	pref.write_preference_by_type(/datum/preference/numeric/human/job_misc_low, 0)
 
 	pref.write_preference_by_type(/datum/preference/player_alt_titles, list())
 
@@ -532,7 +584,6 @@
 					return read_preference(/datum/preference/numeric/human/job_engsec_med)
 				if(3)
 					return read_preference(/datum/preference/numeric/human/job_engsec_low)
-		//VOREStation Add
 		if(TALON)
 			switch(level)
 				if(1)
@@ -541,5 +592,12 @@
 					return read_preference(/datum/preference/numeric/human/job_talon_med)
 				if(3)
 					return read_preference(/datum/preference/numeric/human/job_talon_low)
-		//VOREStation Add End
+		if(MISC)
+			switch(level)
+				if(1)
+					return read_preference(/datum/preference/numeric/human/job_misc_high)
+				if(2)
+					return read_preference(/datum/preference/numeric/human/job_misc_med)
+				if(3)
+					return read_preference(/datum/preference/numeric/human/job_misc_low)
 	return 0

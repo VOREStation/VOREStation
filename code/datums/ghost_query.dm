@@ -219,3 +219,10 @@
 	You MUST NOT use your station character!!!"
 	be_special_flag = BE_SURVIVOR
 	cutoff_number = 1
+
+
+/datum/ghost_query/prisoner
+	role_name = "Prisoner"
+	question = "A prisoner suspended in cryosleep has awoken in their pod aboard the station.\
+	Would you like to play as the occupant?"
+	cutoff_number = 1
