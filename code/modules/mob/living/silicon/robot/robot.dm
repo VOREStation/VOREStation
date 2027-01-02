@@ -1781,3 +1781,7 @@
 	if(!uncapped && sprite_datum?.size_limit && max_size > sprite_datum.size_limit)
 		max_size = sprite_datum.size_limit
 	. = ..(max_size, animate, uncapped, ignore_prefs, aura_animation, allow_stripping)
+
+/mob/living/silicon/robot/can_feed()
+	// Dogborgs need to be able to lick up stuff, this only applies specifically to food. beakers/pills are ignored.
+	return istype(get_active_hand(), /obj/item/robot_tongue)
