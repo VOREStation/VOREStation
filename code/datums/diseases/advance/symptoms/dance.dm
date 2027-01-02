@@ -10,7 +10,7 @@
 	symptom_delay_min = 15 SECONDS
 	symptom_delay_max = 30 SECONDS
 
-	prefixes = list("Dancing ", "Footloose ", "Frenzied ", "Groovy ")
+	prefixes = list("Dancing ", "Footloose ", "Frenzied ", "Groovy ", "Silly ")
 	bodies = list("Tremor", "Jig", "Shuffle", "Spasm")
 	suffixes = list(" Fit", " Twitch")
 

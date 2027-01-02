@@ -1,12 +1,12 @@
 GLOBAL_LIST_EMPTY(archive_diseases)
 
 GLOBAL_LIST_INIT(advance_cures, list(
-	list(REAGENT_ID_WATER, REAGENT_ID_NUTRIMENT, REAGENT_ID_IRON),
+	list(REAGENT_ID_WATER, REAGENT_ID_NUTRIMENT, REAGENT_ID_IRON, REAGENT_ID_COPPER),
 	list(REAGENT_ID_ETHANOL, REAGENT_ID_RADIUM, REAGENT_ID_POTASSIUM, REAGENT_ID_LITHIUM),
 	list(REAGENT_ID_SODIUMCHLORIDE, REAGENT_ID_NICOTINE, REAGENT_ID_BLISS),
 	list(REAGENT_ID_ANTITOXIN, REAGENT_ID_ETHYLREDOXRAZINE, REAGENT_ID_FUEL, REAGENT_ID_CLEANER),
 	list(REAGENT_ID_SPACEACILLIN, REAGENT_ID_MINDBREAKER, REAGENT_ID_CRYOXADONE),
-	list(REAGENT_ID_TRAMADOL, REAGENT_ID_KELOTANE, REAGENT_INAPROVALINE),
+	list(REAGENT_ID_TRAMADOL, REAGENT_ID_KELOTANE, REAGENT_ID_INAPROVALINE),
 	list(REAGENT_ID_LEPORAZINE, REAGENT_ID_HOLYWATER, REAGENT_ID_ALKYSINE),
 	list(REAGENT_ID_PAROXETINE, REAGENT_ID_RADIUM, REAGENT_ID_PHORON),
 	list(REAGENT_ID_ADRANOL, REAGENT_ID_MUTAGEN, REAGENT_ID_ARITHRAZINE),
@@ -92,11 +92,12 @@ GLOBAL_LIST_INIT(advance_cures, list(
 	qdel(src)
 
 /datum/disease/advance/Copy()
-	var/datum/disease/advance/A = ..()
-	QDEL_LIST(A.symptoms)
+	var/datum/disease/advance/A = new /datum/disease/advance(FALSE)
 	for(var/datum/symptom/S as anything in symptoms)
 		A.symptoms += S.Copy()
-	A.virus_modifiers = virus_modifiers
+	A.name = name
+	A.strain_data = strain_data.Copy()
+	A.virus_modifiers = virus_modifiers & ~(PROCESSING|HAS_TIMER)
 	A.spread_flags = spread_flags
 	A.disease_flags = disease_flags
 	A.resistance = resistance
@@ -170,15 +171,15 @@ GLOBAL_LIST_INIT(advance_cures, list(
 	return generated
 
 /datum/disease/advance/proc/Refresh(new_name = FALSE, archive = FALSE)
+	if(!keepid)
+		id = null
+
 	GenerateProperties()
 	AssignProperties()
 	if(s_processing && length(symptoms))
 		for(var/datum/symptom/S in symptoms)
 			S.Start(src)
 			S.OnStageChange(src)
-
-	if(!keepid)
-		id = null
 
 	if(!GLOB.archive_diseases[GetDiseaseID()])
 		if(new_name)
@@ -237,7 +238,7 @@ GLOBAL_LIST_INIT(advance_cures, list(
 	SetSpread()
 	permeability_mod = max(CEILING(0.4 * transmission, 1), 1)
 	cure_chance = clamp(7.5 - (0.5 * resistance), 5, 10)
-	stage_prob = max(stage_rate, 2)
+	stage_threshold = 100 / (1 + stage_rate * 0.1)
 	SetDanger(severity)
 	GenerateCure()
 	symptoms = sortList(symptoms, GLOBAL_PROC_REF(cmp_advdisease_symptomid_asc))
@@ -287,18 +288,20 @@ GLOBAL_LIST_INIT(advance_cures, list(
 			danger = "Unknown"
 
 /datum/disease/advance/proc/GenerateCure()
-	if(GLOB.archive_diseases[id])
-		var/datum/disease/advance/archived = GLOB.archive_diseases[id]
-		cures = archived.cures
+	var/datum/disease/advance/archived = GLOB.archive_diseases[GetDiseaseID()]
+	if(archived)
+		cures = archived.cures.Copy()
 		cure_text = archived.cure_text
-	else
-		var/res = clamp(resistance - (length(symptoms) / 2), 1, length(GLOB.advance_cures))
-		cures = list(pick(GLOB.advance_cures[res]))
-		var/datum/reagent/cure_reag = SSchemistry.chemical_reagents[cures[1]]
-		if(!cure_reag) // Something went terribly wrong, return to sippy
-			cure_reag = /datum/reagent/water
-		cure_text = cure_reag.name
-		archivecure = res
+		return
+
+	var/res = clamp(resistance - (length(symptoms) / 2), 1, length(GLOB.advance_cures))
+	cures = list(pick(GLOB.advance_cures[res]))
+	var/datum/reagent/cure_reag = SSchemistry.chemical_reagents[cures[1]]
+	if(!cure_reag) // Something went terribly wrong, return to sippy
+		cure_reag = /datum/reagent/water
+		to_chat(world, "Something went wrong! Virus cure is now WATER.")
+	cure_text = cure_reag.name
+	archivecure = res
 	return
 
 // Randomly generate a symptom, has a chance to lose or gain a symptom.
@@ -340,6 +343,7 @@ GLOBAL_LIST_INIT(advance_cures, list(
 		var/s = safepick(symptoms)
 		if(s)
 			NeuterSymptom(s)
+			Refresh(TRUE)
 
 // Falter the disease, making it non-spreadable.
 /datum/disease/advance/proc/Falter()
@@ -541,6 +545,7 @@ ADMIN_VERB(AdminCreateVirus, R_SPAWN|R_EVENT, "Create Advanced Virus", "Create a
 			A.Evolve(minimum, clamp(A.severity + 4, minimum, 9))
 			A.id = GetDiseaseID()
 			A.keepid = TRUE
+			A.Refresh()
 	else
 		A.initial = FALSE
 	infectee.addDisease(A)

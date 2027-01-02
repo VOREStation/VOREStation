@@ -3,6 +3,7 @@
 	medical_name = "Apidaemia"
 	form = "Infection"
 	max_stages = 4
+	stage_threshold = 50 // Fast one
 	spread_text = "On contact"
 	spread_flags = DISEASE_SPREAD_BLOOD | DISEASE_SPREAD_FLUIDS | DISEASE_SPREAD_CONTACT
 	cure_text = REAGENT_SUGAR
