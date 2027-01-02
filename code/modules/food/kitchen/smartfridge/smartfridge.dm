@@ -193,7 +193,11 @@
 
 /obj/machinery/smartfridge/proc/find_record(obj/item/O)
 	for(var/datum/stored_item/I as anything in item_records)
-		if((O.type == I.item_path) && (O.name == I.item_name))
+		if(istype(O, /obj/item/stack))
+			var/obj/item/stack/S = O
+			if(S.is_stackable_with(I.item_path))
+				return I
+		else if((O.type == I.item_path) && (O.name == I.item_name))
 			return I
 	return null
 
