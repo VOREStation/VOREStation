@@ -189,7 +189,11 @@
 					to_chat(user, span_warning("This [W] does not seem to fit."))
 					return
 
-			var/mob/living/silicon/robot/O = new /mob/living/silicon/robot(get_turf(loc), FALSE, TRUE)
+			var/robot_type = /mob/living/silicon/robot
+			if(istype(W, /obj/item/mmi/inert/proteanshell_mmi))
+				robot_type = /mob/living/silicon/robot/proteanshell
+
+			var/mob/living/silicon/robot/O = new robot_type(get_turf(loc), FALSE, TRUE)
 			if(!O)	return
 
 			user.drop_item()
@@ -199,6 +203,11 @@
 			O.invisibility = INVISIBILITY_NONE
 			O.custom_name = created_name
 			O.updatename("Default")
+
+			if(istype(O, /mob/living/silicon/robot/proteanshell))
+				var/mob/living/silicon/robot/proteanshell/new_shell = O
+				new_shell.shell_given_name = created_name
+				new_shell.SetName(new_shell.ProteanShellName())
 
 			if(M.brainmob)
 				M.brainmob.mind.transfer_to(O)

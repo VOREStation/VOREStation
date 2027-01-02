@@ -58,6 +58,7 @@
 	prereq_ids = list(TECHWEB_NODE_AUGMENTATION)
 	design_ids = list(
 		"mmi_ai_shell",
+		"mmi_protean_shell",
 		"borg_rename_module",
 		"borg_reset_module",
 		"borg_restart_module",

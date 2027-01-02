@@ -156,18 +156,24 @@
 /obj/machinery/door/airlock/BorgShiftClick(mob/living/silicon/robot/user)
 	if(user.bolt && !user.bolt.malfunction)
 		return
+	if(user.proteanshell)
+		return ..()
 	AIShiftClick(user)
 
 // Bolts doors. Forwards to AI code.
 /obj/machinery/door/airlock/BorgCtrlClick(mob/living/silicon/robot/user)
 	if(user.bolt && !user.bolt.malfunction)
 		return
+	if(user.proteanshell)
+		return ..()
 	ctrl_click_ai(user)
 
 // Electrifies doors. Forwards to AI code.
 /obj/machinery/door/airlock/BorgAltClick(mob/living/silicon/robot/user)
 	if(user.bolt && !user.bolt.malfunction)
 		return
+	if(user.proteanshell)
+		return ..()
 	AIAltClick(user)
 
 // Does... Nothing. But it's here!
@@ -175,6 +181,11 @@
 	if(user.bolt && !user.bolt.malfunction)
 		return
 	AIclick_ctrl_shift(user)
+
+/obj/machinery/door/airlock/attack_robot(mob/living/silicon/robot/user)
+	if(user.proteanshell)
+		return
+	return ..()
 
 
 // APC
