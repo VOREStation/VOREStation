@@ -210,7 +210,7 @@
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	if(!affected || affected.open != BONE_RETRACTED) //Panel needs to be open
 		return FALSE
-	if(target_zone != O_MOUTH)
+	if(target_zone == O_MOUTH)
 		return FALSE
 	if((affected.brute_dam <= 0) || affected.disfigured)
 		user.balloon_alert_visible("there are no burnt wires here!")
