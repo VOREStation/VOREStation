@@ -15,7 +15,10 @@
 	view = "15x15"
 	hub = "Exadv1.spacestation13"
 	hub_password = "kMZy3U5jJHSiBQjr"
-	name = "VOREStation" //VOREStation Edit
-	visibility = 0 //VOREStation Edit
+	name = "VOREStation"
+	visibility = 0
 	cache_lifespan = 0
 	fps = 40 // If this isnt hard-defined, anything relying on this variable before world load will cry a lot
+#ifdef FIND_REF_NO_CHECK_TICK
+	loop_checks = FALSE
+#endif

@@ -53,15 +53,15 @@ GLOBAL_VAR_INIT(focused_tests, focused_tests())
 	/// List of atoms that we don't want to ever initialize in an agnostic context, like for Create and Destroy. Stored on the base datum for usability in other relevant tests that need this data.
 	var/static/list/uncreatables = null
 
-	// NOT IMPLEMENTED YET: var/static/datum/space_level/reservation
+	var/static/datum/space_level/reservation
 
 /proc/cmp_unit_test_priority(datum/unit_test/a, datum/unit_test/b)
 	return initial(a.priority) - initial(b.priority)
 
 /datum/unit_test/New()
-	// NOT IMPLEMENTED YET: if (isnull(reservation))
-	// NOT IMPLEMENTED YET: 	var/datum/map_template/unit_tests/template = new
-	// NOT IMPLEMENTED YET: 	reservation = template.load_new_z()
+	if (isnull(reservation))
+		var/datum/map_template/unit_tests/template = new
+		reservation = template.load_new_z()
 
 	if (isnull(uncreatables))
 		uncreatables = build_list_of_uncreatables()
@@ -70,19 +70,17 @@ GLOBAL_VAR_INIT(focused_tests, focused_tests())
 	run_loc_floor_bottom_left = get_turf(locate(/obj/effect/landmark/unit_test_bottom_left) in GLOB.landmarks_list)
 	run_loc_floor_top_right = get_turf(locate(/obj/effect/landmark/unit_test_top_right) in GLOB.landmarks_list)
 
-	// NOT IMPLENTED YET, SEE THE BEGINNING OF THIS PROC
-	//TEST_ASSERT(isfloorturf(run_loc_floor_bottom_left), "run_loc_floor_bottom_left was not a floor ([run_loc_floor_bottom_left])")
-	//TEST_ASSERT(isfloorturf(run_loc_floor_top_right), "run_loc_floor_top_right was not a floor ([run_loc_floor_top_right])")
+	TEST_ASSERT(isfloorturf(run_loc_floor_bottom_left), "run_loc_floor_bottom_left was not a floor ([run_loc_floor_bottom_left])")
+	TEST_ASSERT(isfloorturf(run_loc_floor_top_right), "run_loc_floor_top_right was not a floor ([run_loc_floor_top_right])")
 
 /datum/unit_test/Destroy()
 	QDEL_LIST(allocated)
 	// clear the test area
-	// NOT IMPLEMENTED YET, SEE NEW() PROC
-	//for (var/turf/turf in Z_TURFS(run_loc_floor_bottom_left.z))
-	//	for (var/content in turf.contents)
-	//		if (istype(content, /obj/effect/landmark))
-	//			continue
-	//		qdel(content)
+	for (var/turf/turf in Z_TURFS(run_loc_floor_bottom_left.z))
+		for (var/content in turf.contents)
+			if (istype(content, /obj/effect/landmark))
+				continue
+			qdel(content)
 	return ..()
 
 /datum/unit_test/proc/Run()
@@ -286,7 +284,7 @@ GLOBAL_VAR_INIT(focused_tests, focused_tests())
 	// Everything that follows is a typesof() check.
 
 	//Say it with me now, type template
-	// NOT IMPLEMENTED: returnable_list += typesof(/obj/effect/mapping_helpers)
+	returnable_list += typesof(/obj/effect/mapping_helpers)
 	//This turf existing is an error in and of itself
 	// NOT IMPLEMENTED: returnable_list += typesof(/turf/baseturf_skipover)
 	// NOT IMPLEMENTED: returnable_list += typesof(/turf/baseturf_bottom)

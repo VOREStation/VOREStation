@@ -62,11 +62,16 @@
 	var/list/filter_data
 
 #ifdef REFERENCE_TRACKING
-	var/tmp/running_find_references
+	/// When was this datum last touched by a reftracker?
+	/// If this value doesn't match with the start of the search
+	/// We know this datum has never been seen before, and we should check it
 	var/tmp/last_find_references = 0
-	var/tmp/find_references_on_destroy = FALSE //set this to true on an item to have it find refs after
+	/// How many references we're trying to find when searching
+	var/references_to_clear = 0
+	/// set this to true on an item to have it find refs after
+	var/tmp/find_references_on_destroy = FALSE
 	#ifdef REFERENCE_TRACKING_DEBUG
-	///Stores info about where refs are found, used for sanity checks and testing
+	/// Stores info about where refs are found, used for sanity checks and testing
 	var/list/found_refs
 	#endif
 #endif
@@ -74,6 +79,10 @@
 	// If we have called dump_harddel_info already. Used to avoid duped calls (since we call it immediately in some cases on failure to process)
 	// Create and destroy is weird and I wanna cover my bases
 	var/harddel_deets_dumped = FALSE
+
+#ifdef DATUMVAR_DEBUGGING_MODE
+	var/list/cached_vars
+#endif
 
 /**
  * Called when a href for this datum is clicked
@@ -115,11 +124,9 @@
 				continue
 			qdel(timer)
 
-	#ifdef REFERENCE_TRACKING
-	#ifdef REFERENCE_TRACKING_DEBUG
+#if defined(REFERENCE_TRACKING) && defined(REFERENCE_TRACKING_DEBUG)
 	found_refs = null
-	#endif
-	#endif
+#endif
 
 	//BEGIN: ECS SHIT
 	var/list/dc = _datum_components
@@ -167,6 +174,32 @@
 
 	for(var/target in _signal_procs)
 		UnregisterSignal(target, _signal_procs[target])
+
+#ifdef DATUMVAR_DEBUGGING_MODE
+/datum/proc/save_vars()
+	cached_vars = list()
+	for(var/var_name, var_value in vars)
+		if(var_name == NAMEOF(src, cached_vars))
+			continue
+		cached_vars[var_name] = var_value
+
+/datum/proc/check_changed_vars()
+	. = list()
+	for(var/var_name, var_value in vars)
+		if(var_name == NAMEOF(src, cached_vars))
+			continue
+		if(cached_vars[var_name] != var_value)
+			.[var_name] = list(cached_vars[var_name], var_value)
+
+/datum/proc/txt_changed_vars()
+	var/list/output = list("[src]([REF(src)]) changed vars:")
+	for(var/var_name, var_data in check_changed_vars())
+		output += "\"[var_name]\" \[[var_data[1]]\] --> \[[var_data[2]]\]"
+	return jointext(output, " ")
+
+/datum/proc/to_chat_check_changed_vars(target = world)
+	to_chat(target, txt_changed_vars())
+#endif
 
 /// Return a list of data which can be used to investigate the datum, also ensure that you set the semver in the options list
 /datum/proc/serialize_list(list/options, list/semvers)

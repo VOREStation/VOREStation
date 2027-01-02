@@ -1,6 +1,6 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "a" = (
-/turf/closed/indestructible,
+/turf/unsimulated,
 /area/misc/testroom)
 "m" = (
 /turf/simulated/floor/tiled/steel,
