@@ -15,7 +15,6 @@ GLOBAL_LIST_BOILERPLATE(nanite_turfs, /turf/simulated/floor/water/digestive_enzy
 	footstep = FOOTSTEP_PLATING
 	barefootstep = FOOTSTEP_HARD_BAREFOOT
 	clawfootstep = FOOTSTEP_HARD_CLAW
-	watercolor = "black"
 	reagent_type = REAGENT_ID_LIQUIDPROTEAN
 	oxygen		= MOLES_O2STANDARD
 	nitrogen	= MOLES_N2STANDARD
