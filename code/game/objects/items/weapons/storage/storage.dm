@@ -68,37 +68,6 @@
 	else
 		verbs -= /obj/item/storage/verb/toggle_gathering_mode
 
-	if(storage_slots)
-		src.boxes = new /atom/movable/screen/storage(  )
-		src.boxes.name = "storage"
-		src.boxes.master_ref = WEAKREF(src)
-		src.boxes.icon_state = "block"
-		src.boxes.screen_loc = "7,7 to 10,8"
-	else
-		src.storage_start = new /atom/movable/screen/storage(  )
-		src.storage_start.name = "storage"
-		src.storage_start.master_ref = WEAKREF(src)
-		src.storage_start.icon_state = "storage_start"
-		src.storage_start.screen_loc = "7,7 to 10,8"
-
-		src.storage_continue = new /atom/movable/screen/storage(  )
-		src.storage_continue.name = "storage"
-		src.storage_continue.master_ref = WEAKREF(src)
-		src.storage_continue.icon_state = "storage_continue"
-		src.storage_continue.screen_loc = "7,7 to 10,8"
-
-		src.storage_end = new /atom/movable/screen/storage(  )
-		src.storage_end.name = "storage"
-		src.storage_end.master_ref = WEAKREF(src)
-		src.storage_end.icon_state = "storage_end"
-		src.storage_end.screen_loc = "7,7 to 10,8"
-
-	src.closer = new /atom/movable/screen/close(  )
-	src.closer.master_ref = WEAKREF(src)
-	src.closer.icon_state = "storage_close"
-	src.closer.hud_layerise()
-	orient2hud()
-
 	if(LAZYLEN(starts_with) && !empty)
 		for(var/newtype in starts_with)
 			var/count = starts_with[newtype] || 1 //Could have left it blank.
@@ -115,17 +84,54 @@
 /obj/item/storage/Destroy()
 	close_all()
 	clear_slot_catchers()
-	QDEL_NULL(boxes)
-	QDEL_NULL(storage_start)
-	QDEL_NULL(storage_continue)
-	QDEL_NULL(storage_end)
-	QDEL_NULL(closer)
+	remove_backings()
 
 	if(ismob(loc))
 		var/mob/M = loc
 		M.remove_from_mob(src)
 
 	. = ..()
+
+/obj/item/storage/proc/create_backings()
+	if(storage_slots)
+		if(!src.boxes)
+			src.boxes = new /atom/movable/screen/storage(  )
+			src.boxes.name = "storage"
+			src.boxes.master_ref = WEAKREF(src)
+			src.boxes.icon_state = "block"
+			src.boxes.screen_loc = "7,7 to 10,8"
+	else
+		if(!src.storage_start)
+			src.storage_start = new /atom/movable/screen/storage(  )
+			src.storage_start.name = "storage"
+			src.storage_start.master_ref = WEAKREF(src)
+			src.storage_start.icon_state = "storage_start"
+			src.storage_start.screen_loc = "7,7 to 10,8"
+
+			src.storage_continue = new /atom/movable/screen/storage(  )
+			src.storage_continue.name = "storage"
+			src.storage_continue.master_ref = WEAKREF(src)
+			src.storage_continue.icon_state = "storage_continue"
+			src.storage_continue.screen_loc = "7,7 to 10,8"
+
+			src.storage_end = new /atom/movable/screen/storage(  )
+			src.storage_end.name = "storage"
+			src.storage_end.master_ref = WEAKREF(src)
+			src.storage_end.icon_state = "storage_end"
+			src.storage_end.screen_loc = "7,7 to 10,8"
+
+	if(!src.closer)
+		src.closer = new /atom/movable/screen/close(  )
+		src.closer.master_ref = WEAKREF(src)
+		src.closer.icon_state = "storage_close"
+		src.closer.hud_layerise()
+
+/obj/item/storage/proc/remove_backings()
+	QDEL_NULL(storage_start)
+	QDEL_NULL(storage_continue)
+	QDEL_NULL(storage_end)
+	QDEL_NULL(closer)
+	QDEL_NULL(boxes)
 
 /obj/item/storage/MouseDrop(obj/over_object as obj)
 	if(!canremove)
@@ -200,6 +206,7 @@
 	if(!C)
 		return
 
+	create_backings()
 	if(storage_slots)
 		C.screen += src.boxes
 		create_slot_catchers()
@@ -214,6 +221,7 @@
 
 	user.s_active = src
 	LAZYDISTINCTADD(is_seeing,user)
+	orient2hud(user)
 
 /obj/item/storage/proc/hide_from(mob/user as mob)
 	var/client/C = user.client
@@ -240,6 +248,7 @@
 
 	if(!LAZYLEN(is_seeing))
 		clear_slot_catchers()
+		remove_backings()
 
 /obj/item/storage/proc/open(mob/user as mob)
 	if (use_sound)
@@ -247,7 +256,6 @@
 		if(isliving(user) && (!isbelly(B) || !(B.belly_data.mode_flags & DM_FLAG_MUFFLEITEMS)))
 			playsound(src, src.use_sound, 50, 0, -5)
 
-	orient2hud(user)
 	if(user.s_active)
 		user.s_active.close(user)
 	show_to(user)
@@ -359,6 +367,9 @@
 	var/storage_cap_width = 2 //length of sprite for start and end of the box representing total storage space
 	var/stored_cap_width = 4 //length of sprite for start and end of the box representing the stored item
 	var/storage_width = min( round( 224 * max_storage_space/baseline_max_storage_space ,1) ,274) //length of sprite for the box representing total storage space
+
+	if(!storage_start) // Hud not open so don't bother
+		return
 
 	QDEL_LAZYLIST(storage_start.vis_contents)
 
