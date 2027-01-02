@@ -247,10 +247,7 @@
 				return
 			//Begin necrosis surgery
 			if(istype(W,/obj/item/surgical/scalpel))
-				if(!(status & ORGAN_DEAD))
-					to_chat(user, span_notice("The limb isn't necrotic, there's no need to fix it!"))
-					return
-				user.visible_message(span_danger(span_bold("[user]") + " cuts necrotic tissue off [src] with [W]!"))
+				user.visible_message(span_danger(span_bold("[user]") + " cuts tissue off [src] with [W]!"))
 				stage++
 				return
 		if(3)
