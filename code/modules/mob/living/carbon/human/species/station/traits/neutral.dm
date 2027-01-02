@@ -398,9 +398,10 @@
 	custom_only = FALSE
 	var_changes = list("flags" = NO_MINOR_CUT) //Checked the flag is only used by shard stepping.
 
+// Formerly called Trash eater
 /datum/trait/neutral/trashcan
-	name = "Trash Can"
-	desc = "Allows you to dispose of some garbage on the go instead of having to look for a bin or littering like an animal."
+	name = "All-Eater"
+	desc = "Frees you from whatever boundaries stopped you from just EATING things without chewing. The possibilities are limitless."
 	cost = 0
 	custom_only = FALSE
 	var_changes = list("trashcan" = 1)
