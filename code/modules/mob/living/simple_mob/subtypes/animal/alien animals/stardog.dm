@@ -377,6 +377,7 @@
 	var/tree_chance = 25
 	var/tree_color = null
 	var/tree_type = /obj/structure/flora/tree/fur
+	demote_to = null
 
 /turf/simulated/floor/outdoors/fur/attackby()
 	return
