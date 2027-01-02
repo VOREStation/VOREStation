@@ -5,6 +5,10 @@
 "b" = (
 /turf/simulated/wall/virgo2,
 /area/submap/virgo2/ButcherShack)
+"c" = (
+/obj/machinery/mineral/input,
+/turf/simulated/floor/tiled,
+/area/submap/virgo2/ButcherShack)
 "d" = (
 /obj/structure/closet,
 /obj/effect/decal/cleanable/cobweb,
@@ -200,7 +204,7 @@ a
 a
 b
 g
-h
+c
 h
 t
 b
