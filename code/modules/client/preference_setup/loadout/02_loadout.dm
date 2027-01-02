@@ -9,7 +9,7 @@ GLOBAL_LIST_EMPTY_TYPED(gear_datums, /datum/gear)
 	category = cat
 	..()
 
-/hook/startup/proc/populate_gear_list()
+/proc/populate_gear_list()
 
 	//create a list of gear datums to sort
 	for(var/datum/gear/G as anything in subtypesof(/datum/gear))
@@ -33,8 +33,6 @@ GLOBAL_LIST_EMPTY_TYPED(gear_datums, /datum/gear)
 		var/datum/loadout_category/LC = GLOB.loadout_categories[use_category]
 		GLOB.gear_datums[use_name] = new G
 		LC.gear[use_name] = GLOB.gear_datums[use_name]
-
-	return 1
 
 /datum/category_item/player_setup_item/loadout/loadout
 	name = "Loadout"

@@ -1,8 +1,3 @@
-
-/hook/startup/proc/createDatacore()
-	GLOB.data_core = new /datum/datacore()
-	return 1
-
 /datum/datacore
 	var/name = "datacore"
 	//For general station crew
@@ -24,7 +19,7 @@
 	var/list/med = new()
 	var/list/sci = new()
 	var/list/car = new()
-	var/list/pla = new() //VOREStation Edit
+	var/list/pla = new()
 	var/list/civ = new()
 	var/list/bot = new()
 	var/list/off = new()

@@ -23,16 +23,6 @@
 	media.open()
 	media.update_music()
 
-// Stop media when the round ends. I guess so it doesn't play forever or something (for some reason?)
-/hook/roundend/proc/stop_all_media()
-	log_world("Stopping all playing media...")
-	// Stop all music.
-	for(var/mob/M in GLOB.mob_list)
-		if(M && M.client)
-			M.stop_all_music()
-	//  SHITTY HACK TO AVOID RACE CONDITION WITH SERVER REBOOT.
-	sleep(10)  // TODO - Leshana - see if this is needed
-
 // Update when moving between areas.
 // TODO - While this direct override might technically be faster, probably better code to use observer or hooks ~Leshana
 /area/Entered(mob/M)

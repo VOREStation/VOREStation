@@ -1,5 +1,5 @@
 // Items that ask to be called every cycle.
-GLOBAL_DATUM(data_core, /datum/datacore)
+GLOBAL_DATUM_INIT(data_core, /datum/datacore, new /datum/datacore())
 
 //I would upgrade all instances of global.machines to SSmachines.all_machines but it's used in so many places and a search returns so many matches for 'machines' that isn't a use of the global...
 GLOBAL_LIST_INIT(machines, SSmachines.all_machines)

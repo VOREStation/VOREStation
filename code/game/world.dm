@@ -154,7 +154,8 @@ GLOBAL_VAR(restart_counter)
 
 	GLOB.timezoneOffset = get_timezone_offset()
 
-	callHook("startup")
+	investigate_reset()
+	LoadBans()
 
 	// This should probably moved somewhere else
 	// Maybe even a comsig?
@@ -506,10 +507,6 @@ GLOBAL_VAR_INIT(world_topic_spam_protect_time, world.timeofday)
 	QDEL_NULL(Tracy)
 	QDEL_NULL(Debugger)
 	. = ..()
-
-/hook/startup/proc/loadMode()
-	world.load_mode()
-	return 1
 
 /world/proc/load_mode()
 	if(!fexists("data/mode.txt"))
