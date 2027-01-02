@@ -92,3 +92,19 @@
 	var/datum/component/shadekin/our_SK = target.get_shadekin_component()
 	if(our_SK)
 		our_SK.hide_voice_in_phase = value
+
+/datum/preference/choiced/living/shadekin_phase_sound
+	category = PREFERENCE_CATEGORY_MANUALLY_RENDERED
+	savefile_key = "SHADEKIN_PHASE_SOUND"
+	savefile_identifier = PREFERENCE_PLAYER
+
+/datum/preference/choiced/living/shadekin_phase_sound/init_possible_values()
+	return assoc_to_keys(GLOB.phase_sounds)
+
+/datum/preference/choiced/living/shadekin_phase_sound/apply_to_living(mob/living/target, value)
+	var/datum/component/shadekin/our_SK = target.get_shadekin_component()
+	if(our_SK)
+		our_SK.phase_sound = value
+
+/datum/preference/choiced/living/shadekin_phase_sound/create_informed_default_value(datum/preferences/preferences)
+	return "Normal"

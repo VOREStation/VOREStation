@@ -39,13 +39,14 @@ export const ShadekinConfig = (props) => {
     extended_kin,
     nutrition_energy_conversion,
     hide_voice_in_phase,
+    phase_sound,
   } = data;
 
   const isSubtle =
     flicker_time < 5 || flicker_break_chance < 5 || flicker_distance < 5;
 
   const windowHeight =
-    (isSubtle ? 285 : 255) +
+    (isSubtle ? 315 : 285) +
     (extended_kin ? 95 : 0) +
     (savefile_selected ? 0 : 90);
 
@@ -160,6 +161,11 @@ export const ShadekinConfig = (props) => {
                   checked={hide_voice_in_phase}
                   onClick={() => act('toggle_voice')}
                 />
+              </LabeledList.Item>
+              <LabeledList.Item label="Phase Noise">
+                <Button onClick={() => act('phase_sound')}>
+                  {phase_sound}
+                </Button>
               </LabeledList.Item>
             </Section>
           </Stack.Item>

@@ -49,7 +49,7 @@
 	//How long does it take to complete
 	var/phase_time = 0.5 SECONDS
 	//Phase sound
-	var/phase_noise = 'sound/effects/stealthoff.ogg'
+	var/phase_sound = "Normal"
 
 	//Dark Respite Vars (Unused on Virgo)
 	///If we are in dark respite or not
@@ -238,6 +238,7 @@
 		"no_retreat" = no_retreat,
 		"nutrition_energy_conversion" = nutrition_energy_conversion,
 		"hide_voice_in_phase" = hide_voice_in_phase,
+		"phase_sound" = phase_sound,
 		"extended_kin" = extended_kin,
 		"savefile_selected" = correct_savefile_selected()
 	)
@@ -296,6 +297,13 @@
 			var/new_voice_hide = !hide_voice_in_phase
 			hide_voice_in_phase = !hide_voice_in_phase
 			ui.user.write_preference_directly(/datum/preference/toggle/living/shadekin_hide_voice_in_phase, new_voice_hide, WRITE_PREF_MANUAL, save_to_played_slot = TRUE)
+		if("phase_sound")
+			var/datum/preference/choiced/living/shadekin_phase_sound = GLOB.preference_entries_by_key["SHADEKIN_PHASE_SOUND"]
+			var/selection = tgui_input_list(ui.user, "Choose your phase sound", "Phase Sound", shadekin_phase_sound.get_choices())
+			if(selection)
+				phase_sound = selection
+				ui.user.write_preference_directly(/datum/preference/choiced/living/shadekin_phase_sound, selection, WRITE_PREF_MANUAL, save_to_played_slot = TRUE)
+
 
 /// Signal handler for GetVoice()
 /datum/component/shadekin/proc/on_get_voice(mob/living/carbon/human/source, list/voice_data)
@@ -325,6 +333,9 @@
 	if(in_phase && hide_voice_in_phase)
 		name_data[1] = "Something"
 		return COMPONENT_VISIBLE_NAME_CHANGED
+
+/datum/component/shadekin/proc/getPhaseSound()
+	return GLOB.phase_sounds[phase_sound]
 
 /mob/living/proc/shadekin_control_panel()
 	set name = "Shadekin Control Panel"
