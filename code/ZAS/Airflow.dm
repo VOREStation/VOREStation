@@ -5,15 +5,15 @@ Contains helper procs for airflow, handled in /connection_group.
 /mob/var/tmp/last_airflow_stun = 0
 /mob/proc/airflow_stun()
 	if(stat == 2)
-		return 0
-	if(last_airflow_stun > world.time - GLOB.vsc.airflow_stun_cooldown)	return 0
+		return FALSE
+	if(last_airflow_stun > world.time - GLOB.vsc.airflow_stun_cooldown)	return FALSE
 
 	if(!(status_flags & CANSTUN) && !(status_flags & CANWEAKEN))
 		to_chat(src, span_notice("You stay upright as the air rushes past you."))
-		return 0
+		return FALSE
 	if(buckled)
 		to_chat(src, span_notice("Air suddenly rushes past you!"))
-		return 0
+		return FALSE
 	if(!lying)
 		to_chat(src, span_warning("The sudden rush of air knocks you over!"))
 	Weaken(5)
@@ -23,46 +23,46 @@ Contains helper procs for airflow, handled in /connection_group.
 	return
 
 /mob/living/carbon/human/airflow_stun()
-	if(shoes && (shoes.item_flags & NOSLIP))
+	if(Check_Shoegrip() && !flying)
 		to_chat(src, span_notice("Air suddenly rushes past you!"))
-		return 0
+		return FALSE
 	..()
 
 /atom/movable/proc/check_airflow_movable(n)
-	if(!simulated) return 0
+	if(!simulated) return FALSE
 
-	if(anchored && !ismob(src)) return 0
+	if(anchored && !ismob(src)) return FALSE
 
-	if(!isobj(src) && n < GLOB.vsc.airflow_dense_pressure) return 0
+	if(!isobj(src) && n < GLOB.vsc.airflow_dense_pressure) return FALSE
 
-	return 1
+	return TRUE
 
 /mob/check_airflow_movable(n)
 	if(n < GLOB.vsc.airflow_heavy_pressure)
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 /mob/observer/check_airflow_movable()
-	return 0
+	return FALSE
 
 /mob/living/silicon/check_airflow_movable()
-	return 0
+	return FALSE
 
 
 /obj/check_airflow_movable(n)
 	if (!(. = ..()))
-		return 0
+		return FALSE
 	if(isnull(w_class))
-		if(n < GLOB.vsc.airflow_dense_pressure) return 0 //most non-item objs don't have a w_class yet
+		if(n < GLOB.vsc.airflow_dense_pressure) return FALSE //most non-item objs don't have a w_class yet
 	switch(w_class)
 		if(ITEMSIZE_TINY,ITEMSIZE_SMALL)
-			if(n < GLOB.vsc.airflow_lightest_pressure) return 0
+			if(n < GLOB.vsc.airflow_lightest_pressure) return FALSE
 		if(ITEMSIZE_NORMAL)
-			if(n < GLOB.vsc.airflow_light_pressure) return 0
+			if(n < GLOB.vsc.airflow_light_pressure) return FALSE
 		if(ITEMSIZE_LARGE,ITEMSIZE_HUGE)
-			if(n < GLOB.vsc.airflow_medium_pressure) return 0
+			if(n < GLOB.vsc.airflow_medium_pressure) return FALSE
 		else
-			if(n < GLOB.vsc.airflow_dense_pressure) return 0
+			if(n < GLOB.vsc.airflow_dense_pressure) return FALSE
 
 /atom/movable/var/tmp/turf/airflow_dest
 /atom/movable/var/tmp/airflow_speed = 0
@@ -70,17 +70,18 @@ Contains helper procs for airflow, handled in /connection_group.
 /atom/movable/var/tmp/last_airflow = 0
 
 /atom/movable/proc/AirflowCanMove(n)
-	return 1
+	return TRUE
 
 /mob/AirflowCanMove(n)
 	if(SEND_SIGNAL(src, COMSIG_CHECK_FOR_GODMODE) & COMSIG_GODMODE_CANCEL)
-		return 0
+		return FALSE
 	if(buckled)
-		return 0
-	var/obj/item/shoes = get_equipped_item(slot_shoes)
-	if(istype(shoes) && (shoes.item_flags & NOSLIP))
-		return 0
-	return 1
+		return FALSE
+	if(isliving(src))
+		var/mob/living/creature = src
+		if(creature.Check_Shoegrip() && !creature.flying)
+			return FALSE
+	return TRUE
 
 /atom/movable/Bump(atom/A)
 	if(airflow_speed > 0 && airflow_dest)

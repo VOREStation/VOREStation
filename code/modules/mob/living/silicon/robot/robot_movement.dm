@@ -8,14 +8,14 @@
 
 /mob/living/silicon/robot/Process_Spacemove(check_drift = 0)
 	if(..())//Can move due to other reasons, don't use jetpack fuel
-		return 1
+		return TRUE
 
 	var/obj/item/tank/jetpack/thrust = get_jetpack()
 	if(thrust && (!check_drift || (check_drift && thrust.stabilization_on)) && thrust.do_thrust(0.01))
 		inertia_dir = 0
-		return 1
+		return TRUE
 
-	return 0
+	return FALSE
 
 //No longer needed, but I'll leave it here incase we plan to re-use it.
 /mob/living/silicon/robot/movement_delay()
@@ -39,7 +39,7 @@
 // NEW: Use power while moving.
 /mob/living/silicon/robot/SelfMove(turf/n, direct, movetime)
 	if (!is_component_functioning("actuator"))
-		return 0
+		return FALSE
 
 	var/datum/robot_component/actuator/A = get_component("actuator")
 	if (cell_use_power(A.active_usage))

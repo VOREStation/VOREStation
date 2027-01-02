@@ -145,8 +145,8 @@
 		for (var/obj/machinery/alarm/AA in src)
 			AA.update_icon()
 
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 // Either close or open firedoors and arfgs depending on current alert statuses
 /area/proc/firedoors_update()
@@ -270,9 +270,9 @@
 /area/proc/powered(chan)		// return true if the area has power to given channel
 
 	if(!requires_power)
-		return 1
+		return TRUE
 	if(always_unpowered)
-		return 0
+		return FALSE
 	switch(chan)
 		if(EQUIP)
 			return power_equip
@@ -281,7 +281,7 @@
 		if(ENVIRON)
 			return power_environ
 
-	return 0
+	return FALSE
 
 // called when power status changes
 /area/proc/power_change()
@@ -453,22 +453,20 @@ GLOBAL_LIST_EMPTY(forced_ambiance_list)
 	if(istype(get_turf(mob), /turf/space)) // Can't fall onto nothing.
 		return
 
-	if(isrobot(mob))
-		var/mob/living/silicon/robot/borg = mob
-		if(borg.module?.no_slip && !istype(borg.module, /obj/item/robot_module/drone))
+	//magboots/flying check
+	if(isliving(mob))
+		var/mob/living/creature = mob
+		if(creature.Check_Shoegrip())
 			return
 
 	if(ishuman(mob))
 		var/mob/living/carbon/human/H = mob
 		if(H.buckled)
 			return // Being buckled to something solid keeps you in place.
-		if(istype(H.shoes, /obj/item/clothing/shoes/magboots) && (H.shoes.item_flags & NOSLIP))
-			return
 		if(H.is_incorporeal()) // Phaseshifted beings should not be affected by gravity
 			return
 		if(H.species.can_zero_g_move || H.species.can_space_freemove)
 			return
-
 		if(H.m_intent == I_RUN)
 			H.AdjustStunned(6)
 			H.AdjustWeakened(6)
@@ -501,15 +499,15 @@ GLOBAL_LIST_EMPTY(forced_ambiance_list)
 	return has_gravity
 
 /area/space/get_gravity()
-	return 0
+	return FALSE
 
 /proc/get_gravity(atom/AT, turf/T)
 	if(!T)
 		T = get_turf(AT)
 	var/area/A = get_area(T)
 	if(A && A.get_gravity())
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /area/proc/shuttle_arrived()
 	return TRUE

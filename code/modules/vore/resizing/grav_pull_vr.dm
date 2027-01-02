@@ -30,35 +30,23 @@
 		if(!ismovable(X) || istype(X, /obj/effect/overlay))
 			continue
 
-		if(isrobot(X))
-			var/mob/living/silicon/robot/borg = X
-			if(borg.module?.no_slip && !istype(borg.module, /obj/item/robot_module/drone))
-				step_towards(borg, location)
+		if(isliving(X))
+			var/mob/living/creature = X
+			if(creature.Check_Shoegrip() && !creature.flying)
+				step_towards(creature, location) //step just once if we've got magboots or we're flyin'
 				continue
-			step_towards(borg, location)
-			step_towards(borg, location)
 
-		if(ishuman(X))
-			var/mob/living/carbon/human/H = X
-			if(istype(H.shoes, /obj/item/clothing/shoes/magboots))
-				var/obj/item/clothing/shoes/magboots/M = H.shoes
-				if(M.magpulse)
-					step_towards(H, location) //step just once with magboots
-					continue
-			step_towards(H, location) //step twice
-			step_towards(H, location)
+		if(break_windows && istype(X, /obj/structure/window)) //shatter windows
+			var/obj/structure/window/W = X
+			W.ex_act(2.0)
 
-		else
-			if(break_windows && istype(X, /obj/structure/window)) //shatter windows
-				var/obj/structure/window/W = X
-				W.ex_act(2.0)
-			if(isobj(X))
-				var/obj/O = X
-				if(O.anchored)
-					if(!pull_anchored)
-						continue // Don't pull anchored stuff unless configured
-					step_towards(X, location)  // step just once if anchored
-					continue
+		if(isobj(X))
+			var/obj/O = X
+			if(O.anchored)
+				if(!pull_anchored)
+					continue // Don't pull anchored stuff unless configured
+				step_towards(X, location)  // step just once if anchored
+				continue
 
-			step_towards(X, location) // Step twice
-			step_towards(X, location)
+		step_towards(X, location) // Step twice
+		step_towards(X, location)
