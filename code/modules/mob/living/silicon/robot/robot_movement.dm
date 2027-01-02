@@ -22,10 +22,16 @@
 	. = speed
 
 	if(module_active && istype(module_active,/obj/item/borg/combat/mobility))
-		. -= 2 // VOREStation Edit
+		. -= 2
 
-	if(get_restraining_bolt())	// Borgs with Restraining Bolts move slower.
+	// Borgs with Restraining Bolts move slower.
+	if(get_restraining_bolt())
 		. += 1
+
+	/* //optional slowdown if needed for mag boot functionality.
+	if(module?.no_slip && !istype(module, /obj/item/robot_module/drone))
+		. += 3
+	*/
 
 	. += CONFIG_GET(number/robot_delay)
 

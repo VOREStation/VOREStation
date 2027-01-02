@@ -23,8 +23,8 @@
 					LANGUAGE_DAEMON		= 0,
 					LANGUAGE_ENOCHIAN	= 0,
 					LANGUAGE_DRUDAKAR	= 0)
-	var/can_be_pushed = 0
-	var/no_slip = 0
+	var/can_be_pushed = FALSE
+	var/no_slip = FALSE
 	var/list/modules = list()
 	var/list/datum/matter_synth/synths = list()
 	var/list/emag = list()
@@ -450,6 +450,7 @@
 	..()
 	src.modules += new /obj/item/robotic_multibelt(src)
 	src.modules += new /obj/item/robotic_multibelt(src)
+	src.modules += new /obj/item/borg/magpulse(src) //no slip toggle for Engies
 	src.modules += new /obj/item/borg/sight/meson(src)
 	src.modules += new /obj/item/t_scanner(src)
 	src.modules += new /obj/item/analyzer(src)
@@ -858,6 +859,8 @@
 
 	src.modules += new /obj/item/dogborg/sleeper/K9/ert(src)
 	src.modules += new /obj/item/dogborg/pounce(src)
+	//giving ERT the magboots seems reasonable
+	src.modules += new /obj/item/borg/magpulse(src)
 
 
 /* Drones */
@@ -865,7 +868,7 @@
 /obj/item/robot_module/drone
 	name = "drone module"
 	hide_on_manifest = TRUE
-	no_slip = 1
+	no_slip = TRUE
 	networks = list(NETWORK_ENGINEERING)
 
 /obj/item/robot_module/drone/create_equipment(mob/living/silicon/robot/robot)

@@ -27,6 +27,8 @@
 	src.modules += new /obj/item/pinpointer/shuttle/merc(src)
 	src.modules += new /obj/item/melee/robotic/blade/syndicate(src)
 	src.modules += new /obj/item/multitool/ai_detector/cyborg(src)
+	//syndicate borgs should probably have noslip as well
+	src.modules += new /obj/item/borg/magpulse(src)
 
 	var/datum/matter_synth/cloth = new /datum/matter_synth/cloth(40000)
 	synths += cloth

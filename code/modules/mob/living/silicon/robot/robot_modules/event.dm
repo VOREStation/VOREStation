@@ -26,6 +26,7 @@
 	src.modules += new /obj/item/tool/wrench/cyborg(src)
 	src.modules += new /obj/item/tool/wirecutters/cyborg(src)
 	src.modules += new /obj/item/multitool/cyborg(src)
+	src.modules += new /obj/item/borg/magpulse(src)
 
 	// Sci
 	src.modules += new /obj/item/robotanalyzer(src)

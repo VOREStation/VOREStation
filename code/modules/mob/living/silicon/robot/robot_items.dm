@@ -700,3 +700,24 @@
 		span_notice("You hear synthesized audio of clattering plastic with a soft ping."))
 	user.balloon_alert_visible("rolled: [result]", blind_message = "*clatter, ping!*")
 	playsound(user, 'sound/effects/diceroll_robotic.ogg', 75, 0)
+
+/// Toggleable mag-pulse traction for synthetics, does what magboots do for a human via Check_Shoegrip()
+/obj/item/borg/magpulse
+	name = "mag-pulse traction system"
+	desc = "Magnetic clamps built into a synthetic's chassis. Activate to toggle."
+	icon = 'icons/mob/dogborg_vr.dmi'
+	icon_state = "magpulse0"
+	var/magpulse = FALSE
+
+/obj/item/borg/magpulse/attack_self(mob/user)
+	. = ..(user)
+	if(.)
+		return TRUE
+	var/mob/living/silicon/robot/robot = user
+	if(!istype(robot) || !robot.module)
+		return
+	magpulse = !magpulse
+	robot.module.no_slip = magpulse
+	icon_state = "magpulse[magpulse]"
+	playsound(src, 'sound/effects/magnetclamp.ogg', 20)
+	to_chat(user, magpulse ? "You enable the mag-pulse traction system." : "You disable the mag-pulse traction system.")
