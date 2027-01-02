@@ -1549,10 +1549,10 @@
 
 /mob/living/carbon/human/Check_Shoegrip()
 	if(shoes && (shoes.item_flags & NOSLIP) && istype(shoes, /obj/item/clothing/shoes/magboots))  //magboots + dense_object = no floating
-		return 1
+		return TRUE
 	if(flying) // Checks to see if they have wings and are flying.
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 //Puts the item into our active hand if possible. returns 1 on success.
 /mob/living/carbon/human/put_in_active_hand(obj/item/W)

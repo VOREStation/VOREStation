@@ -106,11 +106,12 @@
 
 	//grabbing people
 	if(!victim.anchored && Adjacent(victim) && victim.loc != src.loc)
-		var/can_grab = 1
-		if(ishuman(victim))
-			var/mob/living/carbon/human/H = victim
-			if(istype(H.shoes, /obj/item/clothing/shoes/magboots) && (H.shoes.item_flags & NOSLIP))
-				can_grab = 0
+		var/can_grab = TRUE
+		if(isliving(victim))
+			var/mob/living/creature = victim
+			// Flying creatures would be nimble enough to dodge
+			if(creature.Check_Shoegrip())
+				can_grab = FALSE
 		if(can_grab)
 			src.visible_message(span_danger("Tendrils lash out from \the [src] and drag \the [victim] in!"))
 			victim.forceMove(src.loc)

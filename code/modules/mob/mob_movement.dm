@@ -546,7 +546,7 @@
 	return dense_object
 
 /mob/proc/Check_Shoegrip()
-	return 0
+	return FALSE
 
 /mob/proc/mob_get_gravity(turf/T)
 	return get_gravity(src, T)
