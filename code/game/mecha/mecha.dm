@@ -737,9 +737,33 @@
 */
 	return domove(direction)
 
-/obj/mecha/proc/can_ztravel()
+///Checks to see if there is any possible way we can move up/down from where we are.
+/obj/mecha/proc/can_ztravel(direction)
+	//Has a jetpack equipped
 	for(var/obj/item/mecha_parts/mecha_equipment/tool/jetpack/jp in equipment)
 		return jp.equip_ready
+
+	//Have a ladder on our tile
+	var/obj/structure/ladder/ladder = locate() in loc.contents
+	if((direction == UP ? ladder?.target_up : ladder?.target_down) && (ladder?.allowed_directions & direction))
+		return TRUE
+
+	var/turf/destination = (direction == UP) ? GetAbove(src) : GetBelow(src)
+
+	//In water
+	if(isdiveablewater(loc) && !destination.density)
+		return TRUE
+
+	//Climbing up a lattice
+	if(direction == UP)
+		var/obj/structure/lattice/lattice = locate() in destination.contents
+		if(lattice)
+			return TRUE
+	else
+		var/obj/structure/lattice/lattice = locate() in loc.contents
+		if(lattice)
+			return TRUE
+
 	return FALSE
 
 /obj/mecha/proc/domove(direction)
@@ -829,29 +853,34 @@
 		move_result = mechsteprand()
 	//Up/down zmove
 	else if(direction == UP || direction == DOWN)
-		if(!can_ztravel())
+		if(!can_ztravel(direction))
 			occupant_message(span_warning("Your vehicle lacks the capacity to move in that direction!"))
 			return FALSE
 
-		//We're using locs because some mecha are 2x2 turfs. So thicc!
-		var/result = TRUE
-
-		for(var/turf/T in locs)
-			if(!T.CanZPass(src,direction))
-				occupant_message(span_warning("You can't move that direction from here!"))
-				result = FALSE
-				break
-			var/turf/dest = (direction == UP) ? GetAbove(src) : GetBelow(src)
-			if(!dest)
-				occupant_message(span_notice("There is nothing of interest in this direction."))
-				result = FALSE
-				break
-			if(!dest.CanZPass(src,direction))
-				occupant_message(span_warning("There's something blocking your movement in that direction!"))
-				result = FALSE
-				break
-		if(result)
+		var/obj/structure/ladder/ladder = locate() in loc.contents
+		if((direction == UP ? ladder?.target_up : ladder?.target_down) && (ladder?.allowed_directions & direction))
+			if(!do_after(occupant, 5 SECONDS, target = src))
+				occupant_message(span_warning("You stop moving in that direction."))
+				return FALSE
 			move_result = mechstep(direction)
+
+		else
+			var/turf/destination = (direction == UP) ? GetAbove(src) : GetBelow(src)
+
+			//We're using locs because some mecha are 2x2 turfs. So thicc!
+			var/result = check_vertical_movement(direction)
+			if(!result)
+				return FALSE
+
+			if(occupant) //In case you have some admin controlled mech or something
+				if(!do_after(occupant, 10 SECONDS, target = src))
+					occupant_message(span_warning("You stop moving in that direction."))
+					return FALSE
+
+			//Recheck in case something got made while we were climbing up/down
+			check_vertical_movement(direction)
+			if(result)
+				move_result = mechstep(direction)
 
 	//Turning
 
@@ -879,6 +908,22 @@
 			can_move = 1
 		return 1
 	return 0
+
+
+///Helper proc for dyndomove
+/obj/mecha/proc/check_vertical_movement(direction)
+	for(var/turf/T in locs)
+		if(!T.CanZPass(src,direction))
+			occupant_message(span_warning("You can't move that direction from here!"))
+			return FALSE
+		var/turf/dest = (direction == UP) ? GetAbove(src) : GetBelow(src)
+		if(!dest)
+			occupant_message(span_notice("There is nothing of interest in this direction."))
+			return FALSE
+		if(!dest.CanZPass(src,direction))
+			occupant_message(span_warning("There's something blocking your movement in that direction!"))
+			return FALSE
+	return TRUE
 
 /obj/mecha/proc/handle_equipment_movement()
 	for(var/obj/item/mecha_parts/mecha_equipment/ME in equipment)
