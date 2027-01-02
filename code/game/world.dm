@@ -653,7 +653,10 @@ GLOBAL_VAR_INIT(world_topic_spam_protect_time, world.timeofday)
 
 // Called whenver world.tick_lag or world.fps are changed.
 /world/proc/on_tickrate_change()
-	SStimer?.reset_buckets()
+	//Apparently being called too early, causing Bucket pos in past issues
+	//SStimer?.reset_buckets()
+	// rebuilds on the next fire, once world.time is on the new grid
+	SStimer?.bucket_resolution = null
 
 /proc/auxtools_stack_trace(msg)
 	CRASH(msg)
