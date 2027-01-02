@@ -4,25 +4,23 @@
 	name = "Power RCON"
 	tgui_id = "RCON"
 
-	var/list/known_SMESs = null
-	var/list/known_breakers = null
-
-	var/filtered_smeslist = list()
+	var/list/known_SMESs
+	var/list/known_breakers
+	var/list/filtered_smeslist
 
 	var/current_page = 1
 	var/number_pages = 0
 
 /datum/tgui_module/rcon/proc/filter_smeslist(page)
-	number_pages = (length(known_SMESs) + SMES_PER_PAGE - 1) / SMES_PER_PAGE
-	var/page_index = page - 1
+	number_pages = ceil(length(known_SMESs) / SMES_PER_PAGE)
+	current_page = clamp(page, 1, max(number_pages, 1))
+	var/page_index = current_page - 1
 
 	var/lower_bound = page_index * SMES_PER_PAGE + 1
-	var/upper_bound = (page_index + 1) * SMES_PER_PAGE
-	upper_bound = min(upper_bound, length(known_SMESs))
-	filtered_smeslist = list()
-
+	var/upper_bound = min((page_index + 1) * SMES_PER_PAGE, length(known_SMESs))
+	filtered_smeslist = null
 	for(var/index = lower_bound, index <= upper_bound, index++)
-		filtered_smeslist += known_SMESs[index]
+		LAZYADD(filtered_smeslist, known_SMESs[index])
 
 /datum/tgui_module/rcon/tgui_data(mob/user)
 	FindDevices() // Update our devices list
@@ -39,7 +37,7 @@
 
 	data["pages"] = number_pages
 	data["current_page"] = current_page
-	data["smes_info"] = sortByKey(smeslist, "RCON_tag")
+	data["smes_info"] = smeslist
 
 	// BREAKER DATA (simplified view)
 	var/list/breakerlist[0]
@@ -119,7 +117,10 @@
 // Parameters: None
 // Description: Refreshes local list of known devices.
 /datum/tgui_module/rcon/proc/FindDevices()
-	known_SMESs = new /list()
+	known_SMESs = null
+	known_breakers = null
+
+	var/list/smes_by_tag = list()
 
 	var/z = get_z(tgui_host())
 	var/list/map_levels = using_map.get_map_levels(z)
@@ -128,14 +129,23 @@
 		if(!(SMES.z in map_levels))
 			continue
 		if(SMES.RCon_tag && (SMES.RCon_tag != "NO_TAG") && SMES.RCon)
-			known_SMESs.Add(SMES)
+			smes_by_tag[SMES.RCon_tag] = SMES
 
-	known_breakers = new /list()
+	// Sort here, before paging, so the order is alphabetical across every page instead of only within one
+	sortTim(smes_by_tag, GLOBAL_PROC_REF(cmp_text_asc), TRUE)
+	for(var/tag in smes_by_tag)
+		LAZYADD(known_SMESs, smes_by_tag[tag])
+
+	var/list/breaker_by_tag = list()
 	for(var/obj/machinery/power/breakerbox/breaker in GLOB.machines)
 		if(!(breaker.z in map_levels))
 			continue
 		if(breaker.RCon_tag != "NO_TAG")
-			known_breakers.Add(breaker)
+			breaker_by_tag[breaker.RCon_tag] = breaker
+
+	sortTim(breaker_by_tag, GLOBAL_PROC_REF(cmp_text_asc), TRUE)
+	for(var/tag in breaker_by_tag)
+		LAZYADD(known_breakers, breaker_by_tag[tag])
 
 /datum/tgui_module/rcon/ntos
 	ntos = TRUE

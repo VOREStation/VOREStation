@@ -1,5 +1,5 @@
 /obj/machinery/power/emitter
-	icon = 'icons/obj/singularity_vr.dmi' // New emitter sprite
+	icon = 'icons/obj/machines/power/singularity_vr.dmi' // New emitter sprite
 	icon_state = "emitter0"
 	var/previous_state = 0
 

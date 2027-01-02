@@ -4,7 +4,7 @@
 /obj/machinery/power/rtg/fake_gen/geothermal
 	name = "geothermal power generator"
 	desc = "A large, mostly underground geothermal power generator. Generators power by venting steam through large turbines, creating a consistent and plentiful source of energy that can easily power a small outpost."
-	icon = 'icons/obj/power_vrx96.dmi'
+	icon = 'icons/obj/machines/power/structures/power_vrx96.dmi'
 	icon_state = "geothermal"
 	power_gen = 300000
 	circuit = /obj/item/circuitboard/machine/rtg

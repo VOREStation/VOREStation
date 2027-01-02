@@ -92,7 +92,7 @@ GLOBAL_LIST_EMPTY(apcs)
 /obj/machinery/power/apc
 	name = "area power controller"
 	desc = "A control terminal for the area electrical systems."
-	icon = 'icons/obj/power.dmi'
+	icon = 'icons/obj/machines/power/structures/power.dmi'
 	icon_state = "apc0"
 	layer = ABOVE_WINDOW_LAYER
 	anchored = TRUE
@@ -1048,6 +1048,10 @@ GLOBAL_LIST_EMPTY(apcs)
 	if(debug)
 		log_world("[src]: Status: [main_status] - Excess: [excess] - Last Equip: [lastused_equip] - Last Light: [lastused_light] - Longterm: [longtermpower]")
 
+	//The SMES units have already had their share, split the rest evenly with the other APCs on the powernet
+	if(terminal && terminal.powernet)
+		excess = min(excess, terminal.powernet.perapc)
+
 	if(cell && !shorted && !grid_check)
 		// draw power from cell as before to power the area
 		var/cellused = min(cell.charge, CELLRATE * lastused_total)	// clamp deduction to a max, amount left in cell
@@ -1057,6 +1061,7 @@ GLOBAL_LIST_EMPTY(apcs)
 										// by the same amount just used
 			var/draw = draw_power(cellused/CELLRATE) // draw the power needed to charge this cell
 			cell.give(draw * CELLRATE)
+			excess -= draw // what we just drew comes out of our share
 		else		// no excess, and not enough per-apc
 			if( (cell.charge/CELLRATE + excess) >= lastused_total)		// can we draw enough from cell+grid to cover last usage?
 				var/draw = draw_power(excess)

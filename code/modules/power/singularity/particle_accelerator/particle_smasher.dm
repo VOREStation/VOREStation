@@ -8,7 +8,7 @@
 /obj/machinery/particle_smasher
 	name = "Particle Focus"
 	desc = "A strange device used to create exotic matter."
-	icon = 'icons/obj/machines/particle_smasher.dmi'
+	icon = 'icons/obj/machines/power/particle_smasher.dmi'
 	icon_state = "smasher"
 	anchored = FALSE
 	density = TRUE
