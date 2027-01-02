@@ -7,6 +7,8 @@
 	can_infect = 1
 
 /datum/surgery_step/generic/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	if(isobserver(user))
+		return FALSE
 	if (isslime(target))
 		return FALSE
 	if (target_zone == O_EYES)	//there are specific steps for eye surgery
